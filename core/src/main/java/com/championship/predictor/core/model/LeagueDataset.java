@@ -21,6 +21,8 @@ public class LeagueDataset {
     private List<NewsItem> newsItems = new ArrayList<>();
     /** Official league point deductions (e.g. -4 stored as positive 4 or negative -4; handled via Math.abs). */
     private Map<String, Integer> pointDeductions = new LinkedHashMap<>();
+    /** Plain-text summary of the locked-before-kickoff live prediction ledger. */
+    private String liveLedgerSummary = "";
 
     public LeagueDataset() {}
 
@@ -70,4 +72,7 @@ public class LeagueDataset {
 
     public Map<String, Integer> getPointDeductions() { return pointDeductions; }
     public void setPointDeductions(Map<String, Integer> pointDeductions) { this.pointDeductions = pointDeductions; }
+
+    public String getLiveLedgerSummary() { return liveLedgerSummary; }
+    public void setLiveLedgerSummary(String liveLedgerSummary) { this.liveLedgerSummary = liveLedgerSummary; }
 }

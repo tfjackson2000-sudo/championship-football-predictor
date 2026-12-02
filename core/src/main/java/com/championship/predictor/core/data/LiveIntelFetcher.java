@@ -26,6 +26,8 @@ import java.util.Map;
 public class LiveIntelFetcher {
     private static final String LIVE_INTEL_URL =
             "https://tfjackson2000-sudo.github.io/championship-football-predictor/live_intel.json";
+    private static final String LIVE_LEDGER_URL =
+            "https://tfjackson2000-sudo.github.io/championship-football-predictor/prediction_ledger.json";
 
     public boolean fetchAndMerge(LeagueDataset dataset) {
         try {
@@ -160,10 +162,42 @@ public class LiveIntelFetcher {
                 }
                 if (!news.isEmpty()) dataset.setNewsItems(news);
             }
+            fetchLiveLedgerSummary(dataset);
             return true;
         } catch (Exception e) {
             return false;
         }
+    }
+
+    private void fetchLiveLedgerSummary(LeagueDataset dataset) {
+        try {
+            String lJson = HttpHelper.get(LIVE_LEDGER_URL, null);
+            JsonObject root = JsonParser.parseString(lJson).getAsJsonObject();
+            int totalLocked = root.has("totalLocked") ? root.get("totalLocked").getAsInt() : 0;
+            int totalGraded = root.has("totalGraded") ? root.get("totalGraded").getAsInt() : 0;
+            int totalPending = root.has("totalPending") ? root.get("totalPending").getAsInt() : 0;
+            String started = str(root, "ledgerStartedIso", "");
+            if (started.length() >= 10) started = started.substring(0, 10);
+            StringBuilder sb = new StringBuilder();
+            sb.append("LOCKED-BEFORE-KICKOFF LIVE LEDGER (Since ").append(started).append("):\n");
+            sb.append("• ").append(totalLocked).append(" Matches Locked Pre-Kickoff (")
+              .append(totalGraded).append(" Graded, ").append(totalPending).append(" Pending Full-Time)\n");
+            if (totalGraded > 0 && root.has("liveModelSummary") && root.get("liveModelSummary").isJsonArray()) {
+                int rank = 1;
+                for (JsonElement el : root.getAsJsonArray("liveModelSummary")) {
+                    JsonObject m = el.getAsJsonObject();
+                    sb.append(String.format(java.util.Locale.UK, "  #%d %s: %.1f%% acc (Brier %.3f, %d/%d)\n",
+                            rank++, str(m, "modelName", ""),
+                            m.has("accuracyPercent") ? m.get("accuracyPercent").getAsDouble() : 0.0,
+                            m.has("brierScore") ? m.get("brierScore").getAsDouble() : 0.0,
+                            m.has("outcomesCorrect") ? m.get("outcomesCorrect").getAsInt() : 0,
+                            m.has("gradedMatches") ? m.get("gradedMatches").getAsInt() : 0));
+                }
+            } else {
+                sb.append("• Upcoming round predictions are frozen pre-kickoff with live injuries, weather & odds — auto-graded after full-time.\n");
+            }
+            dataset.setLiveLedgerSummary(sb.toString().trim());
+        } catch (Exception ignored) {}
     }
 
     private String str(JsonObject o, String k, String def) {

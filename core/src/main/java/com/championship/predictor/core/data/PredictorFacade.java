@@ -42,6 +42,7 @@ public class PredictorFacade {
         public List<PredictedTableRow> predictedTable;
         public List<TableHorizon> predictedHorizons;
         public SelfLearningReport learningReport;
+        public String liveLedgerSummary;
         public List<InjuryReport> allInjuries;
         public List<NewsItem> allNews;
 
@@ -95,6 +96,7 @@ public class PredictorFacade {
         snap.predictedTable = predictedTable;
         snap.predictedHorizons = predictedHorizons;
         snap.learningReport = learningReport;
+        snap.liveLedgerSummary = dataset.getLiveLedgerSummary();
         snap.allInjuries = new ArrayList<>(dataset.getInjuries());
         snap.allNews = new ArrayList<>(dataset.getNewsItems());
 

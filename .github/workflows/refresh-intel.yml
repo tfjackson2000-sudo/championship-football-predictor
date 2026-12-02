@@ -25,14 +25,17 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: python scripts/refresh_live_intel.py
 
-      - name: Commit updated live_intel.json if changed
+      - name: Lock Pre-Kickoff Predictions & Grade Finished Matches (Live Ledger)
+        run: python scripts/update_prediction_ledger.py
+
+      - name: Commit updated live_intel.json and prediction_ledger.json if changed
         run: |
           git config user.name "Championship Predictor Bot"
           git config user.email "actions@users.noreply.github.com"
-          if [ -n "$(git status --porcelain pc-html/live_intel.json)" ]; then
-            git add pc-html/live_intel.json
-            git commit -m "Auto-refresh live Championship intelligence (standings, injuries, managers & fixtures)"
+          if [ -n "$(git status --porcelain pc-html/live_intel.json pc-html/prediction_ledger.json)" ]; then
+            git add pc-html/live_intel.json pc-html/prediction_ledger.json
+            git commit -m "Auto-refresh live Championship intel & locked pre-kickoff prediction ledger"
             git push
           else
-            echo "No live intel changes."
+            echo "No live intel or ledger changes."
           fi

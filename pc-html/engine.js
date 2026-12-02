@@ -223,7 +223,8 @@ const ChampionshipEngine = (() => {
       upcomingRoundFixtures,
       remainingFixtures: [],
       injuries: [],
-      newsItems: []
+      newsItems: [],
+      predictionLedger: null
     };
   }
 
@@ -1429,7 +1430,8 @@ const ChampionshipEngine = (() => {
       favouriteNextMatch: roundPredictions.find(p => p.homeTeamId === favouriteTeam.id || p.awayTeamId === favouriteTeam.id),
       favouriteInjuries: activeDataset.injuries.filter(i => i.teamId === favouriteTeam.id),
       favouriteNews: activeDataset.newsItems.filter(n => n.teamId === favouriteTeam.id),
-      favouriteWeatherRecord: computeClubWeatherRecord(favouriteTeam.id, activeDataset.seasonResults)
+      favouriteWeatherRecord: computeClubWeatherRecord(favouriteTeam.id, activeDataset.seasonResults),
+      predictionLedger: activeDataset.predictionLedger || null
     };
   }
 
@@ -1491,6 +1493,14 @@ const ChampionshipEngine = (() => {
         if (Array.isArray(intel.injuries)) dataset.injuries = intel.injuries;
         if (Array.isArray(intel.newsItems) && intel.newsItems.length) dataset.newsItems = intel.newsItems;
         sources.push(`Auto Intel (${dataset.seasonResults.length} results, ${dataset.remainingFixtures.length} future fixtures, ${dataset.injuries.length} auto-injuries, ${dataset.newsItems.length} BBC/ESPN headlines)`);
+      }
+    } catch (_) {}
+
+    // 1b. Load Locked-Before-Kickoff Live Prediction Ledger (prediction_ledger.json)
+    try {
+      const lResp = await fetch(`prediction_ledger.json?t=${Date.now()}`);
+      if (lResp.ok) {
+        dataset.predictionLedger = await lResp.json();
       }
     } catch (_) {}
 

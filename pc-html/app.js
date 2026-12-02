@@ -456,6 +456,90 @@ function buildLearningTrendSvg(blocks) {
   `;
 }
 
+function renderLiveLedgerSection(ledger, activeModelId) {
+  if (!ledger || !ledger.entries) return '';
+  const allEntries = Object.values(ledger.entries).sort((a, b) => (b.kickoffIso || '').localeCompare(a.kickoffIso || ''));
+  const graded = allEntries.filter(e => e.status === 'GRADED');
+  const pending = allEntries.filter(e => e.status !== 'GRADED').sort((a, b) => (a.kickoffIso || '').localeCompare(b.kickoffIso || ''));
+  const activeKey = activeModelId || 'ADAPTIVE_LEARNER';
+  const snapKeys = Object.keys(ledger.tableSnapshots || {});
+
+  return `
+    <div class="card" style="margin-bottom:16px;border-color:rgba(56,189,248,0.5);">
+      <div class="section-head" style="margin-bottom:10px;">
+        <div>
+          <h3>🔒 Live Locked-Before-Kickoff Track Record (Real-Time Proof)</h3>
+          <p class="muted">Unlike the historical backtest below, every match here is automatically stamped &amp; locked on GitHub <strong>before kickoff</strong> using real live injuries, weather, manager news &amp; bookmaker odds — then graded automatically after full-time.</p>
+        </div>
+        <span class="badge conf">${graded.length} Graded • ${pending.length} Locked Upcoming</span>
+      </div>
+
+      <div class="kpi-grid" style="margin:10px 0 14px;">
+        <div class="kpi-box"><div class="kpi-label">Ledger Started</div><div class="kpi-value" style="font-size:1.05rem;">${esc((ledger.ledgerStartedIso || '').slice(0, 10))}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Locked Pre-Kickoff</div><div class="kpi-value" style="color:var(--sky);">${ledger.totalLocked || allEntries.length} <span class="muted" style="font-size:0.78rem;">matches</span></div></div>
+        <div class="kpi-box"><div class="kpi-label">Graded Live Results</div><div class="kpi-value" style="color:var(--emerald);">${graded.length}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Locked Table Snapshots</div><div class="kpi-value">${snapKeys.length ? esc(snapKeys.join(', ')) : '—'}</div></div>
+      </div>
+
+      ${graded.length > 0 && (ledger.liveModelSummary || []).length ? `
+        <h4 style="margin:8px 0 6px;font-size:0.9rem;color:var(--emerald);">Live-Logged 6-Model Leaderboard (Locked Pre-Kickoff Only)</h4>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Model</th><th>Graded</th><th>Outcome Acc</th><th>Brier ↓</th><th>Exact / Close</th></tr></thead>
+            <tbody>
+              ${ledger.liveModelSummary.map((m, idx) => `
+                <tr class="${m.modelId === activeKey ? 'fav-row' : ''}">
+                  <td><strong>#${idx + 1}</strong></td>
+                  <td><strong>${esc(m.modelName)}</strong></td>
+                  <td>${m.gradedMatches}</td>
+                  <td><strong>${m.accuracyPercent.toFixed(1)}%</strong> <span class="muted">(${m.outcomesCorrect}/${m.gradedMatches})</span></td>
+                  <td><strong>${m.brierScore.toFixed(3)}</strong></td>
+                  <td class="muted">${m.exactScorePercent.toFixed(1)}% / ${m.closeScorePercent.toFixed(1)}%</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `<p class="muted" style="margin-bottom:12px;">Round 19 matches are locked below! As soon as full-time whistles blow (Dec 4–6), the 6-hourly bot automatically grades all 6 models here without touching the pre-kickoff predictions.</p>`}
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kickoff</th>
+              <th>Fixture</th>
+              <th>Pre-Match Context</th>
+              <th>Locked Call (${esc(activeKey.replace('_', ' '))})</th>
+              <th>Locked At (UTC)</th>
+              <th>Status / Actual</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${[...graded.slice(0, 12), ...pending.slice(0, 12)].map(e => {
+              const mp = (e.modelPredictions && (e.modelPredictions[activeKey] || e.modelPredictions.ADAPTIVE_LEARNER)) || null;
+              const mg = (e.modelGrades && (e.modelGrades[activeKey] || e.modelGrades.ADAPTIVE_LEARNER)) || null;
+              const ctx = e.contextSnapshot || {};
+              const statusCell = e.status === 'GRADED'
+                ? `<strong>${e.actualHomeGoals}-${e.actualAwayGoals} (${e.actualOutcome})</strong> ${mg ? (mg.exactScoreCorrect ? '<span class="badge value">🎯 EXACT</span>' : (mg.outcomeCorrect ? '<span class="badge conf">✓ HIT</span>' : '<span class="badge upset">✕ MISS</span>')) : ''}`
+                : `<span class="badge" style="color:var(--sky);">🔒 Locked Pre-KO</span>`;
+              return `
+                <tr>
+                  <td class="muted">${esc((e.kickoffIso || '').replace('T', ' ').replace('Z', ''))}</td>
+                  <td><strong>${esc(e.homeTeamName)}</strong> vs <strong>${esc(e.awayTeamName)}</strong></td>
+                  <td class="muted" style="font-size:0.78rem;">${esc(ctx.weatherSummary || '—')} (${ctx.tempC ?? '?'}°C) • Inj ${ctx.homeInjuriesCount ?? 0}v${ctx.awayInjuriesCount ?? 0}</td>
+                  <td>${mp ? `<strong>${mp.predHomeGoals}-${mp.predAwayGoals} (${mp.predictedOutcome})</strong> <span class="muted">${Math.round(mp.homeProb * 100)}/${Math.round(mp.drawProb * 100)}/${Math.round(mp.awayProb * 100)}%</span>` : '—'}</td>
+                  <td class="muted" style="font-size:0.78rem;">${esc((e.lockedAtIso || '').replace('T', ' ').replace('Z', ''))}</td>
+                  <td>${statusCell}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 function renderLearningTab() {
   const chk = document.getElementById('chkSelfLearnQuick');
   if (chk) chk.checked = !!snapshot.config.enableSelfLearning;
@@ -477,10 +561,12 @@ function renderLearningTab() {
   const favId = snapshot.config.favouriteTeamId;
 
   container.innerHTML = `
+    ${renderLiveLedgerSection(snapshot.predictionLedger, snapshot.config.activeModelProfile)}
+
     <div class="card" style="border-color:${verdictColor};margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
-          <div class="muted" style="text-transform:uppercase;font-size:0.75rem;">Self-Learning Health Verdict (Honest Audit)</div>
+          <div class="muted" style="text-transform:uppercase;font-size:0.75rem;">⏪ Walk-Forward Season Backtest Verdict (Rounds 5–18 Zero-Leakage Replay)</div>
           <h3 style="margin:4px 0;color:${verdictColor};">${verdictBadge}</h3>
           <p class="muted">${esc(lr.learningVerdictSummary)}</p>
         </div>

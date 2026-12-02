@@ -141,6 +141,9 @@ public class IntelligenceFragment extends Fragment {
                         lr.homeAdvantageCorrection, lr.goalsTempoMultiplier));
 
                 StringBuilder tr = new StringBuilder();
+                if (snap.liveLedgerSummary != null && !snap.liveLedgerSummary.isEmpty()) {
+                    tr.append(snap.liveLedgerSummary).append("\n\n");
+                }
                 if (!lr.modelComparisons.isEmpty()) {
                     tr.append("COMPETING PREDICTION MODELS ARENA (OVER TIME):\n");
                     tr.append(lr.leadingModelSummary).append("\n");
