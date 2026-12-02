@@ -86,18 +86,45 @@ public class IntelligenceFragment extends Fragment {
             SelfLearningReport lr = snap.learningReport;
             if (lr != null && lr.matchesEvaluated > 0) {
                 tvLearningKpis.setText(String.format(Locale.UK,
-                        "Walk-Forward Backtest: %d Real 2026/27 Matches\n"
+                        "Verdict: [%s]\n%s\n\n"
+                                + "Walk-Forward Backtest: %d Real 2026/27 Matches\n"
                                 + "Outcome Accuracy: %.1f%% (%d/%d)   •   High-Conf: %.1f%%\n"
-                                + "Brier Score: %.3f (Random = 0.667)\n"
+                                + "Online Learned vs Baseline Brier: %.3f vs %.3f (Random = 0.667)\n"
                                 + "Exact Score: %.1f%%   •   Close Score: %.1f%%\n"
                                 + "Learned Home Bias: %+.3f   •   Goals Tempo: %.2fx",
+                        lr.learningVerdict, lr.learningVerdictSummary,
                         lr.matchesEvaluated, lr.outcomeAccuracyPercent, lr.outcomesCorrect, lr.matchesEvaluated,
-                        lr.highConfidenceAccuracyPercent, lr.brierScore,
+                        lr.highConfidenceAccuracyPercent, lr.learnedOverallBrier, lr.baselineOverallBrier,
                         lr.exactScorePercent, lr.closeScorePercent,
                         lr.homeAdvantageCorrection, lr.goalsTempoMultiplier));
 
                 StringBuilder tr = new StringBuilder();
-                tr.append("KEY INSIGHTS:\n");
+                tr.append("LEARNING TREND OVER TIME (ROUND BLOCKS):\n");
+                for (SelfLearningReport.LearningTrendBlock b : lr.learningTrendBlocks) {
+                    tr.append(String.format(Locale.UK, "• %s (%d games): Learned %.1f%% (Brier %.3f) vs Base %.1f%% (%.3f) [Δ %+.3f]\n",
+                            b.label, b.matches, b.learnedAccuracyPercent, b.learnedBrier,
+                            b.baselineAccuracyPercent, b.baselineBrier, b.brierImprovement));
+                }
+
+                if (!lr.tableBacktests.isEmpty()) {
+                    tr.append("\nHISTORICAL LEAGUE TABLE BACKTESTS (PAST PRED vs ACTUAL):\n");
+                    for (SelfLearningReport.HistoricalTableBacktest bt : lr.tableBacktests) {
+                        tr.append(String.format(Locale.UK, "• %s: Avg Rank Error ±%.2f | Corr ρ=%.3f | Zone Acc %.1f%% | Within ±2: %d/24\n",
+                                bt.label, bt.meanRankError, bt.spearmanCorrelation, bt.zoneAccuracyPercent, bt.withinTwoRanksHits));
+                    }
+                    SelfLearningReport.HistoricalTableBacktest primaryBt = lr.tableBacktests.get(0);
+                    tr.append("\n24-CLUB TABLE AUDIT (").append(primaryBt.label).append("):\n");
+                    for (SelfLearningReport.TableComparisonRow row : primaryBt.rows) {
+                        String diff = row.rankError == 0 ? "EXACT"
+                                : (row.rankError > 0 ? "▲+" + row.rankError : "▼" + row.rankError);
+                        tr.append(String.format(Locale.UK, "#%2d (Pred #%2d, %5s) %-18s Act %2d vs Pred %4.1f\n",
+                                row.actualPosition, row.predictedPosition, diff,
+                                row.shortName + " " + row.teamName.substring(0, Math.min(13, row.teamName.length())),
+                                row.actualPoints, row.predictedPoints));
+                    }
+                }
+
+                tr.append("\nKEY INSIGHTS:\n");
                 for (String ins : lr.learnedInsights) tr.append("• ").append(ins).append("\n");
 
                 tr.append("\nFACTOR SKILL & LEARNED WEIGHTS:\n");

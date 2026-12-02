@@ -123,6 +123,10 @@ public class PredictionEngineTest {
         assertFalse(snap.learningReport.factorSkills.isEmpty());
         assertFalse(snap.learningReport.learnedInsights.isEmpty());
         assertFalse(snap.learningReport.recentAudits.isEmpty());
+        assertFalse(snap.learningReport.learningTrendBlocks.isEmpty(), "Must compute chronological learning trend blocks");
+        assertFalse(snap.learningReport.tableBacktests.isEmpty(), "Must compute historical league table backtests");
+        assertEquals(24, snap.learningReport.tableBacktests.get(0).rows.size(), "Table backtest must compare all 24 clubs");
+        assertNotNull(snap.learningReport.learningVerdict);
 
         boolean hasLearningFactor = snap.roundPredictions.get(0).getFactors().stream()
                 .anyMatch(f -> "LEARNING".equals(f.getCategory()));

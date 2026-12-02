@@ -77,6 +77,51 @@ public class SelfLearningReport {
         public BacktestMatchEntry() {}
     }
 
+    public static class LearningTrendBlock {
+        public String label;                // e.g. "R5–R7"
+        public int startRound;
+        public int endRound;
+        public int matches;
+        public double baselineAccuracyPercent;
+        public double learnedAccuracyPercent;
+        public double baselineBrier;
+        public double learnedBrier;
+        public double brierImprovement;     // positive = self-learning beat baseline!
+
+        public LearningTrendBlock() {}
+    }
+
+    public static class TableComparisonRow {
+        public String teamId;
+        public String teamName;
+        public String shortName;
+        public int actualPosition;
+        public int predictedPosition;
+        public int rankError;               // predictedPosition - actualPosition (0 = exact)
+        public int actualPoints;
+        public double predictedPoints;
+        public double pointsError;          // actualPoints - predictedPoints
+        public boolean zoneMatched;
+
+        public TableComparisonRow() {}
+    }
+
+    public static class HistoricalTableBacktest {
+        public String checkpointId;         // e.g. "FROM_R6"
+        public String label;                // e.g. "Predicted after R6 -> Actual R18"
+        public int fromRound;
+        public int toRound;
+        public double meanRankError;        // Average absolute rank error across 24 clubs
+        public double meanPointsError;      // Average absolute points error
+        public double spearmanCorrelation;  // -1..+1 rank order correlation
+        public double zoneAccuracyPercent;  // % of clubs in correct zone (1-2 / 3-8 / 9-21 / 22-24)
+        public int exactRankHits;
+        public int withinTwoRanksHits;
+        public List<TableComparisonRow> rows = new ArrayList<>();
+
+        public HistoricalTableBacktest() {}
+    }
+
     public boolean active;
     public int matchesEvaluated;
     public int outcomesCorrect;
@@ -101,6 +146,16 @@ public class SelfLearningReport {
     public List<ClubBias> topUnderperformers = new ArrayList<>();
     public List<String> learnedInsights = new ArrayList<>();
     public List<BacktestMatchEntry> recentAudits = new ArrayList<>();
+
+    // Learning-over-time trend & historical league table backtests
+    public String learningVerdict = "STABLE"; // "IMPROVING", "STABLE", "STRUGGLING"
+    public String learningVerdictSummary = "";
+    public double baselineOverallBrier;
+    public double learnedOverallBrier;
+    public double baselineOverallAccuracyPercent;
+    public double learnedOverallAccuracyPercent;
+    public List<LearningTrendBlock> learningTrendBlocks = new ArrayList<>();
+    public List<HistoricalTableBacktest> tableBacktests = new ArrayList<>();
 
     public SelfLearningReport() {}
 }

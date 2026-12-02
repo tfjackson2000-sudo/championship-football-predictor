@@ -1,6 +1,7 @@
 let snapshot = null;
 let predFilter = 'ALL';
 let selectedHorizonId = 'CURRENT';
+let selectedTableBacktestId = null;
 let activeModalFixtureId = null;
 
 function loadSnapshot() {
@@ -308,6 +309,41 @@ function renderFavouriteHub() {
   `;
 }
 
+function selectTableBacktest(id) {
+  selectedTableBacktestId = id;
+  renderLearningTab();
+}
+
+function buildLearningTrendSvg(blocks) {
+  if (!blocks || blocks.length < 2) return '<p class="muted">Need 2+ round blocks to plot learning curve.</p>';
+  const W = 680, H = 200, padL = 44, padR = 20, padT = 20, padB = 34;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const xFor = i => padL + (i / (blocks.length - 1)) * innerW;
+  const yAcc = v => padT + innerH - (Math.max(0, Math.min(100, v)) / 100) * innerH;
+  const basePts = blocks.map((b, i) => `${xFor(i).toFixed(1)},${yAcc(b.baselineAccuracyPercent).toFixed(1)}`).join(' ');
+  const learnPts = blocks.map((b, i) => `${xFor(i).toFixed(1)},${yAcc(b.learnedAccuracyPercent).toFixed(1)}`).join(' ');
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:720px;height:auto;display:block;">
+      ${[20, 40, 60, 80].map(v => `
+        <line x1="${padL}" y1="${yAcc(v)}" x2="${W - padR}" y2="${yAcc(v)}" stroke="#253657" stroke-dasharray="4 4" />
+        <text x="6" y="${yAcc(v) + 4}" fill="#94a3b8" font-size="11">${v}%</text>
+      `).join('')}
+      <polyline fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 4" points="${basePts}" />
+      <polyline fill="none" stroke="#10b981" stroke-width="3" points="${learnPts}" />
+      ${blocks.map((b, i) => `
+        <circle cx="${xFor(i)}" cy="${yAcc(b.baselineAccuracyPercent)}" r="4" fill="#94a3b8" />
+        <circle cx="${xFor(i)}" cy="${yAcc(b.learnedAccuracyPercent)}" r="5" fill="#10b981" />
+        <text x="${xFor(i)}" y="${H - 10}" text-anchor="middle" fill="#cbd5e1" font-size="11">${esc(b.label)}</text>
+      `).join('')}
+    </svg>
+    <div style="display:flex;gap:16px;font-size:0.8rem;color:var(--muted);margin-top:4px;">
+      <span><strong style="color:var(--emerald);">━━</strong> Online Self-Learning Accuracy %</span>
+      <span><strong style="color:#94a3b8;">╌╌</strong> Unadapted Baseline Accuracy %</span>
+    </div>
+  `;
+}
+
 function renderLearningTab() {
   const chk = document.getElementById('chkSelfLearnQuick');
   if (chk) chk.checked = !!snapshot.config.enableSelfLearning;
@@ -318,7 +354,31 @@ function renderLearningTab() {
     return;
   }
 
+  const verdictColor = lr.learningVerdict === 'IMPROVING' ? 'var(--emerald)' : (lr.learningVerdict === 'STRUGGLING' ? '#fca5a5' : 'var(--sky)');
+  const verdictBadge = lr.learningVerdict === 'IMPROVING' ? '▲ LEARNING WELL' : (lr.learningVerdict === 'STRUGGLING' ? '▼ NEEDS TUNING' : '→ HOLDING STEADY');
+
+  const bts = lr.tableBacktests || [];
+  if (!selectedTableBacktestId || !bts.some(x => x.checkpointId === selectedTableBacktestId)) {
+    selectedTableBacktestId = bts.length ? bts[0].checkpointId : null;
+  }
+  const activeBt = bts.find(x => x.checkpointId === selectedTableBacktestId) || bts[0];
+  const favId = snapshot.config.favouriteTeamId;
+
   container.innerHTML = `
+    <div class="card" style="border-color:${verdictColor};margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div class="muted" style="text-transform:uppercase;font-size:0.75rem;">Self-Learning Health Verdict (Honest Audit)</div>
+          <h3 style="margin:4px 0;color:${verdictColor};">${verdictBadge}</h3>
+          <p class="muted">${esc(lr.learningVerdictSummary)}</p>
+        </div>
+        <div style="text-align:right;">
+          <div class="muted" style="font-size:0.78rem;">Online Learned vs Baseline Brier</div>
+          <div style="font-size:1.3rem;font-weight:800;">${lr.learnedOverallBrier.toFixed(3)} <span class="muted" style="font-size:0.9rem;">vs ${lr.baselineOverallBrier.toFixed(3)}</span></div>
+        </div>
+      </div>
+    </div>
+
     <div class="kpi-grid" style="margin-top:0;">
       <div class="kpi-box"><div class="kpi-label">Matches Backtested</div><div class="kpi-value">${lr.matchesEvaluated}</div></div>
       <div class="kpi-box"><div class="kpi-label">Outcome Accuracy</div><div class="kpi-value" style="color:var(--emerald)">${lr.outcomeAccuracyPercent.toFixed(1)}% <span class="muted" style="font-size:0.85rem;">(${lr.outcomesCorrect}/${lr.matchesEvaluated})</span></div></div>
@@ -327,6 +387,80 @@ function renderLearningTab() {
       <div class="kpi-box"><div class="kpi-label">Exact / Close Score</div><div class="kpi-value">${lr.exactScorePercent.toFixed(1)}% / ${lr.closeScorePercent.toFixed(1)}%</div></div>
       <div class="kpi-box"><div class="kpi-label">Learned Home / Tempo</div><div class="kpi-value" style="font-size:1.1rem;">${lr.homeAdvantageCorrection >= 0 ? '+' : ''}${lr.homeAdvantageCorrection.toFixed(2)} / ${lr.goalsTempoMultiplier.toFixed(2)}x</div></div>
     </div>
+
+    <div class="intel-grid" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>Learning Trend Over Time (Accuracy by Round Block)</h3>
+        ${buildLearningTrendSvg(lr.learningTrendBlocks)}
+      </div>
+      <div class="card">
+        <h3>Round-by-Round Learning Progress (Brier &amp; Accuracy)</h3>
+        <div class="table-wrap" style="border:none;">
+          <table class="data-table">
+            <thead><tr><th>Block</th><th>Games</th><th>Baseline Acc</th><th>Learned Acc</th><th>Base Brier</th><th>Learn Brier</th><th>Gain</th></tr></thead>
+            <tbody>
+              ${(lr.learningTrendBlocks || []).map(b => `
+                <tr>
+                  <td><strong>${esc(b.label)}</strong></td>
+                  <td>${b.matches}</td>
+                  <td class="muted">${b.baselineAccuracyPercent.toFixed(1)}%</td>
+                  <td><strong>${b.learnedAccuracyPercent.toFixed(1)}%</strong></td>
+                  <td class="muted">${b.baselineBrier.toFixed(3)}</td>
+                  <td><strong>${b.learnedBrier.toFixed(3)}</strong></td>
+                  <td><span class="${b.brierImprovement >= 0 ? 'delta-up' : 'delta-down'}">${b.brierImprovement >= 0 ? '+' : ''}${b.brierImprovement.toFixed(3)}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    ${activeBt ? `
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-head" style="margin-bottom:10px;">
+          <div>
+            <h3>Historical League Table Backtest: Past Predicted vs Actual Table</h3>
+            <p class="muted">Freezes knowledge strictly at a past round, predicts today's Round ${activeBt.toRound} table, and scores how right or wrong we were across all 24 clubs.</p>
+          </div>
+          <div class="filter-pills">
+            ${bts.map(bt => `<button class="chip ${bt.checkpointId === activeBt.checkpointId ? 'active' : ''}" onclick="selectTableBacktest('${bt.checkpointId}')">${esc(bt.label)}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin:10px 0 14px;">
+          <div class="kpi-box"><div class="kpi-label">Avg Rank Error</div><div class="kpi-value" style="color:var(--sky);">±${activeBt.meanRankError.toFixed(2)} <span class="muted" style="font-size:0.8rem;">places</span></div></div>
+          <div class="kpi-box"><div class="kpi-label">Rank Correlation (ρ)</div><div class="kpi-value" style="color:var(--emerald);">${activeBt.spearmanCorrelation.toFixed(3)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Zone Accuracy (1–2 / 3–8 / 22–24)</div><div class="kpi-value">${activeBt.zoneAccuracyPercent.toFixed(1)}%</div></div>
+          <div class="kpi-box"><div class="kpi-label">Within ±2 Places</div><div class="kpi-value">${activeBt.withinTwoRanksHits}/24 <span class="muted" style="font-size:0.8rem;">(${activeBt.exactRankHits} exact)</span></div></div>
+          <div class="kpi-box"><div class="kpi-label">Avg Points Error</div><div class="kpi-value">±${activeBt.meanPointsError.toFixed(1)} pts</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Actual #</th><th>Pred # (at R${activeBt.fromRound})</th><th>Rank Diff</th><th>Club</th><th>Actual Pts</th><th>Pred Pts</th><th>Pts Diff</th><th>Zone Call</th></tr></thead>
+            <tbody>
+              ${activeBt.rows.map(r => {
+                const errStr = r.rankError === 0 ? '<span class="badge value">🎯 EXACT</span>'
+                  : (r.rankError > 0 ? `<span class="delta-up">▲ Beat pred by ${r.rankError}</span>` : `<span class="delta-down">▼ Below pred by ${Math.abs(r.rankError)}</span>`);
+                return `
+                  <tr class="${r.teamId === favId ? 'fav-row' : ''}">
+                    <td><strong>#${r.actualPosition}</strong></td>
+                    <td class="muted">#${r.predictedPosition}</td>
+                    <td>${errStr}</td>
+                    <td><strong>${esc(r.teamName)}</strong></td>
+                    <td><strong>${r.actualPoints}</strong></td>
+                    <td class="muted">${r.predictedPoints.toFixed(1)}</td>
+                    <td class="${r.pointsError >= 0 ? 'delta-up' : 'delta-down'}">${r.pointsError >= 0 ? '+' : ''}${r.pointsError.toFixed(1)}</td>
+                    <td>${r.zoneMatched ? '<span class="badge conf">✓ Correct</span>' : '<span class="badge upset">✕ Missed</span>'}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : ''}
 
     <div class="card" style="margin-bottom:16px;">
       <h3>Learned Good &amp; Bad Trends (Automatically Amending Future Rounds)</h3>

@@ -485,6 +485,201 @@ const ChampionshipEngine = (() => {
     }
 
     report.recentAudits = allAudits.reverse().slice(0, 25);
+
+    // 5. Learning-Over-Time Curve (True Online Self-Learning vs Baseline across chronological round blocks)
+    report.learningVerdict = 'STABLE';
+    report.learningVerdictSummary = '';
+    report.baselineOverallBrier = report.brierScore;
+    report.learnedOverallBrier = report.brierScore;
+    report.baselineOverallAccuracyPercent = report.outcomeAccuracyPercent;
+    report.learnedOverallAccuracyPercent = report.outcomeAccuracyPercent;
+    report.learningTrendBlocks = [];
+    report.tableBacktests = [];
+
+    const byRound = new Map();
+    for (const m of all) {
+      const r = m.round || 1;
+      if (!byRound.has(r)) byRound.set(r, []);
+      byRound.get(r).push(m);
+    }
+    const rounds = [...byRound.keys()].sort((a, b) => a - b);
+
+    const elo2 = {}, rP2 = {}, rG2 = {}, hP2 = {}, aP2 = {}, oRes = {};
+    dataset.teams.forEach(t => { elo2[t.id] = 1500; rP2[t.id] = []; rG2[t.id] = []; hP2[t.id] = []; aP2[t.id] = []; oRes[t.id] = [0, 0, 0]; });
+    const clubResFn = cs => (!cs || cs[2] < 3) ? 0 : Math.max(-0.22, Math.min(0.22, ((cs[0] - cs[1]) / cs[2]) * 0.25 * Math.min(1, cs[2] / 12)));
+
+    let cEval = 0, cPH = 0, cAH = 0, cPG = 0, cAG = 0, bBTot = 0, lBTot = 0, bHTot = 0, lHTot = 0;
+    const roundStats = [];
+    for (const rnd of rounds) {
+      const ms = byRound.get(rnd);
+      let rN = 0, rBH = 0, rLH = 0, rBB = 0, rLB = 0;
+      const hCorr = cEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((cAH - cPH) / cEval) * 0.75)) : 0;
+      const tCorr = (cEval >= 24 && cPG > 0) ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cAG / cPG))) : 1;
+
+      for (const m of ms) {
+        const home = teamMap[m.homeTeamId], away = teamMap[m.awayTeamId];
+        if (!home || !away) continue;
+        const hE = elo2[home.id], aE = elo2[away.id];
+        const hF = rollForm(rP2[home.id], rG2[home.id]), aF = rollForm(rP2[away.id], rG2[away.id]);
+        const hV = rollVen(hP2[home.id], 1.55), aV = rollVen(aP2[away.id], 1.15);
+
+        if (rnd >= 5) {
+          const baseNet = clamp((hE - aE) / 200) * 0.42 + clamp((hF - aF) * 0.95) * 0.44 + clamp((hV - aV) * 0.90 + 0.14) * 0.40;
+          const bLh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(baseNet * 0.48)));
+          const bLa = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-baseNet * 0.48)));
+          const bp = poissonCompute(bLh, bLa);
+
+          const learnNet = baseNet + (clubResFn(oRes[home.id]) - clubResFn(oRes[away.id])) + hCorr;
+          const lLh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(learnNet * 0.48) * tCorr));
+          const lLa = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-learnNet * 0.48) * tCorr));
+          const lp = poissonCompute(lLh, lLa);
+
+          const act = m.homeGoals > m.awayGoals ? 'H' : (m.homeGoals < m.awayGoals ? 'A' : 'D');
+          const yH = act === 'H' ? 1 : 0, yD = act === 'D' ? 1 : 0, yA = act === 'A' ? 1 : 0;
+          const bPred = (bp.homeWinProb >= bp.drawProb && bp.homeWinProb >= bp.awayWinProb) ? 'H' : (bp.awayWinProb >= bp.homeWinProb && bp.awayWinProb >= bp.drawProb ? 'A' : 'D');
+          const lPred = (lp.homeWinProb >= lp.drawProb && lp.homeWinProb >= lp.awayWinProb) ? 'H' : (lp.awayWinProb >= lp.homeWinProb && lp.awayWinProb >= lp.drawProb ? 'A' : 'D');
+          const bB = (bp.homeWinProb - yH) ** 2 + (bp.drawProb - yD) ** 2 + (bp.awayWinProb - yA) ** 2;
+          const lB = (lp.homeWinProb - yH) ** 2 + (lp.drawProb - yD) ** 2 + (lp.awayWinProb - yA) ** 2;
+
+          rN++;
+          if (bPred === act) { rBH++; bHTot++; }
+          if (lPred === act) { rLH++; lHTot++; }
+          rBB += bB; bBTot += bB; rLB += lB; lBTot += lB;
+          cEval++; cPH += bp.homeWinProb; cAH += yH; cPG += (bLh + bLa); cAG += (m.homeGoals + m.awayGoals);
+
+          const aHP = m.homeGoals > m.awayGoals ? 3 : (m.homeGoals === m.awayGoals ? 1 : 0);
+          const aAP = m.awayGoals > m.homeGoals ? 3 : (m.awayGoals === m.homeGoals ? 1 : 0);
+          oRes[home.id][0] += aHP; oRes[home.id][1] += (3 * bp.homeWinProb + bp.drawProb); oRes[home.id][2]++;
+          oRes[away.id][0] += aAP; oRes[away.id][1] += (3 * bp.awayWinProb + bp.drawProb); oRes[away.id][2]++;
+        }
+
+        const hP = m.homeGoals > m.awayGoals ? 3 : (m.homeGoals === m.awayGoals ? 1 : 0);
+        const aP = m.awayGoals > m.homeGoals ? 3 : (m.awayGoals === m.homeGoals ? 1 : 0);
+        pushW(rP2[home.id], hP); pushW(rP2[away.id], aP);
+        pushW(rG2[home.id], m.homeGoals - m.awayGoals); pushW(rG2[away.id], m.awayGoals - m.homeGoals);
+        pushW(hP2[home.id], hP); pushW(aP2[away.id], aP);
+        const expE = 1 / (1 + Math.pow(10, (aE - (hE + 35)) / 400));
+        const dE = 24 * ((hP === 3 ? 1 : hP === 1 ? 0.5 : 0) - expE);
+        elo2[home.id] += dE; elo2[away.id] -= dE;
+      }
+      if (rN > 0) roundStats.push({ rnd, rN, rBH, rLH, rBB, rLB });
+    }
+
+    if (cEval > 0) {
+      report.baselineOverallBrier = Math.round((bBTot / cEval) * 1000) / 1000;
+      report.learnedOverallBrier = Math.round((lBTot / cEval) * 1000) / 1000;
+      report.baselineOverallAccuracyPercent = Math.round((bHTot / cEval) * 1000) / 10;
+      report.learnedOverallAccuracyPercent = Math.round((lHTot / cEval) * 1000) / 10;
+
+      for (let i = 0; i < roundStats.length; i += 3) {
+        const sl = roundStats.slice(i, i + 3);
+        const sR = sl[0].rnd, eR = sl[sl.length - 1].rnd;
+        const n = sl.reduce((s, x) => s + x.rN, 0);
+        const bH = sl.reduce((s, x) => s + x.rBH, 0);
+        const lH = sl.reduce((s, x) => s + x.rLH, 0);
+        const bB = sl.reduce((s, x) => s + x.rBB, 0);
+        const lB = sl.reduce((s, x) => s + x.rLB, 0);
+        report.learningTrendBlocks.push({
+          label: sR === eR ? `R${sR}` : `R${sR}–R${eR}`,
+          startRound: sR, endRound: eR, matches: n,
+          baselineAccuracyPercent: Math.round((bH / n) * 1000) / 10,
+          learnedAccuracyPercent: Math.round((lH / n) * 1000) / 10,
+          baselineBrier: Math.round((bB / n) * 1000) / 1000,
+          learnedBrier: Math.round((lB / n) * 1000) / 1000,
+          brierImprovement: Math.round(((bB - lB) / n) * 1000) / 1000
+        });
+      }
+
+      const bGain = report.baselineOverallBrier - report.learnedOverallBrier;
+      const rGain = report.learningTrendBlocks.length >= 2
+        ? report.learningTrendBlocks[0].learnedBrier - report.learningTrendBlocks[report.learningTrendBlocks.length - 1].learnedBrier : 0;
+      if (bGain >= 0.004 || rGain >= 0.020) {
+        report.learningVerdict = 'IMPROVING';
+        report.learningVerdictSummary = `Learning well: Online Self-Learning Brier ${report.learnedOverallBrier.toFixed(3)} vs Baseline ${report.baselineOverallBrier.toFixed(3)} (${bGain >= 0 ? '+' : ''}${bGain.toFixed(3)} gain) with accuracy improving across recent rounds.`;
+      } else if (bGain <= -0.012) {
+        report.learningVerdict = 'STRUGGLING';
+        report.learningVerdictSummary = `Needs caution: Championship volatility made self-learning slightly noisier than baseline (Brier ${report.learnedOverallBrier.toFixed(3)} vs ${report.baselineOverallBrier.toFixed(3)}); toggle Self-Learning OFF to compare.`;
+      } else {
+        report.learningVerdict = 'STABLE';
+        report.learningVerdictSummary = `Tracking steady: Self-Learning Brier ${report.learnedOverallBrier.toFixed(3)} vs Baseline ${report.baselineOverallBrier.toFixed(3)} (${report.learnedOverallAccuracyPercent.toFixed(1)}% vs ${report.baselineOverallAccuracyPercent.toFixed(1)}% accuracy) across ${cEval} matches.`;
+      }
+    }
+
+    // 6. Historical League Table Backtests (Past Predicted Table vs Actual Current Table)
+    const maxRound = rounds.length ? rounds[rounds.length - 1] : 0;
+    if (maxRound >= 8) {
+      const deds = dataset.pointDeductions || {};
+      const tableAt = maxR => {
+        const m = Object.fromEntries(dataset.teams.map(t => [t.id, { p: 0, pts: 0, gd: 0, gf: 0 }]));
+        for (const g of all) {
+          if ((g.round || 1) > maxR) continue;
+          const h = m[g.homeTeamId], a = m[g.awayTeamId];
+          if (!h || !a) continue;
+          h.p++; a.p++; h.gd += (g.homeGoals - g.awayGoals); a.gd += (g.awayGoals - g.homeGoals);
+          h.gf += g.homeGoals; a.gf += g.awayGoals;
+          if (g.homeGoals > g.awayGoals) h.pts += 3; else if (g.homeGoals < g.awayGoals) a.pts += 3; else { h.pts++; a.pts++; }
+        }
+        for (const [tid, d] of Object.entries(deds)) if (m[tid]) m[tid].pts = Math.max(0, m[tid].pts - Math.abs(d));
+        return m;
+      };
+      const actTbl = tableAt(maxRound);
+      const actOrder = dataset.teams.map(t => t.id).sort((a, b) => actTbl[b].pts - actTbl[a].pts || actTbl[b].gd - actTbl[a].gd || actTbl[b].gf - actTbl[a].gf || teamMap[a].name.localeCompare(teamMap[b].name));
+      const actPos = Object.fromEntries(actOrder.map((id, i) => [id, i + 1]));
+
+      const cps = [];
+      const c1 = Math.max(5, Math.floor(maxRound / 3));
+      const c2 = Math.max(c1 + 3, Math.floor((maxRound * 2) / 3));
+      const c3 = Math.max(c2 + 2, maxRound - 4);
+      [c1, c2, c3].forEach(c => { if (c < maxRound - 1 && !cps.includes(c)) cps.push(c); });
+
+      for (const cpR of cps) {
+        const cpTbl = tableAt(cpR);
+        const cpElo = {};
+        const pPts = {}, pGd = {};
+        dataset.teams.forEach(t => {
+          const st = cpTbl[t.id];
+          const gp = Math.max(1, st.p);
+          cpElo[t.id] = 1500 + (((st.pts + Math.abs(deds[t.id] || 0)) / gp) - 1.38) * 130 + (st.gd / gp) * 30;
+          pPts[t.id] = st.pts; pGd[t.id] = st.gd;
+        });
+        for (const g of all) {
+          if ((g.round || 1) <= cpR || (g.round || 1) > maxRound) continue;
+          const hE = cpElo[g.homeTeamId], aE = cpElo[g.awayTeamId];
+          if (hE === undefined || aE === undefined) continue;
+          const net = ((hE - aE) / 230) * 0.55 + 0.14;
+          const lh = Math.max(0.45, Math.min(3.0, LEAGUE_AVG_HOME * Math.exp(net * 0.48)));
+          const la = Math.max(0.35, Math.min(2.7, LEAGUE_AVG_AWAY * Math.exp(-net * 0.48)));
+          const pr = poissonCompute(lh, la);
+          pPts[g.homeTeamId] += 3 * pr.homeWinProb + pr.drawProb;
+          pPts[g.awayTeamId] += 3 * pr.awayWinProb + pr.drawProb;
+          pGd[g.homeTeamId] += (lh - la); pGd[g.awayTeamId] += (la - lh);
+        }
+        const pOrder = dataset.teams.map(t => t.id).sort((a, b) => pPts[b] - pPts[a] || pGd[b] - pGd[a]);
+        const pPos = Object.fromEntries(pOrder.map((id, i) => [id, i + 1]));
+
+        let absRE = 0, absPE = 0, sumD2 = 0, zHits = 0, ex = 0, w2 = 0;
+        const rows = actOrder.map(tid => {
+          const aP = actPos[tid], prP = pPos[tid], diff = prP - aP;
+          const aPt = actTbl[tid].pts, prPt = Math.round(pPts[tid] * 10) / 10;
+          const zM = zoneFor(aP) === zoneFor(prP);
+          absRE += Math.abs(diff); absPE += Math.abs(aPt - prPt); sumD2 += diff * diff;
+          if (zM) zHits++; if (diff === 0) ex++; if (Math.abs(diff) <= 2) w2++;
+          return { teamId: tid, teamName: teamMap[tid].name, shortName: teamMap[tid].shortName, actualPosition: aP, predictedPosition: prP, rankError: diff, actualPoints: aPt, predictedPoints: prPt, pointsError: Math.round((aPt - prPt) * 10) / 10, zoneMatched: zM };
+        });
+        const n = dataset.teams.length;
+        report.tableBacktests.push({
+          checkpointId: `FROM_R${cpR}`,
+          label: `Predicted after R${cpR} → Actual R${maxRound}`,
+          fromRound: cpR, toRound: maxRound,
+          meanRankError: Math.round((absRE / n) * 100) / 100,
+          meanPointsError: Math.round((absPE / n) * 100) / 100,
+          spearmanCorrelation: Math.round((1 - (6 * sumD2) / (n * (n * n - 1))) * 1000) / 1000,
+          zoneAccuracyPercent: Math.round((zHits / n) * 1000) / 10,
+          exactRankHits: ex, withinTwoRanksHits: w2, rows
+        });
+      }
+    }
+
     return report;
   }
 

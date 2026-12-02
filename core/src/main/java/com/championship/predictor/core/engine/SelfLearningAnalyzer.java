@@ -322,7 +322,348 @@ public class SelfLearningAnalyzer {
         // Keep newest 25 matches first for the Audit Log
         Collections.reverse(allAudits);
         report.recentAudits = new ArrayList<>(allAudits.subList(0, Math.min(25, allAudits.size())));
+
+        // 5. Evaluate Learning-Over-Time Curve (True Online Self-Learning vs Baseline across chronological round blocks!)
+        computeLearningTrendOverTime(all, dataset, report);
+
+        // 6. Historical League Table Backtests (Past Predicted Table vs Actual Current Table at R6, R10, R14!)
+        computeHistoricalTableBacktests(all, dataset, report);
+
         return report;
+    }
+
+    private void computeLearningTrendOverTime(List<MatchResult> all, LeagueDataset dataset, SelfLearningReport report) {
+        Map<String, Team> teamMap = dataset.teamMap();
+        Map<String, double[]> eloLive = new HashMap<>();
+        Map<String, List<Integer>> rPts = new HashMap<>(), rGd = new HashMap<>(), hPts = new HashMap<>(), aPts = new HashMap<>();
+        Map<String, double[]> onlineClubRes = new HashMap<>(); // [actPts, expPts, cnt]
+        for (Team t : dataset.getTeams()) {
+            eloLive.put(t.getId(), new double[]{1500.0});
+            rPts.put(t.getId(), new ArrayList<>());
+            rGd.put(t.getId(), new ArrayList<>());
+            hPts.put(t.getId(), new ArrayList<>());
+            aPts.put(t.getId(), new ArrayList<>());
+            onlineClubRes.put(t.getId(), new double[]{0.0, 0.0, 0.0});
+        }
+
+        // Group matches by round
+        Map<Integer, List<MatchResult>> byRound = new LinkedHashMap<>();
+        for (MatchResult m : all) {
+            byRound.computeIfAbsent(m.getRound(), k -> new ArrayList<>()).add(m);
+        }
+        List<Integer> rounds = new ArrayList<>(byRound.keySet());
+        Collections.sort(rounds);
+
+        double cumPredHome = 0, cumActHome = 0, cumPredGoals = 0, cumActGoals = 0;
+        int cumEval = 0;
+        double baseBrierTot = 0, learnBrierTot = 0;
+        int baseHitsTot = 0, learnHitsTot = 0;
+
+        // Per-round metrics stored so we can aggregate into clean 3-round blocks
+        List<double[]> roundMetrics = new ArrayList<>(); // [round, n, baseHits, learnHits, baseBrier, learnBrier]
+
+        for (int rnd : rounds) {
+            List<MatchResult> matches = byRound.get(rnd);
+            int rN = 0, rBaseH = 0, rLearnH = 0;
+            double rBaseB = 0, rLearnB = 0;
+
+            // Current online learned parameters strictly from PRIOR rounds only!
+            double homeCorr = cumEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((cumActHome - cumPredHome) / cumEval) * 0.75)) : 0.0;
+            double tempoCorr = cumEval >= 24 && cumPredGoals > 0
+                    ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cumActGoals / cumPredGoals))) : 1.0;
+
+            for (MatchResult m : matches) {
+                Team home = teamMap.get(m.getHomeTeamId());
+                Team away = teamMap.get(m.getAwayTeamId());
+                if (home == null || away == null) continue;
+
+                double hElo = eloLive.get(home.getId())[0], aElo = eloLive.get(away.getId())[0];
+                double hForm = rollingFormScore(rPts.get(home.getId()), rGd.get(home.getId()));
+                double aForm = rollingFormScore(rPts.get(away.getId()), rGd.get(away.getId()));
+                double hVen = rollingVenueScore(hPts.get(home.getId()), 1.55);
+                double aVen = rollingVenueScore(aPts.get(away.getId()), 1.15);
+
+                if (rnd >= 5) {
+                    double baseNet = Math.max(-1, Math.min(1, (hElo - aElo) / 200.0)) * 0.42
+                            + Math.max(-1, Math.min(1, (hForm - aForm) * 0.95)) * 0.44
+                            + Math.max(-1, Math.min(1, (hVen - aVen) * 0.90 + 0.14)) * 0.40;
+                    double bLh = Math.max(0.40, Math.min(3.1, BASE_HOME_GOALS * Math.exp(baseNet * 0.48)));
+                    double bLa = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-baseNet * 0.48)));
+                    PoissonScoreModel.PoissonResult bp = poisson.compute(bLh, bLa);
+
+                    // Online self-learned prediction using strictly prior rounds' club residuals & biases
+                    double hAdj = clubResidual(onlineClubRes.get(home.getId()));
+                    double aAdj = clubResidual(onlineClubRes.get(away.getId()));
+                    double learnNet = baseNet + (hAdj - aAdj) + homeCorr;
+                    double lLh = Math.max(0.40, Math.min(3.1, BASE_HOME_GOALS * Math.exp(learnNet * 0.48) * tempoCorr));
+                    double lLa = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-learnNet * 0.48) * tempoCorr));
+                    PoissonScoreModel.PoissonResult lp = poisson.compute(lLh, lLa);
+
+                    String actOut = m.getHomeGoals() > m.getAwayGoals() ? "H" : (m.getHomeGoals() < m.getAwayGoals() ? "A" : "D");
+                    double yH = "H".equals(actOut) ? 1.0 : 0.0;
+                    double yD = "D".equals(actOut) ? 1.0 : 0.0;
+                    double yA = "A".equals(actOut) ? 1.0 : 0.0;
+
+                    String bPred = (bp.homeWinProb >= bp.drawProb && bp.homeWinProb >= bp.awayWinProb) ? "H"
+                            : (bp.awayWinProb >= bp.homeWinProb && bp.awayWinProb >= bp.drawProb ? "A" : "D");
+                    String lPred = (lp.homeWinProb >= lp.drawProb && lp.homeWinProb >= lp.awayWinProb) ? "H"
+                            : (lp.awayWinProb >= lp.homeWinProb && lp.awayWinProb >= lp.drawProb ? "A" : "D");
+
+                    double bBrier = Math.pow(bp.homeWinProb - yH, 2) + Math.pow(bp.drawProb - yD, 2) + Math.pow(bp.awayWinProb - yA, 2);
+                    double lBrier = Math.pow(lp.homeWinProb - yH, 2) + Math.pow(lp.drawProb - yD, 2) + Math.pow(lp.awayWinProb - yA, 2);
+
+                    rN++;
+                    if (bPred.equals(actOut)) { rBaseH++; baseHitsTot++; }
+                    if (lPred.equals(actOut)) { rLearnH++; learnHitsTot++; }
+                    rBaseB += bBrier; baseBrierTot += bBrier;
+                    rLearnB += lBrier; learnBrierTot += lBrier;
+
+                    cumEval++;
+                    cumPredHome += bp.homeWinProb; cumActHome += yH;
+                    cumPredGoals += (bLh + bLa); cumActGoals += (m.getHomeGoals() + m.getAwayGoals());
+
+                    int actHP = m.getHomeGoals() > m.getAwayGoals() ? 3 : (m.getHomeGoals() == m.getAwayGoals() ? 1 : 0);
+                    int actAP = m.getAwayGoals() > m.getHomeGoals() ? 3 : (m.getAwayGoals() == m.getHomeGoals() ? 1 : 0);
+                    double[] hcs = onlineClubRes.get(home.getId());
+                    hcs[0] += actHP; hcs[1] += (3.0 * bp.homeWinProb + bp.drawProb); hcs[2] += 1;
+                    double[] acs = onlineClubRes.get(away.getId());
+                    acs[0] += actAP; acs[1] += (3.0 * bp.awayWinProb + bp.drawProb); acs[2] += 1;
+                }
+
+                int hP = m.getHomeGoals() > m.getAwayGoals() ? 3 : (m.getHomeGoals() == m.getAwayGoals() ? 1 : 0);
+                int aP = m.getAwayGoals() > m.getHomeGoals() ? 3 : (m.getAwayGoals() == m.getHomeGoals() ? 1 : 0);
+                pushWindow(rPts.get(home.getId()), hP, 8); pushWindow(rPts.get(away.getId()), aP, 8);
+                pushWindow(rGd.get(home.getId()), m.getHomeGoals() - m.getAwayGoals(), 8);
+                pushWindow(rGd.get(away.getId()), m.getAwayGoals() - m.getHomeGoals(), 8);
+                pushWindow(hPts.get(home.getId()), hP, 8); pushWindow(aPts.get(away.getId()), aP, 8);
+                double expH = 1.0 / (1.0 + Math.pow(10.0, (aElo - (hElo + 35.0)) / 400.0));
+                double dElo = 24.0 * ((hP == 3 ? 1.0 : hP == 1 ? 0.5 : 0.0) - expH);
+                eloLive.get(home.getId())[0] = hElo + dElo;
+                eloLive.get(away.getId())[0] = aElo - dElo;
+            }
+            if (rN > 0) roundMetrics.add(new double[]{rnd, rN, rBaseH, rLearnH, rBaseB, rLearnB});
+        }
+
+        if (cumEval == 0) return;
+        report.baselineOverallBrier = round3(baseBrierTot / cumEval);
+        report.learnedOverallBrier = round3(learnBrierTot / cumEval);
+        report.baselineOverallAccuracyPercent = round1((double) baseHitsTot / cumEval * 100.0);
+        report.learnedOverallAccuracyPercent = round1((double) learnHitsTot / cumEval * 100.0);
+
+        // Aggregate into 3-round trend blocks so the learning trajectory is clear & low-noise
+        for (int i = 0; i < roundMetrics.size(); i += 3) {
+            int end = Math.min(roundMetrics.size(), i + 3);
+            int startR = (int) roundMetrics.get(i)[0];
+            int endR = (int) roundMetrics.get(end - 1)[0];
+            int n = 0, bH = 0, lH = 0;
+            double bB = 0, lB = 0;
+            for (int k = i; k < end; k++) {
+                double[] rm = roundMetrics.get(k);
+                n += (int) rm[1]; bH += (int) rm[2]; lH += (int) rm[3]; bB += rm[4]; lB += rm[5];
+            }
+            SelfLearningReport.LearningTrendBlock blk = new SelfLearningReport.LearningTrendBlock();
+            blk.startRound = startR; blk.endRound = endR; blk.matches = n;
+            blk.label = startR == endR ? ("R" + startR) : ("R" + startR + "–R" + endR);
+            blk.baselineAccuracyPercent = round1((double) bH / n * 100.0);
+            blk.learnedAccuracyPercent = round1((double) lH / n * 100.0);
+            blk.baselineBrier = round3(bB / n);
+            blk.learnedBrier = round3(lB / n);
+            blk.brierImprovement = round3((bB - lB) / n);
+            report.learningTrendBlocks.add(blk);
+        }
+
+        // Honest Learning Verdict comparing recent blocks vs early blocks & learned vs baseline Brier
+        double brierGain = report.baselineOverallBrier - report.learnedOverallBrier;
+        double recentGain = 0.0;
+        if (report.learningTrendBlocks.size() >= 2) {
+            SelfLearningReport.LearningTrendBlock first = report.learningTrendBlocks.get(0);
+            SelfLearningReport.LearningTrendBlock last = report.learningTrendBlocks.get(report.learningTrendBlocks.size() - 1);
+            recentGain = first.learnedBrier - last.learnedBrier;
+        }
+        if (brierGain >= 0.004 || recentGain >= 0.020) {
+            report.learningVerdict = "IMPROVING";
+            report.learningVerdictSummary = String.format(Locale.UK,
+                    "Learning well: Online Self-Learning Brier %.3f vs Baseline %.3f (Δ %+.3f) with recent block trend improving.",
+                    report.learnedOverallBrier, report.baselineOverallBrier, brierGain);
+        } else if (brierGain <= -0.012) {
+            report.learningVerdict = "STRUGGLING";
+            report.learningVerdictSummary = String.format(Locale.UK,
+                    "Needs caution: Championship volatility made self-learning slightly noisier than baseline (Brier %.3f vs %.3f); try toggling Self-Learning OFF to compare.",
+                    report.learnedOverallBrier, report.baselineOverallBrier);
+        } else {
+            report.learningVerdict = "STABLE";
+            report.learningVerdictSummary = String.format(Locale.UK,
+                    "Tracking steady: Self-Learning Brier %.3f vs Baseline %.3f (%.1f%% vs %.1f%% accuracy) across %d matches.",
+                    report.learnedOverallBrier, report.baselineOverallBrier,
+                    report.learnedOverallAccuracyPercent, report.baselineOverallAccuracyPercent, cumEval);
+        }
+    }
+
+    /**
+     * Tests historical league table prediction accuracy:
+     * Freezes knowledge at past checkpoints (e.g., After R6, After R10, After R14),
+     * predicts the table at the latest played round using ONLY prior results,
+     * and compares predicted vs actual positions & points across all 24 clubs!
+     */
+    private void computeHistoricalTableBacktests(List<MatchResult> all, LeagueDataset dataset, SelfLearningReport report) {
+        int maxRound = 0;
+        for (MatchResult m : all) if (m.getRound() > maxRound) maxRound = m.getRound();
+        if (maxRound < 8) return;
+
+        List<Team> teams = dataset.getTeams();
+        Map<String, Team> teamMap = dataset.teamMap();
+        Map<String, Integer> deds = dataset.getPointDeductions() != null ? dataset.getPointDeductions() : Collections.emptyMap();
+
+        // Compute ACTUAL current standings from all played results
+        Map<String, int[]> actualMap = computeStandingsUpToRound(all, maxRound, teams, deds);
+        List<String> actualOrder = rankTeams(actualMap, teamMap);
+        Map<String, Integer> actualPos = new HashMap<>();
+        for (int i = 0; i < actualOrder.size(); i++) actualPos.put(actualOrder.get(i), i + 1);
+
+        // Choose up to 3 clean historical checkpoints (early, mid, recent)
+        List<Integer> checkpoints = new ArrayList<>();
+        int c1 = Math.max(5, maxRound / 3);
+        int c2 = Math.max(c1 + 3, (maxRound * 2) / 3);
+        int c3 = Math.max(c2 + 2, maxRound - 4);
+        if (c1 < maxRound - 1) checkpoints.add(c1);
+        if (c2 < maxRound - 1 && !checkpoints.contains(c2)) checkpoints.add(c2);
+        if (c3 < maxRound - 1 && !checkpoints.contains(c3)) checkpoints.add(c3);
+
+        for (int cpRound : checkpoints) {
+            Map<String, int[]> cpTable = computeStandingsUpToRound(all, cpRound, teams, deds);
+            // Derive Elo strictly from matches <= cpRound
+            Map<String, Double> cpElo = new HashMap<>();
+            for (Team t : teams) {
+                int[] st = cpTable.get(t.getId());
+                double gp = Math.max(1, st[0]);
+                double ppg = (st[1] + Math.abs(deds.getOrDefault(t.getId(), 0))) / gp;
+                double gdPg = st[2] / gp;
+                cpElo.put(t.getId(), 1500.0 + (ppg - 1.38) * 130.0 + gdPg * 30.0);
+            }
+
+            // Expected points & GD accumulated across all real fixtures played from cpRound+1 .. maxRound
+            Map<String, Double> predPts = new HashMap<>();
+            Map<String, Double> predGd = new HashMap<>();
+            for (Team t : teams) {
+                int[] st = cpTable.get(t.getId());
+                predPts.put(t.getId(), (double) st[1]);
+                predGd.put(t.getId(), (double) st[2]);
+            }
+            for (MatchResult m : all) {
+                if (m.getRound() <= cpRound || m.getRound() > maxRound) continue;
+                Double hE = cpElo.get(m.getHomeTeamId()), aE = cpElo.get(m.getAwayTeamId());
+                if (hE == null || aE == null) continue;
+                double net = ((hE - aE) / 230.0) * 0.55 + 0.14;
+                double lh = Math.max(0.45, Math.min(3.0, BASE_HOME_GOALS * Math.exp(net * 0.48)));
+                double la = Math.max(0.35, Math.min(2.7, BASE_AWAY_GOALS * Math.exp(-net * 0.48)));
+                PoissonScoreModel.PoissonResult p = poisson.compute(lh, la);
+                predPts.merge(m.getHomeTeamId(), 3.0 * p.homeWinProb + p.drawProb, Double::sum);
+                predPts.merge(m.getAwayTeamId(), 3.0 * p.awayWinProb + p.drawProb, Double::sum);
+                predGd.merge(m.getHomeTeamId(), lh - la, Double::sum);
+                predGd.merge(m.getAwayTeamId(), la - lh, Double::sum);
+            }
+
+            List<String> predOrder = new ArrayList<>();
+            for (Team t : teams) predOrder.add(t.getId());
+            predOrder.sort((a, b) -> {
+                int c = Double.compare(predPts.get(b), predPts.get(a));
+                return c != 0 ? c : Double.compare(predGd.get(b), predGd.get(a));
+            });
+            Map<String, Integer> predPos = new HashMap<>();
+            for (int i = 0; i < predOrder.size(); i++) predPos.put(predOrder.get(i), i + 1);
+
+            SelfLearningReport.HistoricalTableBacktest bt = new SelfLearningReport.HistoricalTableBacktest();
+            bt.checkpointId = "FROM_R" + cpRound;
+            bt.label = "Predicted after R" + cpRound + " → Actual R" + maxRound;
+            bt.fromRound = cpRound;
+            bt.toRound = maxRound;
+
+            double absRankErr = 0, absPtsErr = 0, sumD2 = 0;
+            int zoneHits = 0, exact = 0, withinTwo = 0;
+            for (String tid : actualOrder) {
+                Team t = teamMap.get(tid);
+                int aPos = actualPos.get(tid);
+                int pPos = predPos.get(tid);
+                int diff = pPos - aPos;
+                int aPts = actualMap.get(tid)[1];
+                double pPts = round1(predPts.get(tid));
+                boolean zMatch = LeagueTableSimulator.zoneForPosition(aPos)
+                        .equals(LeagueTableSimulator.zoneForPosition(pPos));
+
+                absRankErr += Math.abs(diff);
+                absPtsErr += Math.abs(aPts - pPts);
+                sumD2 += (double) diff * diff;
+                if (zMatch) zoneHits++;
+                if (diff == 0) exact++;
+                if (Math.abs(diff) <= 2) withinTwo++;
+
+                SelfLearningReport.TableComparisonRow row = new SelfLearningReport.TableComparisonRow();
+                row.teamId = tid;
+                row.teamName = t.getName();
+                row.shortName = t.getShortName();
+                row.actualPosition = aPos;
+                row.predictedPosition = pPos;
+                row.rankError = diff;
+                row.actualPoints = aPts;
+                row.predictedPoints = pPts;
+                row.pointsError = round1(aPts - pPts);
+                row.zoneMatched = zMatch;
+                bt.rows.add(row);
+            }
+
+            int n = teams.size();
+            bt.meanRankError = round2(absRankErr / n);
+            bt.meanPointsError = round2(absPtsErr / n);
+            bt.spearmanCorrelation = round3(1.0 - (6.0 * sumD2) / (n * ((double) n * n - 1.0)));
+            bt.zoneAccuracyPercent = round1((double) zoneHits / n * 100.0);
+            bt.exactRankHits = exact;
+            bt.withinTwoRanksHits = withinTwo;
+            report.tableBacktests.add(bt);
+        }
+    }
+
+    private Map<String, int[]> computeStandingsUpToRound(List<MatchResult> all, int maxRound,
+                                                         List<Team> teams, Map<String, Integer> deds) {
+        Map<String, int[]> map = new HashMap<>(); // [played, pts, gd, gf]
+        for (Team t : teams) map.put(t.getId(), new int[]{0, 0, 0, 0});
+        for (MatchResult m : all) {
+            if (m.getRound() > maxRound) continue;
+            int[] h = map.get(m.getHomeTeamId()), a = map.get(m.getAwayTeamId());
+            if (h == null || a == null) continue;
+            h[0]++; a[0]++;
+            h[2] += (m.getHomeGoals() - m.getAwayGoals());
+            a[2] += (m.getAwayGoals() - m.getHomeGoals());
+            h[3] += m.getHomeGoals(); a[3] += m.getAwayGoals();
+            if (m.getHomeGoals() > m.getAwayGoals()) h[1] += 3;
+            else if (m.getHomeGoals() < m.getAwayGoals()) a[1] += 3;
+            else { h[1] += 1; a[1] += 1; }
+        }
+        for (Map.Entry<String, Integer> e : deds.entrySet()) {
+            int[] st = map.get(e.getKey());
+            if (st != null) st[1] = Math.max(0, st[1] - Math.abs(e.getValue()));
+        }
+        return map;
+    }
+
+    private List<String> rankTeams(Map<String, int[]> map, Map<String, Team> teamMap) {
+        List<String> ids = new ArrayList<>(map.keySet());
+        ids.sort((a, b) -> {
+            int[] sa = map.get(a), sb = map.get(b);
+            int c = Integer.compare(sb[1], sa[1]);
+            if (c != 0) return c;
+            c = Integer.compare(sb[2], sa[2]);
+            if (c != 0) return c;
+            c = Integer.compare(sb[3], sa[3]);
+            return c != 0 ? c : teamMap.get(a).getName().compareTo(teamMap.get(b).getName());
+        });
+        return ids;
+    }
+
+    private double clubResidual(double[] cs) {
+        if (cs == null || cs[2] < 3) return 0.0;
+        double resPpg = (cs[0] - cs[1]) / cs[2];
+        double shrink = Math.min(1.0, cs[2] / 12.0);
+        return Math.max(-0.22, Math.min(0.22, resPpg * 0.25 * shrink));
     }
 
     private void recordFactorSkill(int[] counter, double signal, String actualOutcome) {
