@@ -130,9 +130,11 @@ public class PcWebServerApp {
         server.start();
 
         String url = "http://localhost:" + actualPort;
+        String lanIp = detectLanIp();
         System.out.println("============================================================");
         System.out.println("  EFL Championship Intelligent Predictor (PC Mirror)");
-        System.out.println("  Running at: " + url);
+        System.out.println("  This PC:       " + url);
+        System.out.println("  Local Wi-Fi:   http://" + lanIp + ":" + actualPort);
         System.out.println("  Press Ctrl+C in this window to stop the local server.");
         System.out.println("============================================================");
 
@@ -144,10 +146,19 @@ public class PcWebServerApp {
     private static HttpServer bindAvailablePort(int startPort) throws IOException {
         for (int p = startPort; p < startPort + 15; p++) {
             try {
-                return HttpServer.create(new InetSocketAddress("127.0.0.1", p), 0);
+                return HttpServer.create(new InetSocketAddress("0.0.0.0", p), 0);
             } catch (IOException ignored) {}
         }
-        return HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        return HttpServer.create(new InetSocketAddress("0.0.0.0", 0), 0);
+    }
+
+    private static String detectLanIp() {
+        try (java.net.DatagramSocket s = new java.net.DatagramSocket()) {
+            s.connect(java.net.InetAddress.getByName("8.8.8.8"), 80);
+            return s.getLocalAddress().getHostAddress();
+        } catch (Exception e) {
+            return "127.0.0.1";
+        }
     }
 
     private static void openBrowser(String url) {

@@ -49,8 +49,13 @@ Every push to `main` / `master` runs `.github/workflows/build.yml`, which:
 2. Builds the downloadable **Android Debug APK** (`ChampionshipPredictor-Android-APK`)
 3. Builds the downloadable **PC Mirrored App Bundle** (`ChampionshipPredictor-PC-App`) containing the runnable JAR plus `start-pc-app.bat` (Windows) and `start-pc-app.sh` (Mac/Linux).
 
-### Running the PC App
-Install Java 17+, unzip `ChampionshipPredictor-PC-App`, and double-click `start-pc-app.bat` (or run `java -jar ChampionshipPredictor-PC-1.0.0-all.jar`). Your browser will automatically open `http://localhost:8080`.
+### Running the PC Version (Pure HTML / Local Wi-Fi — No Java Required!)
+Open the `pc-html/` folder (or download the **`ChampionshipPredictor-HTML-WiFi`** artifact from GitHub Actions):
+- **Direct in Browser:** Double-click `pc-html/index.html` to run immediately in any browser with live Open-Meteo stadium weather.
+- **Share Over Local Wi-Fi:** Double-click `pc-html/start-wifi-server.bat` (Windows) or run `python3 pc-html/wifi_server.py` (Mac/Linux). It binds to `0.0.0.0` and prints your local Wi-Fi URL (e.g. `http://192.168.x.x:8080`) so any phone, tablet, or laptop on your Wi-Fi can open it, with live BBC/Sky RSS news proxying built in.
+
+### Running the Java PC Server (Optional)
+Install Java 17+, unzip `ChampionshipPredictor-PC-App`, and double-click `start-pc-app.bat` (or run `java -jar ChampionshipPredictor-PC-1.0.0-all.jar`). It also listens on `0.0.0.0` for local Wi-Fi access.
 
 ### Installing the Android App
 Download `android-app-debug.apk` from the latest GitHub Actions run artifact and install it on your Android device (Android 8.0 / API 26+).
