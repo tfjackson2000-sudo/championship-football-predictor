@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+def ciRunNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
 android {
     namespace 'com.championship.predictor.android'
     compileSdk 35
@@ -10,11 +12,26 @@ android {
         applicationId "com.championship.predictor.android"
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 100 + ciRunNumber
+        versionName "1.0.${ciRunNumber}"
+    }
+
+    signingConfigs {
+        debug {
+            def fixedKeystore = file("debug.keystore")
+            if (fixedKeystore.exists()) {
+                storeFile fixedKeystore
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

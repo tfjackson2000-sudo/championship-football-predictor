@@ -17,6 +17,7 @@ captures/
 .championship-predictor/
 *.jks
 *.keystore
+!android-app/debug.keystore
 
 # Logs & temp
 *.log
