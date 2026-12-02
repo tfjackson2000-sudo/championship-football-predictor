@@ -329,6 +329,15 @@ const ChampionshipEngine = (() => {
 
   function clamp(v) { return Math.max(-1, Math.min(1, v)); }
 
+  function classifyOutcome(hP, dP, aP, topH, topA) {
+    const topIsDraw = topH === topA;
+    const isDraw = (dP >= hP && dP >= aP)
+      || (Math.abs(hP - aP) <= 0.11 && dP >= 0.25)
+      || (topIsDraw && Math.abs(hP - aP) <= 0.15 && dP >= 0.245);
+    if (isDraw) return 'D';
+    return hP >= aP ? 'H' : 'A';
+  }
+
   function runSelfLearningAnalysis(dataset, cfg) {
     const report = {
       active: !!cfg.enableSelfLearning,
@@ -425,7 +434,7 @@ const ChampionshipEngine = (() => {
         const la = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-net * 0.48) * wGM));
         const p = poissonCompute(lh, la);
 
-        const predOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? 'H' : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? 'A' : 'D');
+        const predOut = classifyOutcome(p.homeWinProb, p.drawProb, p.awayWinProb, p.topScorelines[0].homeGoals, p.topScorelines[0].awayGoals);
         const actOut = m.homeGoals > m.awayGoals ? 'H' : (m.homeGoals < m.awayGoals ? 'A' : 'D');
         let predH = p.topScorelines[0].homeGoals, predA = p.topScorelines[0].awayGoals;
         if (predOut === 'H' && predH <= predA) { predH = Math.max(1, Math.round(lh)); predA = Math.max(0, predH - 1); }
@@ -611,8 +620,8 @@ const ChampionshipEngine = (() => {
 
           const act = m.homeGoals > m.awayGoals ? 'H' : (m.homeGoals < m.awayGoals ? 'A' : 'D');
           const yH = act === 'H' ? 1 : 0, yD = act === 'D' ? 1 : 0, yA = act === 'A' ? 1 : 0;
-          const bPred = (bp.homeWinProb >= bp.drawProb && bp.homeWinProb >= bp.awayWinProb) ? 'H' : (bp.awayWinProb >= bp.homeWinProb && bp.awayWinProb >= bp.drawProb ? 'A' : 'D');
-          const lPred = (lp.homeWinProb >= lp.drawProb && lp.homeWinProb >= lp.awayWinProb) ? 'H' : (lp.awayWinProb >= lp.homeWinProb && lp.awayWinProb >= lp.drawProb ? 'A' : 'D');
+          const bPred = classifyOutcome(bp.homeWinProb, bp.drawProb, bp.awayWinProb, bp.topScorelines[0].homeGoals, bp.topScorelines[0].awayGoals);
+          const lPred = classifyOutcome(lp.homeWinProb, lp.drawProb, lp.awayWinProb, lp.topScorelines[0].homeGoals, lp.topScorelines[0].awayGoals);
           const bB = (bp.homeWinProb - yH) ** 2 + (bp.drawProb - yD) ** 2 + (bp.awayWinProb - yA) ** 2;
           const lB = (lp.homeWinProb - yH) ** 2 + (lp.drawProb - yD) ** 2 + (lp.awayWinProb - yA) ** 2;
 
@@ -826,7 +835,7 @@ const ChampionshipEngine = (() => {
               const lh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(nets[k] * 0.48) * tempos[k]));
               const la = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-nets[k] * 0.48) * tempos[k]));
               const p = poissonCompute(lh, la);
-              const pOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? 'H' : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? 'A' : 'D');
+              const pOut = classifyOutcome(p.homeWinProb, p.drawProb, p.awayWinProb, p.topScorelines[0].homeGoals, p.topScorelines[0].awayGoals);
               let pH = p.topScorelines[0].homeGoals, pA = p.topScorelines[0].awayGoals;
               if (pOut === 'H' && pH <= pA) { pH = Math.max(1, Math.round(lh)); pA = Math.max(0, pH - 1); }
               else if (pOut === 'A' && pA <= pH) { pA = Math.max(1, Math.round(la)); pH = Math.max(0, pA - 1); }
@@ -1100,13 +1109,14 @@ const ChampionshipEngine = (() => {
     }
 
     const netEdge = factors.reduce((s, x) => s + x.weightedContribution, 0);
+    const compressedEdge = 1.15 * Math.tanh(netEdge / 1.15);
     const hAtk = 0.45 * Math.max(0.55, Math.min(1.65, hh.gsAvg / LEAGUE_AVG_HOME)) + 0.55;
     const hDef = 0.45 * Math.max(0.55, Math.min(1.65, hh.gaAvg / LEAGUE_AVG_AWAY)) + 0.55;
     const aAtk = 0.45 * Math.max(0.55, Math.min(1.65, aa.gsAvg / LEAGUE_AVG_AWAY)) + 0.55;
     const aDef = 0.45 * Math.max(0.55, Math.min(1.65, aa.gaAvg / LEAGUE_AVG_HOME)) + 0.55;
 
-    let lh = LEAGUE_AVG_HOME * hAtk * aDef * Math.exp(netEdge * 0.48) * goalsMult * tempoScale;
-    let la = LEAGUE_AVG_AWAY * aAtk * hDef * Math.exp(-netEdge * 0.48) * goalsMult * tempoScale;
+    let lh = LEAGUE_AVG_HOME * hAtk * aDef * Math.exp(compressedEdge * 0.48) * goalsMult * tempoScale;
+    let la = LEAGUE_AVG_AWAY * aAtk * hDef * Math.exp(-compressedEdge * 0.48) * goalsMult * tempoScale;
     if (cfg.enableDerbyIntensity && derbyMatch) {
       const avg = (lh + la) / 2;
       lh = 0.88 * lh + 0.12 * avg; la = 0.88 * la + 0.12 * avg;
@@ -1142,7 +1152,8 @@ const ChampionshipEngine = (() => {
       if ((imp[0] > 0.48 && pois.awayWinProb > 0.36) || (imp[2] > 0.45 && pois.homeWinProb > 0.38)) upsetAlert = true;
     }
 
-    const predictedOutcome = (finalH >= finalD && finalH >= finalA) ? 'HOME_WIN' : (finalA >= finalH && finalA >= finalD ? 'AWAY_WIN' : 'DRAW');
+    const outCode = classifyOutcome(finalH, finalD, finalA, pois.topScorelines[0].homeGoals, pois.topScorelines[0].awayGoals);
+    const predictedOutcome = outCode === 'H' ? 'HOME_WIN' : (outCode === 'A' ? 'AWAY_WIN' : 'DRAW');
     const confidenceScore = Math.round(Math.max(38, Math.min(93, 35 + (Math.max(finalH, finalD, finalA) - Math.min(finalH, finalD, finalA)) * 95)));
 
     let predH = pois.topScorelines[0].homeGoals, predA = pois.topScorelines[0].awayGoals;

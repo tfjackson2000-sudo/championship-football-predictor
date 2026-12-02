@@ -321,14 +321,16 @@ public class ChampionshipPredictionEngine {
 
         double netEdge = 0.0;
         for (FactorBreakdown f : factors) netEdge += f.getWeightedContribution();
+        // Soft-saturate correlated multi-factor sums so probabilities stay Championship-realistic
+        double compressedEdge = 1.15 * Math.tanh(netEdge / 1.15);
 
         double hAtk = 0.45 * Math.max(0.55, Math.min(1.65, homeAtHome.goalsScoredAvg / LEAGUE_AVG_HOME_GOALS)) + 0.55;
         double hDef = 0.45 * Math.max(0.55, Math.min(1.65, homeAtHome.goalsConcededAvg / LEAGUE_AVG_AWAY_GOALS)) + 0.55;
         double aAtk = 0.45 * Math.max(0.55, Math.min(1.65, awayAtAway.goalsScoredAvg / LEAGUE_AVG_AWAY_GOALS)) + 0.55;
         double aDef = 0.45 * Math.max(0.55, Math.min(1.65, awayAtAway.goalsConcededAvg / LEAGUE_AVG_HOME_GOALS)) + 0.55;
 
-        double lambdaHome = LEAGUE_AVG_HOME_GOALS * hAtk * aDef * Math.exp(netEdge * 0.48) * weatherGoalsMult * tempoScale;
-        double lambdaAway = LEAGUE_AVG_AWAY_GOALS * aAtk * hDef * Math.exp(-netEdge * 0.48) * weatherGoalsMult * tempoScale;
+        double lambdaHome = LEAGUE_AVG_HOME_GOALS * hAtk * aDef * Math.exp(compressedEdge * 0.48) * weatherGoalsMult * tempoScale;
+        double lambdaAway = LEAGUE_AVG_AWAY_GOALS * aAtk * hDef * Math.exp(-compressedEdge * 0.48) * weatherGoalsMult * tempoScale;
 
         if (config.isEnableDerbyIntensity() && isDerby) {
             double avg = (lambdaHome + lambdaAway) / 2.0;
@@ -385,8 +387,12 @@ public class ChampionshipPredictionEngine {
             }
         }
 
-        String outcome = (finalH >= finalD && finalH >= finalA) ? "HOME_WIN"
-                : (finalA >= finalH && finalA >= finalD ? "AWAY_WIN" : "DRAW");
+        // Realistic 3-way football outcome classifier (in football, Draw is ~26-28% so naive argmax rarely calls draws!)
+        boolean topScoreIsDraw = poisson.bestHomeGoals == poisson.bestAwayGoals;
+        boolean predictDraw = (finalD >= finalH && finalD >= finalA)
+                || (Math.abs(finalH - finalA) <= 0.11 && finalD >= 0.25)
+                || (topScoreIsDraw && Math.abs(finalH - finalA) <= 0.15 && finalD >= 0.245);
+        String outcome = predictDraw ? "DRAW" : (finalH >= finalA ? "HOME_WIN" : "AWAY_WIN");
         double topProb = Math.max(finalH, Math.max(finalD, finalA));
         double separation = topProb - Math.min(finalH, Math.min(finalD, finalA));
         int confidence = (int) Math.round(Math.max(38, Math.min(93, 35 + separation * 95)));

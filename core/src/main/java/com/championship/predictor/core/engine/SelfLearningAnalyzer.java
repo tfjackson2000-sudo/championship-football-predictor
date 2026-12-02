@@ -140,8 +140,7 @@ public class SelfLearningAnalyzer {
                 double la = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-net * 0.48) * wGoalsMult));
 
                 PoissonScoreModel.PoissonResult p = poisson.compute(lh, la);
-                String predOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? "H"
-                        : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? "A" : "D");
+                String predOut = classifyOutcome(p);
                 String actOut = m.getHomeGoals() > m.getAwayGoals() ? "H"
                         : (m.getHomeGoals() < m.getAwayGoals() ? "A" : "D");
 
@@ -451,10 +450,8 @@ public class SelfLearningAnalyzer {
                     double yD = "D".equals(actOut) ? 1.0 : 0.0;
                     double yA = "A".equals(actOut) ? 1.0 : 0.0;
 
-                    String bPred = (bp.homeWinProb >= bp.drawProb && bp.homeWinProb >= bp.awayWinProb) ? "H"
-                            : (bp.awayWinProb >= bp.homeWinProb && bp.awayWinProb >= bp.drawProb ? "A" : "D");
-                    String lPred = (lp.homeWinProb >= lp.drawProb && lp.homeWinProb >= lp.awayWinProb) ? "H"
-                            : (lp.awayWinProb >= lp.homeWinProb && lp.awayWinProb >= lp.drawProb ? "A" : "D");
+                    String bPred = classifyOutcome(bp);
+                    String lPred = classifyOutcome(lp);
 
                     double bBrier = Math.pow(bp.homeWinProb - yH, 2) + Math.pow(bp.drawProb - yD, 2) + Math.pow(bp.awayWinProb - yA, 2);
                     double lBrier = Math.pow(lp.homeWinProb - yH, 2) + Math.pow(lp.drawProb - yD, 2) + Math.pow(lp.awayWinProb - yA, 2);
@@ -874,8 +871,7 @@ public class SelfLearningAnalyzer {
                         double lh = Math.max(0.40, Math.min(3.1, BASE_HOME_GOALS * Math.exp(nets[k] * 0.48) * tempos[k]));
                         double la = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-nets[k] * 0.48) * tempos[k]));
                         PoissonScoreModel.PoissonResult p = poisson.compute(lh, la);
-                        String predOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? "H"
-                                : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? "A" : "D");
+                        String predOut = classifyOutcome(p);
                         int predH = p.bestHomeGoals, predA = p.bestAwayGoals;
                         if ("H".equals(predOut) && predH <= predA) { predH = Math.max(1, (int) Math.round(lh)); predA = Math.max(0, predH - 1); }
                         else if ("A".equals(predOut) && predA <= predH) { predA = Math.max(1, (int) Math.round(la)); predH = Math.max(0, predA - 1); }
@@ -1014,6 +1010,15 @@ public class SelfLearningAnalyzer {
         int hg = same ? last.getHomeGoals() : last.getAwayGoals();
         int ag = same ? last.getAwayGoals() : last.getHomeGoals();
         return hg > ag ? 0.65 : (ag > hg ? -0.65 : 0.0);
+    }
+
+    private static String classifyOutcome(PoissonScoreModel.PoissonResult p) {
+        boolean topDraw = p.bestHomeGoals == p.bestAwayGoals;
+        boolean drawCall = (p.drawProb >= p.homeWinProb && p.drawProb >= p.awayWinProb)
+                || (Math.abs(p.homeWinProb - p.awayWinProb) <= 0.11 && p.drawProb >= 0.25)
+                || (topDraw && Math.abs(p.homeWinProb - p.awayWinProb) <= 0.15 && p.drawProb >= 0.245);
+        if (drawCall) return "D";
+        return p.homeWinProb >= p.awayWinProb ? "H" : "A";
     }
 
     private static double round1(double v) { return Math.round(v * 10.0) / 10.0; }

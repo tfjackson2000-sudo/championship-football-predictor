@@ -326,7 +326,39 @@ body {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
+  .topbar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+  }
+  .tab-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 12px;
+    overflow-x: visible;
+  }
+  .tab-btn {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    border-bottom-width: 2px;
+  }
+  .tab-btn.active {
+    background: var(--emerald-dim);
+    border-color: var(--emerald);
+  }
+  .filter-pills, .horizon-bar {
+    gap: 5px;
+  }
+  .chip, .seg-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
   .predictions-grid { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
 }

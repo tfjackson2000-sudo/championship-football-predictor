@@ -1,12 +1,11 @@
 package com.championship.predictor.android.ui;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -20,11 +19,13 @@ import com.championship.predictor.android.AppStateViewModel;
 import com.championship.predictor.android.R;
 import com.championship.predictor.core.data.PredictorFacade;
 import com.championship.predictor.core.model.TableHorizon;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 
 public class LeagueTableFragment extends Fragment {
     private String selectedHorizonId = "CURRENT";
     private TableAdapter adapter;
-    private LinearLayout containerHorizons;
+    private ChipGroup containerHorizons;
     private TextView tvHeader;
     private TextView tvSubtitle;
     private PredictorFacade.DashboardSnapshot latestSnapshot;
@@ -93,21 +94,28 @@ public class LeagueTableFragment extends Fragment {
     }
 
     private void addHorizonButton(String id, String label) {
-        Button b = new Button(requireContext());
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextSize(11f);
+        Chip chip = new Chip(requireContext());
+        String shortLabel = label
+                .replace("After Round ", "R")
+                .replace("End of ", "")
+                .replace("Final Table (May 2027)", "Final")
+                .replace(" 2026", "")
+                .replace(" 2027", "");
+        chip.setText(shortLabel);
+        chip.setTextSize(11f);
+        chip.setEnsureMinTouchTargetSize(false);
+        chip.setChipMinHeight(30f * getResources().getDisplayMetrics().density);
         boolean active = id.equals(selectedHorizonId);
-        b.setBackgroundColor(active ? Color.parseColor("#10B981") : Color.parseColor("#182640"));
-        b.setTextColor(active ? Color.parseColor("#03150E") : Color.parseColor("#F1F5F9"));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, 96);
-        lp.rightMargin = 14;
-        b.setLayoutParams(lp);
-        b.setOnClickListener(v -> {
+        chip.setChipBackgroundColor(ColorStateList.valueOf(
+                active ? Color.parseColor("#10B981") : Color.parseColor("#182640")));
+        chip.setTextColor(active ? Color.parseColor("#03150E") : Color.parseColor("#F1F5F9"));
+        chip.setChipStrokeColor(ColorStateList.valueOf(
+                active ? Color.parseColor("#10B981") : Color.parseColor("#253657")));
+        chip.setChipStrokeWidth(1f * getResources().getDisplayMetrics().density);
+        chip.setOnClickListener(v -> {
             selectedHorizonId = id;
             render();
         });
-        containerHorizons.addView(b);
+        containerHorizons.addView(chip);
     }
 }

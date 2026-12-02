@@ -411,8 +411,9 @@ def predict_all_models_for_fixture(f, intel, weather, club_adj, home_corr, learn
             net += (club_adj.get(hid, 0.0) - club_adj.get(aid, 0.0)) + home_corr
             t_scale *= learn_tempo
 
-        lh = max(0.35, min(3.4, LEAGUE_AVG_HOME * h_atk * a_def * math.exp(net * 0.48) * w_goals_mult * t_scale))
-        la = max(0.30, min(3.1, LEAGUE_AVG_AWAY * a_atk * h_def * math.exp(-net * 0.48) * w_goals_mult * t_scale))
+        compressed_net = 1.15 * math.tanh(net / 1.15)
+        lh = max(0.35, min(3.4, LEAGUE_AVG_HOME * h_atk * a_def * math.exp(compressed_net * 0.48) * w_goals_mult * t_scale))
+        la = max(0.30, min(3.1, LEAGUE_AVG_AWAY * a_atk * h_def * math.exp(-compressed_net * 0.48) * w_goals_mult * t_scale))
         hp, dp, ap, bh, ba = poisson_compute(lh, la)
         if imp and wcfg["bookie"] > 0:
             mb = wcfg["bookie"]
@@ -422,7 +423,9 @@ def predict_all_models_for_fixture(f, intel, weather, club_adj, home_corr, learn
             nrm = hp + dp + ap
             hp, dp, ap = hp / nrm, dp / nrm, ap / nrm
 
-        out = "H" if (hp >= dp and hp >= ap) else ("A" if (ap >= hp and ap >= dp) else "D")
+        top_is_draw = (bh == ba)
+        is_draw = (dp >= hp and dp >= ap) or (abs(hp - ap) <= 0.11 and dp >= 0.25) or (top_is_draw and abs(hp - ap) <= 0.15 and dp >= 0.245)
+        out = "D" if is_draw else ("H" if hp >= ap else "A")
         if out == "H" and bh <= ba:
             bh = max(1, round(lh))
             ba = max(0, bh - 1)

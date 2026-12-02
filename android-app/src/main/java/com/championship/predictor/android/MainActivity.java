@@ -1,9 +1,15 @@
 package com.championship.predictor.android;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -23,13 +29,36 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Keep top header cleanly below Android status bar (battery/Wi-Fi/clock) on Android 15+ edge-to-edge
+        WindowInsetsControllerCompat insetsCtrl = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (insetsCtrl != null) {
+            insetsCtrl.setAppearanceLightStatusBars(false);
+            insetsCtrl.setAppearanceLightNavigationBars(false);
+        }
+
+        View rootView = findViewById(R.id.mainRootLayout);
+        View topHeaderBar = findViewById(R.id.topHeaderBar);
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        final int headerPadLeft = topHeaderBar.getPaddingLeft();
+        final int headerPadTop = topHeaderBar.getPaddingTop();
+        final int headerPadRight = topHeaderBar.getPaddingRight();
+        final int headerPadBottom = topHeaderBar.getPaddingBottom();
+        final int navPadBottom = bottomNav.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            topHeaderBar.setPadding(headerPadLeft, headerPadTop + bars.top, headerPadRight, headerPadBottom);
+            bottomNav.setPadding(bottomNav.getPaddingLeft(), bottomNav.getPaddingTop(),
+                    bottomNav.getPaddingRight(), navPadBottom + bars.bottom);
+            return windowInsets;
+        });
+
         viewModel = new ViewModelProvider(this).get(AppStateViewModel.class);
 
         TextView tvTitle = findViewById(R.id.tvTopTitle);
         TextView tvSubtitle = findViewById(R.id.tvTopSubtitle);
         TextView tvSyncStatus = findViewById(R.id.tvSyncStatus);
         MaterialButton btnSync = findViewById(R.id.btnSyncLive);
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
 
         btnSync.setOnClickListener(v -> viewModel.syncLiveData());
 
