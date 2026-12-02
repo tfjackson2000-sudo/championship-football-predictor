@@ -62,7 +62,7 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
         cardBg.setStroke(isFav ? 4 : 2, Color.parseColor(isFav ? "#F59E0B" : "#253657"));
         h.cardRoot.setBackground(cardBg);
 
-        String kickoff = p.getKickoffIso() != null ? p.getKickoffIso().replace("T", " ").replace(":00Z", "") : "";
+        String kickoff = formatUkKickoff(p.getKickoffIso());
         h.tvMeta.setText(kickoff + " • " + p.getStadiumName());
 
         StringBuilder badges = new StringBuilder();
@@ -112,6 +112,15 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
     @Override
     public int getItemCount() {
         return items.size();
+    }
+
+    private String formatUkKickoff(String iso) {
+        if (iso == null || iso.length() < 10) return iso != null ? iso : "";
+        String datePart = iso.substring(8, 10) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4);
+        if (iso.length() >= 16 && iso.charAt(10) == 'T') {
+            return datePart + " " + iso.substring(11, 16);
+        }
+        return datePart;
     }
 
     private void styleCrest(TextView tv, String shortName, String hex) {

@@ -218,8 +218,11 @@ public class IntelligenceFragment extends Fragment {
                     SelfLearningReport.BacktestMatchEntry e = lr.recentAudits.get(i);
                     String mark = e.exactScoreCorrect ? "[EXACT]" : (e.outcomeCorrect ? "[HIT]  " : "[MISS] ");
                     String wTag = e.weatherTag != null ? e.weatherTag : "DRY";
+                    String ukDate = (e.dateIso != null && e.dateIso.length() >= 10)
+                            ? e.dateIso.substring(8, 10) + "/" + e.dateIso.substring(5, 7) + "/" + e.dateIso.substring(0, 4)
+                            : (e.dateIso != null ? e.dateIso : "");
                     au.append(String.format(Locale.UK, "%s %s [%s] %s vs %s\n        Pred %d-%d (%s) | Act %d-%d (%s)\n",
-                            mark, e.dateIso, wTag, e.homeTeamName, e.awayTeamName,
+                            mark, ukDate, wTag, e.homeTeamName, e.awayTeamName,
                             e.predictedHomeGoals, e.predictedAwayGoals, e.predictedOutcome,
                             e.actualHomeGoals, e.actualAwayGoals, e.actualOutcome));
                 }

@@ -475,7 +475,7 @@ function renderLiveLedgerSection(ledger, activeModelId) {
       </div>
 
       <div class="kpi-grid" style="margin:10px 0 14px;">
-        <div class="kpi-box"><div class="kpi-label">Ledger Started</div><div class="kpi-value" style="font-size:1.05rem;">${esc((ledger.ledgerStartedIso || '').slice(0, 10))}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Ledger Started</div><div class="kpi-value" style="font-size:1.05rem;">${esc(formatUkDate(ledger.ledgerStartedIso))}</div></div>
         <div class="kpi-box"><div class="kpi-label">Locked Pre-Kickoff</div><div class="kpi-value" style="color:var(--sky);">${ledger.totalLocked || allEntries.length} <span class="muted" style="font-size:0.78rem;">matches</span></div></div>
         <div class="kpi-box"><div class="kpi-label">Graded Live Results</div><div class="kpi-value" style="color:var(--emerald);">${graded.length}</div></div>
         <div class="kpi-box"><div class="kpi-label">Locked Table Snapshots</div><div class="kpi-value">${snapKeys.length ? esc(snapKeys.join(', ')) : '—'}</div></div>
@@ -524,11 +524,11 @@ function renderLiveLedgerSection(ledger, activeModelId) {
                 : `<span class="badge" style="color:var(--sky);">🔒 Locked Pre-KO</span>`;
               return `
                 <tr>
-                  <td class="muted">${esc((e.kickoffIso || '').replace('T', ' ').replace('Z', ''))}</td>
+                  <td class="muted">${esc(formatUkDateTime(e.kickoffIso))}</td>
                   <td><strong>${esc(e.homeTeamName)}</strong> vs <strong>${esc(e.awayTeamName)}</strong></td>
                   <td class="muted" style="font-size:0.78rem;">${esc(ctx.weatherSummary || '—')} (${ctx.tempC ?? '?'}°C) • Inj ${ctx.homeInjuriesCount ?? 0}v${ctx.awayInjuriesCount ?? 0}</td>
                   <td>${mp ? `<strong>${mp.predHomeGoals}-${mp.predAwayGoals} (${mp.predictedOutcome})</strong> <span class="muted">${Math.round(mp.homeProb * 100)}/${Math.round(mp.drawProb * 100)}/${Math.round(mp.awayProb * 100)}%</span>` : '—'}</td>
-                  <td class="muted" style="font-size:0.78rem;">${esc((e.lockedAtIso || '').replace('T', ' ').replace('Z', ''))}</td>
+                  <td class="muted" style="font-size:0.78rem;">${esc(formatUkDateTime(e.lockedAtIso))}</td>
                   <td>${statusCell}</td>
                 </tr>
               `;
@@ -789,7 +789,7 @@ function renderLearningTab() {
           <tbody>
             ${(lr.recentAudits || []).map(a => `
               <tr>
-                <td class="muted">${esc(a.dateIso)}</td>
+                <td class="muted">${esc(formatUkDate(a.dateIso))}</td>
                 <td>${weatherTagBadge(a.weatherTag)}</td>
                 <td><strong>${esc(a.homeTeamName)}</strong> vs <strong>${esc(a.awayTeamName)}</strong></td>
                 <td>${a.predictedHomeGoals}-${a.predictedAwayGoals} (${a.predictedOutcome})</td>
@@ -1051,8 +1051,23 @@ function resetDefaults() {
   renderAll();
 }
 
+function formatUkDate(iso) {
+  if (!iso || iso.length < 10) return iso || '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+}
+
+function formatUkDateTime(iso) {
+  if (!iso) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso);
+  if (m) return `${m[3]}/${m[2]}/${m[1]} ${m[4]}`;
+  return formatUkDate(iso);
+}
+
 function formatKickoff(iso) {
-  return iso ? iso.replace('T', ' ').replace(':00Z', ' UTC').replace('Z', ' UTC') : '';
+  if (!iso) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso);
+  return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]} UTC` : formatUkDate(iso);
 }
 
 function esc(s) {

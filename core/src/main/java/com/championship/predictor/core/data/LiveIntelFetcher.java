@@ -177,7 +177,9 @@ public class LiveIntelFetcher {
             int totalGraded = root.has("totalGraded") ? root.get("totalGraded").getAsInt() : 0;
             int totalPending = root.has("totalPending") ? root.get("totalPending").getAsInt() : 0;
             String started = str(root, "ledgerStartedIso", "");
-            if (started.length() >= 10) started = started.substring(0, 10);
+            if (started.length() >= 10) {
+                started = started.substring(8, 10) + "/" + started.substring(5, 7) + "/" + started.substring(0, 4);
+            }
             StringBuilder sb = new StringBuilder();
             sb.append("LOCKED-BEFORE-KICKOFF LIVE LEDGER (Since ").append(started).append("):\n");
             sb.append("• ").append(totalLocked).append(" Matches Locked Pre-Kickoff (")

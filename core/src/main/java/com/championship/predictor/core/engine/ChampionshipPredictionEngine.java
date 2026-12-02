@@ -640,8 +640,12 @@ public class ChampionshipPredictionEngine {
             weightSum += rec;
             String hLbl = r.getHomeTeamId().equals(home.getId()) ? home.getShortName() : away.getShortName();
             String aLbl = r.getAwayTeamId().equals(away.getId()) ? away.getShortName() : home.getShortName();
+            String dIso = r.getDateIso();
+            String dUk = (dIso != null && dIso.length() >= 10)
+                    ? dIso.substring(8, 10) + "/" + dIso.substring(5, 7) + "/" + dIso.substring(0, 4)
+                    : (dIso != null ? dIso : "");
             outSummaries.add(String.format(Locale.UK, "%s: %s %d-%d %s",
-                    r.getDateIso(), hLbl, r.getHomeGoals(), r.getAwayGoals(), aLbl));
+                    dUk, hLbl, r.getHomeGoals(), r.getAwayGoals(), aLbl));
         }
         return clamp((weightedScore / weightSum) * Math.min(1.0, limit / 4.0));
     }

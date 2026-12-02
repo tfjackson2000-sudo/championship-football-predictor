@@ -947,7 +947,8 @@ const ChampionshipEngine = (() => {
         wS += sig * rec; wSum += rec;
         const hLbl = m.homeTeamId === home.id ? home.shortName : away.shortName;
         const aLbl = m.awayTeamId === away.id ? away.shortName : home.shortName;
-        h2hRecentSummaries.push(`${m.dateIso}: ${hLbl} ${m.homeGoals}-${m.awayGoals} ${aLbl}`);
+        const dUk = /^(\d{4})-(\d{2})-(\d{2})/.test(m.dateIso || '') ? `${m.dateIso.slice(8, 10)}/${m.dateIso.slice(5, 7)}/${m.dateIso.slice(0, 4)}` : m.dateIso;
+        h2hRecentSummaries.push(`${dUk}: ${hLbl} ${m.homeGoals}-${m.awayGoals} ${aLbl}`);
       });
       h2hDelta = clamp((wS / wSum) * Math.min(1, meetings.length / 4));
     }
@@ -1558,7 +1559,7 @@ const ChampionshipEngine = (() => {
 
     dataset.lastSyncedIso = new Date().toISOString();
     dataset.syncStatusSummary = sources.length
-      ? `Auto-synced (${new Date().toLocaleTimeString()}): ${sources.join(' • ')}`
+      ? `Auto-synced (${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}): ${sources.join(' • ')}`
       : 'Offline mode — baseline loaded';
     return buildSnapshot();
   }
