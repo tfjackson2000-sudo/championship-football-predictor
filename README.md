@@ -49,7 +49,11 @@ Every push to `main` / `master` runs `.github/workflows/build.yml`, which:
 2. Builds the downloadable **Android Debug APK** (`ChampionshipPredictor-Android-APK`)
 3. Builds the downloadable **PC Mirrored App Bundle** (`ChampionshipPredictor-PC-App`) containing the runnable JAR plus `start-pc-app.bat` (Windows) and `start-pc-app.sh` (Mac/Linux).
 
-### Running the PC Version (Pure HTML / Local Wi-Fi — No Java Required!)
+### Live 24/7 Web App (GitHub Pages — No PC or Java Needed)
+Open the always-on HTTPS version directly from any phone, tablet, or computer:
+- **Live URL:** https://tfjackson2000-sudo.github.io/championship-football-predictor/
+
+### Running Locally / Over Wi-Fi (`pc-html/`)
 Open the `pc-html/` folder (or download the **`ChampionshipPredictor-HTML-WiFi`** artifact from GitHub Actions):
 - **Direct in Browser:** Double-click `pc-html/index.html` to run immediately in any browser with live Open-Meteo stadium weather.
 - **Share Over Local Wi-Fi:** Double-click `pc-html/start-wifi-server.bat` (Windows) or run `python3 pc-html/wifi_server.py` (Mac/Linux). It binds to `0.0.0.0` and prints your local Wi-Fi URL (e.g. `http://192.168.x.x:8080`) so any phone, tablet, or laptop on your Wi-Fi can open it, with live BBC/Sky RSS news proxying built in.
