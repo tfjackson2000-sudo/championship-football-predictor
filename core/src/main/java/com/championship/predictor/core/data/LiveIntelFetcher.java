@@ -1,0 +1,172 @@
+package com.championship.predictor.core.data;
+
+import com.championship.predictor.core.model.BookmakerOdds;
+import com.championship.predictor.core.model.Fixture;
+import com.championship.predictor.core.model.InjuryReport;
+import com.championship.predictor.core.model.LeagueDataset;
+import com.championship.predictor.core.model.MatchResult;
+import com.championship.predictor.core.model.NewsItem;
+import com.championship.predictor.core.model.RemainingFixture;
+import com.championship.predictor.core.model.Team;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Fetches the automatically refreshed live_intel.json published every 6 hours to GitHub Pages
+ * (containing live ESPN standings, all 216+ played results, all 336 remaining scheduled fixtures
+ * through May 2027, automatic BBC/ESPN injuries & appeal clearances, and current managers).
+ */
+public class LiveIntelFetcher {
+    private static final String LIVE_INTEL_URL =
+            "https://tfjackson2000-sudo.github.io/championship-football-predictor/live_intel.json";
+
+    public boolean fetchAndMerge(LeagueDataset dataset) {
+        try {
+            String json = HttpHelper.get(LIVE_INTEL_URL, null);
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            Map<String, Team> teamMap = dataset.teamMap();
+
+            if (root.has("currentRound")) dataset.setCurrentRound(root.get("currentRound").getAsInt());
+
+            // Deductions
+            if (root.has("pointDeductions") && root.get("pointDeductions").isJsonObject()) {
+                Map<String, Integer> deds = new LinkedHashMap<>();
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("pointDeductions").entrySet()) {
+                    deds.put(e.getKey(), e.getValue().getAsInt());
+                }
+                dataset.setPointDeductions(deds);
+            }
+
+            // Elo ratings
+            if (root.has("eloRatings") && root.get("eloRatings").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("eloRatings").entrySet()) {
+                    Team t = teamMap.get(e.getKey());
+                    if (t != null) t.setEloRating(e.getValue().getAsDouble());
+                }
+            }
+
+            // Automatic Manager updates
+            if (root.has("managers") && root.get("managers").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("managers").entrySet()) {
+                    Team t = teamMap.get(e.getKey());
+                    if (t != null && e.getValue().isJsonObject()) {
+                        JsonObject m = e.getValue().getAsJsonObject();
+                        if (m.has("managerName")) t.setManagerName(m.get("managerName").getAsString());
+                        if (m.has("managerMatchesInCharge")) t.setManagerMatchesInCharge(m.get("managerMatchesInCharge").getAsInt());
+                        if (m.has("caretakerOrUnderPressure")) t.setCaretakerOrUnderPressure(m.get("caretakerOrUnderPressure").getAsBoolean());
+                    }
+                }
+            }
+
+            // Played results
+            if (root.has("seasonResults") && root.get("seasonResults").isJsonArray()) {
+                List<MatchResult> played = new ArrayList<>();
+                for (JsonElement el : root.getAsJsonArray("seasonResults")) {
+                    JsonObject o = el.getAsJsonObject();
+                    played.add(new MatchResult(
+                            str(o, "dateIso", ""), str(o, "season", "2026/27"),
+                            o.has("round") ? o.get("round").getAsInt() : 1,
+                            str(o, "homeTeamId", ""), str(o, "awayTeamId", ""),
+                            o.get("homeGoals").getAsInt(), o.get("awayGoals").getAsInt(),
+                            o.get("homeGoals").getAsInt() + 8, o.get("awayGoals").getAsInt() + 7,
+                            o.has("homeShotsOnTarget") ? o.get("homeShotsOnTarget").getAsInt() : 3,
+                            o.has("awayShotsOnTarget") ? o.get("awayShotsOnTarget").getAsInt() : 2,
+                            5, 4, 2, 2, 0, 0, str(o, "weatherTag", "DRY"), null
+                    ));
+                }
+                if (played.size() >= 12) dataset.setSeasonResults(played);
+            }
+
+            // Remaining fixtures through May 2027 (for monthly predicted tables)
+            if (root.has("remainingFixtures") && root.get("remainingFixtures").isJsonArray()) {
+                List<RemainingFixture> rem = new ArrayList<>();
+                for (JsonElement el : root.getAsJsonArray("remainingFixtures")) {
+                    JsonObject o = el.getAsJsonObject();
+                    rem.add(new RemainingFixture(
+                            str(o, "id", ""), str(o, "dateIso", ""), str(o, "kickoffIso", ""),
+                            str(o, "homeTeamId", ""), str(o, "awayTeamId", "")
+                    ));
+                }
+                if (!rem.isEmpty()) dataset.setRemainingFixtures(rem);
+            }
+
+            // Upcoming round fixtures + live DraftKings odds
+            if (root.has("upcomingRoundFixtures") && root.get("upcomingRoundFixtures").isJsonArray()) {
+                List<Fixture> up = new ArrayList<>();
+                for (JsonElement el : root.getAsJsonArray("upcomingRoundFixtures")) {
+                    JsonObject o = el.getAsJsonObject();
+                    BookmakerOdds bo = null;
+                    if (o.has("odds") && o.get("odds").isJsonObject()) {
+                        JsonObject oo = o.getAsJsonObject("odds");
+                        bo = new BookmakerOdds(
+                                str(oo, "bookmaker", "DraftKings Live"),
+                                oo.get("homeWinOdds").getAsDouble(),
+                                oo.get("drawOdds").getAsDouble(),
+                                oo.get("awayWinOdds").getAsDouble(),
+                                str(oo, "updatedIso", "")
+                        );
+                    }
+                    String hId = str(o, "homeTeamId", "");
+                    String aId = str(o, "awayTeamId", "");
+                    if (bo == null || !bo.isValid()) {
+                        bo = ChampionshipSeedData.synthesizeOdds(teamMap.get(hId), teamMap.get(aId), str(root, "generatedIso", ""));
+                    }
+                    up.add(new Fixture(
+                            str(o, "id", ""),
+                            o.has("round") ? o.get("round").getAsInt() : dataset.getCurrentRound(),
+                            str(o, "kickoffIso", ""),
+                            hId, aId, null, bo,
+                            o.has("homeRestDays") ? o.get("homeRestDays").getAsInt() : 6,
+                            o.has("awayRestDays") ? o.get("awayRestDays").getAsInt() : 6,
+                            o.has("televisedEvening") && o.get("televisedEvening").getAsBoolean()
+                    ));
+                }
+                if (!up.isEmpty()) dataset.setUpcomingRoundFixtures(up);
+            }
+
+            // Automatic live injuries & suspensions (replaces static baseline)
+            if (root.has("injuries") && root.get("injuries").isJsonArray()) {
+                List<InjuryReport> injs = new ArrayList<>();
+                for (JsonElement el : root.getAsJsonArray("injuries")) {
+                    JsonObject o = el.getAsJsonObject();
+                    injs.add(new InjuryReport(
+                            str(o, "id", ""), str(o, "teamId", ""), str(o, "playerName", ""),
+                            str(o, "position", "FWD"), str(o, "status", "OUT"),
+                            o.has("impactRating") ? o.get("impactRating").getAsInt() : 7,
+                            str(o, "reason", ""), str(o, "expectedReturn", "Auto-detected")
+                    ));
+                }
+                dataset.setInjuries(injs);
+            }
+
+            // Automatic live BBC/ESPN club news
+            if (root.has("newsItems") && root.get("newsItems").isJsonArray()) {
+                List<NewsItem> news = new ArrayList<>();
+                for (JsonElement el : root.getAsJsonArray("newsItems")) {
+                    JsonObject o = el.getAsJsonObject();
+                    news.add(new NewsItem(
+                            str(o, "id", ""), str(o, "teamId", ""), str(o, "headline", ""),
+                            str(o, "summary", ""), str(o, "source", "BBC/ESPN Live"),
+                            str(o, "publishedIso", ""), str(o, "category", "MORALE"),
+                            o.has("sentimentImpact") ? o.get("sentimentImpact").getAsDouble() : 0.0
+                    ));
+                }
+                if (!news.isEmpty()) dataset.setNewsItems(news);
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private String str(JsonObject o, String k, String def) {
+        return o.has(k) && !o.get(k).isJsonNull() ? o.get(k).getAsString() : def;
+    }
+}

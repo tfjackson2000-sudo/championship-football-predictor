@@ -19,50 +19,26 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Prediction Factor Weights"
-                android:textColor="@color/accent_emerald"
+                android:text="Auto-Detected Injuries &amp; Suspensions"
+                android:textColor="@color/accent_gold"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <TextView android:id="@+id/lblForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <TextView android:id="@+id/lblHomeAway" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbHomeAway" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <TextView android:id="@+id/lblH2h" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbH2h" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <TextView android:id="@+id/lblInjury" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbInjury" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <TextView android:id="@+id/lblNews" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbNews" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <TextView android:id="@+id/lblWeather" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbWeather" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <TextView android:id="@+id/lblBookies" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbBookies" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="65" />
-
-            <TextView android:id="@+id/lblWildcard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="12sp" />
-            <SeekBar android:id="@+id/sbWildcard" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" />
-
-            <CheckBox
-                android:id="@+id/cbQuirks"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Include Non-Relevant Wildcard Quirks"
-                android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                android:layout_marginTop="2dp"
+                android:text="Pulled automatically from BBC Sport &amp; ESPN feeds (overturned red card appeals are cleared automatically)."
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
 
-            <Button
-                android:id="@+id/btnApplyWeights"
+            <TextView
+                android:id="@+id/tvAutoInjuriesList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Recalculate Predictions &amp; Table" />
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -76,41 +52,18 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Add Live Injury / Suspension"
-                android:textColor="@color/accent_gold"
+                android:text="Live Manager Changes &amp; Club Headlines"
+                android:textColor="@color/accent_sky"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <Spinner
-                android:id="@+id/spInjTeam"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_pill" />
-
-            <EditText
-                android:id="@+id/etInjPlayer"
+            <TextView
+                android:id="@+id/tvAutoNewsList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:hint="Player Name"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted" />
-
-            <EditText
-                android:id="@+id/etInjReason"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Reason (e.g. Hamstring, Red card)"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted" />
-
-            <Button
-                android:id="@+id/btnAddInjury"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="+ Add Key Absence (Impact 8/10)" />
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -125,40 +78,18 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Add Manager Change / Club News Alert"
-                android:textColor="@color/accent_sky"
+                android:text="All 24 Championship Managers &amp; Bounce Status"
+                android:textColor="@color/accent_emerald"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <Spinner
-                android:id="@+id/spNewsTeam"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_pill" />
-
-            <EditText
-                android:id="@+id/etNewsHeadline"
+            <TextView
+                android:id="@+id/tvAutoManagersList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:hint="Headline (e.g. New manager appointed)"
+                android:layout_marginTop="8dp"
                 android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted" />
-
-            <Button
-                android:id="@+id/btnAddNewsPositive"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="+ Add Positive Boost / New Manager Bounce" />
-
-            <Button
-                android:id="@+id/btnAddNewsNegative"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="+ Add Negative Disruption / Crisis Alert" />
+                android:textSize="12sp" />
         </LinearLayout>
 
     </LinearLayout>

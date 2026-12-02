@@ -87,4 +87,28 @@ public class PredictionEngineTest {
         assertTrue(firstAfter.getHomeWinProbability() > firstBefore.getHomeWinProbability(),
                 "Strong home favourite odds must increase blended home win probability");
     }
+
+    @Test
+    void expandedPlayoffsGoDownTo8thAndMonthlyHorizonsAreGenerated(@TempDir Path tempDir) {
+        assertEquals("AUTO_PROMOTION", com.championship.predictor.core.engine.LeagueTableSimulator.zoneForPosition(2));
+        assertEquals("PLAYOFFS", com.championship.predictor.core.engine.LeagueTableSimulator.zoneForPosition(8));
+        assertEquals("MIDTABLE", com.championship.predictor.core.engine.LeagueTableSimulator.zoneForPosition(9));
+        assertEquals("RELEGATION", com.championship.predictor.core.engine.LeagueTableSimulator.zoneForPosition(22));
+
+        PredictorFacade facade = new PredictorFacade(tempDir.toFile());
+        PredictorFacade.DashboardSnapshot snap = facade.getDashboardSnapshot();
+        assertNotNull(snap.predictedHorizons);
+        assertTrue(snap.predictedHorizons.size() >= 3, "Must include Next Round, monthly horizons, and Final table");
+        assertEquals("NEXT_ROUND", snap.predictedHorizons.get(0).getId());
+        assertEquals("FINAL", snap.predictedHorizons.get(snap.predictedHorizons.size() - 1).getId());
+
+        int allCount = snap.roundPredictions.get(0).getFactors().size();
+        PredictorConfig reduced = facade.getConfig();
+        reduced.setEnableWeatherClimate(false);
+        reduced.setEnableBookmakerOdds(false);
+        reduced.setEnableFloodlightQuirks(false);
+        PredictorFacade.DashboardSnapshot afterToggle = facade.updateConfig(reduced);
+        assertTrue(afterToggle.roundPredictions.get(0).getFactors().size() < allCount,
+                "Toggling factors off must remove them from match predictions");
+    }
 }

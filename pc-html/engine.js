@@ -1,15 +1,37 @@
 /**
- * Pure JavaScript mirror of the :core Java EFL Championship prediction engine.
- * Runs 100% in the browser (no Java required) with live Open-Meteo stadium weather,
- * optional local Wi-Fi proxy for football-data.co.uk & BBC/Sky RSS, and localStorage persistence.
+ * Pure JavaScript mirror of the :core Java EFL Championship 17-factor prediction engine.
+ * - Expanded 2026/27 Playoffs: 1st–2nd Auto Promotion, 3rd–8th Playoffs, 22nd–24th Relegation
+ * - Multi-Horizon Predicted Tables: Current, After Next Round, End of Every Month (Dec–Apr), Final Table (May)
+ * - 100% Automatic Live Intelligence: live_intel.json (BBC/ESPN injuries, cleared appeals, managers, 336 future fixtures)
+ *   + live ESPN API + live Open-Meteo stadium weather
+ * - 17 Individually Toggleable Factors in Settings
  */
 const ChampionshipEngine = (() => {
   const LEAGUE_AVG_HOME = 1.44;
   const LEAGUE_AVG_AWAY = 1.12;
   const RHO = -0.065;
-  const STORAGE_KEY = 'efl_championship_predictor_state_v1';
+  const STORAGE_KEY = 'efl_championship_predictor_state_v2';
 
-  // Deterministic PRNG (Mulberry32)
+  const FACTOR_DEFS = [
+    { key: 'enableEloPower', label: 'Club Power Rating (Elo & Squad Strength)', group: 'Core Football', desc: 'Overall club Elo calibrated from live 2026/27 points & goal difference.' },
+    { key: 'enableRecentForm', label: 'Recent Form Trajectory (Last 8 Games)', group: 'Core Football', desc: 'Exponentially time-decayed points & goal difference over recent matches.' },
+    { key: 'enableHomeAwaySplits', label: 'Home Fortress vs Away Form Splits', group: 'Core Football', desc: 'Separate home ground dominance vs away-day travel results.' },
+    { key: 'enableHeadToHead', label: 'Recent Head-to-Head & Bogey Teams', group: 'Core Football', desc: 'Recent direct meetings between the exact two clubs.' },
+    { key: 'enableXgFinishing', label: 'Shot Quality, xG & Finishing Regression', group: 'Core Football', desc: 'Shots-on-target differential & over/under-performing finishing mean reversion.' },
+    { key: 'enableInjuries', label: 'Automatic Injuries & Suspensions', group: 'Live Squad & Dugout', desc: 'Live BBC Sport & ESPN injury lay-offs, bans, and automatically cleared appeals.' },
+    { key: 'enableManagerBounce', label: 'Manager Changes & New-Manager Bounce', group: 'Live Squad & Dugout', desc: 'Quantified honeymoon bounce (games 1–6) and sack/interim turbulence.' },
+    { key: 'enableClubNews', label: 'Live Breaking Club News & Morale', group: 'Live Squad & Dugout', desc: 'Live sentiment extracted automatically from BBC & ESPN club headlines.' },
+    { key: 'enableWeatherClimate', label: 'Live Stadium Weather & Team Climate Fit', group: 'Conditions & Venue', desc: 'Open-Meteo rain, wind gusts & temperature matched against each team’s style.' },
+    { key: 'enableStadiumPitch', label: 'Stadium Exposure, Altitude & Pitch Surface', group: 'Conditions & Venue', desc: 'Exposed grounds (bet365, Turf Moor, Riverside) and hybrid pitch speed.' },
+    { key: 'enableTravelFatigue', label: 'Away Travel Distance Fatigue (km)', group: 'Schedule & Tactical Edge', desc: 'Haversine journey distance across England & Wales penalising long away trips.' },
+    { key: 'enableRestCongestion', label: 'Fixture Congestion & Rest Days', group: 'Schedule & Tactical Edge', desc: 'Exact days of recovery since last match weighted by squad depth.' },
+    { key: 'enableDerbyIntensity', label: 'Local Derby & Rivalry Intensity', group: 'Schedule & Tactical Edge', desc: 'Compresses talent gaps and boosts home cauldron roar in fierce rivalries.' },
+    { key: 'enableSetPiecesDiscipline', label: 'Set-Piece Threat & Discipline Risk', group: 'Schedule & Tactical Edge', desc: 'Aerial/set-piece conversion edge in tight Championship battles.' },
+    { key: 'enableStakesPressure', label: 'Table Stakes (Title / Top-8 Playoffs / Survival)', group: 'Schedule & Tactical Edge', desc: 'Extra urgency for clubs fighting for Top 2, 3rd–8th Playoffs, or avoiding drop.' },
+    { key: 'enableBookmakerOdds', label: 'Bookmaker Odds Blend (DraftKings / Market)', group: 'Market & Wildcards', desc: 'Vig-removed implied bookmaker probabilities blended with the pure statistical model.' },
+    { key: 'enableFloodlightQuirks', label: 'Evening Floodlights & Wildcard Quirks', group: 'Market & Wildcards', desc: 'Under-the-lights TV slots, day-of-week superstitions & winter Championship chaos.' }
+  ];
+
   function createRng(seed) {
     let a = seed >>> 0;
     return () => {
@@ -30,8 +52,7 @@ const ChampionshipEngine = (() => {
 
   function haversineKm(lat1, lon1, lat2, lon2) {
     const toRad = d => (d * Math.PI) / 180;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
+    const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
     const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
     return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
   }
@@ -64,7 +85,7 @@ const ChampionshipEngine = (() => {
     hP /= norm; pD /= norm; aP /= norm;
     const m = 1.052;
     return {
-      bookmaker: 'Bet365 / Market Avg',
+      bookmaker: 'Market Baseline',
       homeWinOdds: Math.round((1 / (hP * m)) * 100) / 100,
       drawOdds: Math.round((1 / (pD * m)) * 100) / 100,
       awayWinOdds: Math.round((1 / (aP * m)) * 100) / 100,
@@ -129,102 +150,38 @@ const ChampionshipEngine = (() => {
       ['wolves', 'southampton', '2026-12-05T15:00:00Z', false],
       ['burnley', 'preston', '2026-12-06T12:00:00Z', true]
     ];
-    return pairs.map((p, i) => ({
-      id: `r19_${p[0]}_${p[1]}`,
-      round: 19,
-      kickoffIso: p[2],
-      homeTeamId: p[0],
-      awayTeamId: p[1],
-      weather: { temperatureC: 7.2, windSpeedKmh: 20, windGustKmh: 32, precipitationMm: 1.5, precipitationProbability: 45, conditionCode: 'CLOUDY', summary: 'Loading Live Weather...', source: 'Baseline' },
+    return pairs.map(p => ({
+      id: `r19_${p[0]}_${p[1]}`, round: 19, kickoffIso: p[2],
+      homeTeamId: p[0], awayTeamId: p[1],
+      weather: { temperatureC: 7.2, windSpeedKmh: 20, windGustKmh: 32, precipitationMm: 1.5, precipitationProbability: 45, conditionCode: 'CLOUDY', summary: 'Syncing Live Weather...', source: 'Baseline' },
       odds: synthesizeOdds(byId[p[0]], byId[p[1]], '2026-12-02T10:00:00Z'),
-      homeRestDays: 6,
-      awayRestDays: 6,
-      televisedEvening: p[3]
+      homeRestDays: 6, awayRestDays: 6, televisedEvening: p[3]
     }));
   }
 
   function createSeedDataset() {
     const teams = build24Teams();
-    const rot = teams.slice();
-    const n = teams.length;
-    const rng = createRng(20260808);
-    const seasonResults = [];
-    const weatherTags = ['DRY', 'DRY', 'CLOUDY', 'WET', 'WINDY', 'COLD'];
-    const baseMs = Date.UTC(2026, 7, 8);
-
-    for (let round = 1; round <= 18; round++) {
-      const dt = new Date(baseMs + ((round - 1) * 6 + (round % 3 === 0 ? 1 : 0)) * 86400000);
-      const dateIso = dt.toISOString().slice(0, 10);
-      for (let i = 0; i < n / 2; i++) {
-        const t1 = rot[i], t2 = rot[n - 1 - i];
-        const flip = (round + i) % 2 === 1;
-        const home = flip ? t2 : t1;
-        const away = flip ? t1 : t2;
-        const diff = (home.eloRating - away.eloRating + 38) / 170;
-        const lh = Math.max(0.55, Math.min(2.6, 1.38 * Math.exp(diff * 0.36)));
-        const la = Math.max(0.45, Math.min(2.3, 1.08 * Math.exp(-diff * 0.36)));
-        const hg = samplePoisson(rng, lh);
-        const ag = samplePoisson(rng, la);
-        seasonResults.push({
-          dateIso, season: '2026/27', round,
-          homeTeamId: home.id, awayTeamId: away.id,
-          homeGoals: hg, awayGoals: ag,
-          homeShotsOnTarget: hg + 1 + Math.floor(rng() * 5),
-          awayShotsOnTarget: ag + 1 + Math.floor(rng() * 4),
-          weatherTag: weatherTags[(round + i) % weatherTags.length]
-        });
-      }
-      const last = rot.pop();
-      rot.splice(1, 0, last);
-    }
-
     const upcomingRoundFixtures = buildRound19Fixtures(teams);
-    const h2hRng = createRng(20242025);
-    const h2hDates = ['2025-11-22', '2025-04-12', '2024-10-26', '2024-03-09'];
-    const historicalH2hResults = [];
-    for (const f of upcomingRoundFixtures) {
-      h2hDates.forEach((d, k) => {
-        const swap = k % 2 === 1;
-        historicalH2hResults.push({
-          dateIso: d, season: k < 2 ? '2025/26' : '2024/25', round: 10 + k * 8,
-          homeTeamId: swap ? f.awayTeamId : f.homeTeamId,
-          awayTeamId: swap ? f.homeTeamId : f.awayTeamId,
-          homeGoals: samplePoisson(h2hRng, 1.38),
-          awayGoals: samplePoisson(h2hRng, 1.15),
-          weatherTag: k % 2 === 0 ? 'WET' : 'DRY'
-        });
-      });
-    }
-
     return {
       leagueName: 'EFL Championship',
       season: '2026/27',
       currentRound: 19,
       lastSyncedIso: new Date().toISOString(),
-      syncStatusSummary: 'Syncing live 2026/27 Championship standings, fixtures, odds & stadium weather...',
+      syncStatusSummary: 'Loading automated live 2026/27 Championship intelligence...',
       teams,
       pointDeductions: { southampton: 4 },
-      seasonResults,
-      historicalH2hResults,
+      seasonResults: [],
+      historicalH2hResults: [],
       upcomingRoundFixtures,
-      injuries: [
-        { id: 'inj_dec_1', teamId: 'west_ham', playerName: 'Jarrod Bowen', position: 'FWD', status: 'OUT', impactRating: 9, reason: 'Injury sustained Nov 28' },
-        { id: 'inj_dec_2', teamId: 'sheffield_utd', playerName: 'Kalvin Phillips', position: 'MID', status: 'SUSPENDED', impactRating: 8, reason: 'Red card vs QPR (Nov 28)' },
-        { id: 'inj_dec_3', teamId: 'burnley', playerName: 'Jamie Vardy', position: 'FWD', status: 'DOUBTFUL', impactRating: 8, reason: 'Recent matchday absence' }
-      ],
-      newsItems: [
-        { id: 'news_dec_1', teamId: 'swansea', headline: 'Swansea City appoint Freyr Alexandersson as new head coach from Rosenborg', source: 'Championship Live Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.52 },
-        { id: 'news_dec_2', teamId: 'watford', headline: 'Watford appoint Edward Iordanescu as head coach', source: 'Championship Live Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.42 },
-        { id: 'news_dec_3', teamId: 'west_ham', headline: 'Scott Parker claims first West Ham win vs Stoke despite Jarrod Bowen injury', source: 'ESPN / Championship Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.25 },
-        { id: 'news_dec_4', teamId: 'sheffield_utd', headline: 'Kalvin Phillips sent off for Sheffield United; Chris Wilder defends aggression', source: 'ESPN / Championship Intel', category: 'DISCIPLINE', sentimentImpact: -0.30 },
-        { id: 'news_dec_5', teamId: 'lincoln', headline: 'Lincoln City under interim charge of Stuart Pearson during manager search', source: 'Championship Live Intel', category: 'MANAGER_CHANGE', sentimentImpact: -0.25 }
-      ]
+      remainingFixtures: [],
+      injuries: [],
+      newsItems: []
     };
   }
 
   function defaultConfig() {
-    return {
-      favouriteTeamId: 'birmingham',
+    const cfg = {
+      favouriteTeamId: 'swansea',
       formWeight: 1.15,
       homeAwayWeight: 1.10,
       h2hWeight: 0.85,
@@ -232,12 +189,13 @@ const ChampionshipEngine = (() => {
       managerNewsWeight: 1.00,
       weatherWeight: 0.95,
       bookmakerBlendWeight: 0.25,
-      wildcardWeight: 0.75,
-      includeNonRelevantQuirks: true,
+      wildcardWeight: 0.80,
       monteCarloRuns: 1500,
       footballDataOrgApiKey: '',
       theOddsApiKey: ''
     };
+    FACTOR_DEFS.forEach(d => { cfg[d.key] = true; });
+    return cfg;
   }
 
   function poissonCompute(lh, la) {
@@ -286,18 +244,18 @@ const ChampionshipEngine = (() => {
       .filter(r => (homeOnly ? r.homeTeamId === teamId : awayOnly ? r.awayTeamId === teamId : (r.homeTeamId === teamId || r.awayTeamId === teamId)))
       .sort((a, b) => a.dateIso.localeCompare(b.dateIso))
       .slice(-maxGames);
-    if (!rel.length) return { ppg: 1.35, goalDiff: 0, gsAvg: 1.25, gaAvg: 1.25, score: 0 };
+    if (!rel.length) return { ppg: 1.35, goalDiff: 0, gsAvg: 1.25, gaAvg: 1.25, sotFor: 4.0, sotDiff: 0, score: 0 };
 
-    let wPts = 0, wGd = 0, wSot = 0, wSum = 0, rawPts = 0, gf = 0, ga = 0;
+    let wPts = 0, wGd = 0, wSot = 0, wSum = 0, rawPts = 0, gf = 0, ga = 0, sfSum = 0, sdSum = 0;
     rel.forEach((r, idx) => {
       const rec = Math.pow(0.86, rel.length - 1 - idx);
       const isH = r.homeTeamId === teamId;
       const sc = isH ? r.homeGoals : r.awayGoals;
       const co = isH ? r.awayGoals : r.homeGoals;
-      const sotF = isH ? (r.homeShotsOnTarget || sc + 2) : (r.awayShotsOnTarget || sc + 2);
-      const sotA = isH ? (r.awayShotsOnTarget || co + 2) : (r.homeShotsOnTarget || co + 2);
+      const sotF = isH ? (r.homeShotsOnTarget || sc + 3) : (r.awayShotsOnTarget || sc + 2);
+      const sotA = isH ? (r.awayShotsOnTarget || co + 2) : (r.homeShotsOnTarget || co + 3);
       const pts = sc > co ? 3 : sc === co ? 1 : 0;
-      rawPts += pts; gf += sc; ga += co;
+      rawPts += pts; gf += sc; ga += co; sfSum += sotF; sdSum += (sotF - sotA);
       wPts += pts * rec;
       wGd += Math.max(-3, Math.min(3, sc - co)) * rec;
       wSot += Math.max(-6, Math.min(6, sotF - sotA)) * rec;
@@ -305,48 +263,47 @@ const ChampionshipEngine = (() => {
     });
     const n = rel.length;
     const score = 0.58 * (((wPts / wSum) - 1.35) / 1.65) + 0.27 * ((wGd / wSum) / 2.2) + 0.15 * ((wSot / wSum) / 5.0);
-    return { ppg: rawPts / n, goalDiff: gf - ga, gsAvg: gf / n, gaAvg: ga / n, score };
+    return { ppg: rawPts / n, goalDiff: gf - ga, gsAvg: gf / n, gaAvg: ga / n, sotFor: sfSum / n, sotDiff: sdSum / n, score };
   }
 
-  function predictFixture(f, home, away, dataset, cfg) {
+  function mgrBounceScore(t) {
+    let sc = 0;
+    if (t.managerMatchesInCharge >= 1 && t.managerMatchesInCharge <= 6 && !t.caretakerOrUnderPressure) {
+      sc += 0.36 * (1 - (t.managerMatchesInCharge - 1) / 7);
+    }
+    if (t.caretakerOrUnderPressure) sc -= 0.24;
+    return sc;
+  }
+
+  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+
+  function predictFixture(f, home, away, dataset, standingMap, cfg) {
     const factors = [];
     const results = dataset.seasonResults;
-
-    // 1. Elo
-    const eloDelta = Math.max(-1, Math.min(1, (home.eloRating - away.eloRating) / 240));
-    factors.push({
-      name: 'Club Power Rating (Elo)', category: 'FORM',
-      homeAdvantageDelta: eloDelta, weight: 1.0, weightedContribution: eloDelta * 0.42,
-      explanation: `${home.shortName} Elo ${Math.round(home.eloRating)} vs ${away.shortName} Elo ${Math.round(away.eloRating)}.`
-    });
-
-    // 2. Form
     const hf = computeForm(home.id, results, 8, false, false);
     const af = computeForm(away.id, results, 8, false, false);
-    const formDelta = Math.max(-1, Math.min(1, (hf.score - af.score) * 0.95));
-    factors.push({
-      name: 'Recent Form & Shot Quality', category: 'FORM',
-      homeAdvantageDelta: formDelta, weight: cfg.formWeight, weightedContribution: formDelta * cfg.formWeight * 0.45,
-      explanation: `${home.shortName} ${hf.ppg.toFixed(2)} PPG (GD ${hf.goalDiff >= 0 ? '+' : ''}${hf.goalDiff}) vs ${away.shortName} ${af.ppg.toFixed(2)} PPG (GD ${af.goalDiff >= 0 ? '+' : ''}${af.goalDiff}).`
-    });
-
-    // 3. Home/Away split
     const hh = computeForm(home.id, results, 8, true, false);
     const aa = computeForm(away.id, results, 8, false, true);
-    const venueDelta = Math.max(-1, Math.min(1, (hh.score - aa.score) * 0.90 + 0.14));
-    factors.push({
-      name: 'Home Fortress vs Away Form', category: 'HOME_AWAY',
-      homeAdvantageDelta: venueDelta, weight: cfg.homeAwayWeight, weightedContribution: venueDelta * cfg.homeAwayWeight * 0.42,
-      explanation: `${home.shortName} home PPG: ${hh.ppg.toFixed(2)} | ${away.shortName} away PPG: ${aa.ppg.toFixed(2)}.`
-    });
 
-    // 4. H2H
+    if (cfg.enableEloPower) {
+      const d = clamp((home.eloRating - away.eloRating) / 240);
+      factors.push({ name: 'Club Power Rating (Elo)', category: 'FORM', homeAdvantageDelta: d, weight: 1.0, weightedContribution: d * 0.42, explanation: `${home.shortName} Elo ${Math.round(home.eloRating)} vs ${away.shortName} Elo ${Math.round(away.eloRating)}.` });
+    }
+    if (cfg.enableRecentForm) {
+      const d = clamp((hf.score - af.score) * 0.95);
+      factors.push({ name: 'Recent Form Trajectory', category: 'FORM', homeAdvantageDelta: d, weight: cfg.formWeight, weightedContribution: d * cfg.formWeight * 0.44, explanation: `${home.shortName} ${hf.ppg.toFixed(2)} PPG (GD ${hf.goalDiff >= 0 ? '+' : ''}${hf.goalDiff}) vs ${away.shortName} ${af.ppg.toFixed(2)} PPG (GD ${af.goalDiff >= 0 ? '+' : ''}${af.goalDiff}).` });
+    }
+    if (cfg.enableHomeAwaySplits) {
+      const d = clamp((hh.score - aa.score) * 0.90 + 0.14);
+      factors.push({ name: 'Home Fortress vs Away Form', category: 'HOME_AWAY', homeAdvantageDelta: d, weight: cfg.homeAwayWeight, weightedContribution: d * cfg.homeAwayWeight * 0.42, explanation: `${home.shortName} home PPG ${hh.ppg.toFixed(2)} vs ${away.shortName} away PPG ${aa.ppg.toFixed(2)}.` });
+    }
+
     const meetings = [...dataset.historicalH2hResults, ...results]
       .filter(r => (r.homeTeamId === home.id && r.awayTeamId === away.id) || (r.homeTeamId === away.id && r.awayTeamId === home.id))
       .sort((a, b) => b.dateIso.localeCompare(a.dateIso))
       .slice(0, 6);
-    let h2hDelta = 0;
     const h2hRecentSummaries = [];
+    let h2hDelta = 0;
     if (meetings.length) {
       let wS = 0, wSum = 0;
       meetings.forEach((m, i) => {
@@ -354,119 +311,105 @@ const ChampionshipEngine = (() => {
         const same = m.homeTeamId === home.id;
         const hg = same ? m.homeGoals : m.awayGoals;
         const ag = same ? m.awayGoals : m.homeGoals;
-        const sig = hg > ag ? (0.75 + Math.min(0.25, (hg - ag - 1) * 0.12))
-          : (ag > hg ? -(0.75 + Math.min(0.25, (ag - hg - 1) * 0.12)) : 0);
+        const sig = hg > ag ? (0.75 + Math.min(0.25, (hg - ag - 1) * 0.12)) : (ag > hg ? -(0.75 + Math.min(0.25, (ag - hg - 1) * 0.12)) : 0);
         wS += sig * rec; wSum += rec;
         const hLbl = m.homeTeamId === home.id ? home.shortName : away.shortName;
         const aLbl = m.awayTeamId === away.id ? away.shortName : home.shortName;
         h2hRecentSummaries.push(`${m.dateIso}: ${hLbl} ${m.homeGoals}-${m.awayGoals} ${aLbl}`);
       });
-      h2hDelta = Math.max(-1, Math.min(1, (wS / wSum) * Math.min(1, meetings.length / 4)));
+      h2hDelta = clamp((wS / wSum) * Math.min(1, meetings.length / 4));
     }
-    factors.push({
-      name: 'Recent Head-to-Head', category: 'H2H',
-      homeAdvantageDelta: h2hDelta, weight: cfg.h2hWeight, weightedContribution: h2hDelta * cfg.h2hWeight * 0.28,
-      explanation: h2hRecentSummaries.length ? `Analyzed ${h2hRecentSummaries.length} recent meeting(s); latest: ${h2hRecentSummaries[0]}.` : 'Limited recent meetings; neutral H2H baseline.'
-    });
+    if (cfg.enableHeadToHead) {
+      factors.push({ name: 'Recent Head-to-Head', category: 'H2H', homeAdvantageDelta: h2hDelta, weight: cfg.h2hWeight, weightedContribution: h2hDelta * cfg.h2hWeight * 0.28, explanation: h2hRecentSummaries.length ? `Analyzed ${h2hRecentSummaries.length} recent meeting(s); latest: ${h2hRecentSummaries[0]}.` : 'No 2026/27 meeting yet; neutral H2H baseline.' });
+    }
 
-    // 5. Injuries
     const homeInjuries = dataset.injuries.filter(i => i.teamId === home.id);
     const awayInjuries = dataset.injuries.filter(i => i.teamId === away.id);
-    const injCost = list => list.reduce((s, i) => {
-      const sm = i.status === 'DOUBTFUL' ? 0.45 : 1.0;
-      const pm = i.position === 'GK' ? 1.25 : i.position === 'FWD' ? 1.15 : i.position === 'DEF' ? 1.10 : 1.0;
-      return s + (i.impactRating / 10) * sm * pm;
-    }, 0);
-    const hPen = injCost(homeInjuries) * (1.25 - 0.50 * home.squadDepth);
-    const aPen = injCost(awayInjuries) * (1.25 - 0.50 * away.squadDepth);
-    const injDelta = Math.max(-1, Math.min(1, (aPen - hPen) / 2.2));
-    factors.push({
-      name: 'Injuries & Suspensions', category: 'INJURIES',
-      homeAdvantageDelta: injDelta, weight: cfg.injuryWeight, weightedContribution: injDelta * cfg.injuryWeight * 0.36,
-      explanation: (!homeInjuries.length && !awayInjuries.length)
-        ? 'Both squads report near-full availability.'
-        : `${home.shortName} missing ${homeInjuries.length} (impact ${hPen.toFixed(1)}) vs ${away.shortName} missing ${awayInjuries.length} (impact ${aPen.toFixed(1)}).`
-    });
+    if (cfg.enableInjuries) {
+      const injCost = list => list.reduce((s, i) => s + (i.impactRating / 10) * (i.status === 'DOUBTFUL' ? 0.45 : 1.0) * (i.position === 'GK' ? 1.25 : i.position === 'FWD' ? 1.15 : i.position === 'DEF' ? 1.10 : 1.0), 0);
+      const hPen = injCost(homeInjuries) * (1.25 - 0.50 * home.squadDepth);
+      const aPen = injCost(awayInjuries) * (1.25 - 0.50 * away.squadDepth);
+      const d = clamp((aPen - hPen) / 2.2);
+      factors.push({ name: 'Automatic Injuries & Suspensions', category: 'INJURIES', homeAdvantageDelta: d, weight: cfg.injuryWeight, weightedContribution: d * cfg.injuryWeight * 0.36, explanation: (!homeInjuries.length && !awayInjuries.length) ? 'No major active injuries or bans detected by live BBC/ESPN feeds.' : `${home.shortName} ${homeInjuries.length} absence(s) vs ${away.shortName} ${awayInjuries.length} absence(s).` });
+    }
 
-    // 6. Manager & News
-    const mgrBounce = t => {
-      let sc = 0;
-      if (t.managerMatchesInCharge >= 1 && t.managerMatchesInCharge <= 6 && !t.caretakerOrUnderPressure) {
-        sc += 0.36 * (1 - (t.managerMatchesInCharge - 1) / 7);
-      }
-      if (t.caretakerOrUnderPressure) sc -= 0.24;
-      return sc;
-    };
-    const catMult = c => ({ MANAGER_CHANGE: 0.55, TAKEOVER: 0.45, DISCIPLINE: 0.40, INJURY: 0.25, MORALE: 0.35 }[c] || 0.30);
+    if (cfg.enableManagerBounce) {
+      const d = clamp((mgrBounceScore(home) - mgrBounceScore(away)) * 1.15);
+      const tag = t => t.caretakerOrUnderPressure ? ', pressure' : (t.managerMatchesInCharge <= 6 ? ', new-manager bounce' : '');
+      factors.push({ name: 'Manager Bounce & Dugout Stability', category: 'MANAGER_NEWS', homeAdvantageDelta: d, weight: cfg.managerNewsWeight, weightedContribution: d * cfg.managerNewsWeight * 0.26, explanation: `${home.shortName}: ${home.managerName} (game #${home.managerMatchesInCharge}${tag(home)}) vs ${away.shortName}: ${away.managerName} (game #${away.managerMatchesInCharge}${tag(away)}).` });
+    }
+
     const relatedNews = dataset.newsItems.filter(n => n.teamId === home.id || n.teamId === away.id);
-    let hMgr = mgrBounce(home), aMgr = mgrBounce(away);
-    relatedNews.forEach(n => {
-      if (n.teamId === home.id) hMgr += n.sentimentImpact * catMult(n.category);
-      else aMgr += n.sentimentImpact * catMult(n.category);
-    });
-    const newsDelta = Math.max(-1, Math.min(1, (hMgr - aMgr) * 0.85));
-    const notes = [];
-    if (home.managerMatchesInCharge <= 6) notes.push(`${home.shortName} new-manager bounce (game #${home.managerMatchesInCharge})`);
-    if (away.managerMatchesInCharge <= 6) notes.push(`${away.shortName} new-manager bounce (game #${away.managerMatchesInCharge})`);
-    if (relatedNews.length) notes.push(`Top headline: "${relatedNews[0].headline}"`);
-    factors.push({
-      name: 'Manager Changes & Club News', category: 'MANAGER_NEWS',
-      homeAdvantageDelta: newsDelta, weight: cfg.managerNewsWeight, weightedContribution: newsDelta * cfg.managerNewsWeight * 0.30,
-      explanation: notes.length ? notes.join('. ') : 'Settled dugouts and calm off-field news for both clubs.'
-    });
+    if (cfg.enableClubNews) {
+      let hn = 0, an = 0;
+      relatedNews.forEach(n => { if (n.teamId === home.id) hn += n.sentimentImpact * 0.35; else an += n.sentimentImpact * 0.35; });
+      const d = clamp(hn - an);
+      factors.push({ name: 'Live Breaking News & Morale', category: 'MANAGER_NEWS', homeAdvantageDelta: d, weight: cfg.managerNewsWeight, weightedContribution: d * cfg.managerNewsWeight * 0.22, explanation: relatedNews.length ? `${relatedNews.length} live BBC/ESPN headline(s) factored (top: "${relatedNews[0].headline}").` : 'Calm news cycle for both clubs.' });
+    }
 
-    // 7. Weather & Climate Fit
     const w = f.weather;
-    const exp = home.stadium.weatherExposure;
-    const effSev = Math.min(1, weatherSeverity(w) * (0.72 + 0.50 * exp));
-    const wSuit = t => {
-      const wetW = Math.min(1, (w?.precipitationMm || 0) / 8);
-      const windW = Math.min(1, Math.max(0, ((w?.windSpeedKmh || 0) - 15) / 30));
-      return 0.45 * t.wetWeatherAffinity + 0.35 * t.windResilience + 0.20 * t.setPieceStrength - 0.18 * t.possessionStyle * Math.max(wetW, windW);
-    };
-    let wDelta = (wSuit(home) - wSuit(away)) * effSev + effSev * exp * 0.14;
-    if (effSev < 0.22) wDelta += (home.possessionStyle - away.possessionStyle) * home.stadium.pitchQuality * 0.12;
-    wDelta = Math.max(-1, Math.min(1, wDelta));
-    const goalsMult = Math.max(0.84, Math.min(1.04, 1 - effSev * 0.13));
-    factors.push({
-      name: 'Weather & Team Climate Fit', category: 'WEATHER',
-      homeAdvantageDelta: wDelta, weight: cfg.weatherWeight, weightedContribution: wDelta * cfg.weatherWeight * 0.28,
-      explanation: w
-        ? `${w.summary} (${w.temperatureC.toFixed(1)}°C, wind ${Math.round(w.windSpeedKmh)} km/h, rain ${w.precipitationMm.toFixed(1)} mm) at ${home.stadium.name} (${Math.round(exp * 100)}% exposure).`
-        : 'Neutral weather baseline.'
-    });
+    let goalsMult = 1.0;
+    if (cfg.enableWeatherClimate && w) {
+      const exp = home.stadium.weatherExposure;
+      const effSev = Math.min(1, weatherSeverity(w) * (0.72 + 0.50 * exp));
+      const wSuit = t => 0.45 * t.wetWeatherAffinity + 0.35 * t.windResilience + 0.20 * t.setPieceStrength - 0.18 * t.possessionStyle * Math.max(Math.min(1, (w.precipitationMm || 0) / 8), Math.min(1, Math.max(0, ((w.windSpeedKmh || 0) - 15) / 30)));
+      let d = (wSuit(home) - wSuit(away)) * effSev + effSev * exp * 0.14;
+      if (effSev < 0.22) d += (home.possessionStyle - away.possessionStyle) * home.stadium.pitchQuality * 0.12;
+      d = clamp(d);
+      goalsMult = Math.max(0.84, Math.min(1.04, 1 - effSev * 0.13));
+      factors.push({ name: 'Live Weather & Team Climate Fit', category: 'WEATHER', homeAdvantageDelta: d, weight: cfg.weatherWeight, weightedContribution: d * cfg.weatherWeight * 0.28, explanation: `${w.summary} (${w.temperatureC.toFixed(1)}°C, wind ${Math.round(w.windSpeedKmh)} km/h, rain ${w.precipitationMm.toFixed(1)} mm) at ${home.stadium.name}.` });
+    }
 
-    // 8. Travel, Rest, Derby & Wildcard Quirks
+    if (cfg.enableStadiumPitch) {
+      const st = home.stadium;
+      const d = clamp((home.possessionStyle - away.possessionStyle) * (st.pitchQuality - 0.72) * 1.4 + (st.capacity >= 28000 ? 0.08 : 0.03) + st.weatherExposure * 0.07);
+      factors.push({ name: 'Stadium Exposure & Pitch Surface', category: 'WEATHER', homeAdvantageDelta: d, weight: cfg.weatherWeight, weightedContribution: d * cfg.weatherWeight * 0.16, explanation: `${st.name} (cap ${st.capacity.toLocaleString()}, exposure ${Math.round(st.weatherExposure * 100)}%, pitch ${Math.round(st.pitchQuality * 100)}%, alt ${st.altitudeMeters}m).` });
+    }
+
     const travelDistanceKm = haversineKm(home.stadium.latitude, home.stadium.longitude, away.stadium.latitude, away.stadium.longitude);
+    if (cfg.enableTravelFatigue) {
+      const d = travelDistanceKm > 200 ? clamp(((travelDistanceKm - 200) / 260) * 0.35) : 0;
+      factors.push({ name: 'Away Travel Distance Fatigue', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.18, explanation: `${away.shortName} travel ${Math.round(travelDistanceKm)} km to ${home.stadium.city}.` });
+    }
+
+    if (cfg.enableRestCongestion) {
+      const restDiff = (f.homeRestDays || 6) - (f.awayRestDays || 6);
+      const depthEdge = (home.squadDepth - away.squadDepth) * ((f.homeRestDays <= 4 || f.awayRestDays <= 4) ? 0.25 : 0.08);
+      const d = clamp(restDiff * 0.11 + depthEdge);
+      factors.push({ name: 'Fixture Congestion & Rest Days', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.18, explanation: `Rest split: ${home.shortName} ${f.homeRestDays}d vs ${away.shortName} ${f.awayRestDays}d (squad depth ${Math.round(home.squadDepth * 100)}% vs ${Math.round(away.squadDepth * 100)}%).` });
+    }
+
     const derbyMatch = home.rivalTeamIds.includes(away.id) || away.rivalTeamIds.includes(home.id);
-    let wcDelta = 0;
-    const wcNotes = [];
-    if (travelDistanceKm > 220) {
-      wcDelta += Math.min(0.28, ((travelDistanceKm - 220) / 250) * 0.25);
-      wcNotes.push(`Long ${Math.round(travelDistanceKm)} km away trip`);
-    } else {
-      wcNotes.push(`Short ${Math.round(travelDistanceKm)} km journey`);
+    if (cfg.enableDerbyIntensity && derbyMatch) {
+      factors.push({ name: 'Local Derby & Rivalry Intensity', category: 'WILDCARD', homeAdvantageDelta: 0.14, weight: cfg.wildcardWeight, weightedContribution: 0.14 * cfg.wildcardWeight * 0.18, explanation: 'Fierce local derby compresses talent gap and lifts home atmosphere.' });
     }
-    const restDiff = (f.homeRestDays || 5) - (f.awayRestDays || 5);
-    if (restDiff !== 0) {
-      wcDelta += Math.max(-0.26, Math.min(0.26, restDiff * 0.09));
-      wcNotes.push(`Rest ${f.homeRestDays}d vs ${f.awayRestDays}d`);
+
+    if (cfg.enableXgFinishing) {
+      const hConv = hf.gsAvg / Math.max(1, hf.sotFor), aConv = af.gsAvg / Math.max(1, af.sotFor);
+      const d = clamp((hf.sotDiff - af.sotDiff) * 0.14 - (hConv - aConv) * 0.45);
+      factors.push({ name: 'Shot Quality & xG Regression', category: 'FORM', homeAdvantageDelta: d, weight: cfg.formWeight, weightedContribution: d * cfg.formWeight * 0.18, explanation: `SOT differential ${hf.sotDiff >= 0 ? '+' : ''}${hf.sotDiff.toFixed(1)} vs ${af.sotDiff >= 0 ? '+' : ''}${af.sotDiff.toFixed(1)}; finishing regression applied.` });
     }
-    if (derbyMatch) { wcDelta += 0.10; wcNotes.push('Derby intensity'); }
-    if (f.televisedEvening) { wcDelta += home.stadium.capacity >= 25000 ? 0.09 : 0.04; wcNotes.push('Evening floodlights'); }
-    if (cfg.includeNonRelevantQuirks) {
-      const hHash = [...(home.id + f.kickoffIso.slice(0, 10))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0x7fffffff, 7) % 100;
-      const aHash = [...(away.id + f.kickoffIso.slice(0, 10))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0x7fffffff, 7) % 100;
-      const q = Math.max(-0.14, Math.min(0.14, ((hHash - aHash) / 100) * 0.09 + (home.setPieceStrength - away.setPieceStrength) * 0.07));
-      wcDelta += q;
-      wcNotes.push(`Wildcard quirk ${q >= 0 ? '+' : ''}${q.toFixed(2)}`);
+
+    if (cfg.enableSetPiecesDiscipline) {
+      const d = clamp((home.setPieceStrength - away.setPieceStrength) * 1.15);
+      factors.push({ name: 'Set-Piece Threat & Discipline', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.16, explanation: `Set-piece aerial rating ${Math.round(home.setPieceStrength * 100)}% vs ${Math.round(away.setPieceStrength * 100)}%.` });
     }
-    wcDelta = Math.max(-1, Math.min(1, wcDelta));
-    factors.push({
-      name: 'Travel, Rest, Derby & Wildcard Factors', category: 'WILDCARD',
-      homeAdvantageDelta: wcDelta, weight: cfg.wildcardWeight, weightedContribution: wcDelta * cfg.wildcardWeight * 0.24,
-      explanation: wcNotes.join(' • ')
-    });
+
+    if (cfg.enableStakesPressure) {
+      const hs = standingMap[home.id], as = standingMap[away.id];
+      const urg = st => !st ? 0 : (st.position <= 3 ? 0.25 : (st.position >= 6 && st.position <= 11 ? 0.22 : (st.position >= 20 ? 0.26 : 0.06)));
+      const d = clamp((urg(hs) - urg(as)) * 0.55);
+      factors.push({ name: 'Table Stakes (Top-8 Playoffs & Survival)', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.15, explanation: hs && as ? `#${hs.position} ${home.shortName} vs #${as.position} ${away.shortName} — Top-2 Promo, 3rd–8th Playoffs & Relegation stakes.` : 'Balanced mid-season stakes.' });
+    }
+
+    if (cfg.enableFloodlightQuirks) {
+      const fl = f.televisedEvening ? 0.08 : 0;
+      const hHash = [...(home.id + (f.kickoffIso || '').slice(0, 10))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0x7fffffff, 7) % 100;
+      const aHash = [...(away.id + (f.kickoffIso || '').slice(0, 10))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0x7fffffff, 7) % 100;
+      const q = Math.max(-0.14, Math.min(0.14, ((hHash - aHash) / 100) * 0.10));
+      const d = clamp(fl + q);
+      factors.push({ name: 'Floodlights & Wildcard Quirks', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.14, explanation: `${f.televisedEvening ? 'Under-the-lights TV kickoff • ' : ''}Kickoff day superstition & winter Championship chaos (${q >= 0 ? '+' : ''}${q.toFixed(2)}).` });
+    }
 
     const netEdge = factors.reduce((s, x) => s + x.weightedContribution, 0);
     const hAtk = 0.45 * Math.max(0.55, Math.min(1.65, hh.gsAvg / LEAGUE_AVG_HOME)) + 0.55;
@@ -474,12 +417,11 @@ const ChampionshipEngine = (() => {
     const aAtk = 0.45 * Math.max(0.55, Math.min(1.65, aa.gsAvg / LEAGUE_AVG_AWAY)) + 0.55;
     const aDef = 0.45 * Math.max(0.55, Math.min(1.65, aa.gaAvg / LEAGUE_AVG_HOME)) + 0.55;
 
-    let lh = LEAGUE_AVG_HOME * hAtk * aDef * Math.exp(netEdge * 0.52) * goalsMult;
-    let la = LEAGUE_AVG_AWAY * aAtk * hDef * Math.exp(-netEdge * 0.52) * goalsMult;
-    if (derbyMatch) {
+    let lh = LEAGUE_AVG_HOME * hAtk * aDef * Math.exp(netEdge * 0.48) * goalsMult;
+    let la = LEAGUE_AVG_AWAY * aAtk * hDef * Math.exp(-netEdge * 0.48) * goalsMult;
+    if (cfg.enableDerbyIntensity && derbyMatch) {
       const avg = (lh + la) / 2;
-      lh = 0.88 * lh + 0.12 * avg;
-      la = 0.88 * la + 0.12 * avg;
+      lh = 0.88 * lh + 0.12 * avg; la = 0.88 * la + 0.12 * avg;
     }
     lh = Math.max(0.35, Math.min(3.4, lh));
     la = Math.max(0.30, Math.min(3.1, la));
@@ -489,15 +431,11 @@ const ChampionshipEngine = (() => {
     let valueBetNote = 'Model and market broadly aligned.';
     let upsetAlert = false;
 
-    if (f.odds && f.odds.homeWinOdds > 1.01) {
+    if (cfg.enableBookmakerOdds && f.odds && f.odds.homeWinOdds > 1.01) {
       const { probs: imp, vig } = impliedOdds(f.odds);
       const mb = cfg.bookmakerBlendWeight;
       const mDelta = imp[0] - imp[2];
-      factors.push({
-        name: `Bookmaker Market Signal (${f.odds.bookmaker})`, category: 'BOOKMAKER_ODDS',
-        homeAdvantageDelta: Math.max(-1, Math.min(1, mDelta * 1.6)), weight: mb, weightedContribution: mDelta * mb,
-        explanation: `Odds ${f.odds.homeWinOdds.toFixed(2)} / ${f.odds.drawOdds.toFixed(2)} / ${f.odds.awayWinOdds.toFixed(2)} -> Implied ${Math.round(imp[0]*100)}% H / ${Math.round(imp[1]*100)}% D / ${Math.round(imp[2]*100)}% A (vig ${vig.toFixed(1)}%).`
-      });
+      factors.push({ name: `Bookmaker Market Signal (${f.odds.bookmaker})`, category: 'BOOKMAKER_ODDS', homeAdvantageDelta: clamp(mDelta * 1.6), weight: mb, weightedContribution: mDelta * mb, explanation: `Odds ${f.odds.homeWinOdds.toFixed(2)} / ${f.odds.drawOdds.toFixed(2)} / ${f.odds.awayWinOdds.toFixed(2)} -> Implied ${Math.round(imp[0] * 100)}% H / ${Math.round(imp[1] * 100)}% D / ${Math.round(imp[2] * 100)}% A (vig ${vig.toFixed(1)}%).` });
       if (mb > 0.001) {
         finalH = (1 - mb) * pois.homeWinProb + mb * imp[0];
         finalD = (1 - mb) * pois.drawProb + mb * imp[1];
@@ -508,26 +446,20 @@ const ChampionshipEngine = (() => {
       if (pois.homeWinProb - imp[0] >= 0.07) valueBetNote = `Value Edge: Model rates ${home.shortName} +${((pois.homeWinProb - imp[0]) * 100).toFixed(1)}% higher than ${f.odds.bookmaker}.`;
       else if (pois.awayWinProb - imp[2] >= 0.07) valueBetNote = `Value Edge: Model rates ${away.shortName} +${((pois.awayWinProb - imp[2]) * 100).toFixed(1)}% higher than ${f.odds.bookmaker}.`;
       else if (pois.drawProb - imp[1] >= 0.06) valueBetNote = `Value Edge: Draw rated +${((pois.drawProb - imp[1]) * 100).toFixed(1)}% above market price.`;
-
       if ((imp[0] > 0.48 && pois.awayWinProb > 0.36) || (imp[2] > 0.45 && pois.homeWinProb > 0.38)) upsetAlert = true;
     }
 
     const predictedOutcome = (finalH >= finalD && finalH >= finalA) ? 'HOME_WIN' : (finalA >= finalH && finalA >= finalD ? 'AWAY_WIN' : 'DRAW');
-    const topProb = Math.max(finalH, finalD, finalA);
-    const minProb = Math.min(finalH, finalD, finalA);
-    const confidenceScore = Math.round(Math.max(38, Math.min(93, 35 + (topProb - minProb) * 95)));
+    const confidenceScore = Math.round(Math.max(38, Math.min(93, 35 + (Math.max(finalH, finalD, finalA) - Math.min(finalH, finalD, finalA)) * 95)));
 
-    let predH = pois.topScorelines[0].homeGoals;
-    let predA = pois.topScorelines[0].awayGoals;
+    let predH = pois.topScorelines[0].homeGoals, predA = pois.topScorelines[0].awayGoals;
     if (predictedOutcome === 'HOME_WIN' && predH <= predA) { predH = Math.max(1, Math.round(lh)); predA = Math.max(0, Math.min(predH - 1, Math.floor(la))); }
     else if (predictedOutcome === 'AWAY_WIN' && predA <= predH) { predA = Math.max(1, Math.round(la)); predH = Math.max(0, Math.min(predA - 1, Math.floor(lh))); }
     else if (predictedOutcome === 'DRAW' && predH !== predA) { predH = predA = Math.round((lh + la) / 2); }
 
     const strongest = factors.slice().sort((a, b) => Math.abs(b.weightedContribution) - Math.abs(a.weightedContribution))[0];
-    const lead = predictedOutcome === 'HOME_WIN' ? `${home.name} edge this matchup`
-      : predictedOutcome === 'AWAY_WIN' ? `${away.name} are projected to win on the road`
-      : 'A tight Championship draw is projected';
-    const tacticalSummary = `${lead} (${predH}-${predA}, xG ${lh.toFixed(2)} - ${la.toFixed(2)}). Biggest driver: ${strongest.name} — ${strongest.explanation}${upsetAlert ? ' [UPSET WATCH]' : ''}`;
+    const lead = predictedOutcome === 'HOME_WIN' ? `${home.name} edge this matchup` : predictedOutcome === 'AWAY_WIN' ? `${away.name} are projected to win on the road` : 'A tight Championship draw is projected';
+    const tacticalSummary = `${lead} (${predH}-${predA}, xG ${lh.toFixed(2)} - ${la.toFixed(2)}) across ${factors.length} active factors.${strongest ? ` Top driver: ${strongest.name} — ${strongest.explanation}` : ''}${upsetAlert ? ' [UPSET WATCH]' : ''}`;
 
     return {
       fixtureId: f.id, round: f.round, kickoffIso: f.kickoffIso,
@@ -544,8 +476,9 @@ const ChampionshipEngine = (() => {
     };
   }
 
+  /** 2026/27 EFL Championship zones: 1–2 Automatic Promotion, 3–8 Expanded Playoffs, 22–24 Relegation. */
   function zoneFor(pos) {
-    return pos <= 2 ? 'AUTO_PROMOTION' : pos <= 6 ? 'PLAYOFFS' : pos >= 22 ? 'RELEGATION' : 'MIDTABLE';
+    return pos <= 2 ? 'AUTO_PROMOTION' : pos <= 8 ? 'PLAYOFFS' : pos >= 22 ? 'RELEGATION' : 'MIDTABLE';
   }
 
   function computeCurrentTable(dataset) {
@@ -577,11 +510,11 @@ const ChampionshipEngine = (() => {
     return rows;
   }
 
-  function simulatePredictedTable(dataset, currentTable, cfg) {
+  function simulateAllHorizons(dataset, currentTable, cfg) {
     const teams = dataset.teams;
     const n = teams.length;
+    const teamIdx = Object.fromEntries(teams.map((t, i) => [t.id, i]));
     const curById = Object.fromEntries(currentTable.map(r => [r.teamId, r]));
-    const played = new Set(dataset.seasonResults.map(r => `${r.homeTeamId}|${r.awayTeamId}`));
 
     const formR = {}, homeR = {}, awayR = {}, injR = {};
     teams.forEach(t => {
@@ -595,83 +528,149 @@ const ChampionshipEngine = (() => {
       injR[i.teamId] = (injR[i.teamId] || 0) + (i.impactRating / 10) * (i.status === 'DOUBTFUL' ? 0.45 : 1.0);
     });
 
-    const rem = [];
-    for (let h = 0; h < n; h++) {
-      for (let a = 0; a < n; a++) {
-        if (h === a || played.has(`${teams[h].id}|${teams[a].id}`)) continue;
-        const th = teams[h], ta = teams[a];
-        const net = ((th.eloRating - ta.eloRating) / 240) * 0.45
-          + (formR[th.id] - formR[ta.id]) * cfg.formWeight * 0.42
-          + (homeR[th.id] - awayR[ta.id] + 0.18) * cfg.homeAwayWeight * 0.36
-          + (injR[ta.id] - injR[th.id]) * cfg.injuryWeight * 0.15;
-        const lh = Math.max(0.45, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(net * 0.48)));
-        const la = Math.max(0.35, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-net * 0.48)));
-        const p = poissonCompute(lh, la);
-        rem.push([h, a, p.homeWinProb, p.homeWinProb + p.drawProb, lh - la]);
+    const quickMatch = (th, ta) => {
+      let net = 0;
+      if (cfg.enableEloPower) net += ((th.eloRating - ta.eloRating) / 240) * 0.45;
+      if (cfg.enableRecentForm) net += (formR[th.id] - formR[ta.id]) * cfg.formWeight * 0.42;
+      if (cfg.enableHomeAwaySplits) net += (homeR[th.id] - awayR[ta.id] + 0.18) * cfg.homeAwayWeight * 0.36;
+      if (cfg.enableInjuries) net += (injR[ta.id] - injR[th.id]) * cfg.injuryWeight * 0.15;
+      if (cfg.enableManagerBounce) net += (mgrBounceScore(th) - mgrBounceScore(ta)) * cfg.managerNewsWeight * 0.18;
+      if (cfg.enableSetPiecesDiscipline) net += (th.setPieceStrength - ta.setPieceStrength) * cfg.wildcardWeight * 0.12;
+      const lh = Math.max(0.45, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(net * 0.48)));
+      const la = Math.max(0.35, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-net * 0.48)));
+      const p = poissonCompute(lh, la);
+      return [p.homeWinProb, p.homeWinProb + p.drawProb, lh - la];
+    };
+
+    // Build chronological remaining fixtures (prefer real 336 ESPN scheduled fixtures!)
+    const ordered = [];
+    if (dataset.remainingFixtures && dataset.remainingFixtures.length >= 24) {
+      dataset.remainingFixtures.slice().sort((a, b) => (a.dateIso || '').localeCompare(b.dateIso || '')).forEach(rf => {
+        const hi = teamIdx[rf.homeTeamId], ai = teamIdx[rf.awayTeamId];
+        if (hi === undefined || ai === undefined) return;
+        const [hCut, dCut, eGd] = quickMatch(teams[hi], teams[ai]);
+        ordered.push({ h: hi, a: ai, hCut, dCut, eGd, dateIso: rf.dateIso || '2027-05-01' });
+      });
+    } else {
+      const played = new Set(dataset.seasonResults.map(r => `${r.homeTeamId}|${r.awayTeamId}`));
+      for (const f of dataset.upcomingRoundFixtures) {
+        const hi = teamIdx[f.homeTeamId], ai = teamIdx[f.awayTeamId];
+        if (hi === undefined || ai === undefined) continue;
+        played.add(`${f.homeTeamId}|${f.awayTeamId}`);
+        const [hCut, dCut, eGd] = quickMatch(teams[hi], teams[ai]);
+        ordered.push({ h: hi, a: ai, hCut, dCut, eGd, dateIso: (f.kickoffIso || '2026-12-05').slice(0, 10) });
       }
+      const unplayed = [];
+      for (let h = 0; h < n; h++) {
+        for (let a = 0; a < n; a++) {
+          if (h !== a && !played.has(`${teams[h].id}|${teams[a].id}`)) unplayed.push([h, a]);
+        }
+      }
+      const startMs = Date.UTC(2026, 11, 12);
+      unplayed.forEach(([h, a], idx) => {
+        const [hCut, dCut, eGd] = quickMatch(teams[h], teams[a]);
+        const estDate = new Date(startMs + Math.round((idx / Math.max(1, unplayed.length)) * 140) * 86400000).toISOString().slice(0, 10);
+        ordered.push({ h, a, hCut, dCut, eGd, dateIso: estDate });
+      });
     }
 
+    // Build milestones: After Next Round + End of Each Month + Final Table
+    const milestones = [];
+    if (ordered.length) {
+      const nextRoundCount = Math.min(12, ordered.length);
+      milestones.push({ id: 'NEXT_ROUND', label: `After Round ${dataset.currentRound}`, cutoffDateIso: ordered[nextRoundCount - 1].dateIso, count: nextRoundCount });
+      const monthLastIdx = new Map();
+      ordered.forEach((sf, i) => { if (sf.dateIso && sf.dateIso.length >= 7) monthLastIdx.set(sf.dateIso.slice(0, 7), i + 1); });
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      for (const [ym, cnt] of monthLastIdx.entries()) {
+        if (cnt <= nextRoundCount || cnt >= ordered.length) continue;
+        const [yr, mo] = ym.split('-');
+        const label = `End of ${monthNames[parseInt(mo, 10) - 1] || mo} ${yr}`;
+        milestones.push({ id: ym, label, cutoffDateIso: `${ym}-31`, count: cnt });
+      }
+      milestones.push({ id: 'FINAL', label: 'Final Table (May 2027)', cutoffDateIso: ordered[ordered.length - 1].dateIso, count: ordered.length });
+    }
+
+    const mCount = milestones.length;
     const basePts = teams.map(t => curById[t.id]?.points || 0);
     const baseGd = teams.map(t => curById[t.id]?.goalDifference || 0);
     const runs = Math.max(200, Math.min(4000, cfg.monteCarloRuns || 1500));
-    const rng = createRng(202627 ^ (dataset.seasonResults.length * 31) ^ (dataset.injuries.length * 131));
 
-    const sumPts = new Float64Array(n), sumGd = new Float64Array(n);
-    const titleH = new Int32Array(n), promoH = new Int32Array(n), playH = new Int32Array(n), relH = new Int32Array(n);
+    let toggleBits = 0;
+    FACTOR_DEFS.forEach((d, i) => { if (cfg[d.key]) toggleBits |= (1 << i); });
+    const rng = createRng(202627 ^ (dataset.seasonResults.length * 31) ^ (dataset.injuries.length * 131) ^ toggleBits);
+
+    const sumPts = Array.from({ length: mCount }, () => new Float64Array(n));
+    const sumGd = Array.from({ length: mCount }, () => new Float64Array(n));
+    const titleH = Array.from({ length: mCount }, () => new Int32Array(n));
+    const promoH = Array.from({ length: mCount }, () => new Int32Array(n));
+    const playH = Array.from({ length: mCount }, () => new Int32Array(n));
+    const relH = Array.from({ length: mCount }, () => new Int32Array(n));
     const idxArr = Array.from({ length: n }, (_, i) => i);
 
-    for (let r = 0; r < runs; r++) {
-      const sp = basePts.slice(), sg = baseGd.slice();
-      for (let k = 0; k < rem.length; k++) {
-        const [h, a, hCut, dCut, eGd] = rem[k];
-        const u = rng();
-        if (u < hCut) {
-          sp[h] += 3;
-          const m = 1 + Math.max(0, eGd) * 0.45 + (rng() < 0.35 ? 1 : 0);
-          sg[h] += m; sg[a] -= m;
-        } else if (u < dCut) {
-          sp[h] += 1; sp[a] += 1;
-        } else {
-          sp[a] += 3;
-          const m = 1 + Math.max(0, -eGd) * 0.45 + (rng() < 0.30 ? 1 : 0);
-          sg[a] += m; sg[h] -= m;
-        }
-      }
+    const record = (m, sp, sg) => {
       idxArr.sort((i1, i2) => sp[i2] - sp[i1] || sg[i2] - sg[i1]);
       for (let pos = 0; pos < n; pos++) {
         const i = idxArr[pos], rk = pos + 1;
-        sumPts[i] += sp[i]; sumGd[i] += sg[i];
-        if (rk === 1) titleH[i]++;
-        if (rk <= 2) promoH[i]++;
-        else if (rk <= 6) playH[i]++;
-        if (rk >= n - 2) relH[i]++;
+        sumPts[m][i] += sp[i]; sumGd[m][i] += sg[i];
+        if (rk === 1) titleH[m][i]++;
+        if (rk <= 2) promoH[m][i]++;
+        else if (rk <= 8) playH[m][i]++; // Expanded Playoffs: 3rd–8th!
+        if (rk >= n - 2) relH[m][i]++;
       }
+    };
+
+    for (let r = 0; r < runs; r++) {
+      const sp = basePts.slice(), sg = baseGd.slice();
+      let mIdx = 0;
+      for (let k = 0; k < ordered.length; k++) {
+        const sf = ordered[k];
+        const u = rng();
+        if (u < sf.hCut) {
+          sp[sf.h] += 3;
+          const m = 1 + Math.max(0, sf.eGd) * 0.45 + (rng() < 0.35 ? 1 : 0);
+          sg[sf.h] += m; sg[sf.a] -= m;
+        } else if (u < sf.dCut) {
+          sp[sf.h] += 1; sp[sf.a] += 1;
+        } else {
+          sp[sf.a] += 3;
+          const m = 1 + Math.max(0, -sf.eGd) * 0.45 + (rng() < 0.30 ? 1 : 0);
+          sg[sf.a] += m; sg[sf.h] -= m;
+        }
+        const playedSoFar = k + 1;
+        while (mIdx < mCount && playedSoFar >= milestones[mIdx].count) {
+          record(mIdx, sp, sg);
+          mIdx++;
+        }
+      }
+      while (mIdx < mCount) { record(mIdx, sp, sg); mIdx++; }
     }
 
-    const out = teams.map((t, i) => {
-      const cur = curById[t.id];
-      return {
-        teamId: t.id, teamName: t.name, shortName: t.shortName, colorHex: t.primaryColorHex,
-        currentPosition: cur?.position || i + 1,
-        currentPoints: cur?.points || 0,
-        predictedFinalPoints: Math.round((sumPts[i] / runs) * 10) / 10,
-        predictedGoalDifference: Math.round((sumGd[i] / runs) * 10) / 10,
-        titleProbability: Math.round((titleH[i] / runs) * 1000) / 10,
-        autoPromotionProbability: Math.round((promoH[i] / runs) * 1000) / 10,
-        playoffProbability: Math.round((playH[i] / runs) * 1000) / 10,
-        relegationProbability: Math.round((relH[i] / runs) * 1000) / 10
-      };
+    return milestones.map((ms, m) => {
+      const rows = teams.map((t, i) => {
+        const cur = curById[t.id];
+        return {
+          teamId: t.id, teamName: t.name, shortName: t.shortName, colorHex: t.primaryColorHex,
+          currentPosition: cur?.position || i + 1,
+          currentPoints: cur?.points || 0,
+          predictedFinalPoints: Math.round((sumPts[m][i] / runs) * 10) / 10,
+          predictedGoalDifference: Math.round((sumGd[m][i] / runs) * 10) / 10,
+          titleProbability: Math.round((titleH[m][i] / runs) * 1000) / 10,
+          autoPromotionProbability: Math.round((promoH[m][i] / runs) * 1000) / 10,
+          playoffProbability: Math.round((playH[m][i] / runs) * 1000) / 10,
+          relegationProbability: Math.round((relH[m][i] / runs) * 1000) / 10
+        };
+      });
+      rows.sort((a, b) => b.predictedFinalPoints - a.predictedFinalPoints || b.predictedGoalDifference - a.predictedGoalDifference || a.teamName.localeCompare(b.teamName));
+      rows.forEach((r, i) => {
+        r.predictedPosition = i + 1;
+        r.positionChange = r.currentPosition - r.predictedPosition;
+        r.projectedZone = zoneFor(r.predictedPosition);
+      });
+      return { id: ms.id, label: ms.label, cutoffDateIso: ms.cutoffDateIso, matchesIncluded: ms.count, rows };
     });
-    out.sort((a, b) => b.predictedFinalPoints - a.predictedFinalPoints || b.predictedGoalDifference - a.predictedGoalDifference || a.teamName.localeCompare(b.teamName));
-    out.forEach((r, i) => {
-      r.predictedPosition = i + 1;
-      r.positionChange = r.currentPosition - r.predictedPosition;
-      r.projectedZone = zoneFor(r.predictedPosition);
-    });
-    return out;
   }
 
-  // Persistence in browser localStorage
   function loadPersisted() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -679,14 +678,11 @@ const ChampionshipEngine = (() => {
         const parsed = JSON.parse(raw);
         return {
           config: { ...defaultConfig(), ...(parsed.config || {}) },
-          customInjuries: parsed.customInjuries || [],
-          removedInjuryIds: parsed.removedInjuryIds || [],
-          customNews: parsed.customNews || [],
           customOddsByFixtureId: parsed.customOddsByFixtureId || {}
         };
       }
     } catch (_) {}
-    return { config: defaultConfig(), customInjuries: [], removedInjuryIds: [], customNews: [], customOddsByFixtureId: {} };
+    return { config: defaultConfig(), customOddsByFixtureId: {} };
   }
 
   function savePersisted(state) {
@@ -697,20 +693,17 @@ const ChampionshipEngine = (() => {
   let dataset = createSeedDataset();
 
   function buildSnapshot() {
-    const mergedInjuries = [
-      ...persisted.customInjuries,
-      ...dataset.injuries.filter(i => !persisted.removedInjuryIds.includes(i.id))
-    ];
-    const mergedNews = [...persisted.customNews, ...dataset.newsItems];
     const fixtures = dataset.upcomingRoundFixtures.map(f => ({
       ...f,
       odds: persisted.customOddsByFixtureId[f.id] || f.odds
     }));
-    const activeDataset = { ...dataset, injuries: mergedInjuries, newsItems: mergedNews, upcomingRoundFixtures: fixtures };
+    const activeDataset = { ...dataset, upcomingRoundFixtures: fixtures };
     const teamMap = Object.fromEntries(activeDataset.teams.map(t => [t.id, t]));
     const currentTable = computeCurrentTable(activeDataset);
-    const roundPredictions = fixtures.map(f => predictFixture(f, teamMap[f.homeTeamId], teamMap[f.awayTeamId], activeDataset, persisted.config));
-    const predictedTable = simulatePredictedTable(activeDataset, currentTable, persisted.config);
+    const standingMap = Object.fromEntries(currentTable.map(r => [r.teamId, r]));
+    const roundPredictions = fixtures.map(f => predictFixture(f, teamMap[f.homeTeamId], teamMap[f.awayTeamId], activeDataset, standingMap, persisted.config));
+    const predictedHorizons = simulateAllHorizons(activeDataset, currentTable, persisted.config);
+    const predictedTable = predictedHorizons.length ? predictedHorizons[predictedHorizons.length - 1].rows : [];
 
     const favId = persisted.config.favouriteTeamId;
     const favouriteTeam = teamMap[favId] || activeDataset.teams[0];
@@ -725,14 +718,15 @@ const ChampionshipEngine = (() => {
       roundPredictions,
       currentTable,
       predictedTable,
-      allInjuries: mergedInjuries,
-      allNews: mergedNews,
+      predictedHorizons,
+      allInjuries: activeDataset.injuries,
+      allNews: activeDataset.newsItems,
       favouriteTeam,
       favouriteCurrentStanding: currentTable.find(r => r.teamId === favouriteTeam.id),
       favouritePredictedRow: predictedTable.find(r => r.teamId === favouriteTeam.id),
       favouriteNextMatch: roundPredictions.find(p => p.homeTeamId === favouriteTeam.id || p.awayTeamId === favouriteTeam.id),
-      favouriteInjuries: mergedInjuries.filter(i => i.teamId === favouriteTeam.id),
-      favouriteNews: mergedNews.filter(n => n.teamId === favouriteTeam.id)
+      favouriteInjuries: activeDataset.injuries.filter(i => i.teamId === favouriteTeam.id),
+      favouriteNews: activeDataset.newsItems.filter(n => n.teamId === favouriteTeam.id)
     };
   }
 
@@ -756,199 +750,75 @@ const ChampionshipEngine = (() => {
     return v > 0 ? Math.round((1 + v / 100) * 100) / 100 : Math.round((1 + 100 / Math.abs(v)) * 100) / 100;
   }
 
-  function matchClubByName(raw, teams) {
-    const norm = String(raw || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!norm) return null;
-    for (const t of teams) {
-      const tn = t.name.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-      if (norm === tn || norm.includes(tn) || tn.includes(norm)) return t;
-    }
-    const shortMap = { wolves: 'wolves', qpr: 'qpr', 'west brom': 'west_brom', 'west ham': 'west_ham', 'sheff utd': 'sheffield_utd' };
-    for (const [k, id] of Object.entries(shortMap)) {
-      if (norm.includes(k)) return teams.find(t => t.id === id) || null;
-    }
-    return null;
-  }
-
   async function syncLiveData() {
     const sources = [];
     const teamMap = Object.fromEntries(dataset.teams.map(t => [t.id, t]));
     const byEspnId = Object.fromEntries(dataset.teams.filter(t => t.espnId).map(t => [String(t.espnId), t]));
 
-    // 1. LIVE ESPN Standings (exact 24-club points, official deductions, Elo calibration)
+    // 1. Load automated 6-hourly live_intel.json (same-origin on GitHub Pages! Zero CORS, includes automatic BBC/ESPN injuries, cleared appeals, managers, 216+ played results & all 336 remaining scheduled fixtures!)
+    try {
+      const resp = await fetch('live_intel.json?t=' + Date.now());
+      if (resp.ok) {
+        const intel = await resp.json();
+        if (intel.currentRound) dataset.currentRound = intel.currentRound;
+        if (intel.pointDeductions) dataset.pointDeductions = intel.pointDeductions;
+        if (intel.eloRatings) {
+          for (const [tid, elo] of Object.entries(intel.eloRatings)) {
+            if (teamMap[tid]) teamMap[tid].eloRating = elo;
+          }
+        }
+        if (intel.managers) {
+          for (const [tid, m] of Object.entries(intel.managers)) {
+            if (teamMap[tid]) {
+              teamMap[tid].managerName = m.managerName;
+              teamMap[tid].managerMatchesInCharge = m.managerMatchesInCharge;
+              teamMap[tid].caretakerOrUnderPressure = !!m.caretakerOrUnderPressure;
+            }
+          }
+        }
+        if (intel.seasonResults?.length) dataset.seasonResults = intel.seasonResults;
+        if (intel.remainingFixtures?.length) dataset.remainingFixtures = intel.remainingFixtures;
+        if (intel.upcomingRoundFixtures?.length) {
+          dataset.upcomingRoundFixtures = intel.upcomingRoundFixtures.map(f => ({
+            ...f,
+            weather: f.weather || { temperatureC: 7.2, windSpeedKmh: 20, windGustKmh: 32, precipitationMm: 1.5, precipitationProbability: 45, conditionCode: 'CLOUDY', summary: 'Syncing Weather...', source: 'Baseline' },
+            odds: f.odds || synthesizeOdds(teamMap[f.homeTeamId], teamMap[f.awayTeamId], intel.generatedIso)
+          }));
+        }
+        if (Array.isArray(intel.injuries)) dataset.injuries = intel.injuries;
+        if (Array.isArray(intel.newsItems) && intel.newsItems.length) dataset.newsItems = intel.newsItems;
+        sources.push(`Auto Intel (${dataset.seasonResults.length} results, ${dataset.remainingFixtures.length} future fixtures, ${dataset.injuries.length} auto-injuries, ${dataset.newsItems.length} BBC/ESPN headlines)`);
+      }
+    } catch (_) {}
+
+    // 2. Refresh freshest live standings & upcoming DraftKings odds directly from ESPN API
     try {
       const stResp = await fetch('https://site.api.espn.com/apis/v2/sports/soccer/eng.2/standings');
       if (stResp.ok) {
         const stJson = await stResp.json();
         const entries = stJson?.children?.[0]?.standings?.entries || [];
-        let maxPlayed = 0;
         const liveDeds = {};
         for (const e of entries) {
-          const eid = String(e.team?.id || '');
-          const club = byEspnId[eid] || matchClubByName(e.team?.displayName, dataset.teams);
+          const club = byEspnId[String(e.team?.id || '')];
           if (!club) continue;
-          club.espnId = eid;
-          byEspnId[eid] = club;
           const stats = Object.fromEntries((e.stats || []).map(s => [s.name, Number(s.value || 0)]));
           const gp = Math.round(stats.gamesPlayed || 0);
           const pts = Math.round(stats.points || 0);
           const gd = Math.round(stats.pointDifferential || 0);
           const ded = Math.round(Math.abs(stats.deductions || 0));
-          if (gp > maxPlayed) maxPlayed = gp;
           if (ded > 0) liveDeds[club.id] = ded;
           if (gp >= 4) {
-            const rawPpg = (pts + ded) / gp;
-            const gdPg = gd / gp;
-            club.eloRating = Math.round(Math.max(1340, Math.min(1720, 1500 + (rawPpg - 1.38) * 140 + gdPg * 35)));
+            club.eloRating = Math.round(Math.max(1340, Math.min(1720, 1500 + ((pts + ded) / gp - 1.38) * 140 + (gd / gp) * 35)));
           }
         }
-        dataset.pointDeductions = liveDeds;
-        if (maxPlayed > 0) dataset.currentRound = maxPlayed + 1;
-        if (entries.length) sources.push(`ESPN Live Standings (${entries.length} clubs)`);
-      }
-    } catch (_) {}
-
-    // 2. LIVE ESPN Season Results (fetch all 24 club schedules in parallel -> all real 2026/27 played games)
-    const lastPlayedByTeam = {};
-    try {
-      const uniquePlayed = new Map();
-      await Promise.all(dataset.teams.map(async t => {
-        if (!t.espnId) return;
-        try {
-          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/teams/${t.espnId}/schedule`);
-          if (!r.ok) return;
-          const j = await r.json();
-          for (const ev of (j.events || [])) {
-            const comp = ev.competitions?.[0];
-            if (comp?.status?.type?.name !== 'STATUS_FULL_TIME') continue;
-            if (uniquePlayed.has(ev.id)) continue;
-            const homeC = comp.competitors.find(c => c.homeAway === 'home');
-            const awayC = comp.competitors.find(c => c.homeAway === 'away');
-            const hc = byEspnId[String(homeC?.team?.id)] || matchClubByName(homeC?.team?.displayName, dataset.teams);
-            const ac = byEspnId[String(awayC?.team?.id)] || matchClubByName(awayC?.team?.displayName, dataset.teams);
-            if (!hc || !ac) continue;
-            const dateIso = (ev.date || '').slice(0, 10);
-            const hg = Math.round(Number(homeC.score?.value ?? homeC.score ?? 0));
-            const ag = Math.round(Number(awayC.score?.value ?? awayC.score ?? 0));
-            uniquePlayed.set(ev.id, {
-              dateIso, season: dataset.season, round: 1,
-              homeTeamId: hc.id, awayTeamId: ac.id,
-              homeGoals: hg, awayGoals: ag,
-              homeShotsOnTarget: hg + 3, awayShotsOnTarget: ag + 2,
-              weatherTag: 'DRY'
-            });
-            if (!lastPlayedByTeam[hc.id] || dateIso > lastPlayedByTeam[hc.id]) lastPlayedByTeam[hc.id] = dateIso;
-            if (!lastPlayedByTeam[ac.id] || dateIso > lastPlayedByTeam[ac.id]) lastPlayedByTeam[ac.id] = dateIso;
-          }
-        } catch (_) {}
-      }));
-      if (uniquePlayed.size >= 12) {
-        const list = [...uniquePlayed.values()].sort((a, b) => a.dateIso.localeCompare(b.dateIso));
-        list.forEach((m, idx) => { m.round = Math.floor(idx / 12) + 1; });
-        dataset.seasonResults = list;
-        sources.push(`ESPN Live Results (${list.length} matches)`);
-      }
-    } catch (_) {}
-
-    // 3. LIVE ESPN Upcoming Round Fixtures + Live DraftKings Bookmaker Odds (scan next 10 days)
-    try {
-      const today = new Date();
-      const dayParams = [];
-      for (let d = 0; d <= 9; d++) {
-        const dt = new Date(today.getTime() + d * 86400000);
-        const y = dt.getUTCFullYear();
-        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
-        const day = String(dt.getUTCDate()).padStart(2, '0');
-        dayParams.push(`${y}${m}${day}`);
-      }
-      const dayResults = await Promise.all(dayParams.map(async dp => {
-        try {
-          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=${dp}`);
-          if (!r.ok) return [];
-          const j = await r.json();
-          return j.events || [];
-        } catch (_) { return []; }
-      }));
-
-      const upMap = new Map();
-      let liveOddsCount = 0;
-      for (const evs of dayResults) {
-        for (const ev of evs) {
-          if (upMap.size >= 12) break;
-          if (upMap.has(ev.id)) continue;
-          const comp = ev.competitions?.[0];
-          const stName = comp?.status?.type?.name || '';
-          if (stName === 'STATUS_FULL_TIME' || stName === 'STATUS_POSTPONED') continue;
-          const homeC = comp?.competitors?.find(c => c.homeAway === 'home');
-          const awayC = comp?.competitors?.find(c => c.homeAway === 'away');
-          const hc = byEspnId[String(homeC?.team?.id)] || matchClubByName(homeC?.team?.displayName, dataset.teams);
-          const ac = byEspnId[String(awayC?.team?.id)] || matchClubByName(awayC?.team?.displayName, dataset.teams);
-          if (!hc || !ac) continue;
-
-          let odds = null;
-          const o0 = comp?.odds?.[0];
-          if (o0?.moneyline) {
-            const oh = americanToDecimal(o0.moneyline.home?.close?.odds || o0.moneyline.home?.open?.odds);
-            const od = americanToDecimal(o0.moneyline.draw?.close?.odds || o0.moneyline.draw?.open?.odds);
-            const oa = americanToDecimal(o0.moneyline.away?.close?.odds || o0.moneyline.away?.open?.odds);
-            if (oh > 1.01 && od > 1.01 && oa > 1.01) {
-              odds = { bookmaker: (o0.provider?.name || 'ESPN') + ' Live', homeWinOdds: oh, drawOdds: od, awayWinOdds: oa, updatedIso: new Date().toISOString() };
-              liveOddsCount++;
-            }
-          }
-          if (!odds) odds = synthesizeOdds(hc, ac, new Date().toISOString());
-
-          const ko = ev.date || new Date().toISOString();
-          const restDays = tid => {
-            if (!lastPlayedByTeam[tid]) return 6;
-            const diff = Math.round((new Date(ko.slice(0, 10)) - new Date(lastPlayedByTeam[tid])) / 86400000);
-            return Math.max(2, Math.min(14, diff));
-          };
-
-          upMap.set(ev.id, {
-            id: 'espn_' + ev.id,
-            round: dataset.currentRound,
-            kickoffIso: ko,
-            homeTeamId: hc.id,
-            awayTeamId: ac.id,
-            weather: null,
-            odds,
-            homeRestDays: restDays(hc.id),
-            awayRestDays: restDays(ac.id),
-            televisedEvening: /T(18|19|20):/.test(ko)
-          });
-        }
-        if (upMap.size >= 12) break;
-      }
-      if (upMap.size > 0) {
-        dataset.upcomingRoundFixtures = [...upMap.values()].sort((a, b) => a.kickoffIso.localeCompare(b.kickoffIso));
-        sources.push(`ESPN Round ${dataset.currentRound} (${upMap.size} fixtures, ${liveOddsCount} live odds)`);
-      }
-    } catch (_) {}
-
-    // 4. LIVE ESPN Championship News (CORS=*)
-    try {
-      const nr = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/news');
-      if (nr.ok) {
-        const nj = await nr.json();
-        const liveNews = [];
-        for (const a of (nj.articles || [])) {
-          const txt = `${a.headline || ''} ${a.description || ''}`;
-          const club = dataset.teams.find(t => txt.toLowerCase().includes(t.name.toLowerCase()) || txt.toLowerCase().includes(t.id.replace('_', ' ')));
-          if (!club) continue;
-          const lower = txt.toLowerCase();
-          const cat = /sack|appoint|boss|manager|coach/.test(lower) ? 'MANAGER_CHANGE' : /injur|sent off|red card|absence|ban/.test(lower) ? 'INJURY' : 'MORALE';
-          const sent = /win|unbeaten|appoint|beat|sinks/.test(lower) ? 0.30 : /injur|sent off|sack|absence|defeat/.test(lower) ? -0.35 : 0.05;
-          liveNews.push({ id: 'espn_news_' + Math.abs(txt.length * 31 + liveNews.length), teamId: club.id, headline: a.headline, source: 'ESPN Live', category: cat, sentimentImpact: sent });
-        }
-        if (liveNews.length) {
-          dataset.newsItems = [...liveNews, ...dataset.newsItems.filter(n => !n.id.startsWith('espn_news_'))];
-          sources.push(`ESPN News (${liveNews.length})`);
+        if (entries.length) {
+          dataset.pointDeductions = liveDeds;
+          sources.push('ESPN Live Table');
         }
       }
     } catch (_) {}
 
-    // 5. LIVE Open-Meteo Stadium Weather for every real upcoming fixture
+    // 3. Live Open-Meteo Stadium Weather for every upcoming round fixture
     let liveWeatherCount = 0;
     await Promise.all(dataset.upcomingRoundFixtures.map(async f => {
       const home = teamMap[f.homeTeamId];
@@ -957,11 +827,9 @@ const ChampionshipEngine = (() => {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${home.stadium.latitude}&longitude=${home.stadium.longitude}&daily=weather_code,temperature_2m_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max&timezone=Europe%2FLondon&forecast_days=7`;
         const resp = await fetch(url);
         if (!resp.ok) return;
-        const data = await resp.json();
-        const d = data.daily;
+        const d = (await resp.json()).daily;
         if (!d || !d.time) return;
-        const target = (f.kickoffIso || '').slice(0, 10);
-        const idx = Math.max(0, d.time.indexOf(target));
+        const idx = Math.max(0, d.time.indexOf((f.kickoffIso || '').slice(0, 10)));
         const temp = Number(d.temperature_2m_max[idx] ?? 8);
         const rain = Number(d.precipitation_sum[idx] ?? 0);
         const prob = Math.round(Number(d.precipitation_probability_max[idx] ?? 25));
@@ -975,58 +843,28 @@ const ChampionshipEngine = (() => {
     }));
     if (liveWeatherCount > 0) sources.push(`Open-Meteo Weather (${liveWeatherCount} stadiums)`);
 
-    // 6. Optional The Odds API override if user provided key
-    if (persisted.config.theOddsApiKey) {
-      try {
-        const r = await fetch(`https://api.the-odds-api.com/v4/sports/soccer_efl_champ/odds/?apiKey=${encodeURIComponent(persisted.config.theOddsApiKey)}&regions=uk&markets=h2h&oddsFormat=decimal`);
-        if (r.ok) {
-          const arr = await r.json();
-          let updated = 0;
-          for (const ev of arr) {
-            const f = dataset.upcomingRoundFixtures.find(fx =>
-              ev.home_team.toLowerCase().includes(teamMap[fx.homeTeamId].name.split(' ')[0].toLowerCase()) &&
-              ev.away_team.toLowerCase().includes(teamMap[fx.awayTeamId].name.split(' ')[0].toLowerCase())
-            );
-            if (!f || !ev.bookmakers?.length) continue;
-            const outs = ev.bookmakers[0].markets?.[0]?.outcomes || [];
-            const oh = outs.find(o => o.name === ev.home_team)?.price;
-            const od = outs.find(o => o.name === 'Draw')?.price;
-            const oa = outs.find(o => o.name === ev.away_team)?.price;
-            if (oh > 1.01 && od > 1.01 && oa > 1.01) {
-              f.odds = { bookmaker: ev.bookmakers[0].title || 'UK Bookies', homeWinOdds: oh, drawOdds: od, awayWinOdds: oa, updatedIso: new Date().toISOString() };
-              updated++;
-            }
-          }
-          if (updated) sources.push(`The Odds API (${updated} matches)`);
-        }
-      } catch (_) {}
-    }
-
     dataset.lastSyncedIso = new Date().toISOString();
     dataset.syncStatusSummary = sources.length
-      ? `Live synced (${new Date().toLocaleTimeString()}): ${sources.join(' • ')}`
-      : 'Offline mode — using December 2026 Championship baseline';
+      ? `Auto-synced (${new Date().toLocaleTimeString()}): ${sources.join(' • ')}`
+      : 'Offline mode — baseline loaded';
     return buildSnapshot();
   }
 
   return {
+    FACTOR_DEFS,
     getSnapshot: () => buildSnapshot(),
     syncLiveData,
     setFavouriteTeam: id => { persisted.config.favouriteTeamId = id; savePersisted(persisted); return buildSnapshot(); },
     updateConfig: cfg => { persisted.config = { ...persisted.config, ...cfg }; savePersisted(persisted); return buildSnapshot(); },
-    addInjury: inj => {
-      persisted.customInjuries.unshift({ ...inj, id: 'custom_inj_' + Date.now().toString(36) });
-      savePersisted(persisted);
-      return buildSnapshot();
-    },
-    removeInjury: id => {
-      persisted.customInjuries = persisted.customInjuries.filter(i => i.id !== id);
-      if (!persisted.removedInjuryIds.includes(id)) persisted.removedInjuryIds.push(id);
-      savePersisted(persisted);
-      return buildSnapshot();
-    },
-    addNews: item => {
-      persisted.customNews.unshift({ ...item, id: 'custom_news_' + Date.now().toString(36), source: 'User Intel' });
+    toggleFactor: (key, enabled) => { persisted.config[key] = !!enabled; savePersisted(persisted); return buildSnapshot(); },
+    applyPreset: mode => {
+      if (mode === 'ALL') {
+        FACTOR_DEFS.forEach(d => { persisted.config[d.key] = true; });
+      } else if (mode === 'PURE_FOOTBALL') {
+        FACTOR_DEFS.forEach(d => { persisted.config[d.key] = true; });
+        persisted.config.enableBookmakerOdds = false;
+        persisted.config.enableFloodlightQuirks = false;
+      }
       savePersisted(persisted);
       return buildSnapshot();
     },
@@ -1037,9 +875,8 @@ const ChampionshipEngine = (() => {
     },
     resetDefaults: () => {
       const fav = persisted.config.favouriteTeamId;
-      persisted = { config: { ...defaultConfig(), favouriteTeamId: fav }, customInjuries: [], removedInjuryIds: [], customNews: [], customOddsByFixtureId: {} };
+      persisted = { config: { ...defaultConfig(), favouriteTeamId: fav }, customOddsByFixtureId: {} };
       savePersisted(persisted);
-      dataset = createSeedDataset();
       return buildSnapshot();
     }
   };

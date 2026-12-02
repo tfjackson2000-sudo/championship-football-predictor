@@ -1,25 +1,43 @@
 package com.championship.predictor.core.model;
 
 public class PredictorConfig {
-    private String favouriteTeamId = "birmingham";
+    private String favouriteTeamId = "swansea";
 
-    // Tunable factor weights (0.0 to 2.0, default 1.0)
+    // 17 Individually Toggleable Deep Intelligence Factors (ON by default)
+    private boolean enableEloPower = true;
+    private boolean enableRecentForm = true;
+    private boolean enableHomeAwaySplits = true;
+    private boolean enableHeadToHead = true;
+    private boolean enableInjuries = true;
+    private boolean enableManagerBounce = true;
+    private boolean enableClubNews = true;
+    private boolean enableWeatherClimate = true;
+    private boolean enableStadiumPitch = true;
+    private boolean enableBookmakerOdds = true;
+    private boolean enableTravelFatigue = true;
+    private boolean enableRestCongestion = true;
+    private boolean enableDerbyIntensity = true;
+    private boolean enableXgFinishing = true;
+    private boolean enableSetPiecesDiscipline = true;
+    private boolean enableStakesPressure = true;
+    private boolean enableFloodlightQuirks = true;
+
+    // Fine-grained weights (0.0 to 2.0)
     private double formWeight = 1.15;
     private double homeAwayWeight = 1.10;
     private double h2hWeight = 0.85;
     private double injuryWeight = 1.10;
     private double managerNewsWeight = 1.00;
     private double weatherWeight = 0.95;
-    /** 0.0 (pure model, ignore bookies) to 0.65 (heavy market blend). Default 0.25. */
+    /** 0.0 (pure model) to 0.65 (heavy market blend). Default 0.25. */
     private double bookmakerBlendWeight = 0.25;
-    /** Weight for relevant & non-obvious wildcard factors (travel, rest, derby, quirks). */
-    private double wildcardWeight = 0.75;
+    private double wildcardWeight = 0.80;
     private boolean includeNonRelevantQuirks = true;
 
     /** Monte Carlo full-season simulation runs (200 to 5000). */
     private int monteCarloRuns = 1500;
 
-    // Optional API keys (app works fully without them via zero-key feeds + fallback)
+    // Optional API keys
     private String footballDataOrgApiKey = "";
     private String theOddsApiKey = "";
 
@@ -28,6 +46,23 @@ public class PredictorConfig {
     public PredictorConfig copy() {
         PredictorConfig c = new PredictorConfig();
         c.favouriteTeamId = this.favouriteTeamId;
+        c.enableEloPower = this.enableEloPower;
+        c.enableRecentForm = this.enableRecentForm;
+        c.enableHomeAwaySplits = this.enableHomeAwaySplits;
+        c.enableHeadToHead = this.enableHeadToHead;
+        c.enableInjuries = this.enableInjuries;
+        c.enableManagerBounce = this.enableManagerBounce;
+        c.enableClubNews = this.enableClubNews;
+        c.enableWeatherClimate = this.enableWeatherClimate;
+        c.enableStadiumPitch = this.enableStadiumPitch;
+        c.enableBookmakerOdds = this.enableBookmakerOdds;
+        c.enableTravelFatigue = this.enableTravelFatigue;
+        c.enableRestCongestion = this.enableRestCongestion;
+        c.enableDerbyIntensity = this.enableDerbyIntensity;
+        c.enableXgFinishing = this.enableXgFinishing;
+        c.enableSetPiecesDiscipline = this.enableSetPiecesDiscipline;
+        c.enableStakesPressure = this.enableStakesPressure;
+        c.enableFloodlightQuirks = this.enableFloodlightQuirks;
         c.formWeight = this.formWeight;
         c.homeAwayWeight = this.homeAwayWeight;
         c.h2hWeight = this.h2hWeight;
@@ -45,6 +80,57 @@ public class PredictorConfig {
 
     public String getFavouriteTeamId() { return favouriteTeamId; }
     public void setFavouriteTeamId(String favouriteTeamId) { this.favouriteTeamId = favouriteTeamId; }
+
+    public boolean isEnableEloPower() { return enableEloPower; }
+    public void setEnableEloPower(boolean v) { this.enableEloPower = v; }
+
+    public boolean isEnableRecentForm() { return enableRecentForm; }
+    public void setEnableRecentForm(boolean v) { this.enableRecentForm = v; }
+
+    public boolean isEnableHomeAwaySplits() { return enableHomeAwaySplits; }
+    public void setEnableHomeAwaySplits(boolean v) { this.enableHomeAwaySplits = v; }
+
+    public boolean isEnableHeadToHead() { return enableHeadToHead; }
+    public void setEnableHeadToHead(boolean v) { this.enableHeadToHead = v; }
+
+    public boolean isEnableInjuries() { return enableInjuries; }
+    public void setEnableInjuries(boolean v) { this.enableInjuries = v; }
+
+    public boolean isEnableManagerBounce() { return enableManagerBounce; }
+    public void setEnableManagerBounce(boolean v) { this.enableManagerBounce = v; }
+
+    public boolean isEnableClubNews() { return enableClubNews; }
+    public void setEnableClubNews(boolean v) { this.enableClubNews = v; }
+
+    public boolean isEnableWeatherClimate() { return enableWeatherClimate; }
+    public void setEnableWeatherClimate(boolean v) { this.enableWeatherClimate = v; }
+
+    public boolean isEnableStadiumPitch() { return enableStadiumPitch; }
+    public void setEnableStadiumPitch(boolean v) { this.enableStadiumPitch = v; }
+
+    public boolean isEnableBookmakerOdds() { return enableBookmakerOdds; }
+    public void setEnableBookmakerOdds(boolean v) { this.enableBookmakerOdds = v; }
+
+    public boolean isEnableTravelFatigue() { return enableTravelFatigue; }
+    public void setEnableTravelFatigue(boolean v) { this.enableTravelFatigue = v; }
+
+    public boolean isEnableRestCongestion() { return enableRestCongestion; }
+    public void setEnableRestCongestion(boolean v) { this.enableRestCongestion = v; }
+
+    public boolean isEnableDerbyIntensity() { return enableDerbyIntensity; }
+    public void setEnableDerbyIntensity(boolean v) { this.enableDerbyIntensity = v; }
+
+    public boolean isEnableXgFinishing() { return enableXgFinishing; }
+    public void setEnableXgFinishing(boolean v) { this.enableXgFinishing = v; }
+
+    public boolean isEnableSetPiecesDiscipline() { return enableSetPiecesDiscipline; }
+    public void setEnableSetPiecesDiscipline(boolean v) { this.enableSetPiecesDiscipline = v; }
+
+    public boolean isEnableStakesPressure() { return enableStakesPressure; }
+    public void setEnableStakesPressure(boolean v) { this.enableStakesPressure = v; }
+
+    public boolean isEnableFloodlightQuirks() { return enableFloodlightQuirks; }
+    public void setEnableFloodlightQuirks(boolean v) { this.enableFloodlightQuirks = v; }
 
     public double getFormWeight() { return formWeight; }
     public void setFormWeight(double formWeight) { this.formWeight = clamp(formWeight, 0.0, 2.0); }

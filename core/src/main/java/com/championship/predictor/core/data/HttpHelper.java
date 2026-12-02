@@ -24,7 +24,7 @@ public final class HttpHelper {
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);
         conn.setInstanceFollowRedirects(true);
-        conn.setRequestProperty("User-Agent", "ChampionshipPredictor/1.0 (Java)");
+        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
         conn.setRequestProperty("Accept", "*/*");
         if (headers != null) {
             for (Map.Entry<String, String> e : headers.entrySet()) {

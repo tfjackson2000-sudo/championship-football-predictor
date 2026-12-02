@@ -11,6 +11,7 @@ import com.championship.predictor.core.model.MatchPrediction;
 import com.championship.predictor.core.model.NewsItem;
 import com.championship.predictor.core.model.PredictedTableRow;
 import com.championship.predictor.core.model.PredictorConfig;
+import com.championship.predictor.core.model.TableHorizon;
 import com.championship.predictor.core.model.Team;
 
 import java.io.File;
@@ -37,6 +38,7 @@ public class PredictorFacade {
         public List<MatchPrediction> roundPredictions;
         public List<LeagueStanding> currentTable;
         public List<PredictedTableRow> predictedTable;
+        public List<TableHorizon> predictedHorizons;
         public List<InjuryReport> allInjuries;
         public List<NewsItem> allNews;
 
@@ -69,9 +71,11 @@ public class PredictorFacade {
         PredictorConfig cfg = persisted.config.copy();
 
         List<LeagueStanding> currentTable = tableSimulator.computeCurrentTable(dataset);
-        List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, cfg);
-        List<PredictedTableRow> predictedTable = tableSimulator.simulatePredictedFinalTable(
-                dataset, currentTable, engine, cfg);
+        List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, currentTable, cfg);
+        List<TableHorizon> predictedHorizons = tableSimulator.simulateAllHorizons(dataset, currentTable, engine, cfg);
+        List<PredictedTableRow> predictedTable = predictedHorizons.isEmpty()
+                ? new ArrayList<>()
+                : predictedHorizons.get(predictedHorizons.size() - 1).getRows();
 
         DashboardSnapshot snap = new DashboardSnapshot();
         snap.leagueName = dataset.getLeagueName();
@@ -84,6 +88,7 @@ public class PredictorFacade {
         snap.roundPredictions = roundPredictions;
         snap.currentTable = currentTable;
         snap.predictedTable = predictedTable;
+        snap.predictedHorizons = predictedHorizons;
         snap.allInjuries = new ArrayList<>(dataset.getInjuries());
         snap.allNews = new ArrayList<>(dataset.getNewsItems());
 

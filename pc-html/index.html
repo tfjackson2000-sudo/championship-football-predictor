@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EFL Championship Intelligent Predictor — HTML / Wi-Fi Edition</title>
+  <title>EFL Championship Intelligent Predictor</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand-badge">EFL</div>
       <div>
         <h1 id="headerTitle">Championship Predictor</h1>
-        <p id="headerSub" class="muted">2026/27 Season • Pure HTML / Local Wi-Fi Edition</p>
+        <p id="headerSub" class="muted">2026/27 Season • 17-Factor Live Intelligence Engine</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -21,19 +21,19 @@
         <span id="favPillLabel">Favourite Club</span>
       </button>
       <button id="syncBtn" class="btn-primary" onclick="triggerLiveSync()">
-        ⟳ Sync Live Feeds
+        ⟳ Refresh Live Intel
       </button>
     </div>
   </header>
 
-  <div class="sync-banner" id="syncBanner">Loading EFL Championship intelligence...</div>
+  <div class="sync-banner" id="syncBanner">Syncing live 2026/27 Championship data...</div>
 
   <nav class="tab-nav">
     <button class="tab-btn active" data-tab="predictions" onclick="switchTab('predictions')">⚽ Round Predictions</button>
-    <button class="tab-btn" data-tab="table" onclick="switchTab('table')">🏆 Full League Table</button>
+    <button class="tab-btn" data-tab="table" onclick="switchTab('table')">🏆 League Tables (Monthly)</button>
     <button class="tab-btn" data-tab="favourite" onclick="switchTab('favourite')">★ Favourite Club</button>
-    <button class="tab-btn" data-tab="intel" onclick="switchTab('intel')">🧠 Factor Lab & Intel</button>
-    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Settings & APIs</button>
+    <button class="tab-btn" data-tab="intel" onclick="switchTab('intel')">📰 Live Auto-Intel</button>
+    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Factor Toggles &amp; Settings</button>
   </nav>
 
   <main class="container">
@@ -42,7 +42,7 @@
       <div class="section-head">
         <div>
           <h2 id="roundHeading">Upcoming Round Predictions</h2>
-          <p class="muted">Tap any fixture for deep-dive factor breakdown, weather climate fit, H2H, injuries, news &amp; bookie value edge.</p>
+          <p class="muted">Tap any fixture for the full 17-factor deep dive, live stadium weather fit, auto-detected injuries, manager bounce &amp; bookie value edge.</p>
         </div>
         <div class="filter-pills">
           <button class="chip active" id="filterAll" onclick="setPredictionFilter('ALL')">All 12 Matches</button>
@@ -54,21 +54,18 @@
       <div id="predictionsGrid" class="predictions-grid"></div>
     </section>
 
-    <!-- TAB 2: CURRENT & PREDICTED FULL LEAGUE TABLE -->
+    <!-- TAB 2: CURRENT + NEXT ROUND + MONTHLY PREDICTED TABLES -->
     <section id="tab-table" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2>EFL Championship Full 24-Team Table</h2>
-          <p class="muted" id="tableSub">Toggle between live current standings and Monte Carlo projected final positions.</p>
-        </div>
-        <div class="segmented">
-          <button class="seg-btn active" id="btnTableCurrent" onclick="setTableMode('CURRENT')">Current Table</button>
-          <button class="seg-btn" id="btnTablePredicted" onclick="setTableMode('PREDICTED')">Predicted Final Table</button>
+          <h2>EFL Championship Full 24-Team Tables</h2>
+          <p class="muted" id="tableSub">Live table, projected table after next round, and end-of-month projections through May 2027.</p>
         </div>
       </div>
+      <div id="horizonBar" class="horizon-bar"></div>
       <div class="zone-legend">
         <span><i class="zone-swatch promo"></i>1–2 Automatic Promotion</span>
-        <span><i class="zone-swatch playoff"></i>3–6 Playoffs</span>
+        <span><i class="zone-swatch playoff"></i>3–8 Playoffs (Expanded)</span>
         <span><i class="zone-swatch rel"></i>22–24 Relegation</span>
         <span><i class="zone-swatch fav"></i>Favourite Team</span>
       </div>
@@ -82,7 +79,7 @@
       <div class="section-head">
         <div>
           <h2>Favourite Club Hub</h2>
-          <p class="muted">Select your Championship club for dedicated projections, form, weather identity, injuries &amp; news.</p>
+          <p class="muted">Dedicated club tracker with month-by-month projected position, Top-8 Playoff odds, automatic injuries &amp; BBC/ESPN news.</p>
         </div>
         <div class="club-picker-wrap">
           <label for="favSelect" class="muted">Club:</label>
@@ -92,114 +89,72 @@
       <div id="favouriteHubContent"></div>
     </section>
 
-    <!-- TAB 4: FACTOR LAB & CUSTOM INTEL -->
+    <!-- TAB 4: AUTOMATIC LIVE INTELLIGENCE FEED (ZERO MANUAL ENTRY!) -->
     <section id="tab-intel" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2>Intelligence Weights &amp; Live Club Intel</h2>
-          <p class="muted">Tune every factor weight in real time — including Weather, Bookmaker Odds, and Wildcard / Non-Relevant Quirks.</p>
+          <h2>Automatic Live Championship Intelligence</h2>
+          <p class="muted">Refreshed automatically from BBC Sport Championship RSS, all 24 BBC club feeds, ESPN live news &amp; overturned appeal checks — zero manual entry required.</p>
         </div>
+        <button class="btn-ghost" onclick="switchTab('settings')">⚙ Toggle Factors in Settings</button>
       </div>
       <div class="intel-grid">
         <div class="card">
-          <h3>Model Factor Weights</h3>
-          <div id="slidersContainer" class="sliders-list"></div>
-          <label class="checkbox-row">
-            <input type="checkbox" id="chkQuirks" />
-            <span>Include "Possibly Non-Relevant" Wildcard Quirks (day-of-week club superstition &amp; winter grind chaos)</span>
-          </label>
-          <div class="btn-row">
-            <button class="btn-primary" onclick="saveWeights()">Recalculate Predictions &amp; Table</button>
-            <button class="btn-ghost" onclick="resetDefaults()">Reset Defaults</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Add Injury / Suspension Alert</h3>
-          <div class="form-grid">
-            <select id="injTeam" class="select-input"></select>
-            <input id="injPlayer" class="text-input" placeholder="Player name (e.g. Striker)" />
-            <select id="injPos" class="select-input">
-              <option value="FWD">FWD</option>
-              <option value="MID">MID</option>
-              <option value="DEF">DEF</option>
-              <option value="GK">GK</option>
-            </select>
-            <select id="injStatus" class="select-input">
-              <option value="OUT">OUT</option>
-              <option value="DOUBTFUL">DOUBTFUL</option>
-              <option value="SUSPENDED">SUSPENDED</option>
-            </select>
-            <input id="injImpact" type="number" min="1" max="10" value="8" class="text-input" placeholder="Impact 1-10" />
-            <input id="injReason" class="text-input" placeholder="Reason (e.g. Hamstring)" />
-          </div>
-          <button class="btn-primary full-width" onclick="submitInjury()">+ Add Injury Impact</button>
-
-          <hr class="divider" />
-
-          <h3>Add Manager Change / Big Club News</h3>
-          <div class="form-grid">
-            <select id="newsTeam" class="select-input"></select>
-            <select id="newsCat" class="select-input">
-              <option value="MANAGER_CHANGE">Manager Change</option>
-              <option value="TAKEOVER">Takeover / Points Deduction</option>
-              <option value="MORALE">Morale / Dressing Room</option>
-              <option value="INJURY">Injury Update</option>
-              <option value="DISCIPLINE">Discipline / Unrest</option>
-            </select>
-          </div>
-          <input id="newsHeadline" class="text-input full-width" placeholder="Headline (e.g. Club appoints new head coach ahead of weekend)" />
-          <div class="slider-row" style="margin-top:8px;">
-            <span>Impact Sentiment: <strong id="newsSentVal">+0.45</strong></span>
-            <input id="newsSentiment" type="range" min="-1" max="1" step="0.05" value="0.45" oninput="document.getElementById('newsSentVal').textContent=(this.value>=0?'+':'')+Number(this.value).toFixed(2)" />
-          </div>
-          <button class="btn-primary full-width" onclick="submitNews()">+ Inject Club News</button>
-        </div>
-      </div>
-
-      <div class="intel-grid" style="margin-top:16px;">
-        <div class="card">
-          <h3>Active Injuries &amp; Suspensions (<span id="injCount">0</span>)</h3>
+          <h3>Auto-Detected Injuries &amp; Suspensions (<span id="injCount">0</span>)</h3>
+          <p class="muted" style="margin-bottom:10px;">Overturned red card appeals &amp; fitness returns are automatically cleared.</p>
           <div id="allInjuriesList" class="intel-list"></div>
         </div>
         <div class="card">
-          <h3>Latest Manager &amp; Club News (<span id="newsCount">0</span>)</h3>
+          <h3>Live Manager Changes &amp; Breaking Club News (<span id="newsCount">0</span>)</h3>
+          <p class="muted" style="margin-bottom:10px;">Sentiment &amp; New-Manager Bounce are automatically factored into predictions.</p>
           <div id="allNewsList" class="intel-list"></div>
         </div>
       </div>
+      <div class="card" style="margin-top:16px;">
+        <h3>All 24 Current Championship Managers &amp; Bounce Status</h3>
+        <div id="managersGrid" class="managers-grid"></div>
+      </div>
     </section>
 
-    <!-- TAB 5: SETTINGS & API KEYS -->
+    <!-- TAB 5: SETTINGS & 17 FACTOR TOGGLES -->
     <section id="tab-settings" class="tab-panel">
-      <div class="card settings-card">
-        <h2>Settings, Simulation Depth &amp; Live Feeds</h2>
-        <p class="muted">Works standalone in any browser with zero Java required. When launched via <code>start-wifi-server.bat</code>, all devices on your local Wi-Fi can open it and live BBC/Sky RSS + football-data.co.uk feeds sync automatically alongside Open-Meteo stadium weather.</p>
+      <div class="section-head">
+        <div>
+          <h2>Factor Toggles &amp; Engine Settings (<span id="activeFactorCount">17/17</span> Active)</h2>
+          <p class="muted">Toggle any individual intelligence factor ON or OFF — all upcoming predictions and monthly projected tables recalculate immediately.</p>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn-primary" onclick="applyPreset('ALL')">Enable All 17</button>
+          <button class="btn-ghost" onclick="applyPreset('PURE_FOOTBALL')">Pure Football Only</button>
+          <button class="btn-danger" onclick="resetDefaults()">Reset Defaults</button>
+        </div>
+      </div>
 
-        <div class="setting-field">
-          <label>Favourite Championship Team</label>
-          <select id="settingsFavSelect" class="select-input"></select>
+      <div id="factorTogglesContainer" class="toggles-groups"></div>
+
+      <div class="intel-grid" style="margin-top:16px;">
+        <div class="card">
+          <h3>Fine-Tune Pillar Weights</h3>
+          <div id="slidersContainer" class="sliders-list"></div>
+          <button class="btn-primary full-width" onclick="saveWeights()">Apply Weight Tweaks</button>
         </div>
 
-        <div class="setting-field">
-          <label>Monte Carlo Season Simulation Runs: <strong id="mcRunsLabel">1500</strong></label>
-          <input id="mcRunsInput" type="range" min="300" max="4000" step="100" value="1500"
-                 oninput="document.getElementById('mcRunsLabel').textContent=this.value" />
-        </div>
-
-        <div class="setting-field">
-          <label>Optional: football-data.org API Token (ELC Official Fixtures)</label>
-          <input id="apiFootballData" type="password" class="text-input" placeholder="Leave blank to use zero-key feeds" />
-        </div>
-
-        <div class="setting-field">
-          <label>Optional: The Odds API Key (Live UK Bookmakers)</label>
-          <input id="apiOddsKey" type="password" class="text-input" placeholder="Leave blank to use Bet365 / baseline odds" />
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
-          <button class="btn-ghost" onclick="triggerLiveSync()">Sync Live Feeds Now</button>
-          <button class="btn-danger" onclick="resetDefaults()">Factory Reset</button>
+        <div class="card">
+          <h3>Simulation &amp; Optional API Keys</h3>
+          <div class="setting-field">
+            <label>Favourite Championship Team</label>
+            <select id="settingsFavSelect" class="select-input" onchange="changeFavourite(this.value)"></select>
+          </div>
+          <div class="setting-field">
+            <label>Monte Carlo Season Simulation Runs: <strong id="mcRunsLabel">1500</strong></label>
+            <input id="mcRunsInput" type="range" min="300" max="4000" step="100" value="1500"
+                   oninput="document.getElementById('mcRunsLabel').textContent=this.value" />
+          </div>
+          <div class="setting-field">
+            <label>Optional: The Odds API Key (Extra UK Bookies)</label>
+            <input id="apiOddsKey" type="password" class="text-input" placeholder="DraftKings live odds already active by default" />
+          </div>
+          <button class="btn-primary full-width" onclick="saveSettings()">Save Simulation &amp; API Settings</button>
         </div>
       </div>
     </section>

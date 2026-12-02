@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""
+Automated EFL Championship Live Intelligence Collector.
+Runs via GitHub Actions every 6 hours (and on demand) to produce pc-html/live_intel.json,
+consumed automatically by BOTH the GitHub Pages web app and the Java Android APK:
+  - Live 24-club standings & official deductions (ESPN eng.2)
+  - All played 2026/27 match results (all 24 team schedules)
+  - All remaining scheduled 2026/27 fixtures with exact dates through May 2027 (for monthly predicted tables!)
+  - Upcoming round fixtures + live DraftKings decimal bookmaker odds
+  - Automatic injuries, suspensions, overturned appeals & manager changes parsed from BBC Sport Championship
+    RSS + all 24 BBC Sport per-club RSS feeds + ESPN Championship news
+"""
+import datetime as dt
+import json
+import os
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+
+ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer/eng.2"
+ESPN_SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2"
+
+CLUBS = [
+    {"id": "birmingham", "espnId": "392", "name": "Birmingham City", "bbc": "birmingham-city", "aliases": ["birmingham", "blues"], "manager": "Chris Davies", "mgrGames": 64, "pressure": False},
+    {"id": "blackburn", "espnId": "365", "name": "Blackburn Rovers", "bbc": "blackburn-rovers", "aliases": ["blackburn", "rovers"], "manager": "Tony Mowbray", "mgrGames": 18, "pressure": False},
+    {"id": "bolton", "espnId": "358", "name": "Bolton Wanderers", "bbc": "bolton-wanderers", "aliases": ["bolton", "trotters"], "manager": "Steven Schumacher", "mgrGames": 42, "pressure": False},
+    {"id": "bristol_city", "espnId": "333", "name": "Bristol City", "bbc": "bristol-city", "aliases": ["bristol city", "robins"], "manager": "Michael Skubala", "mgrGames": 18, "pressure": False},
+    {"id": "burnley", "espnId": "379", "name": "Burnley", "bbc": "burnley", "aliases": ["burnley", "clarets"], "manager": "Fabio Celestini", "mgrGames": 6, "pressure": False},
+    {"id": "cardiff", "espnId": "347", "name": "Cardiff City", "bbc": "cardiff-city", "aliases": ["cardiff", "bluebirds"], "manager": "Brian Barry-Murphy", "mgrGames": 50, "pressure": False},
+    {"id": "charlton", "espnId": "372", "name": "Charlton Athletic", "bbc": "charlton-athletic", "aliases": ["charlton", "addicks"], "manager": "Nathan Jones", "mgrGames": 62, "pressure": False},
+    {"id": "derby", "espnId": "374", "name": "Derby County", "bbc": "derby-county", "aliases": ["derby", "rams"], "manager": "John Eustace", "mgrGames": 36, "pressure": True},
+    {"id": "lincoln", "espnId": "314", "name": "Lincoln City", "bbc": "lincoln-city", "aliases": ["lincoln", "imps"], "manager": "Stuart Pearson (Interim)", "mgrGames": 2, "pressure": True},
+    {"id": "middlesbrough", "espnId": "369", "name": "Middlesbrough", "bbc": "middlesbrough", "aliases": ["middlesbrough", "boro"], "manager": "Kim Hellberg", "mgrGames": 28, "pressure": False},
+    {"id": "millwall", "espnId": "391", "name": "Millwall", "bbc": "millwall", "aliases": ["millwall", "lions"], "manager": "Alex Neil", "mgrGames": 48, "pressure": True},
+    {"id": "norwich", "espnId": "381", "name": "Norwich City", "bbc": "norwich-city", "aliases": ["norwich", "canaries"], "manager": "Philippe Clement", "mgrGames": 26, "pressure": False},
+    {"id": "portsmouth", "espnId": "385", "name": "Portsmouth", "bbc": "portsmouth", "aliases": ["portsmouth", "pompey"], "manager": "John Mousinho", "mgrGames": 96, "pressure": False},
+    {"id": "preston", "espnId": "394", "name": "Preston North End", "bbc": "preston-north-end", "aliases": ["preston", "pne"], "manager": "Graham Alexander", "mgrGames": 24, "pressure": True},
+    {"id": "qpr", "espnId": "334", "name": "Queens Park Rangers", "bbc": "queens-park-rangers", "aliases": ["qpr", "queens park"], "manager": "Julien Stephan", "mgrGames": 28, "pressure": False},
+    {"id": "sheffield_utd", "espnId": "398", "name": "Sheffield United", "bbc": "sheffield-united", "aliases": ["sheffield united", "sheff utd", "blades"], "manager": "Chris Wilder", "mgrGames": 90, "pressure": False},
+    {"id": "southampton", "espnId": "376", "name": "Southampton", "bbc": "southampton", "aliases": ["southampton", "saints"], "manager": "Tonda Eckert", "mgrGames": 28, "pressure": False},
+    {"id": "stoke", "espnId": "336", "name": "Stoke City", "bbc": "stoke-city", "aliases": ["stoke", "potters"], "manager": "Mark Robins", "mgrGames": 46, "pressure": False},
+    {"id": "swansea", "espnId": "318", "name": "Swansea City", "bbc": "swansea-city", "aliases": ["swansea", "swans"], "manager": "Freyr Alexandersson", "mgrGames": 1, "pressure": False},
+    {"id": "watford", "espnId": "395", "name": "Watford", "bbc": "watford", "aliases": ["watford", "hornets"], "manager": "Edward Iordanescu", "mgrGames": 2, "pressure": False},
+    {"id": "west_brom", "espnId": "383", "name": "West Bromwich Albion", "bbc": "west-bromwich-albion", "aliases": ["west brom", "baggies", "albion"], "manager": "James Morrison", "mgrGames": 22, "pressure": False},
+    {"id": "west_ham", "espnId": "371", "name": "West Ham United", "bbc": "west-ham-united", "aliases": ["west ham", "hammers"], "manager": "Scott Parker", "mgrGames": 3, "pressure": False},
+    {"id": "wolves", "espnId": "380", "name": "Wolverhampton Wanderers", "bbc": "wolverhampton-wanderers", "aliases": ["wolves", "wolverhampton"], "manager": "Cesar Peixoto", "mgrGames": 18, "pressure": False},
+    {"id": "wrexham", "espnId": "352", "name": "Wrexham", "bbc": "wrexham", "aliases": ["wrexham", "red dragons"], "manager": "Phil Parkinson", "mgrGames": 150, "pressure": False},
+]
+
+BY_ESPN = {c["espnId"]: c["id"] for c in CLUBS}
+BY_ID = {c["id"]: c for c in CLUBS}
+
+
+def http_get(url, timeout=12):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def fetch_json(url):
+    try:
+        return json.loads(http_get(url))
+    except Exception:
+        return {}
+
+
+def match_club_in_text(text):
+    low = text.lower()
+    for c in CLUBS:
+        if c["name"].lower() in low:
+            return c["id"]
+    for c in CLUBS:
+        for al in c["aliases"]:
+            if re.search(r"\b" + re.escape(al) + r"\b", low):
+                return c["id"]
+    return None
+
+
+def american_to_decimal(val):
+    if not val:
+        return 0.0
+    s = str(val).strip().upper()
+    if s in ("EVEN", "EV"):
+        return 2.0
+    try:
+        v = float(s.replace("+", ""))
+        if v > 0:
+            return round(1.0 + v / 100.0, 2)
+        if v < 0:
+            return round(1.0 + 100.0 / abs(v), 2)
+    except Exception:
+        pass
+    return 0.0
+
+
+def fetch_bbc_rss(url, source_name, forced_team_id=None):
+    out = []
+    try:
+        xml_text = http_get(url, timeout=10)
+        root = ET.fromstring(xml_text.encode("utf-8"))
+        for el in root.findall(".//item")[:20]:
+            title = (el.findtext("title") or "").strip()
+            desc = re.sub(r"<[^>]+>", "", (el.findtext("description") or "")).strip()
+            pub = (el.findtext("pubDate") or "").strip()
+            if len(title) < 16:
+                continue
+            # Prefer the club explicitly named in the headline so cross-tagged articles stay with the right club
+            headline_club = match_club_in_text(title)
+            tid = headline_club or forced_team_id or match_club_in_text(desc)
+            if not tid:
+                continue
+            out.append({"teamId": tid, "headline": title, "summary": desc[:200], "source": source_name, "publishedIso": pub})
+    except Exception:
+        pass
+    return out
+
+
+def extract_player_name(headline):
+    # Look for possessive like "West Ham's Bowen" or "defender McLoughlin's" or capitalized player name near injury words
+    m = re.search(r"(?:'s|defender|midfielder|striker|forward|keeper|goalkeeper|captain|skipper|winger)\s+([A-Z][a-zA-Z\-]+(?:\s+[A-Z][a-zA-Z\-]+)?)", headline)
+    if m:
+        cand = m.group(1).strip()
+        if cand.lower() not in ("city", "united", "rovers", "albion", "athletic", "county", "wanderers", "boss", "head", "coach", "manager"):
+            return cand
+    m2 = re.search(r"([A-Z][a-zA-Z\-]+(?:\s+[A-Z][a-zA-Z\-]+)?)\s+(?:injury|injured|out|ruled|sidelined|surgery|hamstring|knee|ankle|red card|sent off|suspended|absence|lay-off|ban)", headline)
+    if m2:
+        cand = m2.group(1).strip()
+        if cand.lower() not in ("west", "ham", "sheff", "utd", "city", "united", "burnley", "swansea", "stoke", "watford", "millwall", "norwich", "preston", "derby", "cardiff", "bolton", "lincoln", "wrexham", "wolves", "charlton", "portsmouth", "blackburn", "birmingham", "bristol", "southampton", "middlesbrough"):
+            return cand
+    return None
+
+
+def main():
+    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    pool = ThreadPoolExecutor(max_workers=10)
+
+    # 1. Live ESPN Standings -> deductions, Elo, round
+    st = fetch_json(f"{ESPN_V2}/standings")
+    entries = st.get("children", [{}])[0].get("standings", {}).get("entries", [])
+    deductions = {}
+    elo_overrides = {}
+    max_played = 18
+    for e in entries:
+        tid = BY_ESPN.get(str(e.get("team", {}).get("id", "")))
+        if not tid:
+            continue
+        stats = {s["name"]: float(s.get("value") or 0) for s in e.get("stats", [])}
+        gp = int(round(stats.get("gamesPlayed", 0)))
+        pts = int(round(stats.get("points", 0)))
+        gd = int(round(stats.get("pointDifferential", 0)))
+        ded = int(round(abs(stats.get("deductions", 0))))
+        if gp > max_played:
+            max_played = gp
+        if ded > 0:
+            deductions[tid] = ded
+        if gp >= 4:
+            raw_ppg = (pts + ded) / gp
+            gd_pg = gd / gp
+            elo_overrides[tid] = int(round(max(1340, min(1720, 1500 + (raw_ppg - 1.38) * 140 + gd_pg * 35))))
+
+    # 2. Fetch ALL played results + ALL remaining scheduled fixtures through May 2027 in parallel
+    played_futs = [pool.submit(fetch_json, f"{ESPN_SITE}/teams/{c['espnId']}/schedule") for c in CLUBS]
+    future_futs = [pool.submit(fetch_json, f"{ESPN_SITE}/teams/{c['espnId']}/schedule?fixture=true") for c in CLUBS]
+
+    # 3. Fetch BBC Championship RSS + all 24 BBC per-club RSS + ESPN News in parallel
+    rss_futs = [pool.submit(fetch_bbc_rss, "https://feeds.bbci.co.uk/sport/football/championship/rss.xml", "BBC Sport Championship", None)]
+    for c in CLUBS:
+        rss_futs.append(pool.submit(fetch_bbc_rss, f"https://feeds.bbci.co.uk/sport/football/teams/{c['bbc']}/rss.xml", "BBC Sport Club RSS", c["id"]))
+    espn_news_fut = pool.submit(fetch_json, f"{ESPN_SITE}/news")
+
+    # 4. Fetch next 10 days ESPN scoreboard for live DraftKings odds
+    today = dt.datetime.now(dt.timezone.utc).date()
+    day_futs = [pool.submit(fetch_json, f"{ESPN_SITE}/scoreboard?dates={(today + dt.timedelta(days=d)).strftime('%Y%m%d')}") for d in range(10)]
+
+    # Collect played matches
+    played_map = {}
+    last_played = {}
+    for fut in played_futs:
+        for ev in fut.result().get("events", []):
+            eid = str(ev.get("id"))
+            if eid in played_map:
+                continue
+            comp = ev.get("competitions", [{}])[0]
+            if comp.get("status", {}).get("type", {}).get("name") != "STATUS_FULL_TIME":
+                continue
+            comps = comp.get("competitors", [])
+            hc = next((x for x in comps if x.get("homeAway") == "home"), None)
+            ac = next((x for x in comps if x.get("homeAway") == "away"), None)
+            if not hc or not ac:
+                continue
+            hid = BY_ESPN.get(str(hc.get("team", {}).get("id", "")))
+            aid = BY_ESPN.get(str(ac.get("team", {}).get("id", "")))
+            if not hid or not aid:
+                continue
+            d_iso = (ev.get("date") or "")[:10]
+            hg = int(round(float(hc.get("score", {}).get("value", 0) if isinstance(hc.get("score"), dict) else (hc.get("score") or 0))))
+            ag = int(round(float(ac.get("score", {}).get("value", 0) if isinstance(ac.get("score"), dict) else (ac.get("score") or 0))))
+            played_map[eid] = {
+                "dateIso": d_iso, "season": "2026/27", "round": 1,
+                "homeTeamId": hid, "awayTeamId": aid,
+                "homeGoals": hg, "awayGoals": ag,
+                "homeShotsOnTarget": hg + 3, "awayShotsOnTarget": ag + 2,
+                "weatherTag": "DRY",
+            }
+            if hid not in last_played or d_iso > last_played[hid]:
+                last_played[hid] = d_iso
+            if aid not in last_played or d_iso > last_played[aid]:
+                last_played[aid] = d_iso
+
+    season_results = sorted(played_map.values(), key=lambda x: x["dateIso"])
+    for idx, m in enumerate(season_results):
+        m["round"] = (idx // 12) + 1
+
+    # Collect ALL remaining future fixtures through May 2027 (for monthly predicted tables!)
+    remaining_map = {}
+    for fut in future_futs:
+        for ev in fut.result().get("events", []):
+            eid = str(ev.get("id"))
+            if eid in remaining_map or eid in played_map:
+                continue
+            comp = ev.get("competitions", [{}])[0]
+            st_name = comp.get("status", {}).get("type", {}).get("name", "")
+            if st_name == "STATUS_FULL_TIME":
+                continue
+            comps = comp.get("competitors", [])
+            hc = next((x for x in comps if x.get("homeAway") == "home"), None)
+            ac = next((x for x in comps if x.get("homeAway") == "away"), None)
+            if not hc or not ac:
+                continue
+            hid = BY_ESPN.get(str(hc.get("team", {}).get("id", "")))
+            aid = BY_ESPN.get(str(ac.get("team", {}).get("id", "")))
+            if not hid or not aid:
+                continue
+            ko = ev.get("date") or ""
+            remaining_map[eid] = {
+                "id": f"espn_{eid}",
+                "dateIso": ko[:10],
+                "kickoffIso": ko,
+                "homeTeamId": hid,
+                "awayTeamId": aid,
+            }
+    remaining_fixtures = sorted(remaining_map.values(), key=lambda x: x["kickoffIso"])
+
+    # Collect upcoming round odds from 10-day scoreboard
+    odds_by_id = {}
+    for fut in day_futs:
+        for ev in fut.result().get("events", []):
+            eid = f"espn_{ev.get('id')}"
+            comp = ev.get("competitions", [{}])[0]
+            o_list = comp.get("odds") or []
+            if not o_list:
+                continue
+            o0 = o_list[0]
+            if not isinstance(o0, dict):
+                continue
+            ml = o0.get("moneyline") or {}
+            oh = american_to_decimal((ml.get("home", {}).get("close") or ml.get("home", {}).get("open") or {}).get("odds"))
+            od = american_to_decimal((ml.get("draw", {}).get("close") or ml.get("draw", {}).get("open") or {}).get("odds"))
+            oa = american_to_decimal((ml.get("away", {}).get("close") or ml.get("away", {}).get("open") or {}).get("odds"))
+            if oh > 1.01 and od > 1.01 and oa > 1.01:
+                prov = (o0.get("provider", {}).get("name") or "ESPN") + " Live"
+                odds_by_id[eid] = {"bookmaker": prov, "homeWinOdds": oh, "drawOdds": od, "awayWinOdds": oa, "updatedIso": now_iso}
+
+    # Build upcoming 12-match round from remaining_fixtures
+    upcoming_round = []
+    for rf in remaining_fixtures[:12]:
+        ko = rf["kickoffIso"]
+        def calc_rest(tid):
+            lp = last_played.get(tid)
+            if not lp or len(ko) < 10:
+                return 6
+            try:
+                diff = (dt.date.fromisoformat(ko[:10]) - dt.date.fromisoformat(lp)).days
+                return max(2, min(14, diff))
+            except Exception:
+                return 6
+        upcoming_round.append({
+            "id": rf["id"],
+            "round": max_played + 1,
+            "kickoffIso": ko,
+            "homeTeamId": rf["homeTeamId"],
+            "awayTeamId": rf["awayTeamId"],
+            "odds": odds_by_id.get(rf["id"]),
+            "homeRestDays": calc_rest(rf["homeTeamId"]),
+            "awayRestDays": calc_rest(rf["awayTeamId"]),
+            "televisedEvening": bool(re.search(r"T(18|19|20):", ko)),
+        })
+
+    # Collect & analyze ALL live news (BBC Championship + 24 BBC club feeds + ESPN news)
+    raw_news = []
+    seen_titles = set()
+    for fut in rss_futs:
+        for item in fut.result():
+            key = (item["teamId"], item["headline"].lower())
+            if key not in seen_titles:
+                seen_titles.add(key)
+                raw_news.append(item)
+
+    for a in espn_news_fut.result().get("articles", []):
+        title = (a.get("headline") or "").strip()
+        desc = (a.get("description") or "").strip()
+        tid = match_club_in_text(title + " " + desc)
+        if tid and (tid, title.lower()) not in seen_titles:
+            seen_titles.add((tid, title.lower()))
+            raw_news.append({"teamId": tid, "headline": title, "summary": desc[:200], "source": "ESPN Live", "publishedIso": a.get("published") or now_iso})
+
+    # Automatically detect overturned appeals / returns so cleared players are NOT flagged as out!
+    cleared_players = set()
+    for n in raw_news:
+        low = (n["headline"] + " " + n["summary"]).lower()
+        if any(k in low for k in ["overturned", "win appeal", "appeal won", "back in training", "returns to fitness", "passed fit"]):
+            p = extract_player_name(n["headline"])
+            if p:
+                cleared_players.add((n["teamId"], p.lower()))
+
+    # Automatically extract live injuries, suspensions, manager updates & classified news!
+    auto_injuries = []
+    seen_inj = set()
+    managers_map = {
+        c["id"]: {"managerName": c["manager"], "managerMatchesInCharge": c["mgrGames"], "caretakerOrUnderPressure": c["pressure"]}
+        for c in CLUBS
+    }
+    classified_news = []
+
+    for idx, n in enumerate(raw_news):
+        tid = n["teamId"]
+        hl = n["headline"]
+        low = (hl + " " + n["summary"]).lower()
+
+        is_mgr = any(k in low for k in ["appointed", "sacked", "new head coach", "new manager", "new boss", "interim", "caretaker", "departs as boss"])
+        is_inj = any(k in low for k in ["injury", "injured", "lay-off", "ruled out", "sidelined", "surgery", "hamstring", "knee", "ankle", "absence", "sent off", "red card", "suspended", "ban"])
+        is_cleared = any(k in low for k in ["overturned", "win appeal", "returns", "back fit", "passed fit"])
+        is_disc = any(k in low for k in ["release", "charged", "fine", "social media", "bust-up", "points deduction"])
+
+        if is_mgr:
+            cat = "MANAGER_CHANGE"
+            sent = 0.48 if any(k in low for k in ["appointed", "new head coach", "new manager", "new boss"]) else -0.35
+            # Auto-detect fresh appointment from headline like "Alexandersson appointed Swansea head coach"
+            m_app = re.match(r"^([A-Z][a-zA-Z\-\s]{2,28})\s+appointed\b", hl)
+            if m_app:
+                cand = m_app.group(1).strip()
+                cur_name = managers_map[tid]["managerName"]
+                if cand.lower() not in cur_name.lower():
+                    managers_map[tid]["managerName"] = cand
+                managers_map[tid]["managerMatchesInCharge"] = 1
+                managers_map[tid]["caretakerOrUnderPressure"] = False
+        elif is_inj and not is_cleared:
+            cat = "INJURY"
+            sent = -0.35
+            player = extract_player_name(hl)
+            is_player_cleared = player and any(
+                ctid == tid and (cp in player.lower() or player.lower() in cp)
+                for (ctid, cp) in cleared_players
+            )
+            if player and not is_player_cleared and (tid, player.lower()) not in seen_inj:
+                seen_inj.add((tid, player.lower()))
+                status = "SUSPENDED" if any(k in low for k in ["red card", "sent off", "suspended", "ban"]) else ("DOUBTFUL" if any(k in low for k in ["doubt", "absence", "speculation", "check", "might"]) else "OUT")
+                impact = 9 if any(k in low for k in ["lengthy", "captain", "bowen", "vardy", "star", "top scorer"]) else 7
+                auto_injuries.append({
+                    "id": f"auto_inj_{tid}_{len(auto_injuries)}",
+                    "teamId": tid,
+                    "playerName": player,
+                    "position": "DEF" if "defender" in low else ("GK" if "keeper" in low else ("MID" if "midfielder" in low else "FWD")),
+                    "status": status,
+                    "impactRating": impact,
+                    "reason": hl[:90],
+                    "expectedReturn": "Auto-detected via live feed",
+                })
+        elif is_cleared:
+            cat = "MORALE"
+            sent = 0.28
+        elif is_disc:
+            cat = "DISCIPLINE"
+            sent = -0.25
+        else:
+            cat = "MORALE"
+            if any(k in low for k in ["win", "unbeaten", "praises", "masterstroke", "good", "boost", "sinks", "beat"]):
+                sent = 0.22
+            elif any(k in low for k in ["loss", "defeat", "slump", "crisis", "missing", "concern", "frustration"]):
+                sent = -0.22
+            else:
+                sent = 0.04
+
+        classified_news.append({
+            "id": f"live_news_{idx}",
+            "teamId": tid,
+            "headline": hl,
+            "summary": n["summary"],
+            "source": n["source"],
+            "publishedIso": n["publishedIso"] or now_iso,
+            "category": cat,
+            "sentimentImpact": sent,
+        })
+
+    # Keep top 4 most relevant headlines per club so every club has rich live intel without bloat
+    per_club_count = {}
+    trimmed_news = []
+    for item in classified_news:
+        tid = item["teamId"]
+        cnt = per_club_count.get(tid, 0)
+        if cnt < 4:
+            trimmed_news.append(item)
+            per_club_count[tid] = cnt + 1
+
+    output = {
+        "generatedIso": now_iso,
+        "season": "2026/27",
+        "currentRound": max_played + 1,
+        "pointDeductions": deductions,
+        "eloRatings": elo_overrides,
+        "managers": managers_map,
+        "seasonResults": season_results,
+        "upcomingRoundFixtures": upcoming_round,
+        "remainingFixtures": remaining_fixtures,
+        "injuries": auto_injuries,
+        "newsItems": trimmed_news,
+    }
+
+    out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pc-html", "live_intel.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2)
+
+    pool.shutdown(wait=False)
+    print(f"Generated {out_path}:")
+    print(f"  Played results:      {len(season_results)}")
+    print(f"  Remaining fixtures:  {len(remaining_fixtures)} (through {remaining_fixtures[-1]['dateIso'] if remaining_fixtures else 'N/A'})")
+    print(f"  Upcoming round:      {len(upcoming_round)} ({len(odds_by_id)} live odds)")
+    print(f"  Auto injuries:       {len(auto_injuries)} (cleared appeals: {len(cleared_players)})")
+    for inj in auto_injuries:
+        print(f"    - [{inj['teamId']}] {inj['playerName']} ({inj['status']}, impact {inj['impactRating']}): {inj['reason']}")
+    print(f"  Live club news:      {len(trimmed_news)}")
+    print(f"  Deductions:          {deductions}")
+
+
+if __name__ == "__main__":
+    main()

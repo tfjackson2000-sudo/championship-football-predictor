@@ -16,6 +16,7 @@ public class LeagueDataset {
     private List<MatchResult> seasonResults = new ArrayList<>();
     private List<MatchResult> historicalH2hResults = new ArrayList<>();
     private List<Fixture> upcomingRoundFixtures = new ArrayList<>();
+    private List<RemainingFixture> remainingFixtures = new ArrayList<>();
     private List<InjuryReport> injuries = new ArrayList<>();
     private List<NewsItem> newsItems = new ArrayList<>();
     /** Official league point deductions (e.g. -4 stored as positive 4 or negative -4; handled via Math.abs). */
@@ -57,6 +58,9 @@ public class LeagueDataset {
 
     public List<Fixture> getUpcomingRoundFixtures() { return upcomingRoundFixtures; }
     public void setUpcomingRoundFixtures(List<Fixture> upcomingRoundFixtures) { this.upcomingRoundFixtures = upcomingRoundFixtures; }
+
+    public List<RemainingFixture> getRemainingFixtures() { return remainingFixtures; }
+    public void setRemainingFixtures(List<RemainingFixture> remainingFixtures) { this.remainingFixtures = remainingFixtures; }
 
     public List<InjuryReport> getInjuries() { return injuries; }
     public void setInjuries(List<InjuryReport> injuries) { this.injuries = injuries; }

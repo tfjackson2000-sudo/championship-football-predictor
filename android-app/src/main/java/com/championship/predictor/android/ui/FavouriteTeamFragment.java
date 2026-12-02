@@ -103,10 +103,23 @@ public class FavouriteTeamFragment extends Fragment {
 
             if (snap.favouriteCurrentStanding != null && snap.favouritePredictedRow != null) {
                 String form = String.join(" ", snap.favouriteCurrentStanding.getRecentForm());
+                StringBuilder traj = new StringBuilder();
+                if (snap.predictedHorizons != null) {
+                    for (com.championship.predictor.core.model.TableHorizon h : snap.predictedHorizons) {
+                        for (com.championship.predictor.core.model.PredictedTableRow r : h.getRows()) {
+                            if (fav.getId().equals(r.getTeamId())) {
+                                if (traj.length() > 0) traj.append("  •  ");
+                                traj.append(h.getLabel().replace("End of ", "")).append(": #").append(r.getPredictedPosition());
+                                break;
+                            }
+                        }
+                    }
+                }
                 tvKpis.setText(String.format(Locale.UK,
-                        "Current: #%d (%d pts)   |   Projected Finish: #%d (%.1f pts)\n"
-                                + "Auto-Promo: %.1f%%  •  Playoffs: %.1f%%  •  Relegation: %.1f%%\n"
-                                + "Last 5 Form: %s",
+                        "Current: #%d (%d pts)   |   Projected Final: #%d (%.1f pts)\n"
+                                + "Auto-Promo (1–2): %.1f%%  •  Playoffs (3–8): %.1f%%  •  Rel: %.1f%%\n"
+                                + "Last 5 Form: %s\n"
+                                + "Monthly Path: %s",
                         snap.favouriteCurrentStanding.getPosition(),
                         snap.favouriteCurrentStanding.getPoints(),
                         snap.favouritePredictedRow.getPredictedPosition(),
@@ -114,7 +127,8 @@ public class FavouriteTeamFragment extends Fragment {
                         snap.favouritePredictedRow.getAutoPromotionProbability(),
                         snap.favouritePredictedRow.getPlayoffProbability(),
                         snap.favouritePredictedRow.getRelegationProbability(),
-                        form));
+                        form,
+                        traj.toString()));
             }
 
             MatchPrediction next = snap.favouriteNextMatch;

@@ -5,39 +5,24 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <LinearLayout
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:scrollbars="none">
 
-        <Button
-            android:id="@+id/btnModeCurrent"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="Current Table (24)"
-            android:textSize="12sp" />
-
-        <Button
-            android:id="@+id/btnModePredicted"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="Predicted Final (24)"
-            android:textSize="12sp" />
-    </LinearLayout>
+        <LinearLayout
+            android:id="@+id/containerHorizons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
 
     <TextView
         android:id="@+id/tvTableSubtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="Green: Top 2 Auto Promo • Blue: 3–6 Playoffs • Red: 22–24 Relegation"
+        android:text="Green: 1–2 Auto Promo • Blue: 3–8 Playoffs (Expanded) • Red: 22–24 Relegation"
         android:textColor="@color/text_muted"
         android:textSize="11sp" />
 

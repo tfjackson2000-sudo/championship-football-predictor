@@ -7,88 +7,124 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_card"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="vertical">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Settings &amp; Optional Live API Keys"
-            android:textColor="@color/text_primary"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Free zero-key feeds (Open-Meteo weather, football-data.co.uk CSV, BBC/Sky RSS) run automatically. Add optional API keys below for official live schedules &amp; UK bookmaker feeds."
-            android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            <TextView
+                android:id="@+id/tvToggleHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="17 Intelligence Factor Toggles"
+                android:textColor="@color/accent_emerald"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvMcRuns"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="Monte Carlo Season Runs: 1500"
-            android:textColor="@color/text_primary"
-            android:textSize="13sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Toggle any factor ON or OFF — upcoming round predictions and all monthly tables update immediately."
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
 
-        <SeekBar
-            android:id="@+id/sbMcRuns"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="35" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
 
-        <TextView
+                <Button
+                    android:id="@+id/btnEnableAllFactors"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Enable All 17"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnPureFootballPreset"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Pure Football Only"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/containerFactorToggles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Optional: football-data.org Token"
-            android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-        <EditText
-            android:id="@+id/etFootballDataKey"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Leave blank for zero-key feeds"
-            android:inputType="textPassword"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_muted" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Simulation Depth &amp; Optional APIs"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Optional: The Odds API Key"
-            android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            <TextView
+                android:id="@+id/tvMcRuns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Monte Carlo Season Runs: 1500"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
 
-        <EditText
-            android:id="@+id/etOddsApiKey"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Leave blank for Bet365 / baseline odds"
-            android:inputType="textPassword"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_muted" />
+            <SeekBar
+                android:id="@+id/sbMcRuns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="35" />
 
-        <Button
-            android:id="@+id/btnSaveSettings"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="Save Settings" />
+            <EditText
+                android:id="@+id/etOddsApiKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Optional: The Odds API Key (DraftKings live already active)"
+                android:inputType="textPassword"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted" />
 
-        <Button
-            android:id="@+id/btnFactoryReset"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Reset Defaults" />
+            <Button
+                android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Save Simulation &amp; API Settings" />
+
+            <Button
+                android:id="@+id/btnFactoryReset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Reset Defaults" />
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

@@ -26,6 +26,7 @@ import java.util.concurrent.Future;
  * 4. Optional user API keys (football-data.org & The Odds API)
  */
 public class LiveDataSyncService {
+    private final LiveIntelFetcher liveIntelFetcher = new LiveIntelFetcher();
     private final EspnChampionshipFetcher espnFetcher = new EspnChampionshipFetcher();
     private final OpenMeteoWeatherFetcher weatherFetcher = new OpenMeteoWeatherFetcher();
     private final FootballDataCsvFetcher csvFetcher = new FootballDataCsvFetcher();
@@ -39,7 +40,12 @@ public class LiveDataSyncService {
             List<Team> teams = baseDataset.getTeams();
             Map<String, Team> teamMap = baseDataset.teamMap();
 
-            // 1. Primary live feed: ESPN Championship standings, all played results, upcoming fixtures, DraftKings odds & news
+            // 0. Pull automated 6-hourly live intelligence snapshot (BBC injuries/appeals/managers + full 336 fixture calendar!)
+            if (liveIntelFetcher.fetchAndMerge(baseDataset)) {
+                syncedSources.add("Auto Live Intel (Injuries, Managers & Full Season Calendar)");
+            }
+
+            // 1. Live ESPN refresh for freshest standings/results/odds
             Future<List<NewsItem>> rssFuture = pool.submit(() -> rssFetcher.fetchLatestChampionshipNews(teams));
             Future<List<MatchResult>> prevCsvFuture = pool.submit(() -> csvFetcher.fetchSeasonCsv("2526", "2025/26", teams));
             Future<List<Fixture>> optFixturesFuture = pool.submit(

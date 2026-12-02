@@ -1,0 +1,36 @@
+name: Auto-Refresh Live Championship Intelligence
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh Live Championship Intel (ESPN + BBC RSS)
+        run: python scripts/refresh_live_intel.py
+
+      - name: Commit updated live_intel.json if changed
+        run: |
+          git config user.name "Championship Predictor Bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -n "$(git status --porcelain pc-html/live_intel.json)" ]; then
+            git add pc-html/live_intel.json
+            git commit -m "Auto-refresh live Championship intelligence (standings, injuries, managers & fixtures)"
+            git push
+          else
+            echo "No live intel changes."
+          fi
