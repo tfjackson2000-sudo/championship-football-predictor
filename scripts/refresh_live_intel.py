@@ -11,6 +11,7 @@ consumed automatically by BOTH the GitHub Pages web app and the Java Android APK
     RSS + all 24 BBC Sport per-club RSS feeds + ESPN Championship news
 """
 import datetime as dt
+import html as html_lib
 import json
 import os
 import re
@@ -131,6 +132,93 @@ def extract_player_name(headline):
     return None
 
 
+def map_tm_position(pos_str):
+    low = (pos_str or "").lower()
+    if "goalkeeper" in low:
+        return "GK"
+    if "back" in low or "defend" in low:
+        return "DEF"
+    if "midfield" in low:
+        return "MID"
+    return "FWD"
+
+
+def value_to_impact(val_str):
+    s = (val_str or "").lower().replace("€", "").replace("£", "").strip()
+    eur_m = 0.0
+    m = re.search(r"([0-9]+(?:\.[0-9]+)?)\s*(m|k)", s)
+    if m:
+        num = float(m.group(1))
+        eur_m = num if m.group(2) == "m" else num / 1000.0
+    if eur_m >= 12.0:
+        return 10
+    if eur_m >= 6.0:
+        return 9
+    if eur_m >= 3.0:
+        return 8
+    if eur_m >= 1.5:
+        return 7
+    if eur_m >= 0.7:
+        return 6
+    return 5
+
+
+def fetch_transfermarkt_injuries():
+    """Scrapes Transfermarkt's live EFL Championship (GB2) full injury table across all pages."""
+    results = []
+    seen_players = set()
+    for page in range(1, 6):
+        url = "https://www.transfermarkt.co.uk/championship/verletztespieler/wettbewerb/GB2" + (f"?page={page}" if page > 1 else "")
+        try:
+            body = http_get(url, timeout=15)
+        except Exception:
+            break
+        row_blocks = re.findall(r'<tr class="(?:odd|even)">([\s\S]*?)</tr>\s*(?=<tr class="(?:odd|even)">|</tbody>)', body)
+        if not row_blocks:
+            break
+        added_this_page = 0
+        for blk in row_blocks:
+            m_name = re.search(r'<td class="hauptlink">\s*<a[^>]+title="([^"]+)"', blk)
+            m_pos = re.search(r'</tr>\s*<tr>\s*<td>([^<]+)</td>\s*</tr>\s*</table>', blk)
+            m_club = re.search(r'<a[^>]+title="([^"]+)"[^>]*><img[^>]+class="tiny_wappen"', blk)
+            m_inj = re.search(r'<td class="links">([^<]+)</td>', blk)
+            m_ret = re.search(r'<td class="links">[^<]+</td>\s*<td class="zentriert">([^<]*)</td>', blk)
+            m_val = re.search(r'<td class="rechts">([^<]+)</td>', blk)
+            if not (m_name and m_club and m_inj):
+                continue
+            player = html_lib.unescape(m_name.group(1).strip())
+            club_raw = html_lib.unescape(m_club.group(1).strip())
+            tid = match_club_in_text(club_raw)
+            if not tid:
+                continue
+            key = (tid, player.lower())
+            if key in seen_players:
+                continue
+            seen_players.add(key)
+            injury = html_lib.unescape(m_inj.group(1).strip())
+            ret = html_lib.unescape(m_ret.group(1).strip()) if m_ret else ""
+            val = html_lib.unescape(m_val.group(1).strip()) if m_val else ""
+            pos = map_tm_position(html_lib.unescape(m_pos.group(1).strip()) if m_pos else "")
+            impact = value_to_impact(val)
+            # Boost impact for severe long-term injuries (ACL/Achilles) on senior regulars
+            if any(k in injury.lower() for k in ["achilles", "cruciate", "acl"]) and impact < 7:
+                impact = 7
+            results.append({
+                "id": f"tm_inj_{tid}_{len(results)}",
+                "teamId": tid,
+                "playerName": player,
+                "position": pos,
+                "status": "OUT",
+                "impactRating": impact,
+                "reason": injury + (f" • Value {val}" if val else ""),
+                "expectedReturn": ret if ret else "Long-term / TBC",
+            })
+            added_this_page += 1
+        if added_this_page == 0:
+            break
+    return results
+
+
 def main():
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     pool = ThreadPoolExecutor(max_workers=10)
@@ -163,7 +251,8 @@ def main():
     played_futs = [pool.submit(fetch_json, f"{ESPN_SITE}/teams/{c['espnId']}/schedule") for c in CLUBS]
     future_futs = [pool.submit(fetch_json, f"{ESPN_SITE}/teams/{c['espnId']}/schedule?fixture=true") for c in CLUBS]
 
-    # 3. Fetch BBC Championship RSS + all 24 BBC per-club RSS + ESPN News in parallel
+    # 3. Fetch live Transfermarkt full Championship injury table + BBC RSS + ESPN News in parallel
+    tm_inj_fut = pool.submit(fetch_transfermarkt_injuries)
     rss_futs = [pool.submit(fetch_bbc_rss, "https://feeds.bbci.co.uk/sport/football/championship/rss.xml", "BBC Sport Championship", None)]
     for c in CLUBS:
         rss_futs.append(pool.submit(fetch_bbc_rss, f"https://feeds.bbci.co.uk/sport/football/teams/{c['bbc']}/rss.xml", "BBC Sport Club RSS", c["id"]))
@@ -314,9 +403,22 @@ def main():
             if p:
                 cleared_players.add((n["teamId"], p.lower()))
 
-    # Automatically extract live injuries, suspensions, manager updates & classified news!
+    # Automatically start with Transfermarkt's full structured Championship injury table,
+    # then merge fresh BBC/ESPN suspensions & breaking knocks (deduplicating by surname & clearing overturned appeals!)
     auto_injuries = []
     seen_inj = set()
+    for tm_i in tm_inj_fut.result():
+        tid = tm_i["teamId"]
+        p_low = tm_i["playerName"].lower()
+        is_cleared = any(ctid == tid and (cp in p_low or p_low in cp) for (ctid, cp) in cleared_players)
+        if is_cleared:
+            continue
+        auto_injuries.append(tm_i)
+        seen_inj.add((tid, p_low))
+        for tok in p_low.split():
+            if len(tok) >= 4:
+                seen_inj.add((tid, tok))
+
     managers_map = {
         c["id"]: {"managerName": c["manager"], "managerMatchesInCharge": c["mgrGames"], "caretakerOrUnderPressure": c["pressure"]}
         for c in CLUBS
@@ -353,7 +455,11 @@ def main():
                 ctid == tid and (cp in player.lower() or player.lower() in cp)
                 for (ctid, cp) in cleared_players
             )
-            if player and not is_player_cleared and (tid, player.lower()) not in seen_inj:
+            already_listed = player and (
+                (tid, player.lower()) in seen_inj
+                or any((tid, tok) in seen_inj for tok in player.lower().split() if len(tok) >= 4)
+            )
+            if player and not is_player_cleared and not already_listed:
                 seen_inj.add((tid, player.lower()))
                 status = "SUSPENDED" if any(k in low for k in ["red card", "sent off", "suspended", "ban"]) else ("DOUBTFUL" if any(k in low for k in ["doubt", "absence", "speculation", "check", "might"]) else "OUT")
                 impact = 9 if any(k in low for k in ["lengthy", "captain", "bowen", "vardy", "star", "top scorer"]) else 7
