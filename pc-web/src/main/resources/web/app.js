@@ -1,0 +1,555 @@
+let snapshot = null;
+let predFilter = 'ALL';
+let tableMode = 'CURRENT';
+let activeModalFixtureId = null;
+
+async function loadSnapshot() {
+  const res = await fetch('/api/snapshot');
+  snapshot = await res.json();
+  renderAll();
+}
+
+function renderAll() {
+  if (!snapshot) return;
+  document.getElementById('headerTitle').textContent = `${snapshot.leagueName} Predictor`;
+  document.getElementById('headerSub').textContent = `${snapshot.season} • Round ${snapshot.currentRound} • Shared Java Engine`;
+  document.getElementById('syncBanner').textContent = snapshot.syncStatusSummary || 'Ready';
+  document.getElementById('roundHeading').textContent = `Round ${snapshot.currentRound} Match Predictions`;
+
+  if (snapshot.favouriteTeam) {
+    document.getElementById('favPillLabel').textContent = snapshot.favouriteTeam.name;
+    document.getElementById('favDot').style.background = snapshot.favouriteTeam.primaryColorHex || '#f59e0b';
+  }
+
+  populateTeamDropdowns();
+  renderPredictions();
+  renderLeagueTable();
+  renderFavouriteHub();
+  renderIntelLab();
+  renderSettings();
+
+  if (activeModalFixtureId) {
+    const match = snapshot.roundPredictions.find(p => p.fixtureId === activeModalFixtureId);
+    if (match) renderMatchModal(match);
+  }
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+}
+
+function setPredictionFilter(mode) {
+  predFilter = mode;
+  ['All', 'Upset', 'Value', 'Fav'].forEach(k => {
+    const el = document.getElementById('filter' + k);
+    if (el) el.classList.toggle('active', mode === k.toUpperCase());
+  });
+  renderPredictions();
+}
+
+function setTableMode(mode) {
+  tableMode = mode;
+  document.getElementById('btnTableCurrent').classList.toggle('active', mode === 'CURRENT');
+  document.getElementById('btnTablePredicted').classList.toggle('active', mode === 'PREDICTED');
+  renderLeagueTable();
+}
+
+function populateTeamDropdowns() {
+  const ids = ['favSelect', 'settingsFavSelect', 'injTeam', 'newsTeam'];
+  const favId = snapshot.config.favouriteTeamId;
+  ids.forEach(selId => {
+    const el = document.getElementById(selId);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = snapshot.teams
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(t => `<option value="${t.id}">${esc(t.name)}</option>`)
+      .join('');
+    el.value = (selId === 'favSelect' || selId === 'settingsFavSelect') ? favId : (prev || favId);
+  });
+}
+
+function renderPredictions() {
+  const grid = document.getElementById('predictionsGrid');
+  const favId = snapshot.config.favouriteTeamId;
+  let items = snapshot.roundPredictions || [];
+
+  if (predFilter === 'UPSET') items = items.filter(p => p.upsetAlert);
+  else if (predFilter === 'VALUE') items = items.filter(p => p.valueBetNote && p.valueBetNote.startsWith('Value Edge'));
+  else if (predFilter === 'FAV') items = items.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
+
+  if (items.length === 0) {
+    grid.innerHTML = `<div class="card"><p class="muted">No fixtures match this filter.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map(p => {
+    const isFav = p.homeTeamId === favId || p.awayTeamId === favId;
+    const hPct = Math.round(p.homeWinProbability * 100);
+    const dPct = Math.round(p.drawProbability * 100);
+    const aPct = Math.max(0, 100 - hPct - dPct);
+    const weatherStr = p.weather ? `🌦 ${p.weather.temperatureC.toFixed(1)}°C • ${Math.round(p.weather.windSpeedKmh)} km/h` : 'Weather N/A';
+    const oddsStr = p.bookmakerOdds ? `Odds ${p.bookmakerOdds.homeWinOdds.toFixed(2)} / ${p.bookmakerOdds.drawOdds.toFixed(2)} / ${p.bookmakerOdds.awayWinOdds.toFixed(2)}` : '';
+
+    return `
+      <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
+        <div class="match-meta">
+          <span>${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)}</span>
+          <div class="badges-row">
+            ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
+            ${p.upsetAlert ? '<span class="badge upset">UPSET WATCH</span>' : ''}
+            ${p.valueBetNote && p.valueBetNote.startsWith('Value Edge') ? '<span class="badge value">VALUE</span>' : ''}
+            <span class="badge conf">${p.confidenceScore}% conf</span>
+          </div>
+        </div>
+
+        <div class="match-teams-row">
+          <div class="team-col">
+            <div class="crest" style="background:${p.homeColorHex}">${esc(p.homeShortName)}</div>
+            <div class="team-name">${esc(p.homeTeamName)}</div>
+          </div>
+          <div class="score-pill">
+            <div class="score-main">${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
+            <div class="score-xg">xG ${p.expectedHomeGoals.toFixed(2)} - ${p.expectedAwayGoals.toFixed(2)}</div>
+          </div>
+          <div class="team-col away">
+            <div class="team-name">${esc(p.awayTeamName)}</div>
+            <div class="crest" style="background:${p.awayColorHex}">${esc(p.awayShortName)}</div>
+          </div>
+        </div>
+
+        <div class="prob-bar">
+          <div class="prob-h" style="width:${hPct}%"></div>
+          <div class="prob-d" style="width:${dPct}%"></div>
+          <div class="prob-a" style="width:${aPct}%"></div>
+        </div>
+        <div class="prob-labels">
+          <span>${esc(p.homeShortName)} ${hPct}%</span>
+          <span>Draw ${dPct}%</span>
+          <span>${esc(p.awayShortName)} ${aPct}%</span>
+        </div>
+
+        <div class="match-footer">
+          <span>${weatherStr}</span>
+          <span>${oddsStr}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderLeagueTable() {
+  const table = document.getElementById('leagueTable');
+  const favId = snapshot.config.favouriteTeamId;
+
+  if (tableMode === 'CURRENT') {
+    document.getElementById('tableSub').textContent = 'Current full 24-team EFL Championship standings with home/away split & last 5 form.';
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th>
+          <th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>H/A Pts</th><th>Form (Last 5)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${snapshot.currentTable.map(r => `
+          <tr class="${r.teamId === favId ? 'fav-row' : ''}">
+            <td class="pos-cell ${r.zone}">${r.position}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="crest" style="width:24px;height:24px;font-size:0.65rem;background:${r.colorHex}">${esc(r.shortName)}</span>
+                <strong>${esc(r.teamName)}</strong>
+              </div>
+            </td>
+            <td>${r.played}</td><td>${r.won}</td><td>${r.drawn}</td><td>${r.lost}</td>
+            <td>${r.goalsFor}</td><td>${r.goalsAgainst}</td>
+            <td>${r.goalDifference >= 0 ? '+' : ''}${r.goalDifference}</td>
+            <td><strong>${r.points}</strong></td>
+            <td class="muted">${r.homePoints} / ${r.awayPoints}</td>
+            <td><div class="form-strip">${(r.recentForm || []).map(f => `<span class="form-dot ${f}">${f}</span>`).join('')}</div></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    `;
+  } else {
+    document.getElementById('tableSub').textContent = `Full 46-round season simulated ${snapshot.config.monteCarloRuns} times via Monte Carlo using active factor weights.`;
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>Proj #</th><th>Move</th><th>Club</th><th>Cur Pts</th>
+          <th>Proj Pts</th><th>Proj GD</th><th>Title %</th><th>Top 2 %</th><th>Playoffs %</th><th>Relegation %</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${snapshot.predictedTable.map(r => {
+          const deltaHtml = r.positionChange > 0
+            ? `<span class="delta-up">▲ +${r.positionChange}</span>`
+            : (r.positionChange < 0 ? `<span class="delta-down">▼ ${r.positionChange}</span>` : `<span class="delta-flat">—</span>`);
+          return `
+            <tr class="${r.teamId === favId ? 'fav-row' : ''}">
+              <td class="pos-cell ${r.projectedZone}">${r.predictedPosition}</td>
+              <td>${deltaHtml}</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="crest" style="width:24px;height:24px;font-size:0.65rem;background:${r.colorHex}">${esc(r.shortName)}</span>
+                  <strong>${esc(r.teamName)}</strong>
+                </div>
+              </td>
+              <td class="muted">${r.currentPoints}</td>
+              <td><strong>${r.predictedFinalPoints.toFixed(1)}</strong></td>
+              <td>${r.predictedGoalDifference >= 0 ? '+' : ''}${r.predictedGoalDifference.toFixed(1)}</td>
+              <td>${r.titleProbability.toFixed(1)}%</td>
+              <td style="color:var(--emerald);font-weight:700;">${r.autoPromotionProbability.toFixed(1)}%</td>
+              <td style="color:var(--sky);font-weight:700;">${r.playoffProbability.toFixed(1)}%</td>
+              <td style="color:#fca5a5;font-weight:700;">${r.relegationProbability.toFixed(1)}%</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    `;
+  }
+}
+
+function renderFavouriteHub() {
+  const container = document.getElementById('favouriteHubContent');
+  const team = snapshot.favouriteTeam;
+  const cur = snapshot.favouriteCurrentStanding;
+  const pred = snapshot.favouritePredictedRow;
+  const next = snapshot.favouriteNextMatch;
+  if (!team || !cur || !pred) return;
+
+  container.innerHTML = `
+    <div class="card" style="border-color:${team.primaryColorHex};margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="crest" style="width:54px;height:54px;font-size:1rem;background:${team.primaryColorHex}">${esc(team.shortName)}</div>
+          <div>
+            <h2 style="font-size:1.45rem;">${esc(team.name)}</h2>
+            <p class="muted">${esc(team.stadium.name)} (${team.stadium.city}) • Manager: ${esc(team.managerName)} (${team.managerMatchesInCharge} games) • Elo ${Math.round(team.eloRating)}</p>
+          </div>
+        </div>
+        <div class="form-strip">${(cur.recentForm || []).map(f => `<span class="form-dot ${f}">${f}</span>`).join('')}</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">Current Rank</div><div class="kpi-value">#${cur.position} (${cur.points} pts)</div></div>
+        <div class="kpi-box"><div class="kpi-label">Predicted Finish</div><div class="kpi-value" style="color:var(--emerald)">#${pred.predictedPosition} (${pred.predictedFinalPoints.toFixed(1)} pts)</div></div>
+        <div class="kpi-box"><div class="kpi-label">Auto Promotion</div><div class="kpi-value">${pred.autoPromotionProbability.toFixed(1)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">Playoffs (3rd–6th)</div><div class="kpi-value" style="color:var(--sky)">${pred.playoffProbability.toFixed(1)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">Relegation Risk</div><div class="kpi-value" style="color:#fca5a5">${pred.relegationProbability.toFixed(1)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">Wet/Wind Affinity</div><div class="kpi-value">${Math.round(team.wetWeatherAffinity * 100)}% / ${Math.round(team.windResilience * 100)}%</div></div>
+      </div>
+    </div>
+
+    ${next ? `
+      <div class="card" style="margin-bottom:16px;cursor:pointer;" onclick="openMatchModal('${next.fixtureId}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3>Next Match Prediction (Round ${next.round})</h3>
+          <span class="badge conf">Tap for Deep Dive →</span>
+        </div>
+        <p style="font-size:1.05rem;font-weight:700;margin-bottom:6px;">
+          ${esc(next.homeTeamName)} ${next.predictedHomeGoals} - ${next.predictedAwayGoals} ${esc(next.awayTeamName)}
+          <span class="muted">(${Math.round(next.homeWinProbability*100)}% H / ${Math.round(next.drawProbability*100)}% D / ${Math.round(next.awayWinProbability*100)}% A)</span>
+        </p>
+        <p class="muted">${esc(next.tacticalSummary)}</p>
+      </div>
+    ` : ''}
+
+    <div class="intel-grid">
+      <div class="card">
+        <h3>Squad Injuries & Suspensions</h3>
+        ${(snapshot.favouriteInjuries || []).length === 0
+          ? '<p class="muted">No reported injuries or suspensions.</p>'
+          : snapshot.favouriteInjuries.map(i => `
+            <div class="intel-item" style="margin-bottom:8px;">
+              <div>
+                <strong>${esc(i.playerName)}</strong> <span class="badge">${i.position}</span> <span class="badge upset">${i.status}</span>
+                <div class="muted">${esc(i.reason)} • Impact ${i.impactRating}/10</div>
+              </div>
+            </div>
+          `).join('')}
+      </div>
+      <div class="card">
+        <h3>Club News & Dugout Intel</h3>
+        ${(snapshot.favouriteNews || []).length === 0
+          ? '<p class="muted">No recent headlines for this club.</p>'
+          : snapshot.favouriteNews.map(n => `
+            <div class="intel-item" style="margin-bottom:8px;">
+              <div>
+                <strong>${esc(n.headline)}</strong>
+                <div class="muted">${esc(n.source)} • ${n.category} • Sentiment ${n.sentimentImpact >= 0 ? '+' : ''}${n.sentimentImpact.toFixed(2)}</div>
+              </div>
+            </div>
+          `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderIntelLab() {
+  const cfg = snapshot.config;
+  const defs = [
+    ['formWeight', 'Recent Form & Shot Efficiency', 0, 2, 0.05, cfg.formWeight],
+    ['homeAwayWeight', 'Home Fortress vs Away Splits', 0, 2, 0.05, cfg.homeAwayWeight],
+    ['h2hWeight', 'Recent Head-to-Head History', 0, 2, 0.05, cfg.h2hWeight],
+    ['injuryWeight', 'Injuries & Suspensions', 0, 2, 0.05, cfg.injuryWeight],
+    ['managerNewsWeight', 'Manager Changes & Club News', 0, 2, 0.05, cfg.managerNewsWeight],
+    ['weatherWeight', 'Weather & Team Climate Fit', 0, 2, 0.05, cfg.weatherWeight],
+    ['bookmakerBlendWeight', 'Bookmaker Odds Blend (0%–65%)', 0, 0.65, 0.05, cfg.bookmakerBlendWeight],
+    ['wildcardWeight', 'Travel, Rest, Derby & Wildcards', 0, 2, 0.05, cfg.wildcardWeight]
+  ];
+
+  document.getElementById('slidersContainer').innerHTML = defs.map(([k, label, min, max, step, val]) => `
+    <div class="slider-row">
+      <div style="display:flex;justify-content:space-between;">
+        <span>${label}</span>
+        <strong id="val_${k}">${k === 'bookmakerBlendWeight' ? Math.round(val * 100) + '%' : val.toFixed(2) + 'x'}</strong>
+      </div>
+      <input type="range" id="sl_${k}" min="${min}" max="${max}" step="${step}" value="${val}"
+             oninput="document.getElementById('val_${k}').textContent='${k}'==='bookmakerBlendWeight'?Math.round(this.value*100)+'%':Number(this.value).toFixed(2)+'x'" />
+    </div>
+  `).join('');
+
+  document.getElementById('chkQuirks').checked = !!cfg.includeNonRelevantQuirks;
+
+  const teamMap = Object.fromEntries(snapshot.teams.map(t => [t.id, t.name]));
+  document.getElementById('injCount').textContent = snapshot.allInjuries.length;
+  document.getElementById('allInjuriesList').innerHTML = snapshot.allInjuries.map(i => `
+    <div class="intel-item">
+      <div>
+        <strong>${esc(i.playerName)}</strong> (${esc(teamMap[i.teamId] || i.teamId)})
+        <div class="muted">${i.position} • ${i.status} • Impact ${i.impactRating}/10 • ${esc(i.reason)}</div>
+      </div>
+      <button class="remove-btn" onclick="deleteInjury('${i.id}')">Remove</button>
+    </div>
+  `).join('');
+
+  document.getElementById('newsCount').textContent = snapshot.allNews.length;
+  document.getElementById('allNewsList').innerHTML = snapshot.allNews.slice(0, 20).map(n => `
+    <div class="intel-item">
+      <div>
+        <strong>${esc(n.headline)}</strong>
+        <div class="muted">${esc(teamMap[n.teamId] || n.teamId)} • ${n.category} • ${esc(n.source)} • Impact ${n.sentimentImpact >= 0 ? '+' : ''}${n.sentimentImpact.toFixed(2)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSettings() {
+  document.getElementById('mcRunsInput').value = snapshot.config.monteCarloRuns;
+  document.getElementById('mcRunsLabel').textContent = snapshot.config.monteCarloRuns;
+  document.getElementById('apiFootballData').value = snapshot.config.footballDataOrgApiKey || '';
+  document.getElementById('apiOddsKey').value = snapshot.config.theOddsApiKey || '';
+}
+
+function openMatchModal(fixtureId) {
+  const match = snapshot.roundPredictions.find(p => p.fixtureId === fixtureId);
+  if (!match) return;
+  activeModalFixtureId = fixtureId;
+  renderMatchModal(match);
+  document.getElementById('matchModal').classList.remove('hidden');
+}
+
+function closeMatchModal() {
+  activeModalFixtureId = null;
+  document.getElementById('matchModal').classList.add('hidden');
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === 'matchModal') closeMatchModal();
+}
+
+function renderMatchModal(p) {
+  const odds = p.bookmakerOdds || { bookmaker: 'Market', homeWinOdds: 2.2, drawOdds: 3.3, awayWinOdds: 3.1 };
+  const el = document.getElementById('matchModalContent');
+  el.innerHTML = `
+    <div style="margin-bottom:14px;">
+      <div class="muted">Round ${p.round} • ${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)} • Away travel ${Math.round(p.travelDistanceKm)} km ${p.derbyMatch ? '• 🔥 RIVALRY DERBY' : ''}</div>
+      <h2 style="font-size:1.5rem;margin:6px 0;">${esc(p.homeTeamName)} ${p.predictedHomeGoals} - ${p.predictedAwayGoals} ${esc(p.awayTeamName)}</h2>
+      <p>${esc(p.tacticalSummary)}</p>
+      <p style="margin-top:6px;color:var(--gold);font-weight:600;">${esc(p.valueBetNote)}</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-label">Final Prob (H/D/A)</div><div class="kpi-value" style="font-size:1.1rem;">${Math.round(p.homeWinProbability*100)}% / ${Math.round(p.drawProbability*100)}% / ${Math.round(p.awayWinProbability*100)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">Pure Model (Pre-Odds)</div><div class="kpi-value" style="font-size:1.1rem;color:var(--sky);">${Math.round(p.pureModelHomeProb*100)}% / ${Math.round(p.pureModelDrawProb*100)}% / ${Math.round(p.pureModelAwayProb*100)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">Expected Goals (xG)</div><div class="kpi-value" style="font-size:1.1rem;color:var(--emerald);">${p.expectedHomeGoals.toFixed(2)} - ${p.expectedAwayGoals.toFixed(2)}</div></div>
+      <div class="kpi-box"><div class="kpi-label">BTTS / Over 2.5</div><div class="kpi-value" style="font-size:1.1rem;">${Math.round(p.bttsProbability*100)}% / ${Math.round(p.over25Probability*100)}%</div></div>
+    </div>
+
+    <h3 style="margin-top:12px;">Most Likely Exact Scorelines (Dixon-Coles Poisson)</h3>
+    <div class="score-chips">
+      ${(p.topScorelines || []).map(s => `<div class="score-chip">${s.homeGoals}-${s.awayGoals} <span class="muted">(${(s.probability*100).toFixed(1)}%)</span></div>`).join('')}
+    </div>
+
+    <h3 style="margin:14px 0 8px;">Deep-Dive Factor Breakdown (Home ◀ vs ▶ Away)</h3>
+    ${(p.factors || []).map(f => {
+      const pct = Math.min(50, Math.abs(f.homeAdvantageDelta) * 50);
+      const isHome = f.homeAdvantageDelta >= 0;
+      const fillStyle = isHome
+        ? `left:${50 - pct}%;width:${pct}%;background:var(--emerald);`
+        : `left:50%;width:${pct}%;background:var(--sky);`;
+      const edgeLabel = isHome ? `${p.homeShortName} +${(f.homeAdvantageDelta*100).toFixed(0)}` : `${p.awayShortName} +${(Math.abs(f.homeAdvantageDelta)*100).toFixed(0)}`;
+      return `
+        <div class="factor-item">
+          <div class="factor-top">
+            <span>${esc(f.name)}</span>
+            <span style="color:${isHome ? 'var(--emerald)' : 'var(--sky)'}">${edgeLabel}</span>
+          </div>
+          <div class="factor-bar-track"><div class="factor-bar-fill" style="${fillStyle}"></div></div>
+          <div class="muted">${esc(f.explanation)}</div>
+        </div>
+      `;
+    }).join('')}
+
+    <div class="intel-grid" style="margin-top:14px;">
+      <div class="card">
+        <h3>Recent Head-to-Head</h3>
+        ${(p.h2hRecentSummaries || []).length === 0 ? '<p class="muted">No recent H2H recorded.</p>' : p.h2hRecentSummaries.map(s => `<div class="muted" style="margin-bottom:4px;">• ${esc(s)}</div>`).join('')}
+      </div>
+      <div class="card">
+        <h3>Custom Bookmaker Odds Override</h3>
+        <div class="form-grid">
+          <input id="modBookie" class="text-input" value="${esc(odds.bookmaker)}" placeholder="Bookmaker" />
+          <input id="modH" type="number" step="0.05" class="text-input" value="${odds.homeWinOdds}" placeholder="Home odds" />
+          <input id="modD" type="number" step="0.05" class="text-input" value="${odds.drawOdds}" placeholder="Draw odds" />
+          <input id="modA" type="number" step="0.05" class="text-input" value="${odds.awayWinOdds}" placeholder="Away odds" />
+        </div>
+        <button class="btn-primary full-width" onclick="saveFixtureOdds('${p.fixtureId}')">Update Odds & Recalculate</button>
+      </div>
+    </div>
+  `;
+}
+
+async function triggerLiveSync() {
+  const btn = document.getElementById('syncBtn');
+  btn.disabled = true;
+  btn.textContent = '⟳ Syncing...';
+  try {
+    const res = await fetch('/api/sync', { method: 'POST' });
+    snapshot = await res.json();
+    renderAll();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⟳ Sync Live Feeds';
+  }
+}
+
+async function changeFavourite(teamId) {
+  const res = await fetch('/api/favourite', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ teamId })
+  });
+  snapshot = await res.json();
+  renderAll();
+}
+
+async function saveWeights() {
+  const cfg = { ...snapshot.config };
+  ['formWeight','homeAwayWeight','h2hWeight','injuryWeight','managerNewsWeight','weatherWeight','bookmakerBlendWeight','wildcardWeight']
+    .forEach(k => { cfg[k] = parseFloat(document.getElementById('sl_' + k).value); });
+  cfg.includeNonRelevantQuirks = document.getElementById('chkQuirks').checked;
+  await postConfig(cfg);
+}
+
+async function saveSettings() {
+  const cfg = { ...snapshot.config };
+  cfg.favouriteTeamId = document.getElementById('settingsFavSelect').value;
+  cfg.monteCarloRuns = parseInt(document.getElementById('mcRunsInput').value, 10);
+  cfg.footballDataOrgApiKey = document.getElementById('apiFootballData').value.trim();
+  cfg.theOddsApiKey = document.getElementById('apiOddsKey').value.trim();
+  await postConfig(cfg);
+  alert('Settings saved and predictions updated.');
+}
+
+async function postConfig(cfg) {
+  const res = await fetch('/api/config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cfg)
+  });
+  snapshot = await res.json();
+  renderAll();
+}
+
+async function submitInjury() {
+  const player = document.getElementById('injPlayer').value.trim();
+  if (!player) return alert('Enter a player name.');
+  const res = await fetch('/api/injury', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      teamId: document.getElementById('injTeam').value,
+      playerName: player,
+      position: document.getElementById('injPos').value,
+      status: document.getElementById('injStatus').value,
+      impactRating: parseInt(document.getElementById('injImpact').value, 10) || 7,
+      reason: document.getElementById('injReason').value.trim() || 'Injury'
+    })
+  });
+  document.getElementById('injPlayer').value = '';
+  document.getElementById('injReason').value = '';
+  snapshot = await res.json();
+  renderAll();
+}
+
+async function deleteInjury(id) {
+  const res = await fetch('/api/injury?id=' + encodeURIComponent(id), { method: 'DELETE' });
+  snapshot = await res.json();
+  renderAll();
+}
+
+async function submitNews() {
+  const headline = document.getElementById('newsHeadline').value.trim();
+  if (!headline) return alert('Enter a headline.');
+  const res = await fetch('/api/news', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      teamId: document.getElementById('newsTeam').value,
+      headline,
+      category: document.getElementById('newsCat').value,
+      sentimentImpact: parseFloat(document.getElementById('newsSentiment').value)
+    })
+  });
+  document.getElementById('newsHeadline').value = '';
+  snapshot = await res.json();
+  renderAll();
+}
+
+async function saveFixtureOdds(fixtureId) {
+  const res = await fetch('/api/odds', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fixtureId,
+      bookmaker: document.getElementById('modBookie').value.trim() || 'Custom Bookie',
+      homeWinOdds: parseFloat(document.getElementById('modH').value),
+      drawOdds: parseFloat(document.getElementById('modD').value),
+      awayWinOdds: parseFloat(document.getElementById('modA').value)
+    })
+  });
+  snapshot = await res.json();
+  renderAll();
+}
+
+async function resetDefaults() {
+  const res = await fetch('/api/reset', { method: 'POST' });
+  snapshot = await res.json();
+  renderAll();
+}
+
+function formatKickoff(iso) {
+  if (!iso) return '';
+  return iso.replace('T', ' ').replace(':00Z', ' UTC');
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+loadSnapshot();

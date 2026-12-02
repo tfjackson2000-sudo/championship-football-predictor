@@ -1,0 +1,64 @@
+package com.championship.predictor.core.model;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class LeagueDataset {
+    private String leagueName = "EFL Championship";
+    private String season = "2026/27";
+    private int currentRound = 19;
+    private String lastSyncedIso;
+    private String syncStatusSummary;
+
+    private List<Team> teams = new ArrayList<>();
+    private List<MatchResult> seasonResults = new ArrayList<>();
+    private List<MatchResult> historicalH2hResults = new ArrayList<>();
+    private List<Fixture> upcomingRoundFixtures = new ArrayList<>();
+    private List<InjuryReport> injuries = new ArrayList<>();
+    private List<NewsItem> newsItems = new ArrayList<>();
+
+    public LeagueDataset() {}
+
+    public Map<String, Team> teamMap() {
+        Map<String, Team> map = new LinkedHashMap<>();
+        for (Team t : teams) {
+            map.put(t.getId(), t);
+        }
+        return map;
+    }
+
+    public String getLeagueName() { return leagueName; }
+    public void setLeagueName(String leagueName) { this.leagueName = leagueName; }
+
+    public String getSeason() { return season; }
+    public void setSeason(String season) { this.season = season; }
+
+    public int getCurrentRound() { return currentRound; }
+    public void setCurrentRound(int currentRound) { this.currentRound = currentRound; }
+
+    public String getLastSyncedIso() { return lastSyncedIso; }
+    public void setLastSyncedIso(String lastSyncedIso) { this.lastSyncedIso = lastSyncedIso; }
+
+    public String getSyncStatusSummary() { return syncStatusSummary; }
+    public void setSyncStatusSummary(String syncStatusSummary) { this.syncStatusSummary = syncStatusSummary; }
+
+    public List<Team> getTeams() { return teams; }
+    public void setTeams(List<Team> teams) { this.teams = teams; }
+
+    public List<MatchResult> getSeasonResults() { return seasonResults; }
+    public void setSeasonResults(List<MatchResult> seasonResults) { this.seasonResults = seasonResults; }
+
+    public List<MatchResult> getHistoricalH2hResults() { return historicalH2hResults; }
+    public void setHistoricalH2hResults(List<MatchResult> historicalH2hResults) { this.historicalH2hResults = historicalH2hResults; }
+
+    public List<Fixture> getUpcomingRoundFixtures() { return upcomingRoundFixtures; }
+    public void setUpcomingRoundFixtures(List<Fixture> upcomingRoundFixtures) { this.upcomingRoundFixtures = upcomingRoundFixtures; }
+
+    public List<InjuryReport> getInjuries() { return injuries; }
+    public void setInjuries(List<InjuryReport> injuries) { this.injuries = injuries; }
+
+    public List<NewsItem> getNewsItems() { return newsItems; }
+    public void setNewsItems(List<NewsItem> newsItems) { this.newsItems = newsItems; }
+}

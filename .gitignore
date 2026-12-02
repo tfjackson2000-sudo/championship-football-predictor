@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+captures/
+.cxx/
+
+# Local runtime state / API keys
+.championship-predictor/
+*.jks
+*.keystore
+
+# Logs & temp
+*.log
+*.tmp

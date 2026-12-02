@@ -1,0 +1,30 @@
+plugins {
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'com.championship.predictor.pc.PcWebServerApp'
+}
+
+dependencies {
+    implementation project(':core')
+}
+
+tasks.register('fatJar', Jar) {
+    archiveBaseName.set('ChampionshipPredictor-PC')
+    archiveClassifier.set('all')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes 'Main-Class': 'com.championship.predictor.pc.PcWebServerApp'
+    }
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}

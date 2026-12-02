@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Championship Predictor</string>
+    <string name="nav_predictions">Round</string>
+    <string name="nav_table">Table</string>
+    <string name="nav_favourite">My Club</string>
+    <string name="nav_intel">Intel Lab</string>
+    <string name="nav_settings">Settings</string>
+    <string name="sync_now">Sync Live</string>
+</resources>

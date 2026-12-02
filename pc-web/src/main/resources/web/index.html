@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFL Championship Intelligent Predictor — PC Mirror</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">EFL</div>
+      <div>
+        <h1 id="headerTitle">Championship Predictor</h1>
+        <p id="headerSub" class="muted">2026/27 Season • Shared Java Intelligence Engine</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="favPillBtn" class="fav-pill" onclick="switchTab('favourite')">
+        <span class="fav-dot" id="favDot"></span>
+        <span id="favPillLabel">Favourite Club</span>
+      </button>
+      <button id="syncBtn" class="btn-primary" onclick="triggerLiveSync()">
+        ⟳ Sync Live Feeds
+      </button>
+    </div>
+  </header>
+
+  <div class="sync-banner" id="syncBanner">Loading EFL Championship intelligence...</div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="predictions" onclick="switchTab('predictions')">⚽ Round Predictions</button>
+    <button class="tab-btn" data-tab="table" onclick="switchTab('table')">🏆 Full League Table</button>
+    <button class="tab-btn" data-tab="favourite" onclick="switchTab('favourite')">★ Favourite Club</button>
+    <button class="tab-btn" data-tab="intel" onclick="switchTab('intel')">🧠 Factor Lab & Intel</button>
+    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Settings & APIs</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: UPCOMING ROUND PREDICTIONS -->
+    <section id="tab-predictions" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2 id="roundHeading">Upcoming Round Predictions</h2>
+          <p class="muted">Click any fixture for full deep-dive factor breakdown, weather fit, H2H, injuries, news & bookmaker value edge.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="chip active" id="filterAll" onclick="setPredictionFilter('ALL')">All 12 Matches</button>
+          <button class="chip" id="filterUpset" onclick="setPredictionFilter('UPSET')">Upset Watch</button>
+          <button class="chip" id="filterValue" onclick="setPredictionFilter('VALUE')">Bookie Value Edge</button>
+          <button class="chip" id="filterFav" onclick="setPredictionFilter('FAV')">My Club</button>
+        </div>
+      </div>
+      <div id="predictionsGrid" class="predictions-grid"></div>
+    </section>
+
+    <!-- TAB 2: CURRENT & PREDICTED FULL LEAGUE TABLE -->
+    <section id="tab-table" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>EFL Championship Full 24-Team Table</h2>
+          <p class="muted" id="tableSub">Toggle between live current standings and Monte Carlo projected final positions.</p>
+        </div>
+        <div class="segmented">
+          <button class="seg-btn active" id="btnTableCurrent" onclick="setTableMode('CURRENT')">Current Table</button>
+          <button class="seg-btn" id="btnTablePredicted" onclick="setTableMode('PREDICTED')">Predicted Final Table</button>
+        </div>
+      </div>
+      <div class="zone-legend">
+        <span><i class="zone-swatch promo"></i>1–2 Automatic Promotion</span>
+        <span><i class="zone-swatch playoff"></i>3–6 Playoffs</span>
+        <span><i class="zone-swatch rel"></i>22–24 Relegation</span>
+        <span><i class="zone-swatch fav"></i>Favourite Team</span>
+      </div>
+      <div class="table-wrap">
+        <table id="leagueTable" class="data-table"></table>
+      </div>
+    </section>
+
+    <!-- TAB 3: FAVOURITE CLUB HUB -->
+    <section id="tab-favourite" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Favourite Club Hub</h2>
+          <p class="muted">Select your Championship club for dedicated projections, form, weather identity, injuries & news.</p>
+        </div>
+        <div class="club-picker-wrap">
+          <label for="favSelect" class="muted">Club:</label>
+          <select id="favSelect" class="select-input" onchange="changeFavourite(this.value)"></select>
+        </div>
+      </div>
+      <div id="favouriteHubContent"></div>
+    </section>
+
+    <!-- TAB 4: FACTOR LAB & CUSTOM INTEL -->
+    <section id="tab-intel" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Intelligence Weights & Live Club Intel</h2>
+          <p class="muted">Tune how heavily the engine weighs every factor — including Weather, Bookmaker Odds, and Wildcard / Non-Relevant Quirks.</p>
+        </div>
+      </div>
+      <div class="intel-grid">
+        <div class="card">
+          <h3>Model Factor Weights</h3>
+          <div id="slidersContainer" class="sliders-list"></div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkQuirks" />
+            <span>Include "Possibly Non-Relevant" Wildcard Quirks (day-of-week club superstition & winter grind chaos)</span>
+          </label>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="saveWeights()">Recalculate Predictions & Table</button>
+            <button class="btn-ghost" onclick="resetDefaults()">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add Injury / Suspension Alert</h3>
+          <div class="form-grid">
+            <select id="injTeam" class="select-input"></select>
+            <input id="injPlayer" class="text-input" placeholder="Player name (e.g. Striker)" />
+            <select id="injPos" class="select-input">
+              <option value="FWD">FWD</option>
+              <option value="MID">MID</option>
+              <option value="DEF">DEF</option>
+              <option value="GK">GK</option>
+            </select>
+            <select id="injStatus" class="select-input">
+              <option value="OUT">OUT</option>
+              <option value="DOUBTFUL">DOUBTFUL</option>
+              <option value="SUSPENDED">SUSPENDED</option>
+            </select>
+            <input id="injImpact" type="number" min="1" max="10" value="8" class="text-input" placeholder="Impact 1-10" />
+            <input id="injReason" class="text-input" placeholder="Reason (e.g. Hamstring)" />
+          </div>
+          <button class="btn-primary full-width" onclick="submitInjury()">+ Add Injury Impact</button>
+
+          <hr class="divider" />
+
+          <h3>Add Manager Change / Big Club News</h3>
+          <div class="form-grid">
+            <select id="newsTeam" class="select-input"></select>
+            <select id="newsCat" class="select-input">
+              <option value="MANAGER_CHANGE">Manager Change</option>
+              <option value="TAKEOVER">Takeover / Points Deduction</option>
+              <option value="MORALE">Morale / Dressing Room</option>
+              <option value="INJURY">Injury Update</option>
+              <option value="DISCIPLINE">Discipline / Unrest</option>
+            </select>
+          </div>
+          <input id="newsHeadline" class="text-input full-width" placeholder="Headline (e.g. Club appoints new head coach ahead of weekend)" />
+          <div class="slider-row" style="margin-top:8px;">
+            <span>Impact Sentiment: <strong id="newsSentVal">+0.45</strong></span>
+            <input id="newsSentiment" type="range" min="-1" max="1" step="0.05" value="0.45" oninput="document.getElementById('newsSentVal').textContent=(this.value>=0?'+':'')+Number(this.value).toFixed(2)" />
+          </div>
+          <button class="btn-primary full-width" onclick="submitNews()">+ Inject Club News</button>
+        </div>
+      </div>
+
+      <div class="intel-grid" style="margin-top:16px;">
+        <div class="card">
+          <h3>Active Injuries & Suspensions (<span id="injCount">0</span>)</h3>
+          <div id="allInjuriesList" class="intel-list"></div>
+        </div>
+        <div class="card">
+          <h3>Latest Manager & Club News (<span id="newsCount">0</span>)</h3>
+          <div id="allNewsList" class="intel-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS & API KEYS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card settings-card">
+        <h2>Settings, Simulation Depth & Optional Live APIs</h2>
+        <p class="muted">Zero-key feeds (Open-Meteo Stadium Weather, football-data.co.uk Results & Odds, BBC/Sky RSS News) work automatically with no keys. Optionally add free API keys below for live scheduled fixtures & multi-bookmaker UK odds.</p>
+
+        <div class="setting-field">
+          <label>Favourite Championship Team</label>
+          <select id="settingsFavSelect" class="select-input"></select>
+        </div>
+
+        <div class="setting-field">
+          <label>Monte Carlo Season Simulation Runs: <strong id="mcRunsLabel">1500</strong></label>
+          <input id="mcRunsInput" type="range" min="300" max="4000" step="100" value="1500"
+                 oninput="document.getElementById('mcRunsLabel').textContent=this.value" />
+        </div>
+
+        <div class="setting-field">
+          <label>Optional: football-data.org API Token (ELC Official Fixtures)</label>
+          <input id="apiFootballData" type="password" class="text-input" placeholder="Leave blank to use zero-key feeds" />
+        </div>
+
+        <div class="setting-field">
+          <label>Optional: The Odds API Key (Live UK Bookmakers)</label>
+          <input id="apiOddsKey" type="password" class="text-input" placeholder="Leave blank to use Bet365 / baseline odds" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+          <button class="btn-ghost" onclick="triggerLiveSync()">Sync Live Feeds Now</button>
+          <button class="btn-danger" onclick="resetDefaults()">Factory Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEEP-DIVE MATCH MODAL -->
+  <div id="matchModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeMatchModal()">✕</button>
+      <div id="matchModalContent"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+package com.championship.predictor.android.ui;
+
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.championship.predictor.android.R;
+import com.championship.predictor.core.model.MatchPrediction;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> {
+
+    public interface OnMatchClickListener {
+        void onMatchClicked(MatchPrediction prediction);
+    }
+
+    private final List<MatchPrediction> items = new ArrayList<>();
+    private String favouriteTeamId = "";
+    private final OnMatchClickListener listener;
+
+    public FixtureAdapter(OnMatchClickListener listener) {
+        this.listener = listener;
+    }
+
+    public void submitList(List<MatchPrediction> list, String favouriteTeamId) {
+        this.items.clear();
+        if (list != null) this.items.addAll(list);
+        this.favouriteTeamId = favouriteTeamId == null ? "" : favouriteTeamId;
+        notifyDataSetChanged();
+    }
+
+    @NonNull
+    @Override
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_match_prediction, parent, false);
+        return new Holder(v);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull Holder h, int position) {
+        MatchPrediction p = items.get(position);
+        boolean isFav = favouriteTeamId.equals(p.getHomeTeamId()) || favouriteTeamId.equals(p.getAwayTeamId());
+
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setColor(Color.parseColor("#111C31"));
+        cardBg.setCornerRadius(28f);
+        cardBg.setStroke(isFav ? 4 : 2, Color.parseColor(isFav ? "#F59E0B" : "#253657"));
+        h.cardRoot.setBackground(cardBg);
+
+        String kickoff = p.getKickoffIso() != null ? p.getKickoffIso().replace("T", " ").replace(":00Z", "") : "";
+        h.tvMeta.setText(kickoff + " • " + p.getStadiumName());
+
+        StringBuilder badges = new StringBuilder();
+        if (p.isDerbyMatch()) badges.append("DERBY • ");
+        if (p.isUpsetAlert()) badges.append("UPSET • ");
+        if (p.getValueBetNote() != null && p.getValueBetNote().startsWith("Value Edge")) badges.append("VALUE • ");
+        badges.append(p.getConfidenceScore()).append("%");
+        h.tvBadges.setText(badges.toString());
+
+        styleCrest(h.tvHomeCrest, p.getHomeShortName(), p.getHomeColorHex());
+        styleCrest(h.tvAwayCrest, p.getAwayShortName(), p.getAwayColorHex());
+
+        h.tvHomeName.setText(p.getHomeTeamName());
+        h.tvAwayName.setText(p.getAwayTeamName());
+        h.tvPredScore.setText(p.getPredictedHomeGoals() + " - " + p.getPredictedAwayGoals());
+        h.tvPredXg.setText(String.format(Locale.UK, "xG %.2f-%.2f", p.getExpectedHomeGoals(), p.getExpectedAwayGoals()));
+
+        int hp = (int) Math.round(p.getHomeWinProbability() * 100);
+        int dp = (int) Math.round(p.getDrawProbability() * 100);
+        int ap = Math.max(1, 100 - hp - dp);
+        setBarWeight(h.barHome, Math.max(1, hp));
+        setBarWeight(h.barDraw, Math.max(1, dp));
+        setBarWeight(h.barAway, ap);
+
+        h.tvProbLine.setText(String.format(Locale.UK, "%s %d%%   |   Draw %d%%   |   %s %d%%",
+                p.getHomeShortName(), hp, dp, p.getAwayShortName(), ap));
+
+        String weather = p.getWeather() != null
+                ? String.format(Locale.UK, "%.1f°C • %.0fkm/h %s",
+                p.getWeather().getTemperatureC(), p.getWeather().getWindSpeedKmh(), p.getWeather().getSummary())
+                : "Weather N/A";
+        String odds = p.getBookmakerOdds() != null
+                ? String.format(Locale.UK, "Odds %.2f / %.2f / %.2f",
+                p.getBookmakerOdds().getHomeWinOdds(), p.getBookmakerOdds().getDrawOdds(), p.getBookmakerOdds().getAwayWinOdds())
+                : "";
+        h.tvFooter.setText(weather + (odds.isEmpty() ? "" : "  •  " + odds));
+
+        h.itemView.setOnClickListener(v -> listener.onMatchClicked(p));
+    }
+
+    @Override
+    public int getItemCount() {
+        return items.size();
+    }
+
+    private void styleCrest(TextView tv, String shortName, String hex) {
+        tv.setText(shortName);
+        GradientDrawable d = new GradientDrawable();
+        d.setCornerRadius(16f);
+        try {
+            d.setColor(Color.parseColor(hex));
+        } catch (Exception e) {
+            d.setColor(Color.parseColor("#1D4ED8"));
+        }
+        tv.setBackground(d);
+    }
+
+    private void setBarWeight(View v, int weight) {
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
+        lp.weight = weight;
+        v.setLayoutParams(lp);
+    }
+
+    static class Holder extends RecyclerView.ViewHolder {
+        final View cardRoot;
+        final TextView tvMeta;
+        final TextView tvBadges;
+        final TextView tvHomeCrest;
+        final TextView tvAwayCrest;
+        final TextView tvHomeName;
+        final TextView tvAwayName;
+        final TextView tvPredScore;
+        final TextView tvPredXg;
+        final View barHome;
+        final View barDraw;
+        final View barAway;
+        final TextView tvProbLine;
+        final TextView tvFooter;
+
+        Holder(@NonNull View itemView) {
+            super(itemView);
+            cardRoot = itemView.findViewById(R.id.cardRoot);
+            tvMeta = itemView.findViewById(R.id.tvMatchMeta);
+            tvBadges = itemView.findViewById(R.id.tvMatchBadges);
+            tvHomeCrest = itemView.findViewById(R.id.tvHomeCrest);
+            tvAwayCrest = itemView.findViewById(R.id.tvAwayCrest);
+            tvHomeName = itemView.findViewById(R.id.tvHomeName);
+            tvAwayName = itemView.findViewById(R.id.tvAwayName);
+            tvPredScore = itemView.findViewById(R.id.tvPredScore);
+            tvPredXg = itemView.findViewById(R.id.tvPredXg);
+            barHome = itemView.findViewById(R.id.barHome);
+            barDraw = itemView.findViewById(R.id.barDraw);
+            barAway = itemView.findViewById(R.id.barAway);
+            tvProbLine = itemView.findViewById(R.id.tvProbLine);
+            tvFooter = itemView.findViewById(R.id.tvFooterInfo);
+        }
+    }
+}
