@@ -23,6 +23,7 @@ public class AppStateViewModel extends AndroidViewModel {
         super(application);
         this.facade = new PredictorFacade(application.getFilesDir());
         loadInitial();
+        syncLiveData();
     }
 
     public LiveData<PredictorFacade.DashboardSnapshot> getSnapshot() {

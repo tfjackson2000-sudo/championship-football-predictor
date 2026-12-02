@@ -18,6 +18,8 @@ public class LeagueDataset {
     private List<Fixture> upcomingRoundFixtures = new ArrayList<>();
     private List<InjuryReport> injuries = new ArrayList<>();
     private List<NewsItem> newsItems = new ArrayList<>();
+    /** Official league point deductions (e.g. -4 stored as positive 4 or negative -4; handled via Math.abs). */
+    private Map<String, Integer> pointDeductions = new LinkedHashMap<>();
 
     public LeagueDataset() {}
 
@@ -61,4 +63,7 @@ public class LeagueDataset {
 
     public List<NewsItem> getNewsItems() { return newsItems; }
     public void setNewsItems(List<NewsItem> newsItems) { this.newsItems = newsItems; }
+
+    public Map<String, Integer> getPointDeductions() { return pointDeductions; }
+    public void setPointDeductions(Map<String, Integer> pointDeductions) { this.pointDeductions = pointDeductions; }
 }

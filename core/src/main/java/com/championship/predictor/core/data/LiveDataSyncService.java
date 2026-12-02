@@ -18,47 +18,39 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 /**
- * Coordinates parallel live synchronization across zero-key feeds (Open-Meteo stadium weather,
- * football-data.co.uk Championship CSV, BBC/Sky RSS news) plus optional user API keys,
- * always falling back gracefully to the rich 24-club Championship baseline when offline.
+ * Coordinates live synchronization across:
+ * 1. ESPN Public Championship API (live 24-team standings, deductions, ALL played 2026/27 matches,
+ *    upcoming round fixtures + live DraftKings bookmaker odds, and Championship news)
+ * 2. Open-Meteo Live Stadium Weather for every upcoming fixture venue
+ * 3. BBC Sport & Sky Sports Championship RSS news feeds
+ * 4. Optional user API keys (football-data.org & The Odds API)
  */
 public class LiveDataSyncService {
+    private final EspnChampionshipFetcher espnFetcher = new EspnChampionshipFetcher();
     private final OpenMeteoWeatherFetcher weatherFetcher = new OpenMeteoWeatherFetcher();
     private final FootballDataCsvFetcher csvFetcher = new FootballDataCsvFetcher();
     private final RssNewsFetcher rssFetcher = new RssNewsFetcher();
     private final OptionalApiFetcher optionalApiFetcher = new OptionalApiFetcher();
 
     public LeagueDataset syncLive(LeagueDataset baseDataset, PredictorConfig config) {
-        ExecutorService pool = Executors.newFixedThreadPool(4);
+        ExecutorService pool = Executors.newFixedThreadPool(8);
         List<String> syncedSources = new ArrayList<>();
         try {
             List<Team> teams = baseDataset.getTeams();
             Map<String, Team> teamMap = baseDataset.teamMap();
 
-            Future<List<MatchResult>> currentCsvFuture = pool.submit(
-                    () -> csvFetcher.fetchSeasonCsv("2627", "2026/27", teams));
-            Future<List<MatchResult>> prevCsvFuture = pool.submit(
-                    () -> csvFetcher.fetchSeasonCsv("2526", "2025/26", teams));
-            Future<List<NewsItem>> rssFuture = pool.submit(
-                    () -> rssFetcher.fetchLatestChampionshipNews(teams));
+            // 1. Primary live feed: ESPN Championship standings, all played results, upcoming fixtures, DraftKings odds & news
+            Future<List<NewsItem>> rssFuture = pool.submit(() -> rssFetcher.fetchLatestChampionshipNews(teams));
+            Future<List<MatchResult>> prevCsvFuture = pool.submit(() -> csvFetcher.fetchSeasonCsv("2526", "2025/26", teams));
             Future<List<Fixture>> optFixturesFuture = pool.submit(
                     () -> optionalApiFetcher.fetchUpcomingFixturesFromFootballDataOrg(config.getFootballDataOrgApiKey(), teams));
             Future<Map<String, BookmakerOdds>> optOddsFuture = pool.submit(
                     () -> optionalApiFetcher.fetchLiveOddsFromTheOddsApi(config.getTheOddsApiKey(), teams));
 
-            // 1. Live season results from football-data.co.uk (only override if substantial live data returned)
-            List<MatchResult> liveResults = safeGet(currentCsvFuture, new ArrayList<>());
-            if (liveResults.size() >= 24) {
-                baseDataset.setSeasonResults(liveResults);
-                int maxRound = 1;
-                for (MatchResult r : liveResults) {
-                    if (r.getRound() > maxRound) maxRound = r.getRound();
-                }
-                baseDataset.setCurrentRound(maxRound + 1);
-                syncedSources.add("football-data.co.uk (" + liveResults.size() + " results)");
-            }
+            List<String> espnSynced = espnFetcher.syncIntoDataset(baseDataset, pool);
+            syncedSources.addAll(espnSynced);
 
-            // 2. Historical H2H enrichment from prior season CSV
+            // 2. Historical H2H enrichment from prior season CSV (if reachable)
             List<MatchResult> prevResults = safeGet(prevCsvFuture, new ArrayList<>());
             if (!prevResults.isEmpty()) {
                 List<MatchResult> mergedH2h = new ArrayList<>(prevResults);
@@ -67,7 +59,7 @@ public class LiveDataSyncService {
                 syncedSources.add("H2H Archive (" + prevResults.size() + ")");
             }
 
-            // 3. Optional live fixtures from football-data.org
+            // 3. Optional live fixtures override from football-data.org
             List<Fixture> liveFixtures = safeGet(optFixturesFuture, new ArrayList<>());
             if (liveFixtures.size() >= 6) {
                 for (Fixture f : liveFixtures) {
@@ -95,7 +87,7 @@ public class LiveDataSyncService {
                 if (matched > 0) syncedSources.add("The Odds API (" + matched + " matches)");
             }
 
-            // 5. Live Open-Meteo stadium weather for every upcoming fixture
+            // 5. Live Open-Meteo stadium weather for every real upcoming fixture
             int liveWeatherCount = 0;
             List<Future<Boolean>> weatherFutures = new ArrayList<>();
             for (Fixture f : baseDataset.getUpcomingRoundFixtures()) {
@@ -120,18 +112,18 @@ public class LiveDataSyncService {
                 syncedSources.add("Open-Meteo Weather (" + liveWeatherCount + " stadiums)");
             }
 
-            // 6. Live RSS News (BBC Sport & Sky Sports)
+            // 6. Live BBC Sport & Sky Sports RSS news
             List<NewsItem> rssNews = safeGet(rssFuture, new ArrayList<>());
             if (!rssNews.isEmpty()) {
                 List<NewsItem> mergedNews = new ArrayList<>(rssNews);
                 mergedNews.addAll(baseDataset.getNewsItems());
                 baseDataset.setNewsItems(mergedNews);
-                syncedSources.add("BBC/Sky News (" + rssNews.size() + " headlines)");
+                syncedSources.add("BBC/Sky News (" + rssNews.size() + ")");
             }
 
             baseDataset.setLastSyncedIso(Instant.now().toString());
             if (syncedSources.isEmpty()) {
-                baseDataset.setSyncStatusSummary("Offline / Baseline mode — live feeds unreachable; using complete 2026/27 Championship dataset");
+                baseDataset.setSyncStatusSummary("Offline mode — using December 2026 Championship baseline");
             } else {
                 baseDataset.setSyncStatusSummary("Live synced: " + String.join(" • ", syncedSources));
             }

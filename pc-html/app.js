@@ -519,3 +519,5 @@ function esc(s) {
 }
 
 loadSnapshot();
+// Automatically pull live 2026/27 ESPN standings, all played results, upcoming round, DraftKings odds, news & Open-Meteo weather on load!
+triggerLiveSync();

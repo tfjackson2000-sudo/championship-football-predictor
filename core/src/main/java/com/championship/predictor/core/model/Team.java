@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Team {
     private String id;
+    private String espnId;
     private String name;
     private String shortName;
     private String primaryColorHex;
@@ -62,6 +63,9 @@ public class Team {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+
+    public String getEspnId() { return espnId; }
+    public void setEspnId(String espnId) { this.espnId = espnId; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

@@ -73,11 +73,11 @@ const ChampionshipEngine = (() => {
   }
 
   function build24Teams() {
-    const mk = (id, name, shortName, primaryColorHex, secondaryColorHex, stadium,
+    const mk = (id, espnId, name, shortName, primaryColorHex, secondaryColorHex, stadium,
                 managerName, managerMatchesInCharge, caretakerOrUnderPressure, eloRating,
                 possessionStyle, wetWeatherAffinity, windResilience, setPieceStrength,
                 squadDepth, seasonStatus, rivalTeamIds) => ({
-      id, name, shortName, primaryColorHex, secondaryColorHex, stadium,
+      id, espnId, name, shortName, primaryColorHex, secondaryColorHex, stadium,
       managerName, managerMatchesInCharge, caretakerOrUnderPressure, eloRating,
       possessionStyle, wetWeatherAffinity, windResilience, setPieceStrength,
       squadDepth, seasonStatus, rivalTeamIds
@@ -86,62 +86,48 @@ const ChampionshipEngine = (() => {
       name, city, latitude, longitude, capacity, weatherExposure, pitchQuality, altitudeMeters
     });
     return [
-      mk('birmingham', 'Birmingham City', 'BIR', '#1D4ED8', '#FFFFFF', st("St Andrew's", 'Birmingham', 52.4757, -1.8682, 29409, 0.58, 0.80, 118), 'Chris Davies', 54, false, 1555, 0.66, 0.60, 0.62, 0.66, 0.72, 'ESTABLISHED', ['west_brom', 'wolves']),
-      mk('blackburn', 'Blackburn Rovers', 'BLA', '#0284C7', '#FFFFFF', st('Ewood Park', 'Blackburn', 53.7286, -2.4892, 31367, 0.74, 0.72, 114), 'John Eustace', 62, false, 1495, 0.50, 0.74, 0.72, 0.68, 0.58, 'ESTABLISHED', ['burnley', 'preston', 'bolton']),
-      mk('bolton', 'Bolton Wanderers', 'BOL', '#1E3A8A', '#F8FAFC', st('Toughsheet Community Stadium', 'Bolton', 53.5806, -2.5356, 28723, 0.76, 0.76, 128), 'Ian Evatt', 38, false, 1465, 0.64, 0.66, 0.60, 0.58, 0.56, 'PROMOTED_L1', ['blackburn', 'preston', 'burnley']),
-      mk('bristol_city', 'Bristol City', 'BRI', '#DC2626', '#FFFFFF', st('Ashton Gate', 'Bristol', 51.4400, -2.6203, 26462, 0.60, 0.82, 22), 'Liam Manning', 71, false, 1505, 0.61, 0.60, 0.58, 0.62, 0.62, 'ESTABLISHED', ['cardiff']),
-      mk('burnley', 'Burnley', 'BUR', '#7F1D1D', '#38BDF8', st('Turf Moor', 'Burnley', 53.7890, -2.2302, 21990, 0.88, 0.78, 138), 'Scott Parker', 58, false, 1595, 0.68, 0.76, 0.74, 0.72, 0.82, 'RELEGATED_PL', ['blackburn', 'preston', 'bolton']),
-      mk('cardiff', 'Cardiff City', 'CAR', '#2563EB', '#FFFFFF', st('Cardiff City Stadium', 'Cardiff', 51.4728, -3.2031, 33280, 0.70, 0.74, 18), 'Omer Riza', 4, false, 1460, 0.48, 0.72, 0.70, 0.70, 0.58, 'ESTABLISHED', ['swansea', 'bristol_city']),
-      mk('charlton', 'Charlton Athletic', 'CHA', '#B91C1C', '#FFFFFF', st('The Valley', 'London', 51.4865, 0.0365, 27111, 0.54, 0.75, 16), 'Nathan Jones', 49, false, 1455, 0.44, 0.74, 0.76, 0.74, 0.54, 'PROMOTED_L1', ['millwall', 'qpr', 'west_ham']),
-      mk('derby', 'Derby County', 'DER', '#111827', '#FFFFFF', st('Pride Park Stadium', 'Derby', 52.9150, -1.4472, 33597, 0.62, 0.80, 52), 'Paul Warne', 66, false, 1485, 0.46, 0.74, 0.75, 0.76, 0.60, 'ESTABLISHED', ['sheffield_utd']),
-      mk('lincoln', 'Lincoln City', 'LIN', '#E11D48', '#FFFFFF', st('Sincil Bank', 'Lincoln', 53.2183, -0.5408, 11400, 0.78, 0.70, 12), 'Michael Skubala', 52, false, 1425, 0.47, 0.76, 0.76, 0.78, 0.48, 'PROMOTED_L1', ['derby']),
-      mk('middlesbrough', 'Middlesbrough', 'MID', '#EF4444', '#FFFFFF', st('Riverside Stadium', 'Middlesbrough', 54.5783, -1.2169, 34742, 0.86, 0.82, 10), 'Michael Carrick', 112, false, 1565, 0.73, 0.64, 0.62, 0.64, 0.74, 'ESTABLISHED', ['sheffield_utd']),
-      mk('millwall', 'Millwall', 'MIL', '#1E40AF', '#FFFFFF', st('The Den', 'London', 51.4859, -0.0509, 20146, 0.66, 0.70, 8), 'Neil Harris', 56, false, 1490, 0.36, 0.84, 0.86, 0.86, 0.56, 'ESTABLISHED', ['west_ham', 'charlton', 'qpr']),
-      mk('norwich', 'Norwich City', 'NOR', '#16A34A', '#FACC15', st('Carrow Road', 'Norwich', 52.6222, 1.3092, 27359, 0.68, 0.84, 12), 'Johannes Hoff Thorup', 51, false, 1535, 0.74, 0.55, 0.54, 0.60, 0.68, 'ESTABLISHED', []),
-      mk('portsmouth', 'Portsmouth', 'POR', '#1D4ED8', '#FFFFFF', st('Fratton Park', 'Portsmouth', 50.7964, -1.0639, 21100, 0.78, 0.72, 6), 'John Mousinho', 88, false, 1468, 0.54, 0.72, 0.74, 0.68, 0.56, 'ESTABLISHED', ['southampton']),
-      mk('preston', 'Preston North End', 'PNE', '#0F172A', '#FFFFFF', st('Deepdale', 'Preston', 53.7722, -2.6881, 23408, 0.76, 0.74, 42), 'Paul Heckingbottom', 46, false, 1480, 0.45, 0.78, 0.78, 0.76, 0.58, 'ESTABLISHED', ['blackburn', 'burnley', 'bolton']),
-      mk('qpr', 'Queens Park Rangers', 'QPR', '#2563EB', '#FFFFFF', st('Loftus Road', 'London', 51.5093, -0.2321, 18439, 0.52, 0.74, 14), 'Marti Cifuentes', 64, true, 1462, 0.60, 0.58, 0.56, 0.62, 0.56, 'ESTABLISHED', ['millwall', 'charlton', 'west_ham']),
-      mk('sheffield_utd', 'Sheffield United', 'SHU', '#DC2626', '#111827', st('Bramall Lane', 'Sheffield', 53.3703, -1.4708, 32050, 0.72, 0.80, 74), 'Chris Wilder', 82, false, 1585, 0.60, 0.76, 0.78, 0.78, 0.80, 'ESTABLISHED', ['derby', 'middlesbrough']),
-      mk('southampton', 'Southampton', 'SOU', '#E11D48', '#FFFFFF', st("St Mary's Stadium", 'Southampton', 50.9058, -1.3911, 32384, 0.68, 0.88, 9), 'Will Still', 24, false, 1605, 0.78, 0.56, 0.55, 0.64, 0.84, 'RELEGATED_PL', ['portsmouth']),
-      mk('stoke', 'Stoke City', 'STK', '#DC2626', '#FFFFFF', st('bet365 Stadium', 'Stoke-on-Trent', 52.9884, -2.1754, 30089, 0.94, 0.74, 145), 'Narcis Pelach', 3, false, 1478, 0.48, 0.88, 0.92, 0.82, 0.62, 'ESTABLISHED', ['wolves', 'west_brom']),
-      mk('swansea', 'Swansea City', 'SWA', '#334155', '#FFFFFF', st('Swansea.com Stadium', 'Swansea', 51.6428, -3.9347, 20750, 0.80, 0.84, 15), 'Luke Williams', 59, false, 1492, 0.76, 0.60, 0.56, 0.55, 0.58, 'ESTABLISHED', ['cardiff']),
-      mk('watford', 'Watford', 'WAT', '#EAB308', '#111827', st('Vicarage Road', 'Watford', 51.6498, -0.4015, 22200, 0.54, 0.80, 62), 'Tom Cleverley', 44, true, 1500, 0.58, 0.62, 0.60, 0.65, 0.64, 'ESTABLISHED', ['qpr']),
-      mk('west_brom', 'West Bromwich Albion', 'WBA', '#1E3A8A', '#FFFFFF', st('The Hawthorns', 'West Bromwich', 52.5090, -1.9639, 26850, 0.76, 0.80, 168), 'Carlos Corberan', 95, false, 1560, 0.62, 0.74, 0.74, 0.76, 0.72, 'ESTABLISHED', ['wolves', 'birmingham', 'stoke']),
-      mk('west_ham', 'West Ham United', 'WHU', '#7C2D12', '#38BDF8', st('London Stadium', 'London', 51.5387, -0.0166, 62500, 0.72, 0.90, 11), 'Graham Potter', 18, false, 1625, 0.70, 0.64, 0.64, 0.78, 0.88, 'RELEGATED_PL', ['millwall', 'charlton', 'qpr']),
-      mk('wolves', 'Wolverhampton Wanderers', 'WOL', '#F59E0B', '#111827', st('Molineux Stadium', 'Wolverhampton', 52.5903, -2.1304, 31750, 0.70, 0.86, 146), 'Vitor Pereira', 28, false, 1610, 0.69, 0.66, 0.66, 0.72, 0.86, 'RELEGATED_PL', ['west_brom', 'birmingham', 'stoke']),
-      mk('wrexham', 'Wrexham', 'WRE', '#E11D48', '#FFFFFF', st('Racecourse Ground', 'Wrexham', 53.0520, -3.0038, 10771, 0.74, 0.76, 86), 'Phil Parkinson', 140, false, 1515, 0.48, 0.82, 0.82, 0.84, 0.68, 'ESTABLISHED', ['cardiff', 'swansea'])
+      mk('birmingham', '392', 'Birmingham City', 'BIR', '#1D4ED8', '#FFFFFF', st("St Andrew's", 'Birmingham', 52.4757, -1.8682, 29409, 0.58, 0.80, 118), 'Chris Davies', 64, false, 1580, 0.66, 0.60, 0.62, 0.66, 0.74, 'ESTABLISHED', ['west_brom', 'wolves']),
+      mk('blackburn', '365', 'Blackburn Rovers', 'BLA', '#0284C7', '#FFFFFF', st('Ewood Park', 'Blackburn', 53.7286, -2.4892, 31367, 0.74, 0.72, 114), 'Tony Mowbray', 18, false, 1525, 0.56, 0.72, 0.70, 0.66, 0.60, 'ESTABLISHED', ['burnley', 'preston', 'bolton']),
+      mk('bolton', '358', 'Bolton Wanderers', 'BOL', '#1E3A8A', '#F8FAFC', st('Toughsheet Community Stadium', 'Bolton', 53.5806, -2.5356, 28723, 0.76, 0.76, 128), 'Steven Schumacher', 42, false, 1465, 0.62, 0.66, 0.62, 0.60, 0.56, 'PROMOTED_L1', ['blackburn', 'preston', 'burnley']),
+      mk('bristol_city', '333', 'Bristol City', 'BRI', '#DC2626', '#FFFFFF', st('Ashton Gate', 'Bristol', 51.4400, -2.6203, 26462, 0.60, 0.82, 22), 'Michael Skubala', 18, false, 1445, 0.58, 0.62, 0.60, 0.64, 0.60, 'ESTABLISHED', ['cardiff']),
+      mk('burnley', '379', 'Burnley', 'BUR', '#7F1D1D', '#38BDF8', st('Turf Moor', 'Burnley', 53.7890, -2.2302, 21990, 0.88, 0.78, 138), 'Fabio Celestini', 6, false, 1415, 0.62, 0.76, 0.74, 0.70, 0.76, 'RELEGATED_PL', ['blackburn', 'preston', 'bolton']),
+      mk('cardiff', '347', 'Cardiff City', 'CAR', '#2563EB', '#FFFFFF', st('Cardiff City Stadium', 'Cardiff', 51.4728, -3.2031, 33280, 0.70, 0.74, 18), 'Brian Barry-Murphy', 50, false, 1440, 0.56, 0.70, 0.68, 0.66, 0.58, 'PROMOTED_L1', ['swansea', 'bristol_city']),
+      mk('charlton', '372', 'Charlton Athletic', 'CHA', '#B91C1C', '#FFFFFF', st('The Valley', 'London', 51.4865, 0.0365, 27111, 0.54, 0.75, 16), 'Nathan Jones', 62, false, 1455, 0.44, 0.74, 0.76, 0.74, 0.56, 'ESTABLISHED', ['millwall', 'qpr', 'west_ham']),
+      mk('derby', '374', 'Derby County', 'DER', '#111827', '#FFFFFF', st('Pride Park Stadium', 'Derby', 52.9150, -1.4472, 33597, 0.62, 0.80, 52), 'John Eustace', 36, true, 1375, 0.48, 0.74, 0.74, 0.72, 0.56, 'ESTABLISHED', ['sheffield_utd']),
+      mk('lincoln', '314', 'Lincoln City', 'LIN', '#E11D48', '#FFFFFF', st('Sincil Bank', 'Lincoln', 53.2183, -0.5408, 11400, 0.78, 0.70, 12), 'Stuart Pearson (Interim)', 2, true, 1410, 0.46, 0.76, 0.76, 0.76, 0.48, 'PROMOTED_L1', ['derby']),
+      mk('middlesbrough', '369', 'Middlesbrough', 'MID', '#EF4444', '#FFFFFF', st('Riverside Stadium', 'Middlesbrough', 54.5783, -1.2169, 34742, 0.86, 0.82, 10), 'Kim Hellberg', 28, false, 1605, 0.72, 0.66, 0.64, 0.66, 0.76, 'ESTABLISHED', ['sheffield_utd']),
+      mk('millwall', '391', 'Millwall', 'MIL', '#1E40AF', '#FFFFFF', st('The Den', 'London', 51.4859, -0.0509, 20146, 0.66, 0.70, 8), 'Alex Neil', 48, true, 1435, 0.40, 0.82, 0.84, 0.84, 0.56, 'ESTABLISHED', ['west_ham', 'charlton', 'qpr']),
+      mk('norwich', '381', 'Norwich City', 'NOR', '#16A34A', '#FACC15', st('Carrow Road', 'Norwich', 52.6222, 1.3092, 27359, 0.68, 0.84, 12), 'Philippe Clement', 26, false, 1525, 0.70, 0.58, 0.58, 0.64, 0.70, 'ESTABLISHED', []),
+      mk('portsmouth', '385', 'Portsmouth', 'POR', '#1D4ED8', '#FFFFFF', st('Fratton Park', 'Portsmouth', 50.7964, -1.0639, 21100, 0.78, 0.72, 6), 'John Mousinho', 96, false, 1510, 0.54, 0.72, 0.74, 0.68, 0.58, 'ESTABLISHED', ['southampton']),
+      mk('preston', '394', 'Preston North End', 'PNE', '#0F172A', '#FFFFFF', st('Deepdale', 'Preston', 53.7722, -2.6881, 23408, 0.76, 0.74, 42), 'Graham Alexander', 24, true, 1395, 0.45, 0.78, 0.78, 0.76, 0.56, 'ESTABLISHED', ['blackburn', 'burnley', 'bolton']),
+      mk('qpr', '334', 'Queens Park Rangers', 'QPR', '#2563EB', '#FFFFFF', st('Loftus Road', 'London', 51.5093, -0.2321, 18439, 0.52, 0.74, 14), 'Julien Stephan', 28, false, 1545, 0.64, 0.60, 0.58, 0.64, 0.62, 'ESTABLISHED', ['millwall', 'charlton', 'west_ham']),
+      mk('sheffield_utd', '398', 'Sheffield United', 'SHU', '#DC2626', '#111827', st('Bramall Lane', 'Sheffield', 53.3703, -1.4708, 32050, 0.72, 0.80, 74), 'Chris Wilder', 90, false, 1530, 0.60, 0.76, 0.78, 0.78, 0.78, 'ESTABLISHED', ['derby', 'middlesbrough']),
+      mk('southampton', '376', 'Southampton', 'SOU', '#E11D48', '#FFFFFF', st("St Mary's Stadium", 'Southampton', 50.9058, -1.3911, 32384, 0.68, 0.88, 9), 'Tonda Eckert', 28, false, 1615, 0.76, 0.58, 0.58, 0.66, 0.84, 'ESTABLISHED', ['portsmouth']),
+      mk('stoke', '336', 'Stoke City', 'STK', '#DC2626', '#FFFFFF', st('bet365 Stadium', 'Stoke-on-Trent', 52.9884, -2.1754, 30089, 0.94, 0.74, 145), 'Mark Robins', 46, false, 1595, 0.58, 0.88, 0.92, 0.82, 0.68, 'ESTABLISHED', ['wolves', 'west_brom']),
+      mk('swansea', '318', 'Swansea City', 'SWA', '#334155', '#FFFFFF', st('Swansea.com Stadium', 'Swansea', 51.6428, -3.9347, 20750, 0.80, 0.84, 15), 'Freyr Alexandersson', 1, false, 1550, 0.72, 0.64, 0.62, 0.62, 0.64, 'ESTABLISHED', ['cardiff']),
+      mk('watford', '395', 'Watford', 'WAT', '#EAB308', '#111827', st('Vicarage Road', 'Watford', 51.6498, -0.4015, 22200, 0.54, 0.80, 62), 'Edward Iordanescu', 2, false, 1420, 0.58, 0.62, 0.60, 0.65, 0.62, 'ESTABLISHED', ['qpr']),
+      mk('west_brom', '383', 'West Bromwich Albion', 'WBA', '#1E3A8A', '#FFFFFF', st('The Hawthorns', 'West Bromwich', 52.5090, -1.9639, 26850, 0.76, 0.80, 168), 'James Morrison', 22, false, 1600, 0.62, 0.74, 0.74, 0.76, 0.74, 'ESTABLISHED', ['wolves', 'birmingham', 'stoke']),
+      mk('west_ham', '371', 'West Ham United', 'WHU', '#7C2D12', '#38BDF8', st('London Stadium', 'London', 51.5387, -0.0166, 62500, 0.72, 0.90, 11), 'Scott Parker', 3, false, 1545, 0.68, 0.64, 0.64, 0.78, 0.86, 'RELEGATED_PL', ['millwall', 'charlton', 'qpr']),
+      mk('wolves', '380', 'Wolverhampton Wanderers', 'WOL', '#F59E0B', '#111827', st('Molineux Stadium', 'Wolverhampton', 52.5903, -2.1304, 31750, 0.70, 0.86, 146), 'Cesar Peixoto', 18, false, 1605, 0.68, 0.66, 0.66, 0.72, 0.86, 'RELEGATED_PL', ['west_brom', 'birmingham', 'stoke']),
+      mk('wrexham', '352', 'Wrexham', 'WRE', '#E11D48', '#FFFFFF', st('Racecourse Ground', 'Wrexham', 53.0520, -3.0038, 10771, 0.74, 0.76, 86), 'Phil Parkinson', 150, false, 1500, 0.48, 0.82, 0.82, 0.84, 0.68, 'ESTABLISHED', ['cardiff', 'swansea'])
     ];
   }
 
   function buildRound19Fixtures(teams) {
     const byId = Object.fromEntries(teams.map(t => [t.id, t]));
     const pairs = [
-      ['west_ham', 'millwall', '2026-12-05T12:30:00Z', true],
-      ['birmingham', 'west_brom', '2026-12-05T15:00:00Z', false],
-      ['burnley', 'blackburn', '2026-12-05T15:00:00Z', false],
-      ['stoke', 'southampton', '2026-12-05T15:00:00Z', false],
-      ['sheffield_utd', 'middlesbrough', '2026-12-05T15:00:00Z', false],
-      ['wolves', 'norwich', '2026-12-05T15:00:00Z', false],
-      ['cardiff', 'swansea', '2026-12-05T15:00:00Z', false],
-      ['portsmouth', 'wrexham', '2026-12-05T15:00:00Z', false],
-      ['derby', 'bristol_city', '2026-12-05T15:00:00Z', false],
-      ['preston', 'watford', '2026-12-05T15:00:00Z', false],
-      ['qpr', 'charlton', '2026-12-05T17:30:00Z', true],
-      ['bolton', 'lincoln', '2026-12-06T14:00:00Z', true]
-    ];
-    const weathers = [
-      { temperatureC: 8.5, windSpeedKmh: 18, windGustKmh: 29, precipitationMm: 1.2, precipitationProbability: 40, conditionCode: 'CLOUDY', summary: 'Breezy & Overcast', source: 'Baseline Forecast' },
-      { temperatureC: 6.2, windSpeedKmh: 24, windGustKmh: 38, precipitationMm: 5.4, precipitationProbability: 78, conditionCode: 'RAIN', summary: 'Driving Rain', source: 'Baseline Forecast' },
-      { temperatureC: 4.8, windSpeedKmh: 34, windGustKmh: 52, precipitationMm: 8.6, precipitationProbability: 90, conditionCode: 'HEAVY_RAIN', summary: 'Wet & Gusty Pennines', source: 'Baseline Forecast' },
-      { temperatureC: 4.1, windSpeedKmh: 39, windGustKmh: 58, precipitationMm: 7.8, precipitationProbability: 88, conditionCode: 'WINDY', summary: 'Cold Rainy & Gusty', source: 'Baseline Forecast' },
-      { temperatureC: 5.4, windSpeedKmh: 21, windGustKmh: 33, precipitationMm: 2.5, precipitationProbability: 55, conditionCode: 'RAIN', summary: 'Light Showers', source: 'Baseline Forecast' },
-      { temperatureC: 6.8, windSpeedKmh: 16, windGustKmh: 25, precipitationMm: 0.4, precipitationProbability: 20, conditionCode: 'CLOUDY', summary: 'Cool & Calm', source: 'Baseline Forecast' },
-      { temperatureC: 7.9, windSpeedKmh: 28, windGustKmh: 44, precipitationMm: 6.2, precipitationProbability: 82, conditionCode: 'RAIN', summary: 'Coastal Rain & Wind', source: 'Baseline Forecast' },
-      { temperatureC: 9.4, windSpeedKmh: 31, windGustKmh: 46, precipitationMm: 3.8, precipitationProbability: 65, conditionCode: 'WINDY', summary: 'Solent Sea Gusts', source: 'Baseline Forecast' },
-      { temperatureC: 6.0, windSpeedKmh: 14, windGustKmh: 22, precipitationMm: 0.0, precipitationProbability: 15, conditionCode: 'CLEAR', summary: 'Crisp & Clear', source: 'Baseline Forecast' },
-      { temperatureC: 5.2, windSpeedKmh: 26, windGustKmh: 41, precipitationMm: 4.9, precipitationProbability: 75, conditionCode: 'RAIN', summary: 'Steady Lancashire Rain', source: 'Baseline Forecast' },
-      { temperatureC: 7.4, windSpeedKmh: 15, windGustKmh: 24, precipitationMm: 0.8, precipitationProbability: 30, conditionCode: 'CLOUDY', summary: 'Mild Evening', source: 'Baseline Forecast' },
-      { temperatureC: 4.6, windSpeedKmh: 22, windGustKmh: 35, precipitationMm: 3.1, precipitationProbability: 62, conditionCode: 'RAIN', summary: 'Chilly Showers', source: 'Baseline Forecast' }
+      ['sheffield_utd', 'west_ham', '2026-12-04T20:00:00Z', true],
+      ['bolton', 'blackburn', '2026-12-05T12:30:00Z', false],
+      ['bristol_city', 'swansea', '2026-12-05T12:30:00Z', false],
+      ['middlesbrough', 'derby', '2026-12-05T12:30:00Z', false],
+      ['watford', 'millwall', '2026-12-05T12:30:00Z', false],
+      ['cardiff', 'lincoln', '2026-12-05T15:00:00Z', false],
+      ['charlton', 'birmingham', '2026-12-05T15:00:00Z', false],
+      ['norwich', 'wrexham', '2026-12-05T15:00:00Z', false],
+      ['portsmouth', 'west_brom', '2026-12-05T15:00:00Z', false],
+      ['stoke', 'qpr', '2026-12-05T15:00:00Z', false],
+      ['wolves', 'southampton', '2026-12-05T15:00:00Z', false],
+      ['burnley', 'preston', '2026-12-06T12:00:00Z', true]
     ];
     return pairs.map((p, i) => ({
       id: `r19_${p[0]}_${p[1]}`,
@@ -149,10 +135,10 @@ const ChampionshipEngine = (() => {
       kickoffIso: p[2],
       homeTeamId: p[0],
       awayTeamId: p[1],
-      weather: weathers[i],
-      odds: synthesizeOdds(byId[p[0]], byId[p[1]], '2026-12-02T09:00:00Z'),
-      homeRestDays: i % 3 === 0 ? 7 : 4,
-      awayRestDays: i % 4 === 1 ? 3 : 5,
+      weather: { temperatureC: 7.2, windSpeedKmh: 20, windGustKmh: 32, precipitationMm: 1.5, precipitationProbability: 45, conditionCode: 'CLOUDY', summary: 'Loading Live Weather...', source: 'Baseline' },
+      odds: synthesizeOdds(byId[p[0]], byId[p[1]], '2026-12-02T10:00:00Z'),
+      homeRestDays: 6,
+      awayRestDays: 6,
       televisedEvening: p[3]
     }));
   }
@@ -215,29 +201,23 @@ const ChampionshipEngine = (() => {
       season: '2026/27',
       currentRound: 19,
       lastSyncedIso: new Date().toISOString(),
-      syncStatusSummary: 'Pure HTML/Wi-Fi Edition ready — tap Sync Live Feeds for real-time Open-Meteo stadium weather & Championship feeds',
+      syncStatusSummary: 'Syncing live 2026/27 Championship standings, fixtures, odds & stadium weather...',
       teams,
+      pointDeductions: { southampton: 4 },
       seasonResults,
       historicalH2hResults,
       upcomingRoundFixtures,
       injuries: [
-        { id: 'inj_1', teamId: 'southampton', playerName: 'Adam Armstrong', position: 'FWD', status: 'OUT', impactRating: 8, reason: 'Hamstring strain' },
-        { id: 'inj_2', teamId: 'southampton', playerName: 'Taylor Harwood-Bellis', position: 'DEF', status: 'DOUBTFUL', impactRating: 7, reason: 'Ankle knock' },
-        { id: 'inj_3', teamId: 'west_brom', playerName: 'Josh Maja', position: 'FWD', status: 'OUT', impactRating: 8, reason: 'Calf injury' },
-        { id: 'inj_4', teamId: 'middlesbrough', playerName: 'Hayden Hackney', position: 'MID', status: 'SUSPENDED', impactRating: 8, reason: '5th yellow card' },
-        { id: 'inj_5', teamId: 'blackburn', playerName: 'Sondre Tronstad', position: 'MID', status: 'OUT', impactRating: 7, reason: 'Groin tear' },
-        { id: 'inj_6', teamId: 'norwich', playerName: 'Josh Sargent', position: 'FWD', status: 'DOUBTFUL', impactRating: 9, reason: 'Knee soreness' },
-        { id: 'inj_7', teamId: 'qpr', playerName: 'Ilias Chair', position: 'MID', status: 'OUT', impactRating: 8, reason: 'Back spasm' },
-        { id: 'inj_8', teamId: 'west_ham', playerName: 'Jarrod Bowen', position: 'FWD', status: 'DOUBTFUL', impactRating: 9, reason: 'Tight quad' },
-        { id: 'inj_9', teamId: 'swansea', playerName: 'Matt Grimes', position: 'MID', status: 'OUT', impactRating: 8, reason: 'Illness' },
-        { id: 'inj_10', teamId: 'birmingham', playerName: 'Jay Stansfield', position: 'FWD', status: 'DOUBTFUL', impactRating: 8, reason: 'Dead leg' }
+        { id: 'inj_dec_1', teamId: 'west_ham', playerName: 'Jarrod Bowen', position: 'FWD', status: 'OUT', impactRating: 9, reason: 'Injury sustained Nov 28' },
+        { id: 'inj_dec_2', teamId: 'sheffield_utd', playerName: 'Kalvin Phillips', position: 'MID', status: 'SUSPENDED', impactRating: 8, reason: 'Red card vs QPR (Nov 28)' },
+        { id: 'inj_dec_3', teamId: 'burnley', playerName: 'Jamie Vardy', position: 'FWD', status: 'DOUBTFUL', impactRating: 8, reason: 'Recent matchday absence' }
       ],
       newsItems: [
-        { id: 'news_1', teamId: 'stoke', headline: 'New Stoke boss sparks training-ground intensity ahead of Saints test', source: 'Championship Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.55 },
-        { id: 'news_2', teamId: 'cardiff', headline: 'Cardiff City rally behind newly appointed boss ahead of South Wales derby', source: 'Championship Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.48 },
-        { id: 'news_3', teamId: 'qpr', headline: 'Pressure mounts at Loftus Road after winless away spell', source: 'Championship Intel', category: 'MORALE', sentimentImpact: -0.42 },
-        { id: 'news_4', teamId: 'wrexham', headline: 'Wrexham announce fresh winter squad investment & buoyant camp', source: 'Championship Intel', category: 'MORALE', sentimentImpact: 0.35 },
-        { id: 'news_5', teamId: 'watford', headline: 'Watford board hold routine review amid inconsistent away run', source: 'Championship Intel', category: 'MANAGER_CHANGE', sentimentImpact: -0.35 }
+        { id: 'news_dec_1', teamId: 'swansea', headline: 'Swansea City appoint Freyr Alexandersson as new head coach from Rosenborg', source: 'Championship Live Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.52 },
+        { id: 'news_dec_2', teamId: 'watford', headline: 'Watford appoint Edward Iordanescu as head coach', source: 'Championship Live Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.42 },
+        { id: 'news_dec_3', teamId: 'west_ham', headline: 'Scott Parker claims first West Ham win vs Stoke despite Jarrod Bowen injury', source: 'ESPN / Championship Intel', category: 'MANAGER_CHANGE', sentimentImpact: 0.25 },
+        { id: 'news_dec_4', teamId: 'sheffield_utd', headline: 'Kalvin Phillips sent off for Sheffield United; Chris Wilder defends aggression', source: 'ESPN / Championship Intel', category: 'DISCIPLINE', sentimentImpact: -0.30 },
+        { id: 'news_dec_5', teamId: 'lincoln', headline: 'Lincoln City under interim charge of Stuart Pearson during manager search', source: 'Championship Live Intel', category: 'MANAGER_CHANGE', sentimentImpact: -0.25 }
       ]
     };
   }
@@ -586,7 +566,9 @@ const ChampionshipEngine = (() => {
       else { h.drawn++; h.points++; h.homePoints++; pushF(h.recentForm, 'D'); a.drawn++; a.points++; a.awayPoints++; pushF(a.recentForm, 'D'); }
     });
     const rows = Object.values(map);
+    const deds = dataset.pointDeductions || {};
     rows.forEach(r => {
+      if (deds[r.teamId]) r.points = Math.max(0, r.points - Math.abs(deds[r.teamId]));
       r.goalDifference = r.goalsFor - r.goalsAgainst;
       r.pointsPerGame = r.played ? Math.round((r.points / r.played) * 100) / 100 : 0;
     });
@@ -765,11 +747,208 @@ const ChampionshipEngine = (() => {
     return ['CLEAR', temp < 5 ? 'Crisp & Clear' : 'Clear & Dry'];
   }
 
+  function americanToDecimal(str) {
+    if (!str) return 0;
+    const s = String(str).trim().toUpperCase();
+    if (s === 'EVEN' || s === 'EV') return 2.00;
+    const v = parseFloat(s.replace('+', ''));
+    if (!Number.isFinite(v) || v === 0) return 0;
+    return v > 0 ? Math.round((1 + v / 100) * 100) / 100 : Math.round((1 + 100 / Math.abs(v)) * 100) / 100;
+  }
+
+  function matchClubByName(raw, teams) {
+    const norm = String(raw || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!norm) return null;
+    for (const t of teams) {
+      const tn = t.name.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (norm === tn || norm.includes(tn) || tn.includes(norm)) return t;
+    }
+    const shortMap = { wolves: 'wolves', qpr: 'qpr', 'west brom': 'west_brom', 'west ham': 'west_ham', 'sheff utd': 'sheffield_utd' };
+    for (const [k, id] of Object.entries(shortMap)) {
+      if (norm.includes(k)) return teams.find(t => t.id === id) || null;
+    }
+    return null;
+  }
+
   async function syncLiveData() {
     const sources = [];
     const teamMap = Object.fromEntries(dataset.teams.map(t => [t.id, t]));
+    const byEspnId = Object.fromEntries(dataset.teams.filter(t => t.espnId).map(t => [String(t.espnId), t]));
 
-    // 1. Live Open-Meteo stadium weather (CORS-enabled natively in all browsers!)
+    // 1. LIVE ESPN Standings (exact 24-club points, official deductions, Elo calibration)
+    try {
+      const stResp = await fetch('https://site.api.espn.com/apis/v2/sports/soccer/eng.2/standings');
+      if (stResp.ok) {
+        const stJson = await stResp.json();
+        const entries = stJson?.children?.[0]?.standings?.entries || [];
+        let maxPlayed = 0;
+        const liveDeds = {};
+        for (const e of entries) {
+          const eid = String(e.team?.id || '');
+          const club = byEspnId[eid] || matchClubByName(e.team?.displayName, dataset.teams);
+          if (!club) continue;
+          club.espnId = eid;
+          byEspnId[eid] = club;
+          const stats = Object.fromEntries((e.stats || []).map(s => [s.name, Number(s.value || 0)]));
+          const gp = Math.round(stats.gamesPlayed || 0);
+          const pts = Math.round(stats.points || 0);
+          const gd = Math.round(stats.pointDifferential || 0);
+          const ded = Math.round(Math.abs(stats.deductions || 0));
+          if (gp > maxPlayed) maxPlayed = gp;
+          if (ded > 0) liveDeds[club.id] = ded;
+          if (gp >= 4) {
+            const rawPpg = (pts + ded) / gp;
+            const gdPg = gd / gp;
+            club.eloRating = Math.round(Math.max(1340, Math.min(1720, 1500 + (rawPpg - 1.38) * 140 + gdPg * 35)));
+          }
+        }
+        dataset.pointDeductions = liveDeds;
+        if (maxPlayed > 0) dataset.currentRound = maxPlayed + 1;
+        if (entries.length) sources.push(`ESPN Live Standings (${entries.length} clubs)`);
+      }
+    } catch (_) {}
+
+    // 2. LIVE ESPN Season Results (fetch all 24 club schedules in parallel -> all real 2026/27 played games)
+    const lastPlayedByTeam = {};
+    try {
+      const uniquePlayed = new Map();
+      await Promise.all(dataset.teams.map(async t => {
+        if (!t.espnId) return;
+        try {
+          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/teams/${t.espnId}/schedule`);
+          if (!r.ok) return;
+          const j = await r.json();
+          for (const ev of (j.events || [])) {
+            const comp = ev.competitions?.[0];
+            if (comp?.status?.type?.name !== 'STATUS_FULL_TIME') continue;
+            if (uniquePlayed.has(ev.id)) continue;
+            const homeC = comp.competitors.find(c => c.homeAway === 'home');
+            const awayC = comp.competitors.find(c => c.homeAway === 'away');
+            const hc = byEspnId[String(homeC?.team?.id)] || matchClubByName(homeC?.team?.displayName, dataset.teams);
+            const ac = byEspnId[String(awayC?.team?.id)] || matchClubByName(awayC?.team?.displayName, dataset.teams);
+            if (!hc || !ac) continue;
+            const dateIso = (ev.date || '').slice(0, 10);
+            const hg = Math.round(Number(homeC.score?.value ?? homeC.score ?? 0));
+            const ag = Math.round(Number(awayC.score?.value ?? awayC.score ?? 0));
+            uniquePlayed.set(ev.id, {
+              dateIso, season: dataset.season, round: 1,
+              homeTeamId: hc.id, awayTeamId: ac.id,
+              homeGoals: hg, awayGoals: ag,
+              homeShotsOnTarget: hg + 3, awayShotsOnTarget: ag + 2,
+              weatherTag: 'DRY'
+            });
+            if (!lastPlayedByTeam[hc.id] || dateIso > lastPlayedByTeam[hc.id]) lastPlayedByTeam[hc.id] = dateIso;
+            if (!lastPlayedByTeam[ac.id] || dateIso > lastPlayedByTeam[ac.id]) lastPlayedByTeam[ac.id] = dateIso;
+          }
+        } catch (_) {}
+      }));
+      if (uniquePlayed.size >= 12) {
+        const list = [...uniquePlayed.values()].sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+        list.forEach((m, idx) => { m.round = Math.floor(idx / 12) + 1; });
+        dataset.seasonResults = list;
+        sources.push(`ESPN Live Results (${list.length} matches)`);
+      }
+    } catch (_) {}
+
+    // 3. LIVE ESPN Upcoming Round Fixtures + Live DraftKings Bookmaker Odds (scan next 10 days)
+    try {
+      const today = new Date();
+      const dayParams = [];
+      for (let d = 0; d <= 9; d++) {
+        const dt = new Date(today.getTime() + d * 86400000);
+        const y = dt.getUTCFullYear();
+        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(dt.getUTCDate()).padStart(2, '0');
+        dayParams.push(`${y}${m}${day}`);
+      }
+      const dayResults = await Promise.all(dayParams.map(async dp => {
+        try {
+          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=${dp}`);
+          if (!r.ok) return [];
+          const j = await r.json();
+          return j.events || [];
+        } catch (_) { return []; }
+      }));
+
+      const upMap = new Map();
+      let liveOddsCount = 0;
+      for (const evs of dayResults) {
+        for (const ev of evs) {
+          if (upMap.size >= 12) break;
+          if (upMap.has(ev.id)) continue;
+          const comp = ev.competitions?.[0];
+          const stName = comp?.status?.type?.name || '';
+          if (stName === 'STATUS_FULL_TIME' || stName === 'STATUS_POSTPONED') continue;
+          const homeC = comp?.competitors?.find(c => c.homeAway === 'home');
+          const awayC = comp?.competitors?.find(c => c.homeAway === 'away');
+          const hc = byEspnId[String(homeC?.team?.id)] || matchClubByName(homeC?.team?.displayName, dataset.teams);
+          const ac = byEspnId[String(awayC?.team?.id)] || matchClubByName(awayC?.team?.displayName, dataset.teams);
+          if (!hc || !ac) continue;
+
+          let odds = null;
+          const o0 = comp?.odds?.[0];
+          if (o0?.moneyline) {
+            const oh = americanToDecimal(o0.moneyline.home?.close?.odds || o0.moneyline.home?.open?.odds);
+            const od = americanToDecimal(o0.moneyline.draw?.close?.odds || o0.moneyline.draw?.open?.odds);
+            const oa = americanToDecimal(o0.moneyline.away?.close?.odds || o0.moneyline.away?.open?.odds);
+            if (oh > 1.01 && od > 1.01 && oa > 1.01) {
+              odds = { bookmaker: (o0.provider?.name || 'ESPN') + ' Live', homeWinOdds: oh, drawOdds: od, awayWinOdds: oa, updatedIso: new Date().toISOString() };
+              liveOddsCount++;
+            }
+          }
+          if (!odds) odds = synthesizeOdds(hc, ac, new Date().toISOString());
+
+          const ko = ev.date || new Date().toISOString();
+          const restDays = tid => {
+            if (!lastPlayedByTeam[tid]) return 6;
+            const diff = Math.round((new Date(ko.slice(0, 10)) - new Date(lastPlayedByTeam[tid])) / 86400000);
+            return Math.max(2, Math.min(14, diff));
+          };
+
+          upMap.set(ev.id, {
+            id: 'espn_' + ev.id,
+            round: dataset.currentRound,
+            kickoffIso: ko,
+            homeTeamId: hc.id,
+            awayTeamId: ac.id,
+            weather: null,
+            odds,
+            homeRestDays: restDays(hc.id),
+            awayRestDays: restDays(ac.id),
+            televisedEvening: /T(18|19|20):/.test(ko)
+          });
+        }
+        if (upMap.size >= 12) break;
+      }
+      if (upMap.size > 0) {
+        dataset.upcomingRoundFixtures = [...upMap.values()].sort((a, b) => a.kickoffIso.localeCompare(b.kickoffIso));
+        sources.push(`ESPN Round ${dataset.currentRound} (${upMap.size} fixtures, ${liveOddsCount} live odds)`);
+      }
+    } catch (_) {}
+
+    // 4. LIVE ESPN Championship News (CORS=*)
+    try {
+      const nr = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/news');
+      if (nr.ok) {
+        const nj = await nr.json();
+        const liveNews = [];
+        for (const a of (nj.articles || [])) {
+          const txt = `${a.headline || ''} ${a.description || ''}`;
+          const club = dataset.teams.find(t => txt.toLowerCase().includes(t.name.toLowerCase()) || txt.toLowerCase().includes(t.id.replace('_', ' ')));
+          if (!club) continue;
+          const lower = txt.toLowerCase();
+          const cat = /sack|appoint|boss|manager|coach/.test(lower) ? 'MANAGER_CHANGE' : /injur|sent off|red card|absence|ban/.test(lower) ? 'INJURY' : 'MORALE';
+          const sent = /win|unbeaten|appoint|beat|sinks/.test(lower) ? 0.30 : /injur|sent off|sack|absence|defeat/.test(lower) ? -0.35 : 0.05;
+          liveNews.push({ id: 'espn_news_' + Math.abs(txt.length * 31 + liveNews.length), teamId: club.id, headline: a.headline, source: 'ESPN Live', category: cat, sentimentImpact: sent });
+        }
+        if (liveNews.length) {
+          dataset.newsItems = [...liveNews, ...dataset.newsItems.filter(n => !n.id.startsWith('espn_news_'))];
+          sources.push(`ESPN News (${liveNews.length})`);
+        }
+      }
+    } catch (_) {}
+
+    // 5. LIVE Open-Meteo Stadium Weather for every real upcoming fixture
     let liveWeatherCount = 0;
     await Promise.all(dataset.upcomingRoundFixtures.map(async f => {
       const home = teamMap[f.homeTeamId];
@@ -796,34 +975,7 @@ const ChampionshipEngine = (() => {
     }));
     if (liveWeatherCount > 0) sources.push(`Open-Meteo Weather (${liveWeatherCount} stadiums)`);
 
-    // 2. If running via local Wi-Fi Python server, use its built-in CORS-free /proxy for BBC/Sky RSS & football-data.co.uk
-    if (location.protocol.startsWith('http')) {
-      try {
-        const rssResp = await fetch('/api/proxy-rss');
-        if (rssResp.ok) {
-          const items = await rssResp.json();
-          if (Array.isArray(items) && items.length) {
-            const matched = [];
-            for (const it of items) {
-              const lower = (it.title + ' ' + (it.desc || '')).toLowerCase();
-              const club = dataset.teams.find(t => lower.includes(t.name.toLowerCase()) || lower.includes(t.id.replace('_', ' ')));
-              if (!club) continue;
-              const isMgr = /sack|appoint|new manager|new boss|head coach|caretaker|departs/.test(lower);
-              const isInj = /injury|injured|ruled out|hamstring|knee|suspended|ban/.test(lower);
-              const cat = isMgr ? 'MANAGER_CHANGE' : isInj ? 'INJURY' : 'MORALE';
-              const sent = /appoint|boost|returns|fit|confident|unbeaten/.test(lower) ? 0.35 : /sack|crisis|slump|ruled out|blow|pressure/.test(lower) ? -0.35 : 0.05;
-              matched.push({ id: 'rss_' + Math.random().toString(36).slice(2, 9), teamId: club.id, headline: it.title, source: it.source || 'BBC/Sky RSS', category: cat, sentimentImpact: sent });
-            }
-            if (matched.length) {
-              dataset.newsItems = [...matched, ...dataset.newsItems.filter(n => !n.id.startsWith('rss_'))];
-              sources.push(`BBC/Sky RSS (${matched.length} headlines)`);
-            }
-          }
-        }
-      } catch (_) {}
-    }
-
-    // 3. Optional The Odds API (CORS-enabled directly from browser when user provides key)
+    // 6. Optional The Odds API override if user provided key
     if (persisted.config.theOddsApiKey) {
       try {
         const r = await fetch(`https://api.the-odds-api.com/v4/sports/soccer_efl_champ/odds/?apiKey=${encodeURIComponent(persisted.config.theOddsApiKey)}&regions=uk&markets=h2h&oddsFormat=decimal`);
@@ -852,8 +1004,8 @@ const ChampionshipEngine = (() => {
 
     dataset.lastSyncedIso = new Date().toISOString();
     dataset.syncStatusSummary = sources.length
-      ? `Live synced: ${sources.join(' • ')}`
-      : 'Offline / Baseline mode — live feeds unreachable; running full 2026/27 Championship dataset';
+      ? `Live synced (${new Date().toLocaleTimeString()}): ${sources.join(' • ')}`
+      : 'Offline mode — using December 2026 Championship baseline';
     return buildSnapshot();
   }
 

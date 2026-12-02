@@ -82,7 +82,12 @@ public class LeagueTableSimulator {
         }
 
         List<LeagueStanding> rows = new ArrayList<>(tableMap.values());
+        Map<String, Integer> deductions = dataset.getPointDeductions();
         for (LeagueStanding s : rows) {
+            if (deductions != null && deductions.containsKey(s.getTeamId())) {
+                int ded = Math.abs(deductions.get(s.getTeamId()));
+                s.setPoints(Math.max(0, s.getPoints() - ded));
+            }
             s.setGoalDifference(s.getGoalsFor() - s.getGoalsAgainst());
             s.setPointsPerGame(s.getPlayed() > 0
                     ? Math.round(((double) s.getPoints() / s.getPlayed()) * 100.0) / 100.0
