@@ -7,6 +7,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-all:
     runs-on: ubuntu-latest
@@ -63,3 +66,19 @@ jobs:
         with:
           name: ChampionshipPredictor-HTML-WiFi
           path: pc-html/
+
+      - name: Publish Direct APK to GitHub Releases
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist/release
+          cp android-app/build/outputs/apk/debug/*.apk dist/release/ChampionshipPredictor.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest dist/release/ChampionshipPredictor.apk --clobber
+          else
+            gh release create latest dist/release/ChampionshipPredictor.apk \
+              --title "EFL Championship Predictor (Latest APK)" \
+              --notes "Direct Android APK download (Android 8.0 / API 26+). Also available 24/7 in any browser at https://tfjackson2000-sudo.github.io/championship-football-predictor/" \
+              --latest
+          fi

@@ -61,5 +61,9 @@ Open the `pc-html/` folder (or download the **`ChampionshipPredictor-HTML-WiFi`*
 ### Running the Java PC Server (Optional)
 Install Java 17+, unzip `ChampionshipPredictor-PC-App`, and double-click `start-pc-app.bat` (or run `java -jar ChampionshipPredictor-PC-1.0.0-all.jar`). It also listens on `0.0.0.0` for local Wi-Fi access.
 
-### Installing the Android App
-Download `android-app-debug.apk` from the latest GitHub Actions run artifact and install it on your Android device (Android 8.0 / API 26+).
+### Installing the Android App (Direct APK Download)
+Download the latest APK directly from GitHub Releases (no zip extraction needed):
+- **Direct APK:** https://github.com/tfjackson2000-sudo/championship-football-predictor/releases/latest/download/ChampionshipPredictor.apk
+- **Releases Page:** https://github.com/tfjackson2000-sudo/championship-football-predictor/releases/latest
+
+Transfer/open `ChampionshipPredictor.apk` on your Android device (Android 8.0 / API 26+) to install.
