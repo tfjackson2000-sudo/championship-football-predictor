@@ -10,6 +10,7 @@ import com.championship.predictor.core.model.MatchPrediction;
 import com.championship.predictor.core.model.MatchResult;
 import com.championship.predictor.core.model.NewsItem;
 import com.championship.predictor.core.model.PredictorConfig;
+import com.championship.predictor.core.model.SelfLearningReport;
 import com.championship.predictor.core.model.Stadium;
 import com.championship.predictor.core.model.Team;
 import com.championship.predictor.core.model.WeatherCondition;
@@ -42,6 +43,11 @@ public class ChampionshipPredictionEngine {
     }
 
     public List<MatchPrediction> predictUpcomingRound(LeagueDataset dataset, List<LeagueStanding> currentTable, PredictorConfig config) {
+        return predictUpcomingRound(dataset, currentTable, null, config);
+    }
+
+    public List<MatchPrediction> predictUpcomingRound(LeagueDataset dataset, List<LeagueStanding> currentTable,
+                                                      SelfLearningReport learning, PredictorConfig config) {
         Map<String, Team> teamMap = dataset.teamMap();
         Map<String, LeagueStanding> standingMap = new HashMap<>();
         if (currentTable != null) {
@@ -52,7 +58,7 @@ public class ChampionshipPredictionEngine {
             Team home = teamMap.get(fixture.getHomeTeamId());
             Team away = teamMap.get(fixture.getAwayTeamId());
             if (home != null && away != null) {
-                predictions.add(predictFixture(fixture, home, away, dataset, standingMap, config));
+                predictions.add(predictFixture(fixture, home, away, dataset, standingMap, learning, config));
             }
         }
         return predictions;
@@ -60,12 +66,13 @@ public class ChampionshipPredictionEngine {
 
     public MatchPrediction predictFixture(Fixture fixture, Team home, Team away,
                                           LeagueDataset dataset, PredictorConfig config) {
-        return predictFixture(fixture, home, away, dataset, Collections.emptyMap(), config);
+        return predictFixture(fixture, home, away, dataset, Collections.emptyMap(), null, config);
     }
 
     public MatchPrediction predictFixture(Fixture fixture, Team home, Team away,
                                           LeagueDataset dataset,
                                           Map<String, LeagueStanding> standingMap,
+                                          SelfLearningReport learning,
                                           PredictorConfig config) {
         List<MatchResult> seasonResults = dataset.getSeasonResults();
         List<FactorBreakdown> factors = new ArrayList<>();
@@ -271,6 +278,44 @@ public class ChampionshipPredictionEngine {
                             extractDayName(fixture.getKickoffIso()), q)));
         }
 
+        // 17. Self-Learning Adaptive Calibration (amends future predictions from 2026/27 backtest accuracy!)
+        double tempoScale = 1.0;
+        double drawShift = 0.0;
+        if (config.isEnableSelfLearning() && learning != null && learning.matchesEvaluated >= 24) {
+            double hAdj = learning.clubAdjustments.getOrDefault(home.getId(), 0.0);
+            double aAdj = learning.clubAdjustments.getOrDefault(away.getId(), 0.0);
+            double learnDelta = clamp((hAdj - aAdj) * 2.2 + learning.homeAdvantageCorrection * 1.4);
+            double learnContrib = (hAdj - aAdj) + learning.homeAdvantageCorrection;
+            tempoScale = learning.goalsTempoMultiplier;
+            drawShift = learning.drawCalibrationShift;
+
+            // Also apply learned factor skill multipliers to existing factor contributions
+            for (FactorBreakdown fb : factors) {
+                Double mult = null;
+                if (fb.getName().contains("Elo")) mult = learning.factorMultipliers.get("elo");
+                else if (fb.getName().contains("Recent Form")) mult = learning.factorMultipliers.get("form");
+                else if (fb.getName().contains("Home Fortress")) mult = learning.factorMultipliers.get("venue");
+                else if (fb.getName().contains("Head-to-Head")) mult = learning.factorMultipliers.get("h2h");
+                else if (fb.getName().contains("Travel")) mult = learning.factorMultipliers.get("travel");
+                else if (fb.getName().contains("Set-Piece")) mult = learning.factorMultipliers.get("setPieces");
+                if (mult != null) {
+                    fb.setWeightedContribution(fb.getWeightedContribution() * mult);
+                }
+            }
+
+            factors.add(new FactorBreakdown(
+                    "Self-Learning Trend & Residual Calibration",
+                    "LEARNING",
+                    learnDelta,
+                    1.0,
+                    learnContrib,
+                    String.format(Locale.UK, "Learned from %d real 2026/27 games (%.1f%% acc): %s residual %+.2f, %s residual %+.2f, home bias %+.2f, tempo %.2fx.",
+                            learning.matchesEvaluated, learning.outcomeAccuracyPercent,
+                            home.getShortName(), hAdj, away.getShortName(), aAdj,
+                            learning.homeAdvantageCorrection, tempoScale)
+            ));
+        }
+
         double netEdge = 0.0;
         for (FactorBreakdown f : factors) netEdge += f.getWeightedContribution();
 
@@ -279,8 +324,8 @@ public class ChampionshipPredictionEngine {
         double aAtk = 0.45 * Math.max(0.55, Math.min(1.65, awayAtAway.goalsScoredAvg / LEAGUE_AVG_AWAY_GOALS)) + 0.55;
         double aDef = 0.45 * Math.max(0.55, Math.min(1.65, awayAtAway.goalsConcededAvg / LEAGUE_AVG_HOME_GOALS)) + 0.55;
 
-        double lambdaHome = LEAGUE_AVG_HOME_GOALS * hAtk * aDef * Math.exp(netEdge * 0.48) * weatherGoalsMult;
-        double lambdaAway = LEAGUE_AVG_AWAY_GOALS * aAtk * hDef * Math.exp(-netEdge * 0.48) * weatherGoalsMult;
+        double lambdaHome = LEAGUE_AVG_HOME_GOALS * hAtk * aDef * Math.exp(netEdge * 0.48) * weatherGoalsMult * tempoScale;
+        double lambdaAway = LEAGUE_AVG_AWAY_GOALS * aAtk * hDef * Math.exp(-netEdge * 0.48) * weatherGoalsMult * tempoScale;
 
         if (config.isEnableDerbyIntensity() && isDerby) {
             double avg = (lambdaHome + lambdaAway) / 2.0;
@@ -293,6 +338,15 @@ public class ChampionshipPredictionEngine {
 
         PoissonScoreModel.PoissonResult poisson = poissonModel.compute(lambdaHome, lambdaAway);
         double pureH = poisson.homeWinProb, pureD = poisson.drawProb, pureA = poisson.awayWinProb;
+        if (Math.abs(drawShift) > 0.001) {
+            pureD = Math.max(0.14, Math.min(0.42, pureD + drawShift));
+            double rem = 1.0 - pureD;
+            double haSum = pureH + pureA;
+            if (haSum > 0) {
+                pureH = rem * (pureH / haSum);
+                pureA = rem * (pureA / haSum);
+            }
+        }
         double finalH = pureH, finalD = pureD, finalA = pureA;
         String valueNote = "Model and market broadly aligned.";
 
@@ -395,23 +449,35 @@ public class ChampionshipPredictionEngine {
         return pred;
     }
 
-    /** Fast lightweight strength prediction honoring active toggles for Monte Carlo simulations. */
+    /** Fast lightweight strength prediction honoring active toggles & self-learning calibrations. */
     public double[] quickWinDrawAwayProbabilities(Team home, Team away,
                                                   Map<String, Double> liveFormRating,
                                                   Map<String, Double> homeRating,
                                                   Map<String, Double> awayRating,
                                                   double injuryHomePenalty,
                                                   double injuryAwayPenalty,
+                                                  SelfLearningReport learning,
                                                   PredictorConfig config) {
         double net = 0.0;
+        double eloMult = 1.0, formMult = 1.0, venueMult = 1.0, spMult = 1.0, tempo = 1.0;
+        if (config.isEnableSelfLearning() && learning != null && learning.matchesEvaluated >= 24) {
+            eloMult = learning.factorMultipliers.getOrDefault("elo", 1.0);
+            formMult = learning.factorMultipliers.getOrDefault("form", 1.0);
+            venueMult = learning.factorMultipliers.getOrDefault("venue", 1.0);
+            spMult = learning.factorMultipliers.getOrDefault("setPieces", 1.0);
+            tempo = learning.goalsTempoMultiplier;
+            net += (learning.clubAdjustments.getOrDefault(home.getId(), 0.0)
+                    - learning.clubAdjustments.getOrDefault(away.getId(), 0.0))
+                    + learning.homeAdvantageCorrection;
+        }
         if (config.isEnableEloPower()) {
-            net += ((home.getEloRating() - away.getEloRating()) / 240.0) * 0.45;
+            net += ((home.getEloRating() - away.getEloRating()) / 240.0) * 0.45 * eloMult;
         }
         if (config.isEnableRecentForm()) {
-            net += (liveFormRating.getOrDefault(home.getId(), 0.0) - liveFormRating.getOrDefault(away.getId(), 0.0)) * config.getFormWeight() * 0.42;
+            net += (liveFormRating.getOrDefault(home.getId(), 0.0) - liveFormRating.getOrDefault(away.getId(), 0.0)) * config.getFormWeight() * 0.42 * formMult;
         }
         if (config.isEnableHomeAwaySplits()) {
-            net += (homeRating.getOrDefault(home.getId(), 0.1) - awayRating.getOrDefault(away.getId(), -0.1) + 0.18) * config.getHomeAwayWeight() * 0.36;
+            net += (homeRating.getOrDefault(home.getId(), 0.1) - awayRating.getOrDefault(away.getId(), -0.1) + 0.18) * config.getHomeAwayWeight() * 0.36 * venueMult;
         }
         if (config.isEnableInjuries()) {
             net += (injuryAwayPenalty - injuryHomePenalty) * config.getInjuryWeight() * 0.15;
@@ -420,10 +486,10 @@ public class ChampionshipPredictionEngine {
             net += (managerBounceScore(home) - managerBounceScore(away)) * config.getManagerNewsWeight() * 0.18;
         }
         if (config.isEnableSetPiecesDiscipline()) {
-            net += (home.getSetPieceStrength() - away.getSetPieceStrength()) * config.getWildcardWeight() * 0.12;
+            net += (home.getSetPieceStrength() - away.getSetPieceStrength()) * config.getWildcardWeight() * 0.12 * spMult;
         }
-        double lh = Math.max(0.45, Math.min(3.1, LEAGUE_AVG_HOME_GOALS * Math.exp(net * 0.48)));
-        double la = Math.max(0.35, Math.min(2.8, LEAGUE_AVG_AWAY_GOALS * Math.exp(-net * 0.48)));
+        double lh = Math.max(0.45, Math.min(3.1, LEAGUE_AVG_HOME_GOALS * Math.exp(net * 0.48) * tempo));
+        double la = Math.max(0.35, Math.min(2.8, LEAGUE_AVG_AWAY_GOALS * Math.exp(-net * 0.48) * tempo));
         PoissonScoreModel.PoissonResult res = poissonModel.compute(lh, la);
         return new double[] { res.homeWinProb, res.drawProb, res.awayWinProb, lh, la };
     }

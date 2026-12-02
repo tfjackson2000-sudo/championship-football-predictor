@@ -111,4 +111,28 @@ public class PredictionEngineTest {
         assertTrue(afterToggle.roundPredictions.get(0).getFactors().size() < allCount,
                 "Toggling factors off must remove them from match predictions");
     }
+
+    @Test
+    void selfLearningWalkForwardBacktestLearnsTrendsAndAmendsFuturePredictions(@TempDir Path tempDir) {
+        PredictorFacade facade = new PredictorFacade(tempDir.toFile());
+        PredictorFacade.DashboardSnapshot snap = facade.getDashboardSnapshot();
+
+        assertNotNull(snap.learningReport);
+        assertEquals(168, snap.learningReport.matchesEvaluated, "216 season matches minus 48 warmup = 168 backtested");
+        assertTrue(snap.learningReport.brierScore > 0.0 && snap.learningReport.brierScore < 1.0);
+        assertFalse(snap.learningReport.factorSkills.isEmpty());
+        assertFalse(snap.learningReport.learnedInsights.isEmpty());
+        assertFalse(snap.learningReport.recentAudits.isEmpty());
+
+        boolean hasLearningFactor = snap.roundPredictions.get(0).getFactors().stream()
+                .anyMatch(f -> "LEARNING".equals(f.getCategory()));
+        assertTrue(hasLearningFactor, "Self-learning calibration must amend upcoming predictions when enabled");
+
+        PredictorConfig off = facade.getConfig();
+        off.setEnableSelfLearning(false);
+        PredictorFacade.DashboardSnapshot snapOff = facade.updateConfig(off);
+        boolean stillHas = snapOff.roundPredictions.get(0).getFactors().stream()
+                .anyMatch(f -> "LEARNING".equals(f.getCategory()));
+        assertFalse(stillHas, "Disabling self-learning must remove the calibration factor");
+    }
 }

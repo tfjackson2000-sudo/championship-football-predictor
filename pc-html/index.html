@@ -32,6 +32,7 @@
     <button class="tab-btn active" data-tab="predictions" onclick="switchTab('predictions')">⚽ Round Predictions</button>
     <button class="tab-btn" data-tab="table" onclick="switchTab('table')">🏆 League Tables (Monthly)</button>
     <button class="tab-btn" data-tab="favourite" onclick="switchTab('favourite')">★ Favourite Club</button>
+    <button class="tab-btn" data-tab="learning" onclick="switchTab('learning')">📈 Learning &amp; Accuracy</button>
     <button class="tab-btn" data-tab="intel" onclick="switchTab('intel')">📰 Live Auto-Intel</button>
     <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Factor Toggles &amp; Settings</button>
   </nav>
@@ -89,7 +90,22 @@
       <div id="favouriteHubContent"></div>
     </section>
 
-    <!-- TAB 4: AUTOMATIC LIVE INTELLIGENCE FEED (ZERO MANUAL ENTRY!) -->
+    <!-- TAB 4: SELF-LEARNING & PREDICTIONS VS ACTUAL RESULTS -->
+    <section id="tab-learning" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Predictions vs Actual Results &amp; Self-Learning Engine</h2>
+          <p class="muted">Walk-forward backtest of real 2026/27 Championship matches (strictly pre-match data only). Automatically boosts accurate signals, damps noisy ones, and corrects club blind spots on future predictions.</p>
+        </div>
+        <label class="fav-pill" style="border-color:var(--emerald);">
+          <input type="checkbox" id="chkSelfLearnQuick" class="switch-input" onchange="toggleFactor('enableSelfLearning', this.checked)" />
+          <span>Apply Learned Amendments to Future Predictions</span>
+        </label>
+      </div>
+      <div id="learningContent"></div>
+    </section>
+
+    <!-- TAB 5: AUTOMATIC LIVE INTELLIGENCE FEED (ZERO MANUAL ENTRY!) -->
     <section id="tab-intel" class="tab-panel">
       <div class="section-head">
         <div>

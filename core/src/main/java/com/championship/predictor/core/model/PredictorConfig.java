@@ -21,6 +21,7 @@ public class PredictorConfig {
     private boolean enableSetPiecesDiscipline = true;
     private boolean enableStakesPressure = true;
     private boolean enableFloodlightQuirks = true;
+    private boolean enableSelfLearning = true;
 
     // Fine-grained weights (0.0 to 2.0)
     private double formWeight = 1.15;
@@ -63,6 +64,7 @@ public class PredictorConfig {
         c.enableSetPiecesDiscipline = this.enableSetPiecesDiscipline;
         c.enableStakesPressure = this.enableStakesPressure;
         c.enableFloodlightQuirks = this.enableFloodlightQuirks;
+        c.enableSelfLearning = this.enableSelfLearning;
         c.formWeight = this.formWeight;
         c.homeAwayWeight = this.homeAwayWeight;
         c.h2hWeight = this.h2hWeight;
@@ -131,6 +133,9 @@ public class PredictorConfig {
 
     public boolean isEnableFloodlightQuirks() { return enableFloodlightQuirks; }
     public void setEnableFloodlightQuirks(boolean v) { this.enableFloodlightQuirks = v; }
+
+    public boolean isEnableSelfLearning() { return enableSelfLearning; }
+    public void setEnableSelfLearning(boolean v) { this.enableSelfLearning = v; }
 
     public double getFormWeight() { return formWeight; }
     public void setFormWeight(double formWeight) { this.formWeight = clamp(formWeight, 0.0, 2.0); }

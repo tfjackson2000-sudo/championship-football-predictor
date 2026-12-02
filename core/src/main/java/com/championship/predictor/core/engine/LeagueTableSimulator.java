@@ -8,6 +8,7 @@ import com.championship.predictor.core.model.MatchResult;
 import com.championship.predictor.core.model.PredictedTableRow;
 import com.championship.predictor.core.model.PredictorConfig;
 import com.championship.predictor.core.model.RemainingFixture;
+import com.championship.predictor.core.model.SelfLearningReport;
 import com.championship.predictor.core.model.TableHorizon;
 import com.championship.predictor.core.model.Team;
 
@@ -117,6 +118,13 @@ public class LeagueTableSimulator {
         return horizons.isEmpty() ? new ArrayList<>() : horizons.get(horizons.size() - 1).getRows();
     }
 
+    public List<TableHorizon> simulateAllHorizons(LeagueDataset dataset,
+                                                  List<LeagueStanding> currentTable,
+                                                  ChampionshipPredictionEngine engine,
+                                                  PredictorConfig config) {
+        return simulateAllHorizons(dataset, currentTable, engine, null, config);
+    }
+
     /**
      * Single-pass multi-horizon Monte Carlo simulation:
      * Produces projected 24-team tables After Next Round, at the End of Every Month through April,
@@ -125,6 +133,7 @@ public class LeagueTableSimulator {
     public List<TableHorizon> simulateAllHorizons(LeagueDataset dataset,
                                                   List<LeagueStanding> currentTable,
                                                   ChampionshipPredictionEngine engine,
+                                                  SelfLearningReport learning,
                                                   PredictorConfig config) {
         List<Team> teams = dataset.getTeams();
         int n = teams.size();
@@ -164,7 +173,7 @@ public class LeagueTableSimulator {
                 if (hi == null || ai == null) continue;
                 Team home = teams.get(hi), away = teams.get(ai);
                 double[] p = engine.quickWinDrawAwayProbabilities(home, away, formMap, homeMap, awayMap,
-                        injuryMap.getOrDefault(home.getId(), 0.0), injuryMap.getOrDefault(away.getId(), 0.0), config);
+                        injuryMap.getOrDefault(home.getId(), 0.0), injuryMap.getOrDefault(away.getId(), 0.0), learning, config);
                 ordered.add(new SimFixture(hi, ai, p[0], p[0] + p[1], p[3] - p[4],
                         rf.getDateIso() != null ? rf.getDateIso() : "2027-05-01"));
             }
@@ -182,7 +191,7 @@ public class LeagueTableSimulator {
                 seen.add(k);
                 Team home = teams.get(hi), away = teams.get(ai);
                 double[] p = engine.quickWinDrawAwayProbabilities(home, away, formMap, homeMap, awayMap,
-                        injuryMap.getOrDefault(home.getId(), 0.0), injuryMap.getOrDefault(away.getId(), 0.0), config);
+                        injuryMap.getOrDefault(home.getId(), 0.0), injuryMap.getOrDefault(away.getId(), 0.0), learning, config);
                 String d = f.getKickoffIso() != null && f.getKickoffIso().length() >= 10 ? f.getKickoffIso().substring(0, 10) : "2026-12-05";
                 ordered.add(new SimFixture(hi, ai, p[0], p[0] + p[1], p[3] - p[4], d));
             }
@@ -200,7 +209,7 @@ public class LeagueTableSimulator {
                 int h = unplayed.get(idx)[0], a = unplayed.get(idx)[1];
                 Team home = teams.get(h), away = teams.get(a);
                 double[] p = engine.quickWinDrawAwayProbabilities(home, away, formMap, homeMap, awayMap,
-                        injuryMap.getOrDefault(home.getId(), 0.0), injuryMap.getOrDefault(away.getId(), 0.0), config);
+                        injuryMap.getOrDefault(home.getId(), 0.0), injuryMap.getOrDefault(away.getId(), 0.0), learning, config);
                 LocalDate est = start.plusDays((long) ((double) idx / total * 140.0));
                 ordered.add(new SimFixture(h, a, p[0], p[0] + p[1], p[3] - p[4], est.toString()));
             }

@@ -26,6 +26,7 @@ function renderAll() {
   renderPredictions();
   renderLeagueTable();
   renderFavouriteHub();
+  renderLearningTab();
   renderLiveIntel();
   renderSettingsAndToggles();
 
@@ -302,6 +303,97 @@ function renderFavouriteHub() {
               </div>
             </div>
           `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderLearningTab() {
+  const chk = document.getElementById('chkSelfLearnQuick');
+  if (chk) chk.checked = !!snapshot.config.enableSelfLearning;
+  const container = document.getElementById('learningContent');
+  const lr = snapshot.learningReport;
+  if (!lr || !lr.matchesEvaluated) {
+    container.innerHTML = `<div class="card"><p class="muted">Waiting for live 2026/27 match results to complete walk-forward backtest...</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="kpi-grid" style="margin-top:0;">
+      <div class="kpi-box"><div class="kpi-label">Matches Backtested</div><div class="kpi-value">${lr.matchesEvaluated}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Outcome Accuracy</div><div class="kpi-value" style="color:var(--emerald)">${lr.outcomeAccuracyPercent.toFixed(1)}% <span class="muted" style="font-size:0.85rem;">(${lr.outcomesCorrect}/${lr.matchesEvaluated})</span></div></div>
+      <div class="kpi-box"><div class="kpi-label">High-Confidence Hit</div><div class="kpi-value" style="color:var(--sky)">${lr.highConfidenceAccuracyPercent.toFixed(1)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">Brier Score</div><div class="kpi-value">${lr.brierScore.toFixed(3)} <span class="muted" style="font-size:0.75rem;">(random 0.667)</span></div></div>
+      <div class="kpi-box"><div class="kpi-label">Exact / Close Score</div><div class="kpi-value">${lr.exactScorePercent.toFixed(1)}% / ${lr.closeScorePercent.toFixed(1)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">Learned Home / Tempo</div><div class="kpi-value" style="font-size:1.1rem;">${lr.homeAdvantageCorrection >= 0 ? '+' : ''}${lr.homeAdvantageCorrection.toFixed(2)} / ${lr.goalsTempoMultiplier.toFixed(2)}x</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Learned Good &amp; Bad Trends (Automatically Amending Future Rounds)</h3>
+      <div class="intel-list">
+        ${(lr.learnedInsights || []).map(txt => `<div class="intel-item"><div>• ${esc(txt)}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="intel-grid" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>Factor Skill &amp; Learned Multipliers</h3>
+        <div class="table-wrap" style="border:none;">
+          <table class="data-table">
+            <thead><tr><th>Signal</th><th>Games</th><th>Hit %</th><th>Learned Weight</th><th>Action</th></tr></thead>
+            <tbody>
+              ${(lr.factorSkills || []).map(f => `
+                <tr>
+                  <td><strong>${esc(f.factorName)}</strong></td>
+                  <td>${f.decisiveMatches}</td>
+                  <td>${f.hitRatePercent.toFixed(1)}%</td>
+                  <td><strong>${f.learnedMultiplier.toFixed(2)}x</strong></td>
+                  <td><span class="badge ${f.status === 'BOOSTED' ? 'conf' : (f.status === 'DAMPED' ? 'upset' : '')}">${f.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Club Blind-Spots (Actual vs Model Expected PPG)</h3>
+        <div style="margin-bottom:8px;font-weight:700;color:var(--emerald);font-size:0.86rem;">Beating Expectations (Boosted for Future Rounds):</div>
+        ${(lr.topOverperformers || []).map(c => `
+          <div class="intel-item" style="margin-bottom:6px;">
+            <div><strong>${esc(c.teamName)}</strong> <span class="muted">(${c.actualPpg.toFixed(2)} actual vs ${c.expectedPpg.toFixed(2)} exp PPG)</span></div>
+            <span class="delta-up">+${c.appliedAdjustment.toFixed(2)}</span>
+          </div>
+        `).join('') || '<p class="muted">None detected.</p>'}
+        <div style="margin:12px 0 8px;font-weight:700;color:#fca5a5;font-size:0.86rem;">Underperforming Expectations (Tempered for Future Rounds):</div>
+        ${(lr.topUnderperformers || []).map(c => `
+          <div class="intel-item" style="margin-bottom:6px;">
+            <div><strong>${esc(c.teamName)}</strong> <span class="muted">(${c.actualPpg.toFixed(2)} actual vs ${c.expectedPpg.toFixed(2)} exp PPG)</span></div>
+            <span class="delta-down">${c.appliedAdjustment.toFixed(2)}</span>
+          </div>
+        `).join('') || '<p class="muted">None detected.</p>'}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Predictions vs Actual Results Audit (Last 25 Real 2026/27 Games)</h3>
+      <div class="table-wrap" style="border:none;">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Fixture</th><th>Pre-Match Pred</th><th>Actual</th><th>Model Probs (H/D/A)</th><th>Brier</th><th>Result</th></tr></thead>
+          <tbody>
+            ${(lr.recentAudits || []).map(a => `
+              <tr>
+                <td class="muted">${esc(a.dateIso)}</td>
+                <td><strong>${esc(a.homeTeamName)}</strong> vs <strong>${esc(a.awayTeamName)}</strong></td>
+                <td>${a.predictedHomeGoals}-${a.predictedAwayGoals} (${a.predictedOutcome})</td>
+                <td><strong>${a.actualHomeGoals}-${a.actualAwayGoals} (${a.actualOutcome})</strong></td>
+                <td class="muted">${Math.round(a.homeProb * 100)}% / ${Math.round(a.drawProb * 100)}% / ${Math.round(a.awayProb * 100)}%</td>
+                <td class="muted">${a.brierError.toFixed(3)}</td>
+                <td>${a.exactScoreCorrect ? '<span class="badge value">🎯 EXACT</span>' : (a.outcomeCorrect ? '<span class="badge conf">✓ HIT</span>' : '<span class="badge upset">✕ MISS</span>')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
       </div>
     </div>
   `;

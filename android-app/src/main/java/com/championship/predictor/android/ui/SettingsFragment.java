@@ -125,7 +125,8 @@ public class SettingsFragment extends Fragment {
         active += addToggle(container, "15. Table Stakes (Top-8 Playoffs & Drop)", cfg.isEnableStakesPressure(), (c, v) -> c.setEnableStakesPressure(v), vm);
         active += addToggle(container, "16. Bookmaker Odds Market Blend", cfg.isEnableBookmakerOdds(), (c, v) -> c.setEnableBookmakerOdds(v), vm);
         active += addToggle(container, "17. Floodlights & Wildcard Quirks", cfg.isEnableFloodlightQuirks(), (c, v) -> c.setEnableFloodlightQuirks(v), vm);
-        header.setText("Intelligence Factor Toggles (" + active + "/17 Active)");
+        active += addToggle(container, "18. Self-Learning Trend & Residual Calibration", cfg.isEnableSelfLearning(), (c, v) -> c.setEnableSelfLearning(v), vm);
+        header.setText("Intelligence Factor Toggles (" + active + "/18 Active)");
     }
 
     private int addToggle(LinearLayout container, String label, boolean checked,
@@ -163,5 +164,6 @@ public class SettingsFragment extends Fragment {
         c.setEnableStakesPressure(val);
         c.setEnableBookmakerOdds(val);
         c.setEnableFloodlightQuirks(val);
+        c.setEnableSelfLearning(val);
     }
 }

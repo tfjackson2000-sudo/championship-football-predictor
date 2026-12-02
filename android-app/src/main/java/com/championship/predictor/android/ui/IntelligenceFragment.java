@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -15,6 +17,8 @@ import com.championship.predictor.android.AppStateViewModel;
 import com.championship.predictor.android.R;
 import com.championship.predictor.core.model.InjuryReport;
 import com.championship.predictor.core.model.NewsItem;
+import com.championship.predictor.core.model.PredictorConfig;
+import com.championship.predictor.core.model.SelfLearningReport;
 import com.championship.predictor.core.model.Team;
 
 import java.util.ArrayList;
@@ -25,6 +29,8 @@ import java.util.Locale;
 import java.util.Map;
 
 public class IntelligenceFragment extends Fragment {
+    private PredictorConfig latestConfig = new PredictorConfig();
+    private boolean updatingSwitch = false;
 
     @Nullable
     @Override
@@ -36,12 +42,101 @@ public class IntelligenceFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         AppStateViewModel viewModel = new ViewModelProvider(requireActivity()).get(AppStateViewModel.class);
+
+        Button btnLearning = view.findViewById(R.id.btnModeLearning);
+        Button btnIntel = view.findViewById(R.id.btnModeAutoIntel);
+        View panelLearning = view.findViewById(R.id.panelLearning);
+        View panelAutoIntel = view.findViewById(R.id.panelAutoIntel);
+
+        Switch swSelfLearn = view.findViewById(R.id.swSelfLearningQuick);
+        TextView tvLearningKpis = view.findViewById(R.id.tvLearningKpis);
+        TextView tvLearningTrends = view.findViewById(R.id.tvLearningTrends);
+        TextView tvLearningAudit = view.findViewById(R.id.tvLearningAudit);
+
         TextView tvInj = view.findViewById(R.id.tvAutoInjuriesList);
         TextView tvNews = view.findViewById(R.id.tvAutoNewsList);
         TextView tvMgrs = view.findViewById(R.id.tvAutoManagersList);
 
+        btnLearning.setOnClickListener(v -> {
+            panelLearning.setVisibility(View.VISIBLE);
+            panelAutoIntel.setVisibility(View.GONE);
+        });
+        btnIntel.setOnClickListener(v -> {
+            panelLearning.setVisibility(View.GONE);
+            panelAutoIntel.setVisibility(View.VISIBLE);
+        });
+
+        swSelfLearn.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (updatingSwitch) return;
+            PredictorConfig c = latestConfig.copy();
+            c.setEnableSelfLearning(isChecked);
+            viewModel.updateConfig(c);
+        });
+
         viewModel.getSnapshot().observe(getViewLifecycleOwner(), snap -> {
             if (snap == null) return;
+            if (snap.config != null) {
+                latestConfig = snap.config.copy();
+                updatingSwitch = true;
+                swSelfLearn.setChecked(latestConfig.isEnableSelfLearning());
+                updatingSwitch = false;
+            }
+
+            // Render Self-Learning & Accuracy Report
+            SelfLearningReport lr = snap.learningReport;
+            if (lr != null && lr.matchesEvaluated > 0) {
+                tvLearningKpis.setText(String.format(Locale.UK,
+                        "Walk-Forward Backtest: %d Real 2026/27 Matches\n"
+                                + "Outcome Accuracy: %.1f%% (%d/%d)   •   High-Conf: %.1f%%\n"
+                                + "Brier Score: %.3f (Random = 0.667)\n"
+                                + "Exact Score: %.1f%%   •   Close Score: %.1f%%\n"
+                                + "Learned Home Bias: %+.3f   •   Goals Tempo: %.2fx",
+                        lr.matchesEvaluated, lr.outcomeAccuracyPercent, lr.outcomesCorrect, lr.matchesEvaluated,
+                        lr.highConfidenceAccuracyPercent, lr.brierScore,
+                        lr.exactScorePercent, lr.closeScorePercent,
+                        lr.homeAdvantageCorrection, lr.goalsTempoMultiplier));
+
+                StringBuilder tr = new StringBuilder();
+                tr.append("KEY INSIGHTS:\n");
+                for (String ins : lr.learnedInsights) tr.append("• ").append(ins).append("\n");
+
+                tr.append("\nFACTOR SKILL & LEARNED WEIGHTS:\n");
+                for (SelfLearningReport.FactorSkill f : lr.factorSkills) {
+                    tr.append(String.format(Locale.UK, "• %s: %.1f%% hit (%d games) -> %.2fx [%s]\n",
+                            f.factorName, f.hitRatePercent, f.decisiveMatches, f.learnedMultiplier, f.status));
+                }
+                if (!lr.topOverperformers.isEmpty()) {
+                    tr.append("\nBEATING MODEL (BOOSTED):\n");
+                    for (SelfLearningReport.ClubBias b : lr.topOverperformers) {
+                        tr.append(String.format(Locale.UK, "• %s: %.2f actual vs %.2f exp PPG (%+.2f)\n",
+                                b.teamName, b.actualPpg, b.expectedPpg, b.appliedAdjustment));
+                    }
+                }
+                if (!lr.topUnderperformers.isEmpty()) {
+                    tr.append("\nUNDERPERFORMING MODEL (TEMPERED):\n");
+                    for (SelfLearningReport.ClubBias b : lr.topUnderperformers) {
+                        tr.append(String.format(Locale.UK, "• %s: %.2f actual vs %.2f exp PPG (%+.2f)\n",
+                                b.teamName, b.actualPpg, b.expectedPpg, b.appliedAdjustment));
+                    }
+                }
+                tvLearningTrends.setText(tr.toString().trim());
+
+                StringBuilder au = new StringBuilder();
+                int lim = Math.min(20, lr.recentAudits.size());
+                for (int i = 0; i < lim; i++) {
+                    SelfLearningReport.BacktestMatchEntry e = lr.recentAudits.get(i);
+                    String mark = e.exactScoreCorrect ? "[EXACT]" : (e.outcomeCorrect ? "[HIT]  " : "[MISS] ");
+                    au.append(String.format(Locale.UK, "%s %s  %s vs %s\n        Pred %d-%d (%s) | Act %d-%d (%s)\n",
+                            mark, e.dateIso, e.homeTeamName, e.awayTeamName,
+                            e.predictedHomeGoals, e.predictedAwayGoals, e.predictedOutcome,
+                            e.actualHomeGoals, e.actualAwayGoals, e.actualOutcome));
+                }
+                tvLearningAudit.setText(au.toString().trim());
+            } else {
+                tvLearningKpis.setText("Syncing 2026/27 played results to run walk-forward backtest...");
+            }
+
+            // Render Live Auto-Intel
             Map<String, String> clubNames = new HashMap<>();
             List<Team> sortedTeams = new ArrayList<>(snap.teams);
             sortedTeams.sort(Comparator.comparing(Team::getName));

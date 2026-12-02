@@ -2,6 +2,7 @@ package com.championship.predictor.core.data;
 
 import com.championship.predictor.core.engine.ChampionshipPredictionEngine;
 import com.championship.predictor.core.engine.LeagueTableSimulator;
+import com.championship.predictor.core.engine.SelfLearningAnalyzer;
 import com.championship.predictor.core.model.BookmakerOdds;
 import com.championship.predictor.core.model.Fixture;
 import com.championship.predictor.core.model.InjuryReport;
@@ -11,6 +12,7 @@ import com.championship.predictor.core.model.MatchPrediction;
 import com.championship.predictor.core.model.NewsItem;
 import com.championship.predictor.core.model.PredictedTableRow;
 import com.championship.predictor.core.model.PredictorConfig;
+import com.championship.predictor.core.model.SelfLearningReport;
 import com.championship.predictor.core.model.TableHorizon;
 import com.championship.predictor.core.model.Team;
 
@@ -39,6 +41,7 @@ public class PredictorFacade {
         public List<LeagueStanding> currentTable;
         public List<PredictedTableRow> predictedTable;
         public List<TableHorizon> predictedHorizons;
+        public SelfLearningReport learningReport;
         public List<InjuryReport> allInjuries;
         public List<NewsItem> allNews;
 
@@ -54,6 +57,7 @@ public class PredictorFacade {
     private final LocalStateStore store;
     private final ChampionshipPredictionEngine engine = new ChampionshipPredictionEngine();
     private final LeagueTableSimulator tableSimulator = new LeagueTableSimulator();
+    private final SelfLearningAnalyzer selfLearningAnalyzer = new SelfLearningAnalyzer();
     private final LiveDataSyncService syncService = new LiveDataSyncService();
 
     private LocalStateStore.PersistedState persisted;
@@ -71,8 +75,9 @@ public class PredictorFacade {
         PredictorConfig cfg = persisted.config.copy();
 
         List<LeagueStanding> currentTable = tableSimulator.computeCurrentTable(dataset);
-        List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, currentTable, cfg);
-        List<TableHorizon> predictedHorizons = tableSimulator.simulateAllHorizons(dataset, currentTable, engine, cfg);
+        SelfLearningReport learningReport = selfLearningAnalyzer.analyze(dataset, cfg);
+        List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, currentTable, learningReport, cfg);
+        List<TableHorizon> predictedHorizons = tableSimulator.simulateAllHorizons(dataset, currentTable, engine, learningReport, cfg);
         List<PredictedTableRow> predictedTable = predictedHorizons.isEmpty()
                 ? new ArrayList<>()
                 : predictedHorizons.get(predictedHorizons.size() - 1).getRows();
@@ -89,6 +94,7 @@ public class PredictorFacade {
         snap.currentTable = currentTable;
         snap.predictedTable = predictedTable;
         snap.predictedHorizons = predictedHorizons;
+        snap.learningReport = learningReport;
         snap.allInjuries = new ArrayList<>(dataset.getInjuries());
         snap.allNews = new ArrayList<>(dataset.getNewsItems());
 
