@@ -192,6 +192,8 @@ const ChampionshipEngine = (() => {
       bookmakerBlendWeight: 0.25,
       wildcardWeight: 0.80,
       monteCarloRuns: 1500,
+      useMiles: true,
+      useFractionalOdds: false,
       footballDataOrgApiKey: '',
       theOddsApiKey: ''
     };
@@ -763,7 +765,9 @@ const ChampionshipEngine = (() => {
       if (effSev < 0.22) d += (home.possessionStyle - away.possessionStyle) * home.stadium.pitchQuality * 0.12;
       d = clamp(d);
       goalsMult = Math.max(0.84, Math.min(1.04, 1 - effSev * 0.13));
-      factors.push({ name: 'Live Weather & Team Climate Fit', category: 'WEATHER', homeAdvantageDelta: d, weight: cfg.weatherWeight, weightedContribution: d * cfg.weatherWeight * 0.28, explanation: `${w.summary} (${w.temperatureC.toFixed(1)}°C, wind ${Math.round(w.windSpeedKmh)} km/h, rain ${w.precipitationMm.toFixed(1)} mm) at ${home.stadium.name}.` });
+      const windVal = cfg.useMiles ? Math.round(w.windSpeedKmh * 0.621371) : Math.round(w.windSpeedKmh);
+      const windUnit = cfg.useMiles ? 'mph' : 'km/h';
+      factors.push({ name: 'Live Weather & Team Climate Fit', category: 'WEATHER', homeAdvantageDelta: d, weight: cfg.weatherWeight, weightedContribution: d * cfg.weatherWeight * 0.28, explanation: `${w.summary} (${w.temperatureC.toFixed(1)}°C, wind ${windVal} ${windUnit}, rain ${w.precipitationMm.toFixed(1)} mm) at ${home.stadium.name}.` });
     }
 
     if (cfg.enableStadiumPitch) {
@@ -775,7 +779,9 @@ const ChampionshipEngine = (() => {
     const travelDistanceKm = haversineKm(home.stadium.latitude, home.stadium.longitude, away.stadium.latitude, away.stadium.longitude);
     if (cfg.enableTravelFatigue) {
       const d = travelDistanceKm > 200 ? clamp(((travelDistanceKm - 200) / 260) * 0.35) : 0;
-      factors.push({ name: 'Away Travel Distance Fatigue', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.18, explanation: `${away.shortName} travel ${Math.round(travelDistanceKm)} km to ${home.stadium.city}.` });
+      const distVal = cfg.useMiles ? Math.round(travelDistanceKm * 0.621371) : Math.round(travelDistanceKm);
+      const distUnit = cfg.useMiles ? 'mi' : 'km';
+      factors.push({ name: 'Away Travel Distance Fatigue', category: 'WILDCARD', homeAdvantageDelta: d, weight: cfg.wildcardWeight, weightedContribution: d * cfg.wildcardWeight * 0.18, explanation: `${away.shortName} travel ${distVal} ${distUnit} to ${home.stadium.city}.` });
     }
 
     if (cfg.enableRestCongestion) {

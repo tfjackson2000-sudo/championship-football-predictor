@@ -20,7 +20,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Refresh Live Championship Intel (ESPN + BBC RSS)
+      - name: Refresh Live Championship Intel (ESPN + Transfermarkt + BBC RSS)
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: python scripts/refresh_live_intel.py
 
       - name: Commit updated live_intel.json if changed

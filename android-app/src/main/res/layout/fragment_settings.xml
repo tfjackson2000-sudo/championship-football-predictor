@@ -81,10 +81,36 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Simulation Depth &amp; Optional APIs"
+                android:text="Display Units, Live Bookmaker API &amp; Simulation"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Live Bookmaker Odds API active by default (DraftKings / Bet365 via ESPN Live — 12/12 matches, zero API key required)."
+                android:textColor="@color/accent_emerald"
+                android:textSize="11sp" />
+
+            <Switch
+                android:id="@+id/swUseMiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Use Miles &amp; mph (OFF = km &amp; km/h)"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/swFractionalOdds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Show UK Fractional Odds (e.g. 6/4 instead of 2.50)"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/tvMcRuns"

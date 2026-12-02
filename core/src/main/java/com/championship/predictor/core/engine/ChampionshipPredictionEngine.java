@@ -177,7 +177,7 @@ public class ChampionshipPredictionEngine {
         double weatherGoalsMult = 1.0;
         if (config.isEnableWeatherClimate()) {
             WeatherImpactAnalyzer.WeatherAnalysis wa = weatherAnalyzer.analyze(
-                    home, away, fixture.getWeather(), seasonResults, config.getWeatherWeight());
+                    home, away, fixture.getWeather(), seasonResults, config.getWeatherWeight(), config.isUseMiles());
             factors.add(wa.breakdown);
             weatherGoalsMult = wa.totalGoalsMultiplier;
         }
@@ -204,10 +204,12 @@ public class ChampionshipPredictionEngine {
         }
         if (config.isEnableTravelFatigue()) {
             double tDelta = travelKm > 200.0 ? clamp(((travelKm - 200.0) / 260.0) * 0.35) : 0.0;
+            double distDisplay = config.isUseMiles() ? travelKm * 0.621371 : travelKm;
+            String distUnit = config.isUseMiles() ? "mi" : "km";
             factors.add(new FactorBreakdown("Away Travel Distance Fatigue", "WILDCARD", tDelta,
                     config.getWildcardWeight(), tDelta * config.getWildcardWeight() * 0.18,
-                    String.format(Locale.UK, "%s travel %.0f km to %s.",
-                            away.getShortName(), travelKm, home.getStadium() != null ? home.getStadium().getCity() : "venue")));
+                    String.format(Locale.UK, "%s travel %.0f %s to %s.",
+                            away.getShortName(), distDisplay, distUnit, home.getStadium() != null ? home.getStadium().getCity() : "venue")));
         }
 
         // 11. Fixture Congestion & Rest-Day Differential

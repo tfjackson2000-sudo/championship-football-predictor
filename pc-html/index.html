@@ -156,7 +156,27 @@
         </div>
 
         <div class="card">
-          <h3>Simulation &amp; Optional API Keys</h3>
+          <h3>Display Units, Live Bookmaker API &amp; Simulation</h3>
+          <div class="intel-item" style="margin-bottom:12px;border-color:var(--emerald);">
+            <div>
+              <strong style="color:var(--emerald);">✓ Live Bookmaker Odds API Active by Default</strong>
+              <div class="muted" style="font-size:0.8rem;">Live DraftKings / Bet365 odds (12/12 matches) are built in with zero API key needed. Optionally add a free The Odds API key below for UK high-street consensus (Sky Bet, Paddy Power, William Hill).</div>
+            </div>
+          </div>
+          <label class="toggle-row" style="margin-bottom:8px;">
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;">Distance &amp; Wind Units: Miles / mph</div>
+              <div class="muted" style="font-size:0.8rem;">Turn ON for UK Miles &amp; mph • Turn OFF for Kilometres (km) &amp; km/h.</div>
+            </div>
+            <input type="checkbox" id="chkUseMiles" class="switch-input" onchange="toggleUnit('useMiles', this.checked)" />
+          </label>
+          <label class="toggle-row" style="margin-bottom:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;">UK Fractional Odds Format (e.g. 6/4 vs 2.50)</div>
+              <div class="muted" style="font-size:0.8rem;">Turn ON for UK fractional bookmaker prices • Turn OFF for Decimal odds.</div>
+            </div>
+            <input type="checkbox" id="chkFractionalOdds" class="switch-input" onchange="toggleUnit('useFractionalOdds', this.checked)" />
+          </label>
           <div class="setting-field">
             <label>Favourite Championship Team</label>
             <select id="settingsFavSelect" class="select-input" onchange="changeFavourite(this.value)"></select>
@@ -167,8 +187,8 @@
                    oninput="document.getElementById('mcRunsLabel').textContent=this.value" />
           </div>
           <div class="setting-field">
-            <label>Optional: The Odds API Key (Extra UK Bookies)</label>
-            <input id="apiOddsKey" type="password" class="text-input" placeholder="DraftKings live odds already active by default" />
+            <label>Optional: The Odds API Key (Extra UK Bookies Consensus)</label>
+            <input id="apiOddsKey" type="password" class="text-input" placeholder="DraftKings / Bet365 live odds already active by default" />
           </div>
           <button class="btn-primary full-width" onclick="saveSettings()">Save Simulation &amp; API Settings</button>
         </div>

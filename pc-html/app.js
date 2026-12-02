@@ -70,6 +70,31 @@ function populateTeamDropdowns() {
   });
 }
 
+function fmtDist(km) {
+  const useMiles = snapshot?.config?.useMiles !== false;
+  return useMiles ? `${Math.round(km * 0.621371)} mi` : `${Math.round(km)} km`;
+}
+
+function fmtWind(kmh) {
+  const useMiles = snapshot?.config?.useMiles !== false;
+  return useMiles ? `${Math.round(kmh * 0.621371)} mph` : `${Math.round(kmh)} km/h`;
+}
+
+function fmtOdds(dec) {
+  if (!snapshot?.config?.useFractionalOdds) return Number(dec).toFixed(2);
+  const net = Math.max(0.05, Number(dec) - 1);
+  const denoms = [1, 2, 4, 5, 8, 10];
+  let bestN = 1, bestD = 1, bestErr = Infinity;
+  for (const d of denoms) {
+    const n = Math.max(1, Math.round(net * d));
+    const err = Math.abs(n / d - net);
+    if (err < bestErr) { bestErr = err; bestN = n; bestD = d; }
+  }
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const g = gcd(bestN, bestD);
+  return `${bestN / g}/${bestD / g}`;
+}
+
 function renderPredictions() {
   const grid = document.getElementById('predictionsGrid');
   const favId = snapshot.config.favouriteTeamId;
@@ -89,8 +114,8 @@ function renderPredictions() {
     const hPct = Math.round(p.homeWinProbability * 100);
     const dPct = Math.round(p.drawProbability * 100);
     const aPct = Math.max(0, 100 - hPct - dPct);
-    const weatherStr = p.weather ? `🌦 ${p.weather.temperatureC.toFixed(1)}°C • ${Math.round(p.weather.windSpeedKmh)} km/h` : 'Weather N/A';
-    const oddsStr = p.bookmakerOdds ? `Odds ${p.bookmakerOdds.homeWinOdds.toFixed(2)} / ${p.bookmakerOdds.drawOdds.toFixed(2)} / ${p.bookmakerOdds.awayWinOdds.toFixed(2)}` : '';
+    const weatherStr = p.weather ? `🌦 ${p.weather.temperatureC.toFixed(1)}°C • ${fmtWind(p.weather.windSpeedKmh)}` : 'Weather N/A';
+    const oddsStr = p.bookmakerOdds ? `${esc(p.bookmakerOdds.bookmaker)}: ${fmtOdds(p.bookmakerOdds.homeWinOdds)} / ${fmtOdds(p.bookmakerOdds.drawOdds)} / ${fmtOdds(p.bookmakerOdds.awayWinOdds)}` : '';
 
     return `
       <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
@@ -626,6 +651,10 @@ function renderSettingsAndToggles() {
   document.getElementById('mcRunsInput').value = cfg.monteCarloRuns;
   document.getElementById('mcRunsLabel').textContent = cfg.monteCarloRuns;
   document.getElementById('apiOddsKey').value = cfg.theOddsApiKey || '';
+  const chkMiles = document.getElementById('chkUseMiles');
+  if (chkMiles) chkMiles.checked = cfg.useMiles !== false;
+  const chkFrac = document.getElementById('chkFractionalOdds');
+  if (chkFrac) chkFrac.checked = !!cfg.useFractionalOdds;
 }
 
 function openMatchModal(fixtureId) {
@@ -649,7 +678,7 @@ function renderMatchModal(p) {
   const odds = p.bookmakerOdds || { bookmaker: 'Market', homeWinOdds: 2.2, drawOdds: 3.3, awayWinOdds: 3.1 };
   document.getElementById('matchModalContent').innerHTML = `
     <div style="margin-bottom:14px;">
-      <div class="muted">Round ${p.round} • ${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)} • Away travel ${Math.round(p.travelDistanceKm)} km ${p.derbyMatch ? '• 🔥 RIVALRY DERBY' : ''}</div>
+      <div class="muted">Round ${p.round} • ${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)} • Away travel ${fmtDist(p.travelDistanceKm)} ${p.derbyMatch ? '• 🔥 RIVALRY DERBY' : ''}</div>
       <h2 style="font-size:1.45rem;margin:6px 0;">${esc(p.homeTeamName)} ${p.predictedHomeGoals} - ${p.predictedAwayGoals} ${esc(p.awayTeamName)}</h2>
       <p>${esc(p.tacticalSummary)}</p>
       <p style="margin-top:6px;color:var(--gold);font-weight:600;">${esc(p.valueBetNote)}</p>
@@ -723,6 +752,11 @@ async function triggerLiveSync() {
 
 function toggleFactor(key, checked) {
   snapshot = ChampionshipEngine.toggleFactor(key, checked);
+  renderAll();
+}
+
+function toggleUnit(key, checked) {
+  snapshot = ChampionshipEngine.updateConfig({ [key]: checked });
   renderAll();
 }
 

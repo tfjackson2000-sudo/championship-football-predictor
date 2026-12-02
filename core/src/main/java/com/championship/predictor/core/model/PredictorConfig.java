@@ -38,6 +38,11 @@ public class PredictorConfig {
     /** Monte Carlo full-season simulation runs (200 to 5000). */
     private int monteCarloRuns = 1500;
 
+    /** Display units: true = Miles & mph (UK default), false = km & km/h. */
+    private boolean useMiles = true;
+    /** Odds display: false = Decimal (2.50), true = UK Fractional (6/4). */
+    private boolean useFractionalOdds = false;
+
     // Optional API keys
     private String footballDataOrgApiKey = "";
     private String theOddsApiKey = "";
@@ -75,6 +80,8 @@ public class PredictorConfig {
         c.wildcardWeight = this.wildcardWeight;
         c.includeNonRelevantQuirks = this.includeNonRelevantQuirks;
         c.monteCarloRuns = this.monteCarloRuns;
+        c.useMiles = this.useMiles;
+        c.useFractionalOdds = this.useFractionalOdds;
         c.footballDataOrgApiKey = this.footballDataOrgApiKey;
         c.theOddsApiKey = this.theOddsApiKey;
         return c;
@@ -166,6 +173,12 @@ public class PredictorConfig {
 
     public int getMonteCarloRuns() { return monteCarloRuns; }
     public void setMonteCarloRuns(int monteCarloRuns) { this.monteCarloRuns = Math.max(200, Math.min(5000, monteCarloRuns)); }
+
+    public boolean isUseMiles() { return useMiles; }
+    public void setUseMiles(boolean useMiles) { this.useMiles = useMiles; }
+
+    public boolean isUseFractionalOdds() { return useFractionalOdds; }
+    public void setUseFractionalOdds(boolean useFractionalOdds) { this.useFractionalOdds = useFractionalOdds; }
 
     public String getFootballDataOrgApiKey() { return footballDataOrgApiKey; }
     public void setFootballDataOrgApiKey(String footballDataOrgApiKey) { this.footballDataOrgApiKey = footballDataOrgApiKey == null ? "" : footballDataOrgApiKey.trim(); }

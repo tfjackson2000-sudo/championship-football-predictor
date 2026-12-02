@@ -45,11 +45,26 @@ public class SettingsFragment extends Fragment {
         Button btnEnableAll = view.findViewById(R.id.btnEnableAllFactors);
         Button btnPureFootball = view.findViewById(R.id.btnPureFootballPreset);
 
+        Switch swUseMiles = view.findViewById(R.id.swUseMiles);
+        Switch swFracOdds = view.findViewById(R.id.swFractionalOdds);
         TextView tvMcRuns = view.findViewById(R.id.tvMcRuns);
         SeekBar sbMcRuns = view.findViewById(R.id.sbMcRuns);
         EditText etOddsKey = view.findViewById(R.id.etOddsApiKey);
         Button btnSave = view.findViewById(R.id.btnSaveSettings);
         Button btnReset = view.findViewById(R.id.btnFactoryReset);
+
+        swUseMiles.setOnCheckedChangeListener((b, isChecked) -> {
+            if (!populated) return;
+            PredictorConfig c = latestConfig.copy();
+            c.setUseMiles(isChecked);
+            viewModel.updateConfig(c);
+        });
+        swFracOdds.setOnCheckedChangeListener((b, isChecked) -> {
+            if (!populated) return;
+            PredictorConfig c = latestConfig.copy();
+            c.setUseFractionalOdds(isChecked);
+            viewModel.updateConfig(c);
+        });
 
         sbMcRuns.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -66,6 +81,8 @@ public class SettingsFragment extends Fragment {
             rebuildToggles(containerToggles, tvToggleHeader, viewModel, latestConfig);
 
             if (!populated) {
+                swUseMiles.setChecked(latestConfig.isUseMiles());
+                swFracOdds.setChecked(latestConfig.isUseFractionalOdds());
                 int prog = Math.max(0, Math.min(35, (latestConfig.getMonteCarloRuns() - 500) / 100));
                 sbMcRuns.setProgress(prog);
                 tvMcRuns.setText("Monte Carlo Season Runs: " + latestConfig.getMonteCarloRuns());

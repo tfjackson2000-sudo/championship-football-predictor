@@ -38,6 +38,33 @@ public class BookmakerOdds {
         return ((1.0 / homeWinOdds) + (1.0 / drawOdds) + (1.0 / awayWinOdds) - 1.0) * 100.0;
     }
 
+    /** Formats decimal odds as either Decimal ("2.50") or clean UK Fractional ("6/4"). */
+    public static String formatPrice(double decimalOdds, boolean fractional) {
+        if (!fractional) {
+            return String.format(java.util.Locale.UK, "%.2f", decimalOdds);
+        }
+        double net = Math.max(0.05, decimalOdds - 1.0);
+        int[] denoms = { 1, 2, 4, 5, 8, 10 };
+        int bestNum = 1, bestDen = 1;
+        double bestErr = Double.MAX_VALUE;
+        for (int d : denoms) {
+            int n = Math.max(1, (int) Math.round(net * d));
+            double err = Math.abs(((double) n / d) - net);
+            if (err < bestErr) {
+                bestErr = err;
+                bestNum = n;
+                bestDen = d;
+            }
+        }
+        int g = gcd(bestNum, bestDen);
+        return (bestNum / g) + "/" + (bestDen / g);
+    }
+
+    private static int gcd(int a, int b) {
+        while (b != 0) { int t = a % b; a = b; b = t; }
+        return Math.max(1, a);
+    }
+
     public String getBookmaker() { return bookmaker; }
     public void setBookmaker(String bookmaker) { this.bookmaker = bookmaker; }
 

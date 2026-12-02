@@ -28,6 +28,11 @@ public class WeatherImpactAnalyzer {
 
     public WeatherAnalysis analyze(Team home, Team away, WeatherCondition weather,
                                    List<MatchResult> seasonResults, double weight) {
+        return analyze(home, away, weather, seasonResults, weight, true);
+    }
+
+    public WeatherAnalysis analyze(Team home, Team away, WeatherCondition weather,
+                                   List<MatchResult> seasonResults, double weight, boolean useMiles) {
         if (weather == null) {
             return new WeatherAnalysis(
                     new FactorBreakdown("Weather & Pitch Conditions", "WEATHER", 0.0, weight, 0.0,
@@ -66,9 +71,11 @@ public class WeatherImpactAnalyzer {
         goalsMult = Math.max(0.84, Math.min(1.04, goalsMult));
 
         StringBuilder exp = new StringBuilder();
-        exp.append(String.format(Locale.UK, "%s (%.1f°C, wind %.0f km/h, rain %.1f mm) at %s. ",
+        double displayWind = useMiles ? weather.getWindSpeedKmh() * 0.621371 : weather.getWindSpeedKmh();
+        String windUnit = useMiles ? "mph" : "km/h";
+        exp.append(String.format(Locale.UK, "%s (%.1f°C, wind %.0f %s, rain %.1f mm) at %s. ",
                 weather.getSummary() != null ? weather.getSummary() : weather.getConditionCode(),
-                weather.getTemperatureC(), weather.getWindSpeedKmh(), weather.getPrecipitationMm(),
+                weather.getTemperatureC(), displayWind, windUnit, weather.getPrecipitationMm(),
                 stadium != null ? stadium.getName() : "stadium"));
 
         if (effectiveSeverity >= 0.45) {

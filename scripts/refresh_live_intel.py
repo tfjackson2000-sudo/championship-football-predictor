@@ -351,6 +351,42 @@ def main():
                 prov = (o0.get("provider", {}).get("name") or "ESPN") + " Live"
                 odds_by_id[eid] = {"bookmaker": prov, "homeWinOdds": oh, "drawOdds": od, "awayWinOdds": oa, "updatedIso": now_iso}
 
+    # Optional multi-bookie UK consensus from The Odds API if repo secret THE_ODDS_API_KEY is configured
+    odds_api_key = os.environ.get("THE_ODDS_API_KEY", "").strip()
+    if odds_api_key:
+        try:
+            oa_events = fetch_json(f"https://api.the-odds-api.com/v4/sports/soccer_efl_champ/odds/?apiKey={odds_api_key}&regions=uk&markets=h2h&oddsFormat=decimal")
+            if isinstance(oa_events, list):
+                for ev in oa_events:
+                    hid = match_club_in_text(ev.get("home_team", ""))
+                    aid = match_club_in_text(ev.get("away_team", ""))
+                    if not hid or not aid:
+                        continue
+                    bms = ev.get("bookmakers") or []
+                    s_h, s_d, s_a, cnt = 0.0, 0.0, 0.0, 0
+                    for bm in bms:
+                        mkts = bm.get("markets") or []
+                        if not mkts:
+                            continue
+                        outs = mkts[0].get("outcomes") or []
+                        oh = next((o["price"] for o in outs if match_club_in_text(o.get("name", "")) == hid), 0)
+                        od = next((o["price"] for o in outs if o.get("name", "").lower() == "draw"), 0)
+                        oa = next((o["price"] for o in outs if match_club_in_text(o.get("name", "")) == aid), 0)
+                        if oh > 1.01 and od > 1.01 and oa > 1.01:
+                            s_h += oh; s_d += od; s_a += oa; cnt += 1
+                    if cnt > 0:
+                        for rf in remaining_fixtures[:12]:
+                            if rf["homeTeamId"] == hid and rf["awayTeamId"] == aid:
+                                odds_by_id[rf["id"]] = {
+                                    "bookmaker": f"UK Bookies Avg ({cnt} bookies)",
+                                    "homeWinOdds": round(s_h / cnt, 2),
+                                    "drawOdds": round(s_d / cnt, 2),
+                                    "awayWinOdds": round(s_a / cnt, 2),
+                                    "updatedIso": now_iso,
+                                }
+        except Exception:
+            pass
+
     # Build upcoming 12-match round from remaining_fixtures
     upcoming_round = []
     for rf in remaining_fixtures[:12]:

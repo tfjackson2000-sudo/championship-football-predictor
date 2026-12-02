@@ -26,16 +26,20 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
 
     private final List<MatchPrediction> items = new ArrayList<>();
     private String favouriteTeamId = "";
+    private boolean useMiles = true;
+    private boolean useFractionalOdds = false;
     private final OnMatchClickListener listener;
 
     public FixtureAdapter(OnMatchClickListener listener) {
         this.listener = listener;
     }
 
-    public void submitList(List<MatchPrediction> list, String favouriteTeamId) {
+    public void submitList(List<MatchPrediction> list, String favouriteTeamId, boolean useMiles, boolean useFractionalOdds) {
         this.items.clear();
         if (list != null) this.items.addAll(list);
         this.favouriteTeamId = favouriteTeamId == null ? "" : favouriteTeamId;
+        this.useMiles = useMiles;
+        this.useFractionalOdds = useFractionalOdds;
         notifyDataSetChanged();
     }
 
@@ -87,12 +91,18 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
                 p.getHomeShortName(), hp, dp, p.getAwayShortName(), ap));
 
         String weather = p.getWeather() != null
-                ? String.format(Locale.UK, "%.1f°C • %.0fkm/h %s",
-                p.getWeather().getTemperatureC(), p.getWeather().getWindSpeedKmh(), p.getWeather().getSummary())
+                ? String.format(Locale.UK, "%.1f°C • %.0f%s %s",
+                p.getWeather().getTemperatureC(),
+                useMiles ? p.getWeather().getWindSpeedKmh() * 0.621371 : p.getWeather().getWindSpeedKmh(),
+                useMiles ? "mph" : "km/h",
+                p.getWeather().getSummary())
                 : "Weather N/A";
         String odds = p.getBookmakerOdds() != null
-                ? String.format(Locale.UK, "Odds %.2f / %.2f / %.2f",
-                p.getBookmakerOdds().getHomeWinOdds(), p.getBookmakerOdds().getDrawOdds(), p.getBookmakerOdds().getAwayWinOdds())
+                ? String.format(Locale.UK, "%s: %s / %s / %s",
+                p.getBookmakerOdds().getBookmaker(),
+                com.championship.predictor.core.model.BookmakerOdds.formatPrice(p.getBookmakerOdds().getHomeWinOdds(), useFractionalOdds),
+                com.championship.predictor.core.model.BookmakerOdds.formatPrice(p.getBookmakerOdds().getDrawOdds(), useFractionalOdds),
+                com.championship.predictor.core.model.BookmakerOdds.formatPrice(p.getBookmakerOdds().getAwayWinOdds(), useFractionalOdds))
                 : "";
         h.tvFooter.setText(weather + (odds.isEmpty() ? "" : "  •  " + odds));
 

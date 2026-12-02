@@ -72,8 +72,11 @@ public class MatchDetailBottomSheet extends BottomSheetDialogFragment {
             }
             if (match == null) return;
 
-            tvMeta.setText(String.format(Locale.UK, "Round %d • %s • Away trip %.0f km%s",
-                    match.getRound(), match.getStadiumName(), match.getTravelDistanceKm(),
+            boolean useMiles = snap.config == null || snap.config.isUseMiles();
+            double dist = useMiles ? match.getTravelDistanceKm() * 0.621371 : match.getTravelDistanceKm();
+            String distUnit = useMiles ? "mi" : "km";
+            tvMeta.setText(String.format(Locale.UK, "Round %d • %s • Away trip %.0f %s%s",
+                    match.getRound(), match.getStadiumName(), dist, distUnit,
                     match.isDerbyMatch() ? " • DERBY" : ""));
             tvHeadline.setText(String.format(Locale.UK, "%s %d - %d %s",
                     match.getHomeTeamName(), match.getPredictedHomeGoals(),

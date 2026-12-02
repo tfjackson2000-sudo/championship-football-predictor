@@ -80,6 +80,8 @@ public class PredictionsFragment extends Fragment {
             if ("FAV".equals(filterMode) && !favId.equals(p.getHomeTeamId()) && !favId.equals(p.getAwayTeamId())) continue;
             filtered.add(p);
         }
-        adapter.submitList(filtered, favId);
+        boolean useMiles = latestSnapshot.config == null || latestSnapshot.config.isUseMiles();
+        boolean useFrac = latestSnapshot.config != null && latestSnapshot.config.isUseFractionalOdds();
+        adapter.submitList(filtered, favId, useMiles, useFrac);
     }
 }
