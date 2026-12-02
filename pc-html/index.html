@@ -50,6 +50,14 @@
           <button class="chip" id="filterUpset" onclick="setPredictionFilter('UPSET')">Upset Watch</button>
           <button class="chip" id="filterValue" onclick="setPredictionFilter('VALUE')">Bookie Value Edge</button>
           <button class="chip" id="filterFav" onclick="setPredictionFilter('FAV')">My Club</button>
+          <select id="predSortSelect" class="select-input" style="padding:6px 10px;font-size:0.84rem;" onchange="setPredictionSort(this.value)">
+            <option value="KICKOFF">Sort: Kickoff Time</option>
+            <option value="FAV_FIRST">Sort: My Club First</option>
+            <option value="CONFIDENCE">Sort: Highest Confidence</option>
+            <option value="UPSET">Sort: Upset Risk</option>
+            <option value="GOALS">Sort: Highest xG (Goals)</option>
+            <option value="ALPHA">Sort: Home Team (A–Z)</option>
+          </select>
         </div>
       </div>
       <div id="predictionsGrid" class="predictions-grid"></div>

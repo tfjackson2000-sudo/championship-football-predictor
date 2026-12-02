@@ -1,5 +1,6 @@
 let snapshot = null;
 let predFilter = 'ALL';
+let predSort = 'KICKOFF';
 let selectedHorizonId = 'CURRENT';
 let selectedTableBacktestId = null;
 let activeModalFixtureId = null;
@@ -48,6 +49,11 @@ function setPredictionFilter(mode) {
     const el = document.getElementById('filter' + k);
     if (el) el.classList.toggle('active', mode === k.toUpperCase());
   });
+  renderPredictions();
+}
+
+function setPredictionSort(mode) {
+  predSort = mode;
   renderPredictions();
 }
 
@@ -103,6 +109,22 @@ function renderPredictions() {
   if (predFilter === 'UPSET') items = items.filter(p => p.upsetAlert);
   else if (predFilter === 'VALUE') items = items.filter(p => p.valueBetNote && p.valueBetNote.startsWith('Value Edge'));
   else if (predFilter === 'FAV') items = items.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
+
+  items = items.slice().sort((a, b) => {
+    if (predSort === 'FAV_FIRST') {
+      const af = (a.homeTeamId === favId || a.awayTeamId === favId) ? 0 : 1;
+      const bf = (b.homeTeamId === favId || b.awayTeamId === favId) ? 0 : 1;
+      return af - bf || (a.kickoffIso || '').localeCompare(b.kickoffIso || '') || a.homeTeamName.localeCompare(b.homeTeamName);
+    }
+    if (predSort === 'CONFIDENCE') return b.confidenceScore - a.confidenceScore;
+    if (predSort === 'UPSET') {
+      const au = a.upsetAlert ? 1 : 0, bu = b.upsetAlert ? 1 : 0;
+      return bu - au || a.confidenceScore - b.confidenceScore;
+    }
+    if (predSort === 'GOALS') return (b.expectedHomeGoals + b.expectedAwayGoals) - (a.expectedHomeGoals + a.expectedAwayGoals);
+    if (predSort === 'ALPHA') return a.homeTeamName.localeCompare(b.homeTeamName);
+    return (a.kickoffIso || '').localeCompare(b.kickoffIso || '') || a.homeTeamName.localeCompare(b.homeTeamName);
+  });
 
   if (items.length === 0) {
     grid.innerHTML = `<div class="card"><p class="muted">No fixtures match this filter.</p></div>`;

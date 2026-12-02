@@ -4,7 +4,10 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,6 +30,7 @@ public class PredictionsFragment extends Fragment {
     private AppStateViewModel viewModel;
     private FixtureAdapter adapter;
     private String filterMode = "ALL";
+    private int sortIndex = 0; // 0=Kickoff, 1=FavFirst, 2=Confidence, 3=Upset, 4=xG, 5=A-Z
     private PredictorFacade.DashboardSnapshot latestSnapshot;
     private TextView tvRoundHeader;
 
@@ -63,6 +67,26 @@ public class PredictionsFragment extends Fragment {
         btnValue.setOnClickListener(v -> { filterMode = "VALUE"; renderList(); });
         btnFav.setOnClickListener(v -> { filterMode = "FAV"; renderList(); });
 
+        Spinner spSort = view.findViewById(R.id.spinnerPredSort);
+        String[] sortLabels = {
+                "Sort: Kickoff Time",
+                "Sort: My Club First",
+                "Sort: Highest Confidence",
+                "Sort: Biggest Upset Risk",
+                "Sort: Highest xG (Goals)",
+                "Sort: Home Team (A–Z)"
+        };
+        spSort.setAdapter(new ArrayAdapter<>(requireContext(),
+                android.R.layout.simple_spinner_dropdown_item, sortLabels));
+        spSort.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                sortIndex = position;
+                renderList();
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
         viewModel.getSnapshot().observe(getViewLifecycleOwner(), snap -> {
             latestSnapshot = snap;
             renderList();
@@ -80,6 +104,27 @@ public class PredictionsFragment extends Fragment {
             if ("FAV".equals(filterMode) && !favId.equals(p.getHomeTeamId()) && !favId.equals(p.getAwayTeamId())) continue;
             filtered.add(p);
         }
+        filtered.sort((a, b) -> {
+            if (sortIndex == 1) {
+                int af = (favId.equals(a.getHomeTeamId()) || favId.equals(a.getAwayTeamId())) ? 0 : 1;
+                int bf = (favId.equals(b.getHomeTeamId()) || favId.equals(b.getAwayTeamId())) ? 0 : 1;
+                if (af != bf) return Integer.compare(af, bf);
+            } else if (sortIndex == 2) {
+                return Integer.compare(b.getConfidenceScore(), a.getConfidenceScore());
+            } else if (sortIndex == 3) {
+                int c = Boolean.compare(b.isUpsetAlert(), a.isUpsetAlert());
+                return c != 0 ? c : Integer.compare(a.getConfidenceScore(), b.getConfidenceScore());
+            } else if (sortIndex == 4) {
+                return Double.compare(b.getExpectedHomeGoals() + b.getExpectedAwayGoals(),
+                        a.getExpectedHomeGoals() + a.getExpectedAwayGoals());
+            } else if (sortIndex == 5) {
+                return a.getHomeTeamName().compareTo(b.getHomeTeamName());
+            }
+            String ka = a.getKickoffIso() != null ? a.getKickoffIso() : "";
+            String kb = b.getKickoffIso() != null ? b.getKickoffIso() : "";
+            int c = ka.compareTo(kb);
+            return c != 0 ? c : a.getHomeTeamName().compareTo(b.getHomeTeamName());
+        });
         boolean useMiles = latestSnapshot.config == null || latestSnapshot.config.isUseMiles();
         boolean useFrac = latestSnapshot.config != null && latestSnapshot.config.isUseFractionalOdds();
         adapter.submitList(filtered, favId, useMiles, useFrac);
