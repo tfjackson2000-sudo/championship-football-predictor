@@ -127,6 +127,15 @@ public class PredictionEngineTest {
         assertFalse(snap.learningReport.tableBacktests.isEmpty(), "Must compute historical league table backtests");
         assertEquals(24, snap.learningReport.tableBacktests.get(0).rows.size(), "Table backtest must compare all 24 clubs");
         assertNotNull(snap.learningReport.learningVerdict);
+        assertTrue(snap.learningReport.factorMultipliers.containsKey("weather"), "Weather must be tracked in self-learning multipliers");
+        assertEquals(6, snap.learningReport.modelComparisons.size(), "Must compare all 6 competing prediction models");
+        assertTrue(snap.learningReport.modelComparisons.get(0).recommendedLeader, "Top-ranked model must be flagged as leader");
+        assertFalse(snap.learningReport.modelComparisons.get(0).overTimeBlocks.isEmpty(), "Models must track performance over time");
+
+        PredictorConfig weatherPreset = facade.getConfig();
+        weatherPreset.applyModelProfile("WEATHER_GRIT");
+        assertEquals("WEATHER_GRIT", weatherPreset.getActiveModelProfile());
+        assertTrue(weatherPreset.getWeatherWeight() > 1.5);
 
         boolean hasLearningFactor = snap.roundPredictions.get(0).getFactors().stream()
                 .anyMatch(f -> "LEARNING".equals(f.getCategory()));

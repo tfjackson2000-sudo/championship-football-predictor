@@ -48,6 +48,8 @@ public class SelfLearningAnalyzer {
         Map<String, List<Integer>> recentGd = new HashMap<>();
         Map<String, List<Integer>> homePts = new HashMap<>();
         Map<String, List<Integer>> awayPts = new HashMap<>();
+        Map<String, List<Integer>> harshPts = new HashMap<>();
+        Map<String, List<Integer>> dryPts = new HashMap<>();
         Map<String, List<MatchResult>> h2hHistory = new HashMap<>();
 
         for (Team t : dataset.getTeams()) {
@@ -56,6 +58,8 @@ public class SelfLearningAnalyzer {
             recentGd.put(t.getId(), new ArrayList<>());
             homePts.put(t.getId(), new ArrayList<>());
             awayPts.put(t.getId(), new ArrayList<>());
+            harshPts.put(t.getId(), new ArrayList<>());
+            dryPts.put(t.getId(), new ArrayList<>());
         }
 
         // Factor skill trackers: key -> [hits, decisiveCount]
@@ -65,7 +69,8 @@ public class SelfLearningAnalyzer {
                 { "venue", "Home Fortress vs Away Form" },
                 { "h2h", "Head-to-Head History" },
                 { "travel", "Away Travel Distance Fatigue" },
-                { "setPieces", "Set-Piece & Aerial Edge" }
+                { "setPieces", "Set-Piece & Aerial Edge" },
+                { "weather", "Weather & Team Climate Fit" }
         };
         Map<String, int[]> factorHits = new LinkedHashMap<>();
         for (String[] fd : factorDefs) factorHits.put(fd[0], new int[]{0, 0});
@@ -81,6 +86,7 @@ public class SelfLearningAnalyzer {
         double sumPredHomeWin = 0.0, sumActHomeWin = 0.0;
         double sumPredDraw = 0.0, sumActDraw = 0.0;
         double sumPredGoals = 0.0, sumActGoals = 0.0;
+        int harshCount = 0, dryCount = 0, harshGoals = 0, dryGoals = 0, harshHomeWins = 0, dryHomeWins = 0;
 
         List<SelfLearningReport.BacktestMatchEntry> allAudits = new ArrayList<>();
 
@@ -106,6 +112,21 @@ public class SelfLearningAnalyzer {
                     away.getStadium().getLatitude(), away.getStadium().getLongitude()) : 140.0;
             double travelSig = travelKm > 200.0 ? Math.min(0.35, ((travelKm - 200.0) / 260.0) * 0.35) : 0.0;
             double spSig = Math.max(-1.0, Math.min(1.0, (home.getSetPieceStrength() - away.getSetPieceStrength()) * 1.15));
+            String wTag = m.getWeatherTag() != null ? m.getWeatherTag() : "DRY";
+            boolean isHarsh = WeatherImpactAnalyzer.isHarshWeatherTag(wTag);
+            double weatherSig = computePreMatchWeatherSignal(home, away, wTag,
+                    harshPts.get(home.getId()), dryPts.get(home.getId()),
+                    harshPts.get(away.getId()), dryPts.get(away.getId()));
+
+            if (isHarsh) {
+                harshCount++;
+                harshGoals += (m.getHomeGoals() + m.getAwayGoals());
+                if (m.getHomeGoals() > m.getAwayGoals()) harshHomeWins++;
+            } else {
+                dryCount++;
+                dryGoals += (m.getHomeGoals() + m.getAwayGoals());
+                if (m.getHomeGoals() > m.getAwayGoals()) dryHomeWins++;
+            }
 
             if (idx >= warmupMatches) {
                 double eloSig = Math.max(-1.0, Math.min(1.0, (hElo - aElo) / 200.0));
@@ -113,9 +134,10 @@ public class SelfLearningAnalyzer {
                 double venueSig = Math.max(-1.0, Math.min(1.0, (hVenue - aVenue) * 0.90 + 0.14));
 
                 double net = eloSig * 0.42 + formSig * 0.44 + venueSig * 0.40
-                        + h2hSig * 0.22 + travelSig * 0.15 + spSig * 0.14;
-                double lh = Math.max(0.40, Math.min(3.1, BASE_HOME_GOALS * Math.exp(net * 0.48)));
-                double la = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-net * 0.48)));
+                        + h2hSig * 0.22 + travelSig * 0.15 + spSig * 0.14 + weatherSig * 0.24;
+                double wGoalsMult = isHarsh ? 0.94 : 1.0;
+                double lh = Math.max(0.40, Math.min(3.1, BASE_HOME_GOALS * Math.exp(net * 0.48) * wGoalsMult));
+                double la = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-net * 0.48) * wGoalsMult));
 
                 PoissonScoreModel.PoissonResult p = poisson.compute(lh, la);
                 String predOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? "H"
@@ -160,6 +182,7 @@ public class SelfLearningAnalyzer {
                 recordFactorSkill(factorHits.get("h2h"), h2hSig, actOut);
                 recordFactorSkill(factorHits.get("travel"), travelSig, actOut);
                 recordFactorSkill(factorHits.get("setPieces"), spSig, actOut);
+                recordFactorSkillWithThreshold(factorHits.get("weather"), weatherSig, actOut, 0.06);
 
                 // Track per-club expected vs actual points (to learn club-specific blind spots!)
                 double expHomePts = 3.0 * p.homeWinProb + p.drawProb;
@@ -189,6 +212,7 @@ public class SelfLearningAnalyzer {
                 entry.outcomeCorrect = hit;
                 entry.exactScoreCorrect = exact;
                 entry.brierError = round3(brier);
+                entry.weatherTag = wTag;
                 allAudits.add(entry);
             }
 
@@ -201,6 +225,13 @@ public class SelfLearningAnalyzer {
             pushWindow(recentGd.get(away.getId()), m.getAwayGoals() - m.getHomeGoals(), 8);
             pushWindow(homePts.get(home.getId()), hP, 8);
             pushWindow(awayPts.get(away.getId()), aP, 8);
+            if (isHarsh) {
+                harshPts.get(home.getId()).add(hP);
+                harshPts.get(away.getId()).add(aP);
+            } else {
+                dryPts.get(home.getId()).add(hP);
+                dryPts.get(away.getId()).add(aP);
+            }
             h2hHistory.computeIfAbsent(pairKey, k -> new ArrayList<>()).add(m);
 
             // Standard K=24 Elo update
@@ -223,6 +254,12 @@ public class SelfLearningAnalyzer {
         report.brierScore = round3(brierSum / evaluated);
         report.highConfidenceAccuracyPercent = highConfTotal > 0 ? round1((double) highConfHits / highConfTotal * 100.0) : 0.0;
         report.mediumConfidenceAccuracyPercent = medConfTotal > 0 ? round1((double) medConfHits / medConfTotal * 100.0) : 0.0;
+        report.harshWeatherMatches = harshCount;
+        report.dryWeatherMatches = dryCount;
+        report.harshAvgGoals = harshCount > 0 ? round2((double) harshGoals / harshCount) : 0.0;
+        report.dryAvgGoals = dryCount > 0 ? round2((double) dryGoals / dryCount) : 0.0;
+        report.harshHomeWinPercent = harshCount > 0 ? round1((double) harshHomeWins / harshCount * 100.0) : 0.0;
+        report.dryHomeWinPercent = dryCount > 0 ? round1((double) dryHomeWins / dryCount * 100.0) : 0.0;
 
         // 1. Learn systemic league calibrations (bounded with shrinkage so we never overreact)
         double homeBiasDiff = (sumActHomeWin - sumPredHomeWin) / evaluated;
@@ -318,6 +355,13 @@ public class SelfLearningAnalyzer {
                     "Biggest underperformer vs model: %s (%.2f actual PPG vs %.2f expected) — future predictions tempered (%+.2f).",
                     b.teamName, b.actualPpg, b.expectedPpg, b.appliedAdjustment));
         }
+        if (harshCount >= 10 && dryCount >= 10) {
+            Double wMult = report.factorMultipliers.getOrDefault("weather", 1.0);
+            report.learnedInsights.add(String.format(Locale.UK,
+                    "Weather impact across 2026/27: %d wet/windy/cold matches averaged %.2f goals (%.1f%% home wins) vs %.2f goals (%.1f%% home wins) in %d dry games — Weather Fit weighted at %.2fx.",
+                    harshCount, report.harshAvgGoals, report.harshHomeWinPercent,
+                    report.dryAvgGoals, report.dryHomeWinPercent, dryCount, wMult));
+        }
 
         // Keep newest 25 matches first for the Audit Log
         Collections.reverse(allAudits);
@@ -328,6 +372,9 @@ public class SelfLearningAnalyzer {
 
         // 6. Historical League Table Backtests (Past Predicted Table vs Actual Current Table at R6, R10, R14!)
         computeHistoricalTableBacktests(all, dataset, report);
+
+        // 7. Competing Prediction Models Arena (6 distinct model philosophies compared head-to-head over time!)
+        computeModelComparisons(all, dataset, report);
 
         return report;
     }
@@ -667,11 +714,273 @@ public class SelfLearningAnalyzer {
     }
 
     private void recordFactorSkill(int[] counter, double signal, String actualOutcome) {
-        if (Math.abs(signal) < 0.12 || "D".equals(actualOutcome)) return;
+        recordFactorSkillWithThreshold(counter, signal, actualOutcome, 0.12);
+    }
+
+    private void recordFactorSkillWithThreshold(int[] counter, double signal, String actualOutcome, double minAbs) {
+        if (Math.abs(signal) < minAbs || "D".equals(actualOutcome)) return;
         counter[1]++;
         if ((signal > 0 && "H".equals(actualOutcome)) || (signal < 0 && "A".equals(actualOutcome))) {
             counter[0]++;
         }
+    }
+
+    private double computePreMatchWeatherSignal(Team home, Team away, String weatherTag,
+                                                List<Integer> homeHarshPts, List<Integer> homeDryPts,
+                                                List<Integer> awayHarshPts, List<Integer> awayDryPts) {
+        String tag = weatherTag == null ? "DRY" : weatherTag.toUpperCase(Locale.ROOT);
+        boolean harsh = WeatherImpactAnalyzer.isHarshWeatherTag(tag);
+        double baseSev = "WET_WINDY".equals(tag) ? 0.85
+                : ("WET".equals(tag) || "HEAVY_RAIN".equals(tag) ? 0.65
+                : ("WINDY".equals(tag) ? 0.62 : ("COLD".equals(tag) ? 0.45 : 0.12)));
+        double exposure = home.getStadium() != null ? home.getStadium().getWeatherExposure() : 0.65;
+        double pitchQuality = home.getStadium() != null ? home.getStadium().getPitchQuality() : 0.76;
+        double effSev = Math.min(1.0, baseSev * (0.72 + 0.50 * exposure));
+
+        double hSuit = preMatchTeamWeatherSuit(home, harsh, harsh ? homeHarshPts : homeDryPts);
+        double aSuit = preMatchTeamWeatherSuit(away, harsh, harsh ? awayHarshPts : awayDryPts);
+
+        double delta;
+        if (harsh) {
+            delta = (hSuit - aSuit) * effSev * 1.45 + effSev * exposure * 0.14;
+        } else {
+            delta = (home.getPossessionStyle() - away.getPossessionStyle()) * pitchQuality * 0.22
+                    + (hSuit - aSuit) * 0.20;
+        }
+        return Math.max(-1.0, Math.min(1.0, delta));
+    }
+
+    private double preMatchTeamWeatherSuit(Team t, boolean harsh, List<Integer> priorPts) {
+        double tactical = 0.45 * t.getWetWeatherAffinity()
+                + 0.35 * t.getWindResilience()
+                + 0.20 * t.getSetPieceStrength()
+                - (harsh ? 0.18 * t.getPossessionStyle() : 0.0);
+        if (priorPts != null && priorPts.size() >= 2) {
+            double sum = 0.0;
+            for (int p : priorPts) sum += p;
+            double empNorm = (sum / priorPts.size()) / 3.0;
+            double empW = Math.min(0.45, priorPts.size() * 0.09);
+            return (1.0 - empW) * tactical + empW * empNorm;
+        }
+        return tactical;
+    }
+
+    /**
+     * Compares 6 competing prediction model philosophies strictly walk-forward across all 2026/27 rounds
+     * and chronological 3-round blocks so the user can see which style wins over time.
+     */
+    private void computeModelComparisons(List<MatchResult> all, LeagueDataset dataset, SelfLearningReport report) {
+        String[][] defs = {
+                { "ADAPTIVE_LEARNER", "Adaptive Self-Learner", "Online-calibrated weights, club residuals, home bias & tempo from prior rounds", "#10B981" },
+                { "BALANCED", "Balanced 18-Factor Hybrid", "Equal blend of Elo, Form, Home/Away, H2H, Weather, Travel & Set-Pieces", "#38BDF8" },
+                { "FORM_MOMENTUM", "Form & Momentum Hunter", "Heavily favours recent 8-game form & hot/cold trajectories over long-term Elo", "#F59E0B" },
+                { "ELO_POWER", "Elo & Pure Class", "Trusts rolling club strength (Elo + H2H class) and ignores short-term streaks", "#A78BFA" },
+                { "FORTRESS_TRAVEL", "Home Fortress & Travel Grind", "Favours venue splits, home-cauldron bias, stadium exposure & away travel miles", "#FB7185" },
+                { "WEATHER_GRIT", "Weather, Set-Pieces & Grit", "Favours matchday rain/wind/cold fit, empirical wet-pitch PPG & aerial set-pieces", "#2DD4BF" }
+        };
+
+        Map<String, Team> teamMap = dataset.teamMap();
+        Map<String, double[]> eloLive = new HashMap<>();
+        Map<String, List<Integer>> rPts = new HashMap<>(), rGd = new HashMap<>(), hPts = new HashMap<>(), aPts = new HashMap<>();
+        Map<String, List<Integer>> harshPts = new HashMap<>(), dryPts = new HashMap<>();
+        Map<String, List<MatchResult>> h2hHist = new HashMap<>();
+        Map<String, double[]> onlineRes = new HashMap<>();
+        for (Team t : dataset.getTeams()) {
+            eloLive.put(t.getId(), new double[]{1500.0});
+            rPts.put(t.getId(), new ArrayList<>());
+            rGd.put(t.getId(), new ArrayList<>());
+            hPts.put(t.getId(), new ArrayList<>());
+            aPts.put(t.getId(), new ArrayList<>());
+            harshPts.put(t.getId(), new ArrayList<>());
+            dryPts.put(t.getId(), new ArrayList<>());
+            onlineRes.put(t.getId(), new double[]{0.0, 0.0, 0.0});
+        }
+
+        Map<Integer, List<MatchResult>> byRound = new LinkedHashMap<>();
+        for (MatchResult m : all) byRound.computeIfAbsent(m.getRound(), k -> new ArrayList<>()).add(m);
+        List<Integer> rounds = new ArrayList<>(byRound.keySet());
+        Collections.sort(rounds);
+
+        int M = defs.length;
+        int[] totEval = new int[M], totHit = new int[M], totExact = new int[M], totClose = new int[M];
+        double[] totBrier = new double[M];
+        List<List<double[]>> perModelRounds = new ArrayList<>(); // [round, n, hits, brier]
+        for (int i = 0; i < M; i++) perModelRounds.add(new ArrayList<>());
+
+        int cumEval = 0;
+        double cumPredH = 0, cumActH = 0, cumPredG = 0, cumActG = 0;
+
+        for (int rnd : rounds) {
+            List<MatchResult> matches = byRound.get(rnd);
+            int[] rN = new int[M], rH = new int[M];
+            double[] rB = new double[M];
+
+            double homeCorr = cumEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((cumActH - cumPredH) / cumEval) * 0.75)) : 0.0;
+            double tempoCorr = cumEval >= 24 && cumPredG > 0
+                    ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cumActG / cumPredG))) : 1.0;
+
+            for (MatchResult m : matches) {
+                Team home = teamMap.get(m.getHomeTeamId()), away = teamMap.get(m.getAwayTeamId());
+                if (home == null || away == null) continue;
+
+                double hElo = eloLive.get(home.getId())[0], aElo = eloLive.get(away.getId())[0];
+                double hForm = rollingFormScore(rPts.get(home.getId()), rGd.get(home.getId()));
+                double aForm = rollingFormScore(rPts.get(away.getId()), rGd.get(away.getId()));
+                double hVen = rollingVenueScore(hPts.get(home.getId()), 1.55);
+                double aVen = rollingVenueScore(aPts.get(away.getId()), 1.15);
+                String pk = home.getId().compareTo(away.getId()) < 0
+                        ? home.getId() + "|" + away.getId() : away.getId() + "|" + home.getId();
+                double h2hSig = rollingH2hSignal(h2hHist.get(pk), home.getId());
+                double travelKm = (home.getStadium() != null && away.getStadium() != null)
+                        ? GeoUtils.haversineKm(home.getStadium().getLatitude(), home.getStadium().getLongitude(),
+                        away.getStadium().getLatitude(), away.getStadium().getLongitude()) : 140.0;
+                double travelSig = travelKm > 200.0 ? Math.min(0.35, ((travelKm - 200.0) / 260.0) * 0.35) : 0.0;
+                double spSig = Math.max(-1.0, Math.min(1.0, (home.getSetPieceStrength() - away.getSetPieceStrength()) * 1.15));
+                String wTag = m.getWeatherTag() != null ? m.getWeatherTag() : "DRY";
+                boolean isHarsh = WeatherImpactAnalyzer.isHarshWeatherTag(wTag);
+                double weatherSig = computePreMatchWeatherSignal(home, away, wTag,
+                        harshPts.get(home.getId()), dryPts.get(home.getId()),
+                        harshPts.get(away.getId()), dryPts.get(away.getId()));
+
+                if (rnd >= 5) {
+                    double eloSig = Math.max(-1.0, Math.min(1.0, (hElo - aElo) / 200.0));
+                    double formSig = Math.max(-1.0, Math.min(1.0, (hForm - aForm) * 0.95));
+                    double venSig = Math.max(-1.0, Math.min(1.0, (hVen - aVen) * 0.90 + 0.14));
+
+                    double balNet = eloSig * 0.42 + formSig * 0.44 + venSig * 0.40 + h2hSig * 0.22
+                            + travelSig * 0.15 + spSig * 0.14 + weatherSig * 0.24;
+                    double adaptNet = balNet + (clubResidual(onlineRes.get(home.getId())) - clubResidual(onlineRes.get(away.getId()))) + homeCorr;
+                    double formNet = eloSig * 0.16 + formSig * 0.86 + venSig * 0.34 + h2hSig * 0.10 + weatherSig * 0.12;
+                    double eloNet = eloSig * 0.86 + formSig * 0.14 + venSig * 0.22 + h2hSig * 0.28;
+                    double fortNet = eloSig * 0.26 + formSig * 0.22 + venSig * 0.78 + travelSig * 0.48 + weatherSig * 0.20 + 0.10;
+                    double gritNet = eloSig * 0.24 + formSig * 0.24 + venSig * 0.30 + spSig * 0.52 + weatherSig * 0.72;
+
+                    double[] nets = { adaptNet, balNet, formNet, eloNet, fortNet, gritNet };
+                    double[] tempos = {
+                            tempoCorr * (isHarsh ? 0.94 : 1.0),
+                            isHarsh ? 0.94 : 1.0,
+                            1.02,
+                            1.0,
+                            1.0,
+                            isHarsh ? 0.89 : 0.96
+                    };
+
+                    String actOut = m.getHomeGoals() > m.getAwayGoals() ? "H" : (m.getHomeGoals() < m.getAwayGoals() ? "A" : "D");
+                    double yH = "H".equals(actOut) ? 1.0 : 0.0;
+                    double yD = "D".equals(actOut) ? 1.0 : 0.0;
+                    double yA = "A".equals(actOut) ? 1.0 : 0.0;
+
+                    for (int k = 0; k < M; k++) {
+                        double lh = Math.max(0.40, Math.min(3.1, BASE_HOME_GOALS * Math.exp(nets[k] * 0.48) * tempos[k]));
+                        double la = Math.max(0.32, Math.min(2.8, BASE_AWAY_GOALS * Math.exp(-nets[k] * 0.48) * tempos[k]));
+                        PoissonScoreModel.PoissonResult p = poisson.compute(lh, la);
+                        String predOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? "H"
+                                : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? "A" : "D");
+                        int predH = p.bestHomeGoals, predA = p.bestAwayGoals;
+                        if ("H".equals(predOut) && predH <= predA) { predH = Math.max(1, (int) Math.round(lh)); predA = Math.max(0, predH - 1); }
+                        else if ("A".equals(predOut) && predA <= predH) { predA = Math.max(1, (int) Math.round(la)); predH = Math.max(0, predA - 1); }
+                        else if ("D".equals(predOut) && predH != predA) { predH = predA = (int) Math.round((lh + la) / 2.0); }
+
+                        boolean hit = predOut.equals(actOut);
+                        boolean exact = predH == m.getHomeGoals() && predA == m.getAwayGoals();
+                        boolean close = hit && (Math.abs(predH - m.getHomeGoals()) + Math.abs(predA - m.getAwayGoals()) <= 1);
+                        double br = Math.pow(p.homeWinProb - yH, 2) + Math.pow(p.drawProb - yD, 2) + Math.pow(p.awayWinProb - yA, 2);
+
+                        totEval[k]++; rN[k]++;
+                        if (hit) { totHit[k]++; rH[k]++; }
+                        if (exact) totExact[k]++;
+                        if (close) totClose[k]++;
+                        totBrier[k] += br; rB[k] += br;
+
+                        // Feed strictly balanced baseline errors into online learner for FUTURE rounds
+                        if (k == 1) {
+                            cumEval++;
+                            cumPredH += p.homeWinProb; cumActH += yH;
+                            cumPredG += (lh + la); cumActG += (m.getHomeGoals() + m.getAwayGoals());
+                            int actHP = m.getHomeGoals() > m.getAwayGoals() ? 3 : (m.getHomeGoals() == m.getAwayGoals() ? 1 : 0);
+                            int actAP = m.getAwayGoals() > m.getHomeGoals() ? 3 : (m.getAwayGoals() == m.getHomeGoals() ? 1 : 0);
+                            double[] hcs = onlineRes.get(home.getId());
+                            hcs[0] += actHP; hcs[1] += (3.0 * p.homeWinProb + p.drawProb); hcs[2] += 1;
+                            double[] acs = onlineRes.get(away.getId());
+                            acs[0] += actAP; acs[1] += (3.0 * p.awayWinProb + p.drawProb); acs[2] += 1;
+                        }
+                    }
+                }
+
+                int hP = m.getHomeGoals() > m.getAwayGoals() ? 3 : (m.getHomeGoals() == m.getAwayGoals() ? 1 : 0);
+                int aP = m.getAwayGoals() > m.getHomeGoals() ? 3 : (m.getAwayGoals() == m.getHomeGoals() ? 1 : 0);
+                pushWindow(rPts.get(home.getId()), hP, 8); pushWindow(rPts.get(away.getId()), aP, 8);
+                pushWindow(rGd.get(home.getId()), m.getHomeGoals() - m.getAwayGoals(), 8);
+                pushWindow(rGd.get(away.getId()), m.getAwayGoals() - m.getHomeGoals(), 8);
+                pushWindow(hPts.get(home.getId()), hP, 8); pushWindow(aPts.get(away.getId()), aP, 8);
+                if (isHarsh) { harshPts.get(home.getId()).add(hP); harshPts.get(away.getId()).add(aP); }
+                else { dryPts.get(home.getId()).add(hP); dryPts.get(away.getId()).add(aP); }
+                h2hHist.computeIfAbsent(pk, k -> new ArrayList<>()).add(m);
+                double expH = 1.0 / (1.0 + Math.pow(10.0, (aElo - (hElo + 35.0)) / 400.0));
+                double dElo = 24.0 * ((hP == 3 ? 1.0 : hP == 1 ? 0.5 : 0.0) - expH);
+                eloLive.get(home.getId())[0] = hElo + dElo;
+                eloLive.get(away.getId())[0] = aElo - dElo;
+            }
+            for (int k = 0; k < M; k++) {
+                if (rN[k] > 0) perModelRounds.get(k).add(new double[]{ rnd, rN[k], rH[k], rB[k] });
+            }
+        }
+
+        List<SelfLearningReport.ModelComparisonEntry> list = new ArrayList<>();
+        for (int k = 0; k < M; k++) {
+            if (totEval[k] == 0) continue;
+            SelfLearningReport.ModelComparisonEntry mc = new SelfLearningReport.ModelComparisonEntry();
+            mc.modelId = defs[k][0];
+            mc.modelName = defs[k][1];
+            mc.styleSummary = defs[k][2];
+            mc.accentColorHex = defs[k][3];
+            mc.matchesEvaluated = totEval[k];
+            mc.outcomesCorrect = totHit[k];
+            mc.outcomeAccuracyPercent = round1((double) totHit[k] / totEval[k] * 100.0);
+            mc.brierScore = round3(totBrier[k] / totEval[k]);
+            mc.exactScorePercent = round1((double) totExact[k] / totEval[k] * 100.0);
+            mc.closeScorePercent = round1((double) totClose[k] / totEval[k] * 100.0);
+
+            List<double[]> rm = perModelRounds.get(k);
+            for (int i = 0; i < rm.size(); i += 3) {
+                int end = Math.min(rm.size(), i + 3);
+                int sR = (int) rm.get(i)[0], eR = (int) rm.get(end - 1)[0];
+                int n = 0, h = 0;
+                double b = 0;
+                for (int j = i; j < end; j++) {
+                    n += (int) rm.get(j)[1]; h += (int) rm.get(j)[2]; b += rm.get(j)[3];
+                }
+                SelfLearningReport.ModelBlockPoint pt = new SelfLearningReport.ModelBlockPoint();
+                pt.label = sR == eR ? ("R" + sR) : ("R" + sR + "–R" + eR);
+                pt.startRound = sR; pt.endRound = eR; pt.matches = n;
+                pt.accuracyPercent = round1((double) h / n * 100.0);
+                pt.brierScore = round3(b / n);
+                mc.overTimeBlocks.add(pt);
+            }
+            if (!mc.overTimeBlocks.isEmpty()) {
+                SelfLearningReport.ModelBlockPoint first = mc.overTimeBlocks.get(0);
+                SelfLearningReport.ModelBlockPoint last = mc.overTimeBlocks.get(mc.overTimeBlocks.size() - 1);
+                mc.recentAccuracyPercent = last.accuracyPercent;
+                mc.recentBrier = last.brierScore;
+                mc.trendDeltaAccuracy = round1(last.accuracyPercent - first.accuracyPercent);
+            }
+            list.add(mc);
+        }
+
+        // Rank models by Brier Score (lowest = best calibrated), then Outcome Accuracy
+        list.sort((a, b) -> {
+            int c = Double.compare(a.brierScore, b.brierScore);
+            return c != 0 ? c : Double.compare(b.outcomeAccuracyPercent, a.outcomeAccuracyPercent);
+        });
+        if (!list.isEmpty()) {
+            SelfLearningReport.ModelComparisonEntry leader = list.get(0);
+            leader.recommendedLeader = true;
+            report.leadingModelId = leader.modelId;
+            report.leadingModelSummary = String.format(Locale.UK,
+                    "%s leads the 2026/27 arena with %.3f Brier score and %.1f%% outcome accuracy (%.1f%% in latest block).",
+                    leader.modelName, leader.brierScore, leader.outcomeAccuracyPercent, leader.recentAccuracyPercent);
+        }
+        report.modelComparisons = list;
     }
 
     private void pushWindow(List<Integer> list, int val, int max) {

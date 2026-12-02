@@ -73,8 +73,40 @@ public class SelfLearningReport {
         public boolean outcomeCorrect;
         public boolean exactScoreCorrect;
         public double brierError;
+        public String weatherTag;
 
         public BacktestMatchEntry() {}
+    }
+
+    public static class ModelBlockPoint {
+        public String label;
+        public int startRound;
+        public int endRound;
+        public int matches;
+        public double accuracyPercent;
+        public double brierScore;
+
+        public ModelBlockPoint() {}
+    }
+
+    public static class ModelComparisonEntry {
+        public String modelId;
+        public String modelName;
+        public String styleSummary;
+        public String accentColorHex;
+        public int matchesEvaluated;
+        public int outcomesCorrect;
+        public double outcomeAccuracyPercent;
+        public double brierScore;
+        public double exactScorePercent;
+        public double closeScorePercent;
+        public double recentAccuracyPercent;
+        public double recentBrier;
+        public double trendDeltaAccuracy;
+        public boolean recommendedLeader;
+        public List<ModelBlockPoint> overTimeBlocks = new ArrayList<>();
+
+        public ModelComparisonEntry() {}
     }
 
     public static class LearningTrendBlock {
@@ -156,6 +188,19 @@ public class SelfLearningReport {
     public double learnedOverallAccuracyPercent;
     public List<LearningTrendBlock> learningTrendBlocks = new ArrayList<>();
     public List<HistoricalTableBacktest> tableBacktests = new ArrayList<>();
+
+    // Real historical weather split stats (2026/27 Harsh vs Dry matches)
+    public int harshWeatherMatches;
+    public int dryWeatherMatches;
+    public double harshAvgGoals;
+    public double dryAvgGoals;
+    public double harshHomeWinPercent;
+    public double dryHomeWinPercent;
+
+    // Competing prediction models head-to-head comparison over time
+    public String leadingModelId = "ADAPTIVE_LEARNER";
+    public String leadingModelSummary = "";
+    public List<ModelComparisonEntry> modelComparisons = new ArrayList<>();
 
     public SelfLearningReport() {}
 }

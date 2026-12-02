@@ -160,6 +160,12 @@ public class PredictorFacade {
         return getDashboardSnapshot();
     }
 
+    public synchronized DashboardSnapshot applyModelProfile(String profileId) {
+        this.persisted.config.applyModelProfile(profileId);
+        store.save(this.persisted);
+        return getDashboardSnapshot();
+    }
+
     public synchronized DashboardSnapshot addCustomInjury(String teamId, String playerName, String position,
                                                           String status, int impactRating, String reason) {
         InjuryReport inj = new InjuryReport(

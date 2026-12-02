@@ -3,7 +3,27 @@ let predFilter = 'ALL';
 let predSort = 'KICKOFF';
 let selectedHorizonId = 'CURRENT';
 let selectedTableBacktestId = null;
+let modelChartMetric = 'ACCURACY';
 let activeModalFixtureId = null;
+
+function setModelChartMetric(metric) {
+  modelChartMetric = metric;
+  renderLearningTab();
+}
+
+function activateModelProfile(profileId) {
+  snapshot = ChampionshipEngine.applyModelProfile(profileId);
+  renderAll();
+}
+
+function weatherTagBadge(tag) {
+  const u = String(tag || 'DRY').toUpperCase();
+  if (u === 'WET_WINDY') return '<span class="badge upset" title="Heavy rain + high wind">⛈️ Wet+Wind</span>';
+  if (u === 'WET' || u === 'HEAVY_RAIN') return '<span class="badge" style="color:#38bdf8;" title="Rainy / heavy pitch">🌧️ Wet</span>';
+  if (u === 'WINDY') return '<span class="badge" style="color:#f59e0b;" title="Gusty winds">💨 Windy</span>';
+  if (u === 'COLD') return '<span class="badge" style="color:#93c5fd;" title="Cold pitch">❄️ Cold</span>';
+  return '<span class="badge" style="opacity:0.75;" title="Dry / mild conditions">☀️ Dry</span>';
+}
 
 function loadSnapshot() {
   snapshot = ChampionshipEngine.getSnapshot();
@@ -13,8 +33,10 @@ function loadSnapshot() {
 function renderAll() {
   if (!snapshot) return;
   const activeCount = ChampionshipEngine.FACTOR_DEFS.filter(d => snapshot.config[d.key]).length;
+  const activeModelObj = (snapshot.learningReport?.modelComparisons || []).find(m => m.modelId === (snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER'));
+  const activeModelLabel = activeModelObj ? activeModelObj.modelName : 'Adaptive Self-Learner';
   document.getElementById('headerTitle').textContent = `${snapshot.leagueName} Predictor`;
-  document.getElementById('headerSub').textContent = `${snapshot.season} • Round ${snapshot.currentRound} • ${activeCount}/${ChampionshipEngine.FACTOR_DEFS.length} Factors Active`;
+  document.getElementById('headerSub').textContent = `${snapshot.season} • Round ${snapshot.currentRound} • ${activeModelLabel} • ${activeCount}/${ChampionshipEngine.FACTOR_DEFS.length} Factors`;
   document.getElementById('syncBanner').textContent = snapshot.syncStatusSummary || 'Ready';
   document.getElementById('roundHeading').textContent = `Round ${snapshot.currentRound} Match Predictions`;
   document.getElementById('activeFactorCount').textContent = `${activeCount}/${ChampionshipEngine.FACTOR_DEFS.length}`;
@@ -302,7 +324,7 @@ function renderFavouriteHub() {
         <div class="kpi-box"><div class="kpi-label">Auto Promotion (1–2)</div><div class="kpi-value">${pred.autoPromotionProbability.toFixed(1)}%</div></div>
         <div class="kpi-box"><div class="kpi-label">Playoffs (3rd–8th)</div><div class="kpi-value" style="color:var(--sky)">${pred.playoffProbability.toFixed(1)}%</div></div>
         <div class="kpi-box"><div class="kpi-label">Relegation (22–24)</div><div class="kpi-value" style="color:#fca5a5">${pred.relegationProbability.toFixed(1)}%</div></div>
-        <div class="kpi-box"><div class="kpi-label">Wet / Wind Fit</div><div class="kpi-value">${Math.round(team.wetWeatherAffinity * 100)}% / ${Math.round(team.windResilience * 100)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">Wet/Windy vs Dry PPG</div><div class="kpi-value" style="font-size:1.05rem;">${snapshot.favouriteWeatherRecord && snapshot.favouriteWeatherRecord.harshGames > 0 ? `${snapshot.favouriteWeatherRecord.harshPpg.toFixed(2)} <span class="muted" style="font-size:0.75rem;">(${snapshot.favouriteWeatherRecord.harshGames}g)</span> vs ${snapshot.favouriteWeatherRecord.dryPpg.toFixed(2)} <span class="muted" style="font-size:0.75rem;">(${snapshot.favouriteWeatherRecord.dryGames}g)</span>` : `${Math.round(team.wetWeatherAffinity * 100)}% / ${Math.round(team.windResilience * 100)}%`}</div></div>
       </div>
 
       <div style="margin-top:10px;">
@@ -359,6 +381,49 @@ function renderFavouriteHub() {
 function selectTableBacktest(id) {
   selectedTableBacktestId = id;
   renderLearningTab();
+}
+
+function buildModelsComparisonSvg(models, metric) {
+  if (!models || !models.length || !models[0].overTimeBlocks || models[0].overTimeBlocks.length < 2) {
+    return '<p class="muted">Need 2+ round blocks to compare models over time.</p>';
+  }
+  const blocks = models[0].overTimeBlocks;
+  const W = 720, H = 230, padL = 48, padR = 22, padT = 20, padB = 34;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const xFor = i => padL + (i / (blocks.length - 1)) * innerW;
+
+  const isBrier = metric === 'BRIER';
+  const yMin = isBrier ? 0.40 : 15;
+  const yMax = isBrier ? 0.80 : 80;
+  // For Brier, lower is better so put smaller numbers HIGHER on the chart!
+  const yFor = v => {
+    const clamped = Math.max(yMin, Math.min(yMax, v));
+    const norm = (clamped - yMin) / (yMax - yMin);
+    return isBrier ? (padT + norm * innerH) : (padT + innerH - norm * innerH);
+  };
+  const gridVals = isBrier ? [0.45, 0.55, 0.65, 0.75] : [20, 40, 60, 80];
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:780px;height:auto;display:block;">
+      ${gridVals.map(v => `
+        <line x1="${padL}" y1="${yFor(v).toFixed(1)}" x2="${W - padR}" y2="${yFor(v).toFixed(1)}" stroke="#253657" stroke-dasharray="4 4" />
+        <text x="4" y="${(yFor(v) + 4).toFixed(1)}" fill="#94a3b8" font-size="11">${isBrier ? v.toFixed(2) : v + '%'}</text>
+      `).join('')}
+      ${models.map(m => {
+        const pts = m.overTimeBlocks.map((b, i) => `${xFor(i).toFixed(1)},${yFor(isBrier ? b.brierScore : b.accuracyPercent).toFixed(1)}`).join(' ');
+        const sw = m.recommendedLeader ? 3.2 : 2.1;
+        return `
+          <polyline fill="none" stroke="${m.accentColorHex}" stroke-width="${sw}" opacity="${m.recommendedLeader ? 1 : 0.85}" points="${pts}" />
+          ${m.overTimeBlocks.map((b, i) => `<circle cx="${xFor(i).toFixed(1)}" cy="${yFor(isBrier ? b.brierScore : b.accuracyPercent).toFixed(1)}" r="${m.recommendedLeader ? 4.5 : 3.2}" fill="${m.accentColorHex}"><title>${esc(m.modelName)} (${esc(b.label)}): ${b.accuracyPercent.toFixed(1)}% acc, ${b.brierScore.toFixed(3)} Brier</title></circle>`).join('')}
+        `;
+      }).join('')}
+      ${blocks.map((b, i) => `<text x="${xFor(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#cbd5e1" font-size="11">${esc(b.label)}</text>`).join('')}
+    </svg>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.8rem;color:var(--muted);margin-top:8px;">
+      ${models.map(m => `<span><strong style="color:${m.accentColorHex};">━━</strong> ${esc(m.modelName)}${m.recommendedLeader ? ' 🏆' : ''}</span>`).join('')}
+      <span style="margin-left:auto;font-style:italic;">${isBrier ? '↑ Higher line = lower (better) Brier error' : '↑ Higher line = higher outcome accuracy %'}</span>
+    </div>
+  `;
 }
 
 function buildLearningTrendSvg(blocks) {
@@ -434,6 +499,73 @@ function renderLearningTab() {
       <div class="kpi-box"><div class="kpi-label">Exact / Close Score</div><div class="kpi-value">${lr.exactScorePercent.toFixed(1)}% / ${lr.closeScorePercent.toFixed(1)}%</div></div>
       <div class="kpi-box"><div class="kpi-label">Learned Home / Tempo</div><div class="kpi-value" style="font-size:1.1rem;">${lr.homeAdvantageCorrection >= 0 ? '+' : ''}${lr.homeAdvantageCorrection.toFixed(2)} / ${lr.goalsTempoMultiplier.toFixed(2)}x</div></div>
     </div>
+
+    ${(lr.modelComparisons || []).length ? `
+      <div class="card" style="margin-bottom:16px;border-color:rgba(16,185,129,0.45);">
+        <div class="section-head" style="margin-bottom:10px;">
+          <div>
+            <h3>Competing Prediction Models Arena (Head-to-Head Over Time)</h3>
+            <p class="muted">${esc(lr.leadingModelSummary || 'Comparing 6 distinct prediction philosophies walk-forward across real 2026/27 matches.')}</p>
+          </div>
+          <div class="filter-pills">
+            <button class="chip ${modelChartMetric === 'ACCURACY' ? 'active' : ''}" onclick="setModelChartMetric('ACCURACY')">Accuracy % Over Time</button>
+            <button class="chip ${modelChartMetric === 'BRIER' ? 'active' : ''}" onclick="setModelChartMetric('BRIER')">Brier Score Over Time</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          ${buildModelsComparisonSvg(lr.modelComparisons, modelChartMetric)}
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Model Philosophy</th>
+                <th>Outcome Acc</th>
+                <th>Brier ↓</th>
+                <th>Exact / Close</th>
+                <th>Latest Block</th>
+                <th>Trend</th>
+                <th>Use Live</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${lr.modelComparisons.map((m, i) => {
+                const isActive = (snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER') === m.modelId;
+                const trCls = m.trendDeltaAccuracy > 0.5 ? 'delta-up' : (m.trendDeltaAccuracy < -0.5 ? 'delta-down' : 'muted');
+                const trArrow = m.trendDeltaAccuracy > 0.5 ? '▲' : (m.trendDeltaAccuracy < -0.5 ? '▼' : '→');
+                return `
+                  <tr class="${isActive ? 'fav-row' : ''}">
+                    <td><strong>#${i + 1}</strong></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${m.accentColorHex};flex-shrink:0;"></span>
+                        <div>
+                          <strong>${esc(m.modelName)}</strong> ${m.recommendedLeader ? '<span class="badge value">🏆 LEADER</span>' : ''}
+                          <div class="muted" style="font-size:0.78rem;">${esc(m.styleSummary)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><strong>${m.outcomeAccuracyPercent.toFixed(1)}%</strong> <span class="muted">(${m.outcomesCorrect}/${m.matchesEvaluated})</span></td>
+                    <td><strong>${m.brierScore.toFixed(3)}</strong></td>
+                    <td class="muted">${m.exactScorePercent.toFixed(1)}% / ${m.closeScorePercent.toFixed(1)}%</td>
+                    <td><strong>${m.recentAccuracyPercent.toFixed(1)}%</strong> <span class="muted">(${m.recentBrier.toFixed(3)})</span></td>
+                    <td class="${trCls}">${trArrow} ${m.trendDeltaAccuracy >= 0 ? '+' : ''}${m.trendDeltaAccuracy.toFixed(1)}%</td>
+                    <td>
+                      ${isActive
+                        ? '<span class="badge conf">✓ Active</span>'
+                        : `<button class="btn-secondary" style="padding:4px 10px;font-size:0.78rem;" onclick="activateModelProfile('${m.modelId}')">Activate</button>`}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : ''}
 
     <div class="intel-grid" style="margin-bottom:16px;">
       <div class="card">
@@ -511,6 +643,13 @@ function renderLearningTab() {
 
     <div class="card" style="margin-bottom:16px;">
       <h3>Learned Good &amp; Bad Trends (Automatically Amending Future Rounds)</h3>
+      ${(lr.harshWeatherMatches > 0 && lr.dryWeatherMatches > 0) ? `
+        <div class="kpi-grid" style="margin:10px 0 12px;">
+          <div class="kpi-box"><div class="kpi-label">Wet / Windy / Cold Games</div><div class="kpi-value" style="color:var(--sky);">${lr.harshWeatherMatches} <span class="muted" style="font-size:0.8rem;">of ${lr.harshWeatherMatches + lr.dryWeatherMatches}</span></div></div>
+          <div class="kpi-box"><div class="kpi-label">Harsh Weather Avg Goals</div><div class="kpi-value">${lr.harshAvgGoals.toFixed(2)} <span class="muted" style="font-size:0.8rem;">vs ${lr.dryAvgGoals.toFixed(2)} Dry</span></div></div>
+          <div class="kpi-box"><div class="kpi-label">Harsh Weather Home Win %</div><div class="kpi-value">${lr.harshHomeWinPercent.toFixed(1)}% <span class="muted" style="font-size:0.8rem;">vs ${lr.dryHomeWinPercent.toFixed(1)}% Dry</span></div></div>
+        </div>
+      ` : ''}
       <div class="intel-list">
         ${(lr.learnedInsights || []).map(txt => `<div class="intel-item"><div>• ${esc(txt)}</div></div>`).join('')}
       </div>
@@ -560,11 +699,12 @@ function renderLearningTab() {
       <h3>Recent Predictions vs Actual Results Audit (Last 25 Real 2026/27 Games)</h3>
       <div class="table-wrap" style="border:none;">
         <table class="data-table">
-          <thead><tr><th>Date</th><th>Fixture</th><th>Pre-Match Pred</th><th>Actual</th><th>Model Probs (H/D/A)</th><th>Brier</th><th>Result</th></tr></thead>
+          <thead><tr><th>Date</th><th>Weather</th><th>Fixture</th><th>Pre-Match Pred</th><th>Actual</th><th>Model Probs (H/D/A)</th><th>Brier</th><th>Result</th></tr></thead>
           <tbody>
             ${(lr.recentAudits || []).map(a => `
               <tr>
                 <td class="muted">${esc(a.dateIso)}</td>
+                <td>${weatherTagBadge(a.weatherTag)}</td>
                 <td><strong>${esc(a.homeTeamName)}</strong> vs <strong>${esc(a.awayTeamName)}</strong></td>
                 <td>${a.predictedHomeGoals}-${a.predictedAwayGoals} (${a.predictedOutcome})</td>
                 <td><strong>${a.actualHomeGoals}-${a.actualAwayGoals} (${a.actualOutcome})</strong></td>

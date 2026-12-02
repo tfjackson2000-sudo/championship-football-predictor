@@ -58,6 +58,10 @@ public class AppStateViewModel extends AndroidViewModel {
         executor.execute(() -> snapshotLiveData.postValue(facade.updateConfig(cfg)));
     }
 
+    public void applyModelProfile(String profileId) {
+        executor.execute(() -> snapshotLiveData.postValue(facade.applyModelProfile(profileId)));
+    }
+
     public void addInjury(String teamId, String player, String pos, String status, int impact, String reason) {
         executor.execute(() -> snapshotLiveData.postValue(
                 facade.addCustomInjury(teamId, player, pos, status, impact, reason)));

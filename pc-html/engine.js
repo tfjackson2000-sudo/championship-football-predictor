@@ -66,6 +66,53 @@ const ChampionshipEngine = (() => {
     return Math.min(1, 0.45 * rain + 0.40 * wind + 0.15 * cold);
   }
 
+  function isHarshWeatherTag(tag) {
+    const u = String(tag || '').toUpperCase();
+    return u === 'WET' || u === 'WET_WINDY' || u === 'WINDY' || u === 'COLD' || u === 'HEAVY_RAIN';
+  }
+
+  function computeClubWeatherRecord(teamId, results) {
+    let hG = 0, dG = 0, hP = 0, dP = 0;
+    for (const r of (results || [])) {
+      const isH = r.homeTeamId === teamId, isA = r.awayTeamId === teamId;
+      if (!isH && !isA) continue;
+      const gf = isH ? r.homeGoals : r.awayGoals;
+      const ga = isH ? r.awayGoals : r.homeGoals;
+      const pts = gf > ga ? 3 : (gf === ga ? 1 : 0);
+      if (isHarshWeatherTag(r.weatherTag)) { hG++; hP += pts; } else { dG++; dP += pts; }
+    }
+    return {
+      harshGames: hG, harshPpg: hG ? Math.round((hP / hG) * 100) / 100 : 0,
+      dryGames: dG, dryPpg: dG ? Math.round((dP / dG) * 100) / 100 : 0
+    };
+  }
+
+  function preMatchTeamWeatherSuit(t, harsh, priorPts) {
+    const tactical = 0.45 * t.wetWeatherAffinity + 0.35 * t.windResilience + 0.20 * t.setPieceStrength
+      - (harsh ? 0.18 * t.possessionStyle : 0);
+    if (priorPts && priorPts.length >= 2) {
+      const avg = priorPts.reduce((a, b) => a + b, 0) / priorPts.length;
+      const empW = Math.min(0.45, priorPts.length * 0.09);
+      return (1 - empW) * tactical + empW * (avg / 3);
+    }
+    return tactical;
+  }
+
+  function computePreMatchWeatherSignal(home, away, weatherTag, hHarshPts, hDryPts, aHarshPts, aDryPts) {
+    const u = String(weatherTag || 'DRY').toUpperCase();
+    const harsh = isHarshWeatherTag(u);
+    const baseSev = u === 'WET_WINDY' ? 0.85 : (u === 'WET' || u === 'HEAVY_RAIN' ? 0.65 : (u === 'WINDY' ? 0.62 : (u === 'COLD' ? 0.45 : 0.12)));
+    const exp = home.stadium?.weatherExposure ?? 0.65;
+    const pq = home.stadium?.pitchQuality ?? 0.76;
+    const effSev = Math.min(1, baseSev * (0.72 + 0.50 * exp));
+    const hSuit = preMatchTeamWeatherSuit(home, harsh, harsh ? hHarshPts : hDryPts);
+    const aSuit = preMatchTeamWeatherSuit(away, harsh, harsh ? aHarshPts : aDryPts);
+    const delta = harsh
+      ? ((hSuit - aSuit) * effSev * 1.45 + effSev * exp * 0.14)
+      : ((home.possessionStyle - away.possessionStyle) * pq * 0.22 + (hSuit - aSuit) * 0.20);
+    return Math.max(-1, Math.min(1, delta));
+  }
+
   function impliedOdds(o) {
     if (!o || o.homeWinOdds <= 1.01 || o.drawOdds <= 1.01 || o.awayWinOdds <= 1.01) {
       return { probs: [0.42, 0.27, 0.31], vig: 0 };
@@ -192,6 +239,7 @@ const ChampionshipEngine = (() => {
       bookmakerBlendWeight: 0.25,
       wildcardWeight: 0.80,
       monteCarloRuns: 1500,
+      activeModelProfile: 'ADAPTIVE_LEARNER',
       useMiles: true,
       useFractionalOdds: false,
       footballDataOrgApiKey: '',
@@ -299,10 +347,11 @@ const ChampionshipEngine = (() => {
       return report;
     }
 
-    const eloLive = {}, rPts = {}, rGd = {}, hPts = {}, aPts = {}, h2hHist = {}, clubStats = {};
+    const eloLive = {}, rPts = {}, rGd = {}, hPts = {}, aPts = {}, harshPts = {}, dryPts = {}, h2hHist = {}, clubStats = {};
     dataset.teams.forEach(t => {
       eloLive[t.id] = 1500;
       rPts[t.id] = []; rGd[t.id] = []; hPts[t.id] = []; aPts[t.id] = [];
+      harshPts[t.id] = []; dryPts[t.id] = [];
       clubStats[t.id] = [0, 0, 0];
     });
 
@@ -312,7 +361,8 @@ const ChampionshipEngine = (() => {
       ['venue', 'Home Fortress vs Away Form'],
       ['h2h', 'Head-to-Head History'],
       ['travel', 'Away Travel Distance Fatigue'],
-      ['setPieces', 'Set-Piece & Aerial Edge']
+      ['setPieces', 'Set-Piece & Aerial Edge'],
+      ['weather', 'Weather & Team Climate Fit']
     ];
     const fHits = Object.fromEntries(fDefs.map(([k]) => [k, [0, 0]]));
     const pushW = (arr, v) => { arr.push(v); if (arr.length > 8) arr.shift(); };
@@ -326,8 +376,8 @@ const ChampionshipEngine = (() => {
       return 0.65 * (((wp / ws) - 1.35) / 1.65) + 0.35 * ((wg / ws) / 2.2);
     };
     const rollVen = (pts, base) => pts.length ? ((pts.reduce((a, b) => a + b, 0) / pts.length) - base) / 1.6 : 0;
-    const recSkill = (cnt, sig, act) => {
-      if (Math.abs(sig) < 0.12 || act === 'D') return;
+    const recSkill = (cnt, sig, act, minAbs = 0.12) => {
+      if (Math.abs(sig) < minAbs || act === 'D') return;
       cnt[1]++;
       if ((sig > 0 && act === 'H') || (sig < 0 && act === 'A')) cnt[0]++;
     };
@@ -335,6 +385,7 @@ const ChampionshipEngine = (() => {
     let evaluated = 0, correctOut = 0, exactSc = 0, closeSc = 0;
     let hiTot = 0, hiHit = 0, medTot = 0, medHit = 0;
     let brierSum = 0, sPH = 0, sAH = 0, sPD = 0, sAD = 0, sPG = 0, sAG = 0;
+    let harshCnt = 0, dryCnt = 0, harshGoals = 0, dryGoals = 0, harshHW = 0, dryHW = 0;
     const allAudits = [];
 
     for (let idx = 0; idx < all.length; idx++) {
@@ -356,14 +407,21 @@ const ChampionshipEngine = (() => {
       const travelKm = haversineKm(home.stadium.latitude, home.stadium.longitude, away.stadium.latitude, away.stadium.longitude);
       const travelSig = travelKm > 200 ? Math.min(0.35, ((travelKm - 200) / 260) * 0.35) : 0;
       const spSig = clamp((home.setPieceStrength - away.setPieceStrength) * 1.15);
+      const wTag = m.weatherTag || 'DRY';
+      const isHarsh = isHarshWeatherTag(wTag);
+      const weatherSig = computePreMatchWeatherSignal(home, away, wTag, harshPts[home.id], dryPts[home.id], harshPts[away.id], dryPts[away.id]);
+
+      if (isHarsh) { harshCnt++; harshGoals += (m.homeGoals + m.awayGoals); if (m.homeGoals > m.awayGoals) harshHW++; }
+      else { dryCnt++; dryGoals += (m.homeGoals + m.awayGoals); if (m.homeGoals > m.awayGoals) dryHW++; }
 
       if (idx >= 48) {
         const eloSig = clamp((hElo - aElo) / 200);
         const formSig = clamp((hForm - aForm) * 0.95);
         const venSig = clamp((hVen - aVen) * 0.90 + 0.14);
-        const net = eloSig * 0.42 + formSig * 0.44 + venSig * 0.40 + h2hSig * 0.22 + travelSig * 0.15 + spSig * 0.14;
-        const lh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(net * 0.48)));
-        const la = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-net * 0.48)));
+        const net = eloSig * 0.42 + formSig * 0.44 + venSig * 0.40 + h2hSig * 0.22 + travelSig * 0.15 + spSig * 0.14 + weatherSig * 0.24;
+        const wGM = isHarsh ? 0.94 : 1.0;
+        const lh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(net * 0.48) * wGM));
+        const la = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-net * 0.48) * wGM));
         const p = poissonCompute(lh, la);
 
         const predOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? 'H' : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? 'A' : 'D');
@@ -394,6 +452,7 @@ const ChampionshipEngine = (() => {
         recSkill(fHits.h2h, h2hSig, actOut);
         recSkill(fHits.travel, travelSig, actOut);
         recSkill(fHits.setPieces, spSig, actOut);
+        recSkill(fHits.weather, weatherSig, actOut, 0.06);
 
         const expH = 3 * p.homeWinProb + p.drawProb, expA = 3 * p.awayWinProb + p.drawProb;
         const actH = m.homeGoals > m.awayGoals ? 3 : (m.homeGoals === m.awayGoals ? 1 : 0);
@@ -406,7 +465,8 @@ const ChampionshipEngine = (() => {
           predictedHomeGoals: predH, predictedAwayGoals: predA, actualHomeGoals: m.homeGoals, actualAwayGoals: m.awayGoals,
           predictedOutcome: predOut, actualOutcome: actOut,
           homeProb: p.homeWinProb, drawProb: p.drawProb, awayProb: p.awayWinProb,
-          outcomeCorrect: hit, exactScoreCorrect: exact, brierError: Math.round(brier * 1000) / 1000
+          outcomeCorrect: hit, exactScoreCorrect: exact, brierError: Math.round(brier * 1000) / 1000,
+          weatherTag: wTag
         });
       }
 
@@ -415,6 +475,8 @@ const ChampionshipEngine = (() => {
       pushW(rPts[home.id], hP); pushW(rPts[away.id], aP);
       pushW(rGd[home.id], m.homeGoals - m.awayGoals); pushW(rGd[away.id], m.awayGoals - m.homeGoals);
       pushW(hPts[home.id], hP); pushW(aPts[away.id], aP);
+      if (isHarsh) { harshPts[home.id].push(hP); harshPts[away.id].push(aP); }
+      else { dryPts[home.id].push(hP); dryPts[away.id].push(aP); }
       (h2hHist[pk] = h2hHist[pk] || []).push(m);
       const expEloH = 1 / (1 + Math.pow(10, (aElo - (hElo + 35)) / 400));
       const dElo = 24 * ((hP === 3 ? 1 : hP === 1 ? 0.5 : 0) - expEloH);
@@ -432,6 +494,12 @@ const ChampionshipEngine = (() => {
     report.brierScore = Math.round((brierSum / evaluated) * 1000) / 1000;
     report.highConfidenceAccuracyPercent = hiTot ? Math.round((hiHit / hiTot) * 1000) / 10 : 0;
     report.mediumConfidenceAccuracyPercent = medTot ? Math.round((medHit / medTot) * 1000) / 10 : 0;
+    report.harshWeatherMatches = harshCnt;
+    report.dryWeatherMatches = dryCnt;
+    report.harshAvgGoals = harshCnt ? Math.round((harshGoals / harshCnt) * 100) / 100 : 0;
+    report.dryAvgGoals = dryCnt ? Math.round((dryGoals / dryCnt) * 100) / 100 : 0;
+    report.harshHomeWinPercent = harshCnt ? Math.round((harshHW / harshCnt) * 1000) / 10 : 0;
+    report.dryHomeWinPercent = dryCnt ? Math.round((dryHW / dryCnt) * 1000) / 10 : 0;
 
     const homeBias = (sAH - sPH) / evaluated;
     report.homeAdvantageCorrection = Math.round(Math.max(-0.18, Math.min(0.18, homeBias * 0.85)) * 1000) / 1000;
@@ -484,6 +552,10 @@ const ChampionshipEngine = (() => {
     if (report.topUnderperformers.length) {
       const b = report.topUnderperformers[0];
       report.learnedInsights.push(`Biggest underperformer vs model: ${b.teamName} (${b.actualPpg.toFixed(2)} actual PPG vs ${b.expectedPpg.toFixed(2)} expected) — future predictions tempered (${b.appliedAdjustment.toFixed(2)}).`);
+    }
+    if (harshCnt >= 10 && dryCnt >= 10) {
+      const wM = report.factorMultipliers.weather || 1.0;
+      report.learnedInsights.push(`Weather impact across 2026/27: ${harshCnt} wet/windy/cold games averaged ${report.harshAvgGoals.toFixed(2)} goals (${report.harshHomeWinPercent.toFixed(1)}% home wins) vs ${report.dryAvgGoals.toFixed(2)} goals (${report.dryHomeWinPercent.toFixed(1)}% home wins) in ${dryCnt} dry games — Weather Fit weighted at ${wM.toFixed(2)}x.`);
     }
 
     report.recentAudits = allAudits.reverse().slice(0, 25);
@@ -682,6 +754,157 @@ const ChampionshipEngine = (() => {
       }
     }
 
+    // 7. Competing Prediction Models Arena (6 distinct model philosophies compared head-to-head over time!)
+    report.leadingModelId = 'ADAPTIVE_LEARNER';
+    report.leadingModelSummary = '';
+    report.modelComparisons = [];
+    {
+      const mDefs = [
+        ['ADAPTIVE_LEARNER', 'Adaptive Self-Learner', 'Online-calibrated weights, club residuals, home bias & tempo learned from prior rounds', '#10B981'],
+        ['BALANCED', 'Balanced 18-Factor Hybrid', 'Equal blend of Elo, Form, Home/Away, H2H, Weather, Travel & Set-Pieces', '#38BDF8'],
+        ['FORM_MOMENTUM', 'Form & Momentum Hunter', 'Heavily favours recent 8-game form & hot/cold trajectories over long-term Elo', '#F59E0B'],
+        ['ELO_POWER', 'Elo & Pure Class', 'Trusts rolling club strength (Elo + H2H class) and ignores noisy short-term streaks', '#A78BFA'],
+        ['FORTRESS_TRAVEL', 'Home Fortress & Travel Grind', 'Favours venue splits, home-cauldron bias, stadium exposure & away travel miles', '#FB7185'],
+        ['WEATHER_GRIT', 'Weather, Set-Pieces & Grit', 'Favours matchday rain/wind/cold fit, empirical wet-pitch PPG & aerial set-pieces', '#2DD4BF']
+      ];
+      const M = mDefs.length;
+      const eloM = {}, rPM = {}, rGM = {}, hPM = {}, aPM = {}, hshM = {}, dryM = {}, h2hM = {}, resM = {};
+      dataset.teams.forEach(t => {
+        eloM[t.id] = 1500; rPM[t.id] = []; rGM[t.id] = []; hPM[t.id] = []; aPM[t.id] = [];
+        hshM[t.id] = []; dryM[t.id] = []; resM[t.id] = [0, 0, 0];
+      });
+      const totE = Array(M).fill(0), totH = Array(M).fill(0), totEx = Array(M).fill(0), totCl = Array(M).fill(0), totBr = Array(M).fill(0);
+      const perMRnd = Array.from({ length: M }, () => []);
+      let mEval = 0, mPH = 0, mAH = 0, mPG = 0, mAG = 0;
+
+      for (const rnd of rounds) {
+        const ms = byRound.get(rnd);
+        const rN = Array(M).fill(0), rH = Array(M).fill(0), rB = Array(M).fill(0);
+        const hc = mEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((mAH - mPH) / mEval) * 0.75)) : 0;
+        const tc = (mEval >= 24 && mPG > 0) ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (mAG / mPG))) : 1;
+
+        for (const m of ms) {
+          const home = teamMap[m.homeTeamId], away = teamMap[m.awayTeamId];
+          if (!home || !away) continue;
+          const hE = eloM[home.id], aE = eloM[away.id];
+          const hF = rollForm(rPM[home.id], rGM[home.id]), aF = rollForm(rPM[away.id], rGM[away.id]);
+          const hV = rollVen(hPM[home.id], 1.55), aV = rollVen(aPM[away.id], 1.15);
+          const pk = home.id < away.id ? `${home.id}|${away.id}` : `${away.id}|${home.id}`;
+          let h2hS = 0;
+          if (h2hM[pk]?.length) {
+            const last = h2hM[pk][h2hM[pk].length - 1];
+            const same = last.homeTeamId === home.id;
+            const lgH = same ? last.homeGoals : last.awayGoals, lgA = same ? last.awayGoals : last.homeGoals;
+            h2hS = lgH > lgA ? 0.65 : (lgA > lgH ? -0.65 : 0);
+          }
+          const tKm = haversineKm(home.stadium.latitude, home.stadium.longitude, away.stadium.latitude, away.stadium.longitude);
+          const tS = tKm > 200 ? Math.min(0.35, ((tKm - 200) / 260) * 0.35) : 0;
+          const spS = clamp((home.setPieceStrength - away.setPieceStrength) * 1.15);
+          const wT = m.weatherTag || 'DRY';
+          const harsh = isHarshWeatherTag(wT);
+          const wS = computePreMatchWeatherSignal(home, away, wT, hshM[home.id], dryM[home.id], hshM[away.id], dryM[away.id]);
+
+          if (rnd >= 5) {
+            const eS = clamp((hE - aE) / 200);
+            const fS = clamp((hF - aF) * 0.95);
+            const vS = clamp((hV - aV) * 0.90 + 0.14);
+            const balNet = eS * 0.42 + fS * 0.44 + vS * 0.40 + h2hS * 0.22 + tS * 0.15 + spS * 0.14 + wS * 0.24;
+            const nets = [
+              balNet + (clubResFn(resM[home.id]) - clubResFn(resM[away.id])) + hc,
+              balNet,
+              eS * 0.16 + fS * 0.86 + vS * 0.34 + h2hS * 0.10 + wS * 0.12,
+              eS * 0.86 + fS * 0.14 + vS * 0.22 + h2hS * 0.28,
+              eS * 0.26 + fS * 0.22 + vS * 0.78 + tS * 0.48 + wS * 0.20 + 0.10,
+              eS * 0.24 + fS * 0.24 + vS * 0.30 + spS * 0.52 + wS * 0.72
+            ];
+            const tempos = [tc * (harsh ? 0.94 : 1), harsh ? 0.94 : 1, 1.02, 1.0, 1.0, harsh ? 0.89 : 0.96];
+            const act = m.homeGoals > m.awayGoals ? 'H' : (m.homeGoals < m.awayGoals ? 'A' : 'D');
+            const yH = act === 'H' ? 1 : 0, yD = act === 'D' ? 1 : 0, yA = act === 'A' ? 1 : 0;
+
+            for (let k = 0; k < M; k++) {
+              const lh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(nets[k] * 0.48) * tempos[k]));
+              const la = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-nets[k] * 0.48) * tempos[k]));
+              const p = poissonCompute(lh, la);
+              const pOut = (p.homeWinProb >= p.drawProb && p.homeWinProb >= p.awayWinProb) ? 'H' : (p.awayWinProb >= p.homeWinProb && p.awayWinProb >= p.drawProb ? 'A' : 'D');
+              let pH = p.topScorelines[0].homeGoals, pA = p.topScorelines[0].awayGoals;
+              if (pOut === 'H' && pH <= pA) { pH = Math.max(1, Math.round(lh)); pA = Math.max(0, pH - 1); }
+              else if (pOut === 'A' && pA <= pH) { pA = Math.max(1, Math.round(la)); pH = Math.max(0, pA - 1); }
+              else if (pOut === 'D' && pH !== pA) { pH = pA = Math.round((lh + la) / 2); }
+              const hit = pOut === act;
+              const ex = pH === m.homeGoals && pA === m.awayGoals;
+              const cl = hit && (Math.abs(pH - m.homeGoals) + Math.abs(pA - m.awayGoals) <= 1);
+              const br = (p.homeWinProb - yH) ** 2 + (p.drawProb - yD) ** 2 + (p.awayWinProb - yA) ** 2;
+              totE[k]++; rN[k]++;
+              if (hit) { totH[k]++; rH[k]++; }
+              if (ex) totEx[k]++;
+              if (cl) totCl[k]++;
+              totBr[k] += br; rB[k] += br;
+              if (k === 1) {
+                mEval++; mPH += p.homeWinProb; mAH += yH; mPG += (lh + la); mAG += (m.homeGoals + m.awayGoals);
+                const aHP = m.homeGoals > m.awayGoals ? 3 : (m.homeGoals === m.awayGoals ? 1 : 0);
+                const aAP = m.awayGoals > m.homeGoals ? 3 : (m.awayGoals === m.homeGoals ? 1 : 0);
+                resM[home.id][0] += aHP; resM[home.id][1] += (3 * p.homeWinProb + p.drawProb); resM[home.id][2]++;
+                resM[away.id][0] += aAP; resM[away.id][1] += (3 * p.awayWinProb + p.drawProb); resM[away.id][2]++;
+              }
+            }
+          }
+
+          const hP = m.homeGoals > m.awayGoals ? 3 : (m.homeGoals === m.awayGoals ? 1 : 0);
+          const aP = m.awayGoals > m.homeGoals ? 3 : (m.awayGoals === m.homeGoals ? 1 : 0);
+          pushW(rPM[home.id], hP); pushW(rPM[away.id], aP);
+          pushW(rGM[home.id], m.homeGoals - m.awayGoals); pushW(rGM[away.id], m.awayGoals - m.homeGoals);
+          pushW(hPM[home.id], hP); pushW(aPM[away.id], aP);
+          if (harsh) { hshM[home.id].push(hP); hshM[away.id].push(aP); } else { dryM[home.id].push(hP); dryM[away.id].push(aP); }
+          (h2hM[pk] = h2hM[pk] || []).push(m);
+          const expE = 1 / (1 + Math.pow(10, (aE - (hE + 35)) / 400));
+          const dE = 24 * ((hP === 3 ? 1 : hP === 1 ? 0.5 : 0) - expE);
+          eloM[home.id] += dE; eloM[away.id] -= dE;
+        }
+        for (let k = 0; k < M; k++) if (rN[k] > 0) perMRnd[k].push({ rnd, n: rN[k], h: rH[k], b: rB[k] });
+      }
+
+      const list = [];
+      for (let k = 0; k < M; k++) {
+        if (!totE[k]) continue;
+        const blocks = [];
+        const rm = perMRnd[k];
+        for (let i = 0; i < rm.length; i += 3) {
+          const sl = rm.slice(i, i + 3);
+          const sR = sl[0].rnd, eR = sl[sl.length - 1].rnd;
+          const n = sl.reduce((s, x) => s + x.n, 0);
+          const h = sl.reduce((s, x) => s + x.h, 0);
+          const b = sl.reduce((s, x) => s + x.b, 0);
+          blocks.push({
+            label: sR === eR ? `R${sR}` : `R${sR}–R${eR}`,
+            startRound: sR, endRound: eR, matches: n,
+            accuracyPercent: Math.round((h / n) * 1000) / 10,
+            brierScore: Math.round((b / n) * 1000) / 1000
+          });
+        }
+        const firstB = blocks[0], lastB = blocks[blocks.length - 1];
+        list.push({
+          modelId: mDefs[k][0], modelName: mDefs[k][1], styleSummary: mDefs[k][2], accentColorHex: mDefs[k][3],
+          matchesEvaluated: totE[k], outcomesCorrect: totH[k],
+          outcomeAccuracyPercent: Math.round((totH[k] / totE[k]) * 1000) / 10,
+          brierScore: Math.round((totBr[k] / totE[k]) * 1000) / 1000,
+          exactScorePercent: Math.round((totEx[k] / totE[k]) * 1000) / 10,
+          closeScorePercent: Math.round((totCl[k] / totE[k]) * 1000) / 10,
+          recentAccuracyPercent: lastB ? lastB.accuracyPercent : 0,
+          recentBrier: lastB ? lastB.brierScore : 0,
+          trendDeltaAccuracy: (firstB && lastB) ? Math.round((lastB.accuracyPercent - firstB.accuracyPercent) * 10) / 10 : 0,
+          recommendedLeader: false,
+          overTimeBlocks: blocks
+        });
+      }
+      list.sort((a, b) => a.brierScore - b.brierScore || b.outcomeAccuracyPercent - a.outcomeAccuracyPercent);
+      if (list.length) {
+        list[0].recommendedLeader = true;
+        report.leadingModelId = list[0].modelId;
+        report.leadingModelSummary = `${list[0].modelName} leads the 2026/27 arena with ${list[0].brierScore.toFixed(3)} Brier score and ${list[0].outcomeAccuracyPercent.toFixed(1)}% outcome accuracy (${list[0].recentAccuracyPercent.toFixed(1)}% in latest block).`;
+      }
+      report.modelComparisons = list;
+    }
+
     return report;
   }
 
@@ -759,15 +982,34 @@ const ChampionshipEngine = (() => {
     let goalsMult = 1.0;
     if (cfg.enableWeatherClimate && w) {
       const exp = home.stadium.weatherExposure;
-      const effSev = Math.min(1, weatherSeverity(w) * (0.72 + 0.50 * exp));
-      const wSuit = t => 0.45 * t.wetWeatherAffinity + 0.35 * t.windResilience + 0.20 * t.setPieceStrength - 0.18 * t.possessionStyle * Math.max(Math.min(1, (w.precipitationMm || 0) / 8), Math.min(1, Math.max(0, ((w.windSpeedKmh || 0) - 15) / 30)));
-      let d = (wSuit(home) - wSuit(away)) * effSev + effSev * exp * 0.14;
+      const sev = weatherSeverity(w);
+      const effSev = Math.min(1, sev * (0.72 + 0.50 * exp));
+      const harshFc = sev >= 0.35;
+      const hWRec = computeClubWeatherRecord(home.id, results);
+      const aWRec = computeClubWeatherRecord(away.id, results);
+      const wSuit = (t, rec) => {
+        const tactical = 0.45 * t.wetWeatherAffinity + 0.35 * t.windResilience + 0.20 * t.setPieceStrength
+          - 0.18 * t.possessionStyle * Math.max(Math.min(1, (w.precipitationMm || 0) / 8), Math.min(1, Math.max(0, ((w.windSpeedKmh || 0) - 15) / 30)));
+        const cnt = harshFc ? rec.harshGames : rec.dryGames;
+        if (cnt >= 2) {
+          const empNorm = (harshFc ? rec.harshPpg : rec.dryPpg) / 3;
+          const empW = Math.min(0.45, cnt * 0.09);
+          return (1 - empW) * tactical + empW * empNorm;
+        }
+        return tactical;
+      };
+      let d = (wSuit(home, hWRec) - wSuit(away, aWRec)) * effSev + effSev * exp * 0.14;
       if (effSev < 0.22) d += (home.possessionStyle - away.possessionStyle) * home.stadium.pitchQuality * 0.12;
       d = clamp(d);
       goalsMult = Math.max(0.84, Math.min(1.04, 1 - effSev * 0.13));
       const windVal = cfg.useMiles ? Math.round(w.windSpeedKmh * 0.621371) : Math.round(w.windSpeedKmh);
       const windUnit = cfg.useMiles ? 'mph' : 'km/h';
-      factors.push({ name: 'Live Weather & Team Climate Fit', category: 'WEATHER', homeAdvantageDelta: d, weight: cfg.weatherWeight, weightedContribution: d * cfg.weatherWeight * 0.28, explanation: `${w.summary} (${w.temperatureC.toFixed(1)}°C, wind ${windVal} ${windUnit}, rain ${w.precipitationMm.toFixed(1)} mm) at ${home.stadium.name}.` });
+      const empNote = harshFc && (hWRec.harshGames >= 2 || aWRec.harshGames >= 2)
+        ? ` 2026/27 wet/windy/cold form: ${home.shortName} ${hWRec.harshPpg.toFixed(2)} PPG (${hWRec.harshGames}g) vs ${away.shortName} ${aWRec.harshPpg.toFixed(2)} PPG (${aWRec.harshGames}g).`
+        : (!harshFc && (hWRec.dryGames >= 2 || aWRec.dryGames >= 2)
+          ? ` 2026/27 dry-pitch form: ${home.shortName} ${hWRec.dryPpg.toFixed(2)} PPG (${hWRec.dryGames}g) vs ${away.shortName} ${aWRec.dryPpg.toFixed(2)} PPG (${aWRec.dryGames}g).`
+          : '');
+      factors.push({ name: 'Live Weather & Team Climate Fit', category: 'WEATHER', homeAdvantageDelta: d, weight: cfg.weatherWeight, weightedContribution: d * cfg.weatherWeight * 0.28, explanation: `${w.summary} (${w.temperatureC.toFixed(1)}°C, wind ${windVal} ${windUnit}, rain ${w.precipitationMm.toFixed(1)} mm) at ${home.stadium.name}.${empNote}` });
     }
 
     if (cfg.enableStadiumPitch) {
@@ -841,6 +1083,7 @@ const ChampionshipEngine = (() => {
         else if (fb.name.includes('Head-to-Head')) mult = learning.factorMultipliers.h2h;
         else if (fb.name.includes('Travel')) mult = learning.factorMultipliers.travel;
         else if (fb.name.includes('Set-Piece')) mult = learning.factorMultipliers.setPieces;
+        else if (fb.name.includes('Weather')) mult = learning.factorMultipliers.weather;
         if (mult) fb.weightedContribution *= mult;
       });
 
@@ -1185,7 +1428,8 @@ const ChampionshipEngine = (() => {
       favouritePredictedRow: predictedTable.find(r => r.teamId === favouriteTeam.id),
       favouriteNextMatch: roundPredictions.find(p => p.homeTeamId === favouriteTeam.id || p.awayTeamId === favouriteTeam.id),
       favouriteInjuries: activeDataset.injuries.filter(i => i.teamId === favouriteTeam.id),
-      favouriteNews: activeDataset.newsItems.filter(n => n.teamId === favouriteTeam.id)
+      favouriteNews: activeDataset.newsItems.filter(n => n.teamId === favouriteTeam.id),
+      favouriteWeatherRecord: computeClubWeatherRecord(favouriteTeam.id, activeDataset.seasonResults)
     };
   }
 
@@ -1316,6 +1560,30 @@ const ChampionshipEngine = (() => {
     setFavouriteTeam: id => { persisted.config.favouriteTeamId = id; savePersisted(persisted); return buildSnapshot(); },
     updateConfig: cfg => { persisted.config = { ...persisted.config, ...cfg }; savePersisted(persisted); return buildSnapshot(); },
     toggleFactor: (key, enabled) => { persisted.config[key] = !!enabled; savePersisted(persisted); return buildSnapshot(); },
+    applyModelProfile: profileId => {
+      const id = profileId || 'ADAPTIVE_LEARNER';
+      FACTOR_DEFS.forEach(d => { persisted.config[d.key] = true; });
+      Object.assign(persisted.config, {
+        activeModelProfile: id,
+        formWeight: 1.15, homeAwayWeight: 1.10, h2hWeight: 0.85,
+        injuryWeight: 1.10, managerNewsWeight: 1.00, weatherWeight: 0.95,
+        bookmakerBlendWeight: 0.25, wildcardWeight: 0.80, enableSelfLearning: true
+      });
+      if (id === 'BALANCED') {
+        persisted.config.enableSelfLearning = false;
+      } else if (id === 'FORM_MOMENTUM') {
+        Object.assign(persisted.config, { formWeight: 1.75, homeAwayWeight: 1.25, h2hWeight: 0.50, weatherWeight: 0.70, wildcardWeight: 0.65, enableSelfLearning: false });
+      } else if (id === 'ELO_POWER') {
+        Object.assign(persisted.config, { formWeight: 0.45, homeAwayWeight: 0.75, h2hWeight: 1.20, weatherWeight: 0.55, wildcardWeight: 0.40, enableFloodlightQuirks: false, enableSelfLearning: false });
+      } else if (id === 'FORTRESS_TRAVEL') {
+        Object.assign(persisted.config, { homeAwayWeight: 1.75, formWeight: 0.90, weatherWeight: 1.10, wildcardWeight: 1.45, enableSelfLearning: false });
+      } else if (id === 'WEATHER_GRIT') {
+        Object.assign(persisted.config, { weatherWeight: 1.85, wildcardWeight: 1.55, formWeight: 0.85, homeAwayWeight: 1.00, bookmakerBlendWeight: 0.15, enableSelfLearning: false });
+      }
+      savePersisted(persisted);
+      return buildSnapshot();
+    },
+    computeClubWeatherRecord,
     applyPreset: mode => {
       if (mode === 'ALL') {
         FACTOR_DEFS.forEach(d => { persisted.config[d.key] = true; });

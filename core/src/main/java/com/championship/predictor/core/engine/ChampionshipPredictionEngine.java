@@ -300,6 +300,7 @@ public class ChampionshipPredictionEngine {
                 else if (fb.getName().contains("Head-to-Head")) mult = learning.factorMultipliers.get("h2h");
                 else if (fb.getName().contains("Travel")) mult = learning.factorMultipliers.get("travel");
                 else if (fb.getName().contains("Set-Piece")) mult = learning.factorMultipliers.get("setPieces");
+                else if (fb.getName().contains("Weather")) mult = learning.factorMultipliers.get("weather");
                 if (mult != null) {
                     fb.setWeightedContribution(fb.getWeightedContribution() * mult);
                 }

@@ -23,30 +23,30 @@ ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer/eng.2"
 ESPN_SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2"
 
 CLUBS = [
-    {"id": "birmingham", "espnId": "392", "name": "Birmingham City", "bbc": "birmingham-city", "aliases": ["birmingham", "blues"], "manager": "Chris Davies", "mgrGames": 64, "pressure": False},
-    {"id": "blackburn", "espnId": "365", "name": "Blackburn Rovers", "bbc": "blackburn-rovers", "aliases": ["blackburn", "rovers"], "manager": "Tony Mowbray", "mgrGames": 18, "pressure": False},
-    {"id": "bolton", "espnId": "358", "name": "Bolton Wanderers", "bbc": "bolton-wanderers", "aliases": ["bolton", "trotters"], "manager": "Steven Schumacher", "mgrGames": 42, "pressure": False},
-    {"id": "bristol_city", "espnId": "333", "name": "Bristol City", "bbc": "bristol-city", "aliases": ["bristol city", "robins"], "manager": "Michael Skubala", "mgrGames": 18, "pressure": False},
-    {"id": "burnley", "espnId": "379", "name": "Burnley", "bbc": "burnley", "aliases": ["burnley", "clarets"], "manager": "Fabio Celestini", "mgrGames": 6, "pressure": False},
-    {"id": "cardiff", "espnId": "347", "name": "Cardiff City", "bbc": "cardiff-city", "aliases": ["cardiff", "bluebirds"], "manager": "Brian Barry-Murphy", "mgrGames": 50, "pressure": False},
-    {"id": "charlton", "espnId": "372", "name": "Charlton Athletic", "bbc": "charlton-athletic", "aliases": ["charlton", "addicks"], "manager": "Nathan Jones", "mgrGames": 62, "pressure": False},
-    {"id": "derby", "espnId": "374", "name": "Derby County", "bbc": "derby-county", "aliases": ["derby", "rams"], "manager": "John Eustace", "mgrGames": 36, "pressure": True},
-    {"id": "lincoln", "espnId": "314", "name": "Lincoln City", "bbc": "lincoln-city", "aliases": ["lincoln", "imps"], "manager": "Stuart Pearson (Interim)", "mgrGames": 2, "pressure": True},
-    {"id": "middlesbrough", "espnId": "369", "name": "Middlesbrough", "bbc": "middlesbrough", "aliases": ["middlesbrough", "boro"], "manager": "Kim Hellberg", "mgrGames": 28, "pressure": False},
-    {"id": "millwall", "espnId": "391", "name": "Millwall", "bbc": "millwall", "aliases": ["millwall", "lions"], "manager": "Alex Neil", "mgrGames": 48, "pressure": True},
-    {"id": "norwich", "espnId": "381", "name": "Norwich City", "bbc": "norwich-city", "aliases": ["norwich", "canaries"], "manager": "Philippe Clement", "mgrGames": 26, "pressure": False},
-    {"id": "portsmouth", "espnId": "385", "name": "Portsmouth", "bbc": "portsmouth", "aliases": ["portsmouth", "pompey"], "manager": "John Mousinho", "mgrGames": 96, "pressure": False},
-    {"id": "preston", "espnId": "394", "name": "Preston North End", "bbc": "preston-north-end", "aliases": ["preston", "pne"], "manager": "Graham Alexander", "mgrGames": 24, "pressure": True},
-    {"id": "qpr", "espnId": "334", "name": "Queens Park Rangers", "bbc": "queens-park-rangers", "aliases": ["qpr", "queens park"], "manager": "Julien Stephan", "mgrGames": 28, "pressure": False},
-    {"id": "sheffield_utd", "espnId": "398", "name": "Sheffield United", "bbc": "sheffield-united", "aliases": ["sheffield united", "sheff utd", "blades"], "manager": "Chris Wilder", "mgrGames": 90, "pressure": False},
-    {"id": "southampton", "espnId": "376", "name": "Southampton", "bbc": "southampton", "aliases": ["southampton", "saints"], "manager": "Tonda Eckert", "mgrGames": 28, "pressure": False},
-    {"id": "stoke", "espnId": "336", "name": "Stoke City", "bbc": "stoke-city", "aliases": ["stoke", "potters"], "manager": "Mark Robins", "mgrGames": 46, "pressure": False},
-    {"id": "swansea", "espnId": "318", "name": "Swansea City", "bbc": "swansea-city", "aliases": ["swansea", "swans"], "manager": "Freyr Alexandersson", "mgrGames": 1, "pressure": False},
-    {"id": "watford", "espnId": "395", "name": "Watford", "bbc": "watford", "aliases": ["watford", "hornets"], "manager": "Edward Iordanescu", "mgrGames": 2, "pressure": False},
-    {"id": "west_brom", "espnId": "383", "name": "West Bromwich Albion", "bbc": "west-bromwich-albion", "aliases": ["west brom", "baggies", "albion"], "manager": "James Morrison", "mgrGames": 22, "pressure": False},
-    {"id": "west_ham", "espnId": "371", "name": "West Ham United", "bbc": "west-ham-united", "aliases": ["west ham", "hammers"], "manager": "Scott Parker", "mgrGames": 3, "pressure": False},
-    {"id": "wolves", "espnId": "380", "name": "Wolverhampton Wanderers", "bbc": "wolverhampton-wanderers", "aliases": ["wolves", "wolverhampton"], "manager": "Cesar Peixoto", "mgrGames": 18, "pressure": False},
-    {"id": "wrexham", "espnId": "352", "name": "Wrexham", "bbc": "wrexham", "aliases": ["wrexham", "red dragons"], "manager": "Phil Parkinson", "mgrGames": 150, "pressure": False},
+    {"id": "birmingham", "espnId": "392", "name": "Birmingham City", "bbc": "birmingham-city", "lat": 52.4757, "lon": -1.8682, "aliases": ["birmingham", "blues"], "manager": "Chris Davies", "mgrGames": 64, "pressure": False},
+    {"id": "blackburn", "espnId": "365", "name": "Blackburn Rovers", "bbc": "blackburn-rovers", "lat": 53.7286, "lon": -2.4892, "aliases": ["blackburn", "rovers"], "manager": "Tony Mowbray", "mgrGames": 18, "pressure": False},
+    {"id": "bolton", "espnId": "358", "name": "Bolton Wanderers", "bbc": "bolton-wanderers", "lat": 53.5806, "lon": -2.5356, "aliases": ["bolton", "trotters"], "manager": "Steven Schumacher", "mgrGames": 42, "pressure": False},
+    {"id": "bristol_city", "espnId": "333", "name": "Bristol City", "bbc": "bristol-city", "lat": 51.4400, "lon": -2.6203, "aliases": ["bristol city", "robins"], "manager": "Michael Skubala", "mgrGames": 18, "pressure": False},
+    {"id": "burnley", "espnId": "379", "name": "Burnley", "bbc": "burnley", "lat": 53.7890, "lon": -2.2302, "aliases": ["burnley", "clarets"], "manager": "Fabio Celestini", "mgrGames": 6, "pressure": False},
+    {"id": "cardiff", "espnId": "347", "name": "Cardiff City", "bbc": "cardiff-city", "lat": 51.4728, "lon": -3.2031, "aliases": ["cardiff", "bluebirds"], "manager": "Brian Barry-Murphy", "mgrGames": 50, "pressure": False},
+    {"id": "charlton", "espnId": "372", "name": "Charlton Athletic", "bbc": "charlton-athletic", "lat": 51.4865, "lon": 0.0365, "aliases": ["charlton", "addicks"], "manager": "Nathan Jones", "mgrGames": 62, "pressure": False},
+    {"id": "derby", "espnId": "374", "name": "Derby County", "bbc": "derby-county", "lat": 52.9150, "lon": -1.4472, "aliases": ["derby", "rams"], "manager": "John Eustace", "mgrGames": 36, "pressure": True},
+    {"id": "lincoln", "espnId": "314", "name": "Lincoln City", "bbc": "lincoln-city", "lat": 53.2183, "lon": -0.5408, "aliases": ["lincoln", "imps"], "manager": "Stuart Pearson (Interim)", "mgrGames": 2, "pressure": True},
+    {"id": "middlesbrough", "espnId": "369", "name": "Middlesbrough", "bbc": "middlesbrough", "lat": 54.5783, "lon": -1.2169, "aliases": ["middlesbrough", "boro"], "manager": "Kim Hellberg", "mgrGames": 28, "pressure": False},
+    {"id": "millwall", "espnId": "391", "name": "Millwall", "bbc": "millwall", "lat": 51.4859, "lon": -0.0509, "aliases": ["millwall", "lions"], "manager": "Alex Neil", "mgrGames": 48, "pressure": True},
+    {"id": "norwich", "espnId": "381", "name": "Norwich City", "bbc": "norwich-city", "lat": 52.6222, "lon": 1.3092, "aliases": ["norwich", "canaries"], "manager": "Philippe Clement", "mgrGames": 26, "pressure": False},
+    {"id": "portsmouth", "espnId": "385", "name": "Portsmouth", "bbc": "portsmouth", "lat": 50.7964, "lon": -1.0639, "aliases": ["portsmouth", "pompey"], "manager": "John Mousinho", "mgrGames": 96, "pressure": False},
+    {"id": "preston", "espnId": "394", "name": "Preston North End", "bbc": "preston-north-end", "lat": 53.7722, "lon": -2.6881, "aliases": ["preston", "pne"], "manager": "Graham Alexander", "mgrGames": 24, "pressure": True},
+    {"id": "qpr", "espnId": "334", "name": "Queens Park Rangers", "bbc": "queens-park-rangers", "lat": 51.5093, "lon": -0.2321, "aliases": ["qpr", "queens park"], "manager": "Julien Stephan", "mgrGames": 28, "pressure": False},
+    {"id": "sheffield_utd", "espnId": "398", "name": "Sheffield United", "bbc": "sheffield-united", "lat": 53.3703, "lon": -1.4708, "aliases": ["sheffield united", "sheff utd", "blades"], "manager": "Chris Wilder", "mgrGames": 90, "pressure": False},
+    {"id": "southampton", "espnId": "376", "name": "Southampton", "bbc": "southampton", "lat": 50.9058, "lon": -1.3911, "aliases": ["southampton", "saints"], "manager": "Tonda Eckert", "mgrGames": 28, "pressure": False},
+    {"id": "stoke", "espnId": "336", "name": "Stoke City", "bbc": "stoke-city", "lat": 52.9884, "lon": -2.1754, "aliases": ["stoke", "potters"], "manager": "Mark Robins", "mgrGames": 46, "pressure": False},
+    {"id": "swansea", "espnId": "318", "name": "Swansea City", "bbc": "swansea-city", "lat": 51.6428, "lon": -3.9347, "aliases": ["swansea", "swans"], "manager": "Freyr Alexandersson", "mgrGames": 1, "pressure": False},
+    {"id": "watford", "espnId": "395", "name": "Watford", "bbc": "watford", "lat": 51.6498, "lon": -0.4015, "aliases": ["watford", "hornets"], "manager": "Edward Iordanescu", "mgrGames": 2, "pressure": False},
+    {"id": "west_brom", "espnId": "383", "name": "West Bromwich Albion", "bbc": "west-bromwich-albion", "lat": 52.5090, "lon": -1.9639, "aliases": ["west brom", "baggies", "albion"], "manager": "James Morrison", "mgrGames": 22, "pressure": False},
+    {"id": "west_ham", "espnId": "371", "name": "West Ham United", "bbc": "west-ham-united", "lat": 51.5387, "lon": -0.0166, "aliases": ["west ham", "hammers"], "manager": "Scott Parker", "mgrGames": 3, "pressure": False},
+    {"id": "wolves", "espnId": "380", "name": "Wolverhampton Wanderers", "bbc": "wolverhampton-wanderers", "lat": 52.5903, "lon": -2.1304, "aliases": ["wolves", "wolverhampton"], "manager": "Cesar Peixoto", "mgrGames": 18, "pressure": False},
+    {"id": "wrexham", "espnId": "352", "name": "Wrexham", "bbc": "wrexham", "lat": 53.0520, "lon": -3.0038, "aliases": ["wrexham", "red dragons"], "manager": "Phil Parkinson", "mgrGames": 150, "pressure": False},
 ]
 
 BY_ESPN = {c["espnId"]: c["id"] for c in CLUBS}
@@ -219,6 +219,89 @@ def fetch_transfermarkt_injuries():
     return results
 
 
+def classify_historical_weather(temp_mean, temp_min, rain_mm, wind_max):
+    rain = float(rain_mm or 0.0)
+    wind = float(wind_max or 0.0)
+    t_mean = float(temp_mean if temp_mean is not None else 11.0)
+    t_min = float(temp_min if temp_min is not None else t_mean)
+    if rain >= 6.0 and wind >= 30.0:
+        return "WET_WINDY"
+    if rain >= 4.0:
+        return "WET"
+    if wind >= 32.0:
+        return "WINDY"
+    if t_mean <= 5.0 or t_min <= 1.5:
+        return "COLD"
+    return "DRY"
+
+
+def fetch_historical_stadium_weather(season_results):
+    """Fetches real historical matchday weather from Open-Meteo Archive for every 2026/27 played match."""
+    if not season_results:
+        return
+    dates = sorted(m["dateIso"] for m in season_results if m.get("dateIso"))
+    if not dates:
+        return
+    start_d = dates[0]
+    yesterday = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)).isoformat()
+    end_d = min(dates[-1], yesterday)
+    if start_d > end_d:
+        return
+
+    lats = ",".join(f"{c['lat']:.4f}" for c in CLUBS)
+    lons = ",".join(f"{c['lon']:.4f}" for c in CLUBS)
+    batch_url = (
+        "https://archive-api.open-meteo.com/v1/archive"
+        f"?latitude={lats}&longitude={lons}"
+        f"&start_date={start_d}&end_date={end_d}"
+        "&daily=temperature_2m_mean,temperature_2m_min,precipitation_sum,wind_speed_10m_max"
+        "&timezone=Europe%2FLondon"
+    )
+    by_club_date = {}
+    try:
+        raw = json.loads(http_get(batch_url, timeout=25))
+        entries = raw if isinstance(raw, list) else [raw]
+        if len(entries) == len(CLUBS):
+            for c, entry in zip(CLUBS, entries):
+                daily = entry.get("daily") or {}
+                times = daily.get("time") or []
+                t_means = daily.get("temperature_2m_mean") or []
+                t_mins = daily.get("temperature_2m_min") or []
+                rains = daily.get("precipitation_sum") or []
+                winds = daily.get("wind_speed_10m_max") or []
+                dmap = {}
+                for i, d_str in enumerate(times):
+                    tm = t_means[i] if i < len(t_means) else None
+                    tn = t_mins[i] if i < len(t_mins) else None
+                    rn = rains[i] if i < len(rains) else None
+                    wn = winds[i] if i < len(winds) else None
+                    if tm is None and rn is None and wn is None:
+                        continue
+                    dmap[d_str] = (tm, tn, rn, wn)
+                by_club_date[c["id"]] = dmap
+    except Exception:
+        pass
+
+    tagged = 0
+    for m in season_results:
+        dmap = by_club_date.get(m["homeTeamId"])
+        if not dmap:
+            continue
+        obs = dmap.get(m["dateIso"])
+        if not obs:
+            continue
+        tm, tn, rn, wn = obs
+        m["weatherTag"] = classify_historical_weather(tm, tn, rn, wn)
+        if tm is not None:
+            m["weatherTempC"] = round(float(tm), 1)
+        if rn is not None:
+            m["weatherRainMm"] = round(float(rn), 1)
+        if wn is not None:
+            m["weatherWindKmh"] = round(float(wn), 1)
+        tagged += 1
+    return tagged
+
+
 def main():
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     pool = ThreadPoolExecutor(max_workers=10)
@@ -300,6 +383,7 @@ def main():
     season_results = sorted(played_map.values(), key=lambda x: x["dateIso"])
     for idx, m in enumerate(season_results):
         m["round"] = (idx // 12) + 1
+    weather_tagged = fetch_historical_stadium_weather(season_results) or 0
 
     # Collect ALL remaining future fixtures through May 2027 (for monthly predicted tables!)
     remaining_map = {}
@@ -565,7 +649,11 @@ def main():
 
     pool.shutdown(wait=False)
     print(f"Generated {out_path}:")
-    print(f"  Played results:      {len(season_results)}")
+    w_counts = {}
+    for m in season_results:
+        t = m.get("weatherTag", "DRY")
+        w_counts[t] = w_counts.get(t, 0) + 1
+    print(f"  Played results:      {len(season_results)} (real weather tagged: {weather_tagged}, breakdown: {w_counts})")
     print(f"  Remaining fixtures:  {len(remaining_fixtures)} (through {remaining_fixtures[-1]['dateIso'] if remaining_fixtures else 'N/A'})")
     print(f"  Upcoming round:      {len(upcoming_round)} ({len(odds_by_id)} live odds)")
     print(f"  Auto injuries:       {len(auto_injuries)} (cleared appeals: {len(cleared_players)})")

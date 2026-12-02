@@ -26,6 +26,53 @@ public class WeatherImpactAnalyzer {
         }
     }
 
+    public static class ClubWeatherRecord {
+        public final int harshGames;
+        public final double harshPpg;
+        public final int dryGames;
+        public final double dryPpg;
+
+        public ClubWeatherRecord(int harshGames, double harshPpg, int dryGames, double dryPpg) {
+            this.harshGames = harshGames;
+            this.harshPpg = harshPpg;
+            this.dryGames = dryGames;
+            this.dryPpg = dryPpg;
+        }
+    }
+
+    public static boolean isHarshWeatherTag(String tag) {
+        if (tag == null) return false;
+        String u = tag.toUpperCase(Locale.ROOT);
+        return "WET".equals(u) || "WET_WINDY".equals(u) || "WINDY".equals(u)
+                || "COLD".equals(u) || "HEAVY_RAIN".equals(u);
+    }
+
+    public static ClubWeatherRecord computeClubWeatherRecord(String teamId, List<MatchResult> results) {
+        int hGames = 0, dGames = 0;
+        double hPts = 0.0, dPts = 0.0;
+        if (results != null && teamId != null) {
+            for (MatchResult r : results) {
+                boolean isHome = teamId.equals(r.getHomeTeamId());
+                boolean isAway = teamId.equals(r.getAwayTeamId());
+                if (!isHome && !isAway) continue;
+                int gf = isHome ? r.getHomeGoals() : r.getAwayGoals();
+                int ga = isHome ? r.getAwayGoals() : r.getHomeGoals();
+                int pts = gf > ga ? 3 : (gf == ga ? 1 : 0);
+                if (isHarshWeatherTag(r.getWeatherTag())) {
+                    hGames++;
+                    hPts += pts;
+                } else {
+                    dGames++;
+                    dPts += pts;
+                }
+            }
+        }
+        return new ClubWeatherRecord(
+                hGames, hGames > 0 ? hPts / hGames : 0.0,
+                dGames, dGames > 0 ? dPts / dGames : 0.0
+        );
+    }
+
     public WeatherAnalysis analyze(Team home, Team away, WeatherCondition weather,
                                    List<MatchResult> seasonResults, double weight) {
         return analyze(home, away, weather, seasonResults, weight, true);
@@ -93,6 +140,19 @@ public class WeatherImpactAnalyzer {
             exp.append("Benign playing surface favors technical execution and normal tempo.");
         }
 
+        ClubWeatherRecord hRec = computeClubWeatherRecord(home.getId(), seasonResults);
+        ClubWeatherRecord aRec = computeClubWeatherRecord(away.getId(), seasonResults);
+        boolean harshFc = weather.getSeverityScore() >= 0.35;
+        if (harshFc && (hRec.harshGames >= 2 || aRec.harshGames >= 2)) {
+            exp.append(String.format(Locale.UK, " 2026/27 wet/windy/cold form: %s %.2f PPG (%dg) vs %s %.2f PPG (%dg).",
+                    home.getShortName(), hRec.harshPpg, hRec.harshGames,
+                    away.getShortName(), aRec.harshPpg, aRec.harshGames));
+        } else if (!harshFc && (hRec.dryGames >= 2 || aRec.dryGames >= 2)) {
+            exp.append(String.format(Locale.UK, " 2026/27 dry-pitch form: %s %.2f PPG (%dg) vs %s %.2f PPG (%dg).",
+                    home.getShortName(), hRec.dryPpg, hRec.dryGames,
+                    away.getShortName(), aRec.dryPpg, aRec.dryGames));
+        }
+
         FactorBreakdown fb = new FactorBreakdown(
                 "Weather & Team Climate Fit",
                 "WEATHER",
@@ -112,30 +172,14 @@ public class WeatherImpactAnalyzer {
                 + 0.20 * team.getSetPieceStrength()
                 - 0.18 * team.getPossessionStyle() * Math.max(wetWeight, windWeight);
 
-        // Blend with actual recorded PPG in WET / WINDY / COLD matches this season if available
-        double histPoints = 0.0;
-        int histCount = 0;
-        if (results != null) {
-            boolean harshForecast = weather.getSeverityScore() >= 0.35;
-            for (MatchResult r : results) {
-                if (r.getWeatherTag() == null) continue;
-                boolean matchHarsh = "WET".equalsIgnoreCase(r.getWeatherTag())
-                        || "WINDY".equalsIgnoreCase(r.getWeatherTag())
-                        || "COLD".equalsIgnoreCase(r.getWeatherTag());
-                if (matchHarsh != harshForecast) continue;
-
-                if (team.getId().equals(r.getHomeTeamId())) {
-                    histCount++;
-                    histPoints += r.getHomeGoals() > r.getAwayGoals() ? 3 : (r.getHomeGoals() == r.getAwayGoals() ? 1 : 0);
-                } else if (team.getId().equals(r.getAwayTeamId())) {
-                    histCount++;
-                    histPoints += r.getAwayGoals() > r.getHomeGoals() ? 3 : (r.getAwayGoals() == r.getHomeGoals() ? 1 : 0);
-                }
-            }
-        }
+        // Blend with actual recorded PPG in WET / WET_WINDY / WINDY / COLD vs DRY matches this season
+        ClubWeatherRecord rec = computeClubWeatherRecord(team.getId(), results);
+        boolean harshForecast = weather.getSeverityScore() >= 0.35;
+        int histCount = harshForecast ? rec.harshGames : rec.dryGames;
         if (histCount >= 2) {
-            double histPpgNorm = (histPoints / histCount) / 3.0; // 0.0 .. 1.0
-            return 0.65 * tacticalScore + 0.35 * histPpgNorm;
+            double histPpgNorm = (harshForecast ? rec.harshPpg : rec.dryPpg) / 3.0; // 0.0 .. 1.0
+            double empiricalWeight = Math.min(0.45, histCount * 0.09);
+            return (1.0 - empiricalWeight) * tacticalScore + empiricalWeight * histPpgNorm;
         }
         return tacticalScore;
     }

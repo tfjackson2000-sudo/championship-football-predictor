@@ -38,6 +38,9 @@ public class PredictorConfig {
     /** Monte Carlo full-season simulation runs (200 to 5000). */
     private int monteCarloRuns = 1500;
 
+    /** Active model profile preset (ADAPTIVE_LEARNER, BALANCED, FORM_MOMENTUM, ELO_POWER, FORTRESS_TRAVEL, WEATHER_GRIT). */
+    private String activeModelProfile = "ADAPTIVE_LEARNER";
+
     /** Display units: true = Miles & mph (UK default), false = km & km/h. */
     private boolean useMiles = true;
     /** Odds display: false = Decimal (2.50), true = UK Fractional (6/4). */
@@ -80,6 +83,7 @@ public class PredictorConfig {
         c.wildcardWeight = this.wildcardWeight;
         c.includeNonRelevantQuirks = this.includeNonRelevantQuirks;
         c.monteCarloRuns = this.monteCarloRuns;
+        c.activeModelProfile = this.activeModelProfile;
         c.useMiles = this.useMiles;
         c.useFractionalOdds = this.useFractionalOdds;
         c.footballDataOrgApiKey = this.footballDataOrgApiKey;
@@ -173,6 +177,87 @@ public class PredictorConfig {
 
     public int getMonteCarloRuns() { return monteCarloRuns; }
     public void setMonteCarloRuns(int monteCarloRuns) { this.monteCarloRuns = Math.max(200, Math.min(5000, monteCarloRuns)); }
+
+    public String getActiveModelProfile() { return activeModelProfile; }
+    public void setActiveModelProfile(String activeModelProfile) {
+        this.activeModelProfile = (activeModelProfile == null || activeModelProfile.isEmpty()) ? "ADAPTIVE_LEARNER" : activeModelProfile;
+    }
+
+    /** Applies one of the 6 competing prediction model philosophies to weights & toggles. */
+    public void applyModelProfile(String profileId) {
+        String id = profileId == null ? "ADAPTIVE_LEARNER" : profileId;
+        this.activeModelProfile = id;
+        // Start from clean balanced defaults
+        this.enableEloPower = true;
+        this.enableRecentForm = true;
+        this.enableHomeAwaySplits = true;
+        this.enableHeadToHead = true;
+        this.enableInjuries = true;
+        this.enableManagerBounce = true;
+        this.enableClubNews = true;
+        this.enableWeatherClimate = true;
+        this.enableStadiumPitch = true;
+        this.enableBookmakerOdds = true;
+        this.enableTravelFatigue = true;
+        this.enableRestCongestion = true;
+        this.enableDerbyIntensity = true;
+        this.enableXgFinishing = true;
+        this.enableSetPiecesDiscipline = true;
+        this.enableStakesPressure = true;
+        this.enableFloodlightQuirks = true;
+        this.formWeight = 1.15;
+        this.homeAwayWeight = 1.10;
+        this.h2hWeight = 0.85;
+        this.injuryWeight = 1.10;
+        this.managerNewsWeight = 1.00;
+        this.weatherWeight = 0.95;
+        this.bookmakerBlendWeight = 0.25;
+        this.wildcardWeight = 0.80;
+        this.enableSelfLearning = true;
+
+        switch (id) {
+            case "BALANCED":
+                this.enableSelfLearning = false;
+                break;
+            case "FORM_MOMENTUM":
+                this.formWeight = 1.75;
+                this.homeAwayWeight = 1.25;
+                this.h2hWeight = 0.50;
+                this.weatherWeight = 0.70;
+                this.wildcardWeight = 0.65;
+                this.enableSelfLearning = false;
+                break;
+            case "ELO_POWER":
+                this.formWeight = 0.45;
+                this.homeAwayWeight = 0.75;
+                this.h2hWeight = 1.20;
+                this.weatherWeight = 0.55;
+                this.wildcardWeight = 0.40;
+                this.enableFloodlightQuirks = false;
+                this.enableSelfLearning = false;
+                break;
+            case "FORTRESS_TRAVEL":
+                this.homeAwayWeight = 1.75;
+                this.formWeight = 0.90;
+                this.weatherWeight = 1.10;
+                this.wildcardWeight = 1.45;
+                this.enableSelfLearning = false;
+                break;
+            case "WEATHER_GRIT":
+                this.weatherWeight = 1.85;
+                this.wildcardWeight = 1.55;
+                this.formWeight = 0.85;
+                this.homeAwayWeight = 1.00;
+                this.bookmakerBlendWeight = 0.15;
+                this.enableSelfLearning = false;
+                break;
+            case "ADAPTIVE_LEARNER":
+            default:
+                this.activeModelProfile = "ADAPTIVE_LEARNER";
+                this.enableSelfLearning = true;
+                break;
+        }
+    }
 
     public boolean isUseMiles() { return useMiles; }
     public void setUseMiles(boolean useMiles) { this.useMiles = useMiles; }

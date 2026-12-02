@@ -4,7 +4,10 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -29,8 +32,20 @@ import java.util.Locale;
 import java.util.Map;
 
 public class IntelligenceFragment extends Fragment {
+    private static final String[] MODEL_IDS = {
+            "ADAPTIVE_LEARNER", "BALANCED", "FORM_MOMENTUM", "ELO_POWER", "FORTRESS_TRAVEL", "WEATHER_GRIT"
+    };
+    private static final String[] MODEL_LABELS = {
+            "Adaptive Self-Learner (Auto-Calibrated)",
+            "Balanced 18-Factor Hybrid",
+            "Form & Momentum Hunter",
+            "Elo & Pure Class",
+            "Home Fortress & Travel Grind",
+            "Weather, Set-Pieces & Grit"
+    };
     private PredictorConfig latestConfig = new PredictorConfig();
     private boolean updatingSwitch = false;
+    private boolean updatingModelSpinner = false;
 
     @Nullable
     @Override
@@ -49,9 +64,27 @@ public class IntelligenceFragment extends Fragment {
         View panelAutoIntel = view.findViewById(R.id.panelAutoIntel);
 
         Switch swSelfLearn = view.findViewById(R.id.swSelfLearningQuick);
+        Spinner spModelProfile = view.findViewById(R.id.spModelProfile);
         TextView tvLearningKpis = view.findViewById(R.id.tvLearningKpis);
         TextView tvLearningTrends = view.findViewById(R.id.tvLearningTrends);
         TextView tvLearningAudit = view.findViewById(R.id.tvLearningAudit);
+
+        ArrayAdapter<String> modelAdapter = new ArrayAdapter<>(requireContext(),
+                android.R.layout.simple_spinner_item, MODEL_LABELS);
+        modelAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spModelProfile.setAdapter(modelAdapter);
+        spModelProfile.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                if (updatingModelSpinner || position < 0 || position >= MODEL_IDS.length) return;
+                String chosen = MODEL_IDS[position];
+                if (!chosen.equals(latestConfig.getActiveModelProfile())) {
+                    viewModel.applyModelProfile(chosen);
+                }
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
 
         TextView tvInj = view.findViewById(R.id.tvAutoInjuriesList);
         TextView tvNews = view.findViewById(R.id.tvAutoNewsList);
@@ -80,6 +113,15 @@ public class IntelligenceFragment extends Fragment {
                 updatingSwitch = true;
                 swSelfLearn.setChecked(latestConfig.isEnableSelfLearning());
                 updatingSwitch = false;
+                updatingModelSpinner = true;
+                String curProfile = latestConfig.getActiveModelProfile();
+                for (int i = 0; i < MODEL_IDS.length; i++) {
+                    if (MODEL_IDS[i].equals(curProfile)) {
+                        spModelProfile.setSelection(i, false);
+                        break;
+                    }
+                }
+                updatingModelSpinner = false;
             }
 
             // Render Self-Learning & Accuracy Report
@@ -99,6 +141,25 @@ public class IntelligenceFragment extends Fragment {
                         lr.homeAdvantageCorrection, lr.goalsTempoMultiplier));
 
                 StringBuilder tr = new StringBuilder();
+                if (!lr.modelComparisons.isEmpty()) {
+                    tr.append("COMPETING PREDICTION MODELS ARENA (OVER TIME):\n");
+                    tr.append(lr.leadingModelSummary).append("\n");
+                    for (int i = 0; i < lr.modelComparisons.size(); i++) {
+                        SelfLearningReport.ModelComparisonEntry m = lr.modelComparisons.get(i);
+                        String badge = m.recommendedLeader ? " [LEADER]" : "";
+                        String active = m.modelId.equals(latestConfig.getActiveModelProfile()) ? " *ACTIVE*" : "";
+                        tr.append(String.format(Locale.UK, "#%d %s%s%s: %.1f%% acc | Brier %.3f | Latest %.1f%% (Δ %+.1f%%)\n",
+                                i + 1, m.modelName, badge, active,
+                                m.outcomeAccuracyPercent, m.brierScore, m.recentAccuracyPercent, m.trendDeltaAccuracy));
+                    }
+                    tr.append("\n");
+                }
+                if (lr.harshWeatherMatches > 0 && lr.dryWeatherMatches > 0) {
+                    tr.append(String.format(Locale.UK,
+                            "2026/27 REAL WEATHER SPLIT:\n• Wet/Windy/Cold (%d games): %.2f goals/g, %.1f%% Home Wins\n• Dry/Mild (%d games): %.2f goals/g, %.1f%% Home Wins\n\n",
+                            lr.harshWeatherMatches, lr.harshAvgGoals, lr.harshHomeWinPercent,
+                            lr.dryWeatherMatches, lr.dryAvgGoals, lr.dryHomeWinPercent));
+                }
                 tr.append("LEARNING TREND OVER TIME (ROUND BLOCKS):\n");
                 for (SelfLearningReport.LearningTrendBlock b : lr.learningTrendBlocks) {
                     tr.append(String.format(Locale.UK, "• %s (%d games): Learned %.1f%% (Brier %.3f) vs Base %.1f%% (%.3f) [Δ %+.3f]\n",
@@ -153,8 +214,9 @@ public class IntelligenceFragment extends Fragment {
                 for (int i = 0; i < lim; i++) {
                     SelfLearningReport.BacktestMatchEntry e = lr.recentAudits.get(i);
                     String mark = e.exactScoreCorrect ? "[EXACT]" : (e.outcomeCorrect ? "[HIT]  " : "[MISS] ");
-                    au.append(String.format(Locale.UK, "%s %s  %s vs %s\n        Pred %d-%d (%s) | Act %d-%d (%s)\n",
-                            mark, e.dateIso, e.homeTeamName, e.awayTeamName,
+                    String wTag = e.weatherTag != null ? e.weatherTag : "DRY";
+                    au.append(String.format(Locale.UK, "%s %s [%s] %s vs %s\n        Pred %d-%d (%s) | Act %d-%d (%s)\n",
+                            mark, e.dateIso, wTag, e.homeTeamName, e.awayTeamName,
                             e.predictedHomeGoals, e.predictedAwayGoals, e.predictedOutcome,
                             e.actualHomeGoals, e.actualAwayGoals, e.actualOutcome));
                 }
