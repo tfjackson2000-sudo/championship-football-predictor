@@ -67,7 +67,7 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
 
         StringBuilder badges = new StringBuilder();
         if ("LOCKED".equals(p.getLedgerLockStatus())) badges.append("🔒 LOCKED • ");
-        else if ("LOGGED".equals(p.getLedgerLockStatus())) badges.append("📝 LOGGED • ");
+        else if ("LOGGED".equals(p.getLedgerLockStatus())) badges.append("🔄 PROVISIONAL • ");
         else if ("GRADED".equals(p.getLedgerLockStatus())) badges.append("✅ GRADED • ");
         if (p.isDerbyMatch()) badges.append("DERBY • ");
         if (p.isUpsetAlert()) badges.append("UPSET • ");

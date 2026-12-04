@@ -85,7 +85,7 @@ public class MatchDetailBottomSheet extends BottomSheetDialogFragment {
             if ("LOCKED".equals(match.getLedgerLockStatus())) {
                 lockBanner = "\n🔒 LOCKED pre-kickoff (" + match.getLedgerLockTimestamp() + ") — frozen 1h before KO.";
             } else if ("LOGGED".equals(match.getLedgerLockStatus())) {
-                lockBanner = "\n📝 Logged pre-kickoff (" + match.getLedgerLockTimestamp() + ") — locks permanently 1h before KO.";
+                lockBanner = "\n🔄 Provisional prediction (updated " + match.getLedgerLockTimestamp() + ") — locks permanently 1h before KO.";
             } else if ("GRADED".equals(match.getLedgerLockStatus())) {
                 lockBanner = "\n✅ Graded against frozen pre-kickoff prediction.";
             }

@@ -148,10 +148,10 @@ function getMatchLockInfo(fixtureId, kickoffIso) {
     };
   }
   return {
-    state: 'LOGGED',
+    state: 'PROVISIONAL',
     entry,
-    badgeHtml: `<span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.45);" title="Logged in ledger (${formatUkDateTime(entry.lastPreKickoffRefreshIso || entry.lockedAtIso)} UTC) — permanently freezes 1h before kickoff">📝 LOGGED</span>`,
-    detailText: `📝 Logged in pre-kickoff ledger (last refreshed ${formatUkDateTime(entry.lastPreKickoffRefreshIso || entry.lockedAtIso)} UTC). Auto-refreshes for late injury/weather news until 1 hour before kickoff, then freezes permanently.`
+    badgeHtml: `<span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.45);" title="Provisional prediction (updated ${formatUkDateTime(entry.lastPreKickoffRefreshIso || entry.lockedAtIso)} UTC) — permanently locks 1h before kickoff">🔄 PROVISIONAL</span>`,
+    detailText: `🔄 Provisional prediction (updated ${formatUkDateTime(entry.lastPreKickoffRefreshIso || entry.lockedAtIso)} UTC). Auto-updates for late injury, weather & odds news until 1 hour before kickoff, then locks permanently.`
   };
 }
 
@@ -558,7 +558,7 @@ function renderLiveLedgerSection(ledger, activeModelId) {
                 ? `<strong>${e.actualHomeGoals}-${e.actualAwayGoals} (${e.actualOutcome})</strong> ${mg ? (mg.exactScoreCorrect ? '<span class="badge value">🎯 EXACT</span>' : (mg.outcomeCorrect ? '<span class="badge conf">✓ HIT</span>' : '<span class="badge upset">✕ MISS</span>')) : ''}`
                 : (li.state === 'LOCKED'
                   ? `<span class="badge value">🔒 LOCKED (Frozen)</span>`
-                  : `<span class="badge" style="color:var(--sky);">📝 Logged (Locks 1h pre-KO)</span>`);
+                  : `<span class="badge" style="color:var(--sky);">🔄 Provisional (Locks 1h pre-KO)</span>`);
               return `
                 <tr>
                   <td class="muted">${esc(formatUkDateTime(e.kickoffIso))}</td>
