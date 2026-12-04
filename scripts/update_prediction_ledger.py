@@ -547,17 +547,22 @@ def main():
     refreshed_pre = 0
     graded_new = 0
 
-    # 1. Lock upcoming matches strictly BEFORE kickoff
+    # 1. Lock upcoming matches: track pre-kickoff updates until 60 mins before KO, then permanently FREEZE!
+    lock_cutoff = dt.timedelta(minutes=60)
     for f in upcoming:
         fid = f["id"]
         ko_dt = parse_iso_utc(f.get("kickoffIso"))
         if ko_dt is None:
             continue
         existing = entries.get(fid)
-        # NEVER modify once kickoff has passed or already graded!
-        if existing and (existing.get("status") == "GRADED" or now >= ko_dt):
-            if existing.get("status") == "LOCKED_PRE_MATCH" and now >= ko_dt:
-                existing["status"] = "AWAITING_RESULT"
+        freeze_time = ko_dt - lock_cutoff
+        is_frozen_window = now >= freeze_time
+
+        # NEVER modify once permanently frozen (<= 1h before kickoff or post-KO) or already graded!
+        if existing and (existing.get("status") in ("GRADED", "LOCKED") or is_frozen_window):
+            if existing.get("status") not in ("GRADED", "LOCKED") and is_frozen_window:
+                existing["status"] = "LOCKED"
+                existing["frozenAtIso"] = existing.get("lastPreKickoffRefreshIso") or existing.get("lockedAtIso") or now_iso
             continue
         if now >= ko_dt:
             continue
@@ -577,7 +582,8 @@ def main():
             "awayTeamName": CLUB_META[f["awayTeamId"]]["name"],
             "lockedAtIso": existing["lockedAtIso"] if existing else now_iso,
             "lastPreKickoffRefreshIso": now_iso,
-            "status": "LOCKED_PRE_MATCH",
+            "frozenAtIso": now_iso if is_frozen_window else None,
+            "status": "LOCKED" if is_frozen_window else "PRE_MATCH_TRACKING",
             "contextSnapshot": {
                 "weatherSummary": w["summary"],
                 "tempC": w["tempC"],
@@ -599,8 +605,9 @@ def main():
         if ent.get("status") == "GRADED":
             continue
         ko_dt = parse_iso_utc(ent.get("kickoffIso"))
-        if ko_dt and now >= ko_dt and ent.get("status") == "LOCKED_PRE_MATCH":
-            ent["status"] = "AWAITING_RESULT"
+        if ko_dt and now >= (ko_dt - lock_cutoff) and ent.get("status") != "LOCKED":
+            ent["status"] = "LOCKED"
+            ent["frozenAtIso"] = ent.get("frozenAtIso") or ent.get("lastPreKickoffRefreshIso") or ent.get("lockedAtIso") or now_iso
 
         cands = played_by_pair.get((ent["homeTeamId"], ent["awayTeamId"]), [])
         matched = None

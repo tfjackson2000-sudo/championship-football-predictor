@@ -45,6 +45,9 @@ public class MatchPrediction {
     private BookmakerOdds bookmakerOdds;
     private double travelDistanceKm;
     private boolean derbyMatch;
+    /** Live ledger lock indicator: "LOCKED", "LOGGED", "GRADED", or "" */
+    private String ledgerLockStatus = "";
+    private String ledgerLockTimestamp = "";
 
     private List<ScorelineProbability> topScorelines = new ArrayList<>();
     private List<FactorBreakdown> factors = new ArrayList<>();
@@ -153,6 +156,12 @@ public class MatchPrediction {
 
     public boolean isDerbyMatch() { return derbyMatch; }
     public void setDerbyMatch(boolean derbyMatch) { this.derbyMatch = derbyMatch; }
+
+    public String getLedgerLockStatus() { return ledgerLockStatus; }
+    public void setLedgerLockStatus(String ledgerLockStatus) { this.ledgerLockStatus = ledgerLockStatus; }
+
+    public String getLedgerLockTimestamp() { return ledgerLockTimestamp; }
+    public void setLedgerLockTimestamp(String ledgerLockTimestamp) { this.ledgerLockTimestamp = ledgerLockTimestamp; }
 
     public List<ScorelineProbability> getTopScorelines() { return topScorelines; }
     public void setTopScorelines(List<ScorelineProbability> topScorelines) { this.topScorelines = topScorelines; }

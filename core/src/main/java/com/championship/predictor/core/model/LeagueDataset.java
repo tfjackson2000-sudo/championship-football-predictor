@@ -23,6 +23,9 @@ public class LeagueDataset {
     private Map<String, Integer> pointDeductions = new LinkedHashMap<>();
     /** Plain-text summary of the locked-before-kickoff live prediction ledger. */
     private String liveLedgerSummary = "";
+    /** Per-fixture ledger status ("LOCKED", "LOGGED", "GRADED") and UK timestamp string. */
+    private Map<String, String> fixtureLedgerStatus = new LinkedHashMap<>();
+    private Map<String, String> fixtureLedgerTimestamp = new LinkedHashMap<>();
 
     public LeagueDataset() {}
 
@@ -75,4 +78,10 @@ public class LeagueDataset {
 
     public String getLiveLedgerSummary() { return liveLedgerSummary; }
     public void setLiveLedgerSummary(String liveLedgerSummary) { this.liveLedgerSummary = liveLedgerSummary; }
+
+    public Map<String, String> getFixtureLedgerStatus() { return fixtureLedgerStatus; }
+    public void setFixtureLedgerStatus(Map<String, String> fixtureLedgerStatus) { this.fixtureLedgerStatus = fixtureLedgerStatus; }
+
+    public Map<String, String> getFixtureLedgerTimestamp() { return fixtureLedgerTimestamp; }
+    public void setFixtureLedgerTimestamp(Map<String, String> fixtureLedgerTimestamp) { this.fixtureLedgerTimestamp = fixtureLedgerTimestamp; }
 }

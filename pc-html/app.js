@@ -123,6 +123,38 @@ function fmtOdds(dec) {
   return `${bestN / g}/${bestD / g}`;
 }
 
+function getMatchLockInfo(fixtureId, kickoffIso) {
+  const entry = snapshot?.predictionLedger?.entries?.[fixtureId] || null;
+  if (!entry) return { state: 'UNLOGGED', badgeHtml: '', detailText: 'Not yet logged in the 6-hourly pre-kickoff ledger.' };
+  const koMs = kickoffIso ? Date.parse(kickoffIso) : NaN;
+  const freezeMs = !isNaN(koMs) ? (koMs - 60 * 60 * 1000) : NaN;
+  const pastFreeze = !isNaN(freezeMs) && Date.now() >= freezeMs;
+
+  if (entry.status === 'GRADED') {
+    return {
+      state: 'GRADED',
+      entry,
+      badgeHtml: `<span class="badge conf" title="Graded against frozen pre-kickoff call">✅ GRADED</span>`,
+      detailText: `✅ Graded against frozen pre-kickoff call (logged ${formatUkDateTime(entry.lockedAtIso)} UTC).`
+    };
+  }
+  if (entry.status === 'LOCKED' || entry.status === 'AWAITING_RESULT' || pastFreeze) {
+    const frozenAt = entry.frozenAtIso || entry.lastPreKickoffRefreshIso || entry.lockedAtIso;
+    return {
+      state: 'LOCKED',
+      entry,
+      badgeHtml: `<span class="badge value" title="Permanently locked pre-kickoff (${formatUkDateTime(frozenAt)} UTC)">🔒 LOCKED</span>`,
+      detailText: `🔒 Permanently locked pre-kickoff (${formatUkDateTime(frozenAt)} UTC) — frozen 1 hour before kickoff & cannot be altered.`
+    };
+  }
+  return {
+    state: 'LOGGED',
+    entry,
+    badgeHtml: `<span class="badge" style="color:var(--sky);border-color:rgba(56,189,248,0.45);" title="Logged in ledger (${formatUkDateTime(entry.lastPreKickoffRefreshIso || entry.lockedAtIso)} UTC) — permanently freezes 1h before kickoff">📝 LOGGED</span>`,
+    detailText: `📝 Logged in pre-kickoff ledger (last refreshed ${formatUkDateTime(entry.lastPreKickoffRefreshIso || entry.lockedAtIso)} UTC). Auto-refreshes for late injury/weather news until 1 hour before kickoff, then freezes permanently.`
+  };
+}
+
 function renderPredictions() {
   const grid = document.getElementById('predictionsGrid');
   const favId = snapshot.config.favouriteTeamId;
@@ -160,12 +192,14 @@ function renderPredictions() {
     const aPct = Math.max(0, 100 - hPct - dPct);
     const weatherStr = p.weather ? `🌦 ${p.weather.temperatureC.toFixed(1)}°C • ${fmtWind(p.weather.windSpeedKmh)}` : 'Weather N/A';
     const oddsStr = p.bookmakerOdds ? `${esc(p.bookmakerOdds.bookmaker)}: ${fmtOdds(p.bookmakerOdds.homeWinOdds)} / ${fmtOdds(p.bookmakerOdds.drawOdds)} / ${fmtOdds(p.bookmakerOdds.awayWinOdds)}` : '';
+    const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
 
     return `
       <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
         <div class="match-meta">
           <span>${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)}</span>
           <div class="badges-row">
+            ${lockInfo.badgeHtml}
             ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
             ${p.upsetAlert ? '<span class="badge upset">UPSET WATCH</span>' : ''}
             ${p.valueBetNote && p.valueBetNote.startsWith('Value Edge') ? '<span class="badge value">VALUE</span>' : ''}
@@ -519,9 +553,12 @@ function renderLiveLedgerSection(ledger, activeModelId) {
               const mp = (e.modelPredictions && (e.modelPredictions[activeKey] || e.modelPredictions.ADAPTIVE_LEARNER)) || null;
               const mg = (e.modelGrades && (e.modelGrades[activeKey] || e.modelGrades.ADAPTIVE_LEARNER)) || null;
               const ctx = e.contextSnapshot || {};
+              const li = getMatchLockInfo(e.fixtureId, e.kickoffIso);
               const statusCell = e.status === 'GRADED'
                 ? `<strong>${e.actualHomeGoals}-${e.actualAwayGoals} (${e.actualOutcome})</strong> ${mg ? (mg.exactScoreCorrect ? '<span class="badge value">🎯 EXACT</span>' : (mg.outcomeCorrect ? '<span class="badge conf">✓ HIT</span>' : '<span class="badge upset">✕ MISS</span>')) : ''}`
-                : `<span class="badge" style="color:var(--sky);">🔒 Locked Pre-KO</span>`;
+                : (li.state === 'LOCKED'
+                  ? `<span class="badge value">🔒 LOCKED (Frozen)</span>`
+                  : `<span class="badge" style="color:var(--sky);">📝 Logged (Locks 1h pre-KO)</span>`);
               return `
                 <tr>
                   <td class="muted">${esc(formatUkDateTime(e.kickoffIso))}</td>
@@ -924,10 +961,12 @@ function closeModalOnBackdrop(e) {
 
 function renderMatchModal(p) {
   const odds = p.bookmakerOdds || { bookmaker: 'Market', homeWinOdds: 2.2, drawOdds: 3.3, awayWinOdds: 3.1 };
+  const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
   document.getElementById('matchModalContent').innerHTML = `
     <div style="margin-bottom:14px;">
       <div class="muted">Round ${p.round} • ${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)} • Away travel ${fmtDist(p.travelDistanceKm)} ${p.derbyMatch ? '• 🔥 RIVALRY DERBY' : ''}</div>
-      <h2 style="font-size:1.45rem;margin:6px 0;">${esc(p.homeTeamName)} ${p.predictedHomeGoals} - ${p.predictedAwayGoals} ${esc(p.awayTeamName)}</h2>
+      <h2 style="font-size:1.45rem;margin:6px 0;">${esc(p.homeTeamName)} ${p.predictedHomeGoals} - ${p.predictedAwayGoals} ${esc(p.awayTeamName)} ${lockInfo.badgeHtml}</h2>
+      <p style="margin-bottom:6px;font-size:0.84rem;color:var(--sky);">${esc(lockInfo.detailText)}</p>
       <p>${esc(p.tacticalSummary)}</p>
       <p style="margin-top:6px;color:var(--gold);font-weight:600;">${esc(p.valueBetNote)}</p>
     </div>

@@ -199,6 +199,36 @@ public class LiveIntelFetcher {
                 sb.append("• Upcoming round predictions are frozen pre-kickoff with live injuries, weather & odds — auto-graded after full-time.\n");
             }
             dataset.setLiveLedgerSummary(sb.toString().trim());
+            if (root.has("entries") && root.get("entries").isJsonObject()) {
+                Map<String, String> stMap = new LinkedHashMap<>();
+                Map<String, String> tsMap = new LinkedHashMap<>();
+                for (Map.Entry<String, JsonElement> entry : root.getAsJsonObject("entries").entrySet()) {
+                    if (!entry.getValue().isJsonObject()) continue;
+                    JsonObject eo = entry.getValue().getAsJsonObject();
+                    String rawStatus = str(eo, "status", "PRE_MATCH_TRACKING");
+                    String koIso = str(eo, "kickoffIso", "");
+                    boolean pastFreeze = false;
+                    try {
+                        if (!koIso.isEmpty()) {
+                            java.time.Instant koInst = java.time.Instant.parse(koIso.length() == 17 ? koIso.replace("Z", ":00Z") : koIso);
+                            pastFreeze = java.time.Instant.now().isAfter(koInst.minusSeconds(3600));
+                        }
+                    } catch (Exception ignored) {}
+                    String norm = "GRADED".equals(rawStatus) ? "GRADED"
+                            : ("LOCKED".equals(rawStatus) || "AWAITING_RESULT".equals(rawStatus) || pastFreeze ? "LOCKED" : "LOGGED");
+                    stMap.put(entry.getKey(), norm);
+                    String rawTs = str(eo, "frozenAtIso", "");
+                    if (rawTs.isEmpty()) rawTs = str(eo, "lastPreKickoffRefreshIso", "");
+                    if (rawTs.isEmpty()) rawTs = str(eo, "lockedAtIso", "");
+                    if (rawTs.length() >= 16) {
+                        rawTs = rawTs.substring(8, 10) + "/" + rawTs.substring(5, 7) + "/" + rawTs.substring(0, 4)
+                                + " " + rawTs.substring(11, 16) + " UTC";
+                    }
+                    tsMap.put(entry.getKey(), rawTs);
+                }
+                dataset.setFixtureLedgerStatus(stMap);
+                dataset.setFixtureLedgerTimestamp(tsMap);
+            }
         } catch (Exception ignored) {}
     }
 

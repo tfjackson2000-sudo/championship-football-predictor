@@ -448,6 +448,11 @@ public class ChampionshipPredictionEngine {
         pred.setBookmakerOdds(odds);
         pred.setTravelDistanceKm(travelKm);
         pred.setDerbyMatch(isDerby);
+        if (dataset.getFixtureLedgerStatus() != null && dataset.getFixtureLedgerStatus().containsKey(fixture.getId())) {
+            pred.setLedgerLockStatus(dataset.getFixtureLedgerStatus().get(fixture.getId()));
+            pred.setLedgerLockTimestamp(dataset.getFixtureLedgerTimestamp() != null
+                    ? dataset.getFixtureLedgerTimestamp().getOrDefault(fixture.getId(), "") : "");
+        }
         pred.setTopScorelines(poisson.topScorelines);
         pred.setFactors(factors);
         pred.setH2hRecentSummaries(h2hSummaries);
