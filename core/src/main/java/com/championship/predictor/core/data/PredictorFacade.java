@@ -82,6 +82,17 @@ public class PredictorFacade {
         List<LeagueStanding> currentTable = tableSimulator.computeCurrentTable(dataset);
         SelfLearningReport learningReport = selfLearningAnalyzer.analyze(dataset, cfg);
         List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, currentTable, learningReport, cfg);
+        int displayRound = dataset.getCurrentRound();
+        if (dataset.getCompletedRoundCards() != null && !dataset.getCompletedRoundCards().isEmpty()
+                && dataset.getActiveFrontPageRound() > 0) {
+            displayRound = dataset.getActiveFrontPageRound();
+            List<MatchPrediction> merged = new ArrayList<>();
+            for (MatchPrediction mp : roundPredictions) {
+                if (mp.getRound() == displayRound) merged.add(mp);
+            }
+            merged.addAll(dataset.getCompletedRoundCards());
+            roundPredictions = merged;
+        }
         List<TableHorizon> predictedHorizons = tableSimulator.simulateAllHorizons(dataset, currentTable, engine, learningReport, cfg);
         List<PredictedTableRow> predictedTable = predictedHorizons.isEmpty()
                 ? new ArrayList<>()
@@ -90,7 +101,7 @@ public class PredictorFacade {
         DashboardSnapshot snap = new DashboardSnapshot();
         snap.leagueName = dataset.getLeagueName();
         snap.season = dataset.getSeason();
-        snap.currentRound = dataset.getCurrentRound();
+        snap.currentRound = displayRound;
         snap.lastSyncedIso = dataset.getLastSyncedIso();
         snap.syncStatusSummary = dataset.getSyncStatusSummary();
         snap.config = cfg;

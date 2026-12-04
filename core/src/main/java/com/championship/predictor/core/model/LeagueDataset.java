@@ -31,6 +31,8 @@ public class LeagueDataset {
     private int livePendingMatches = 0;
     private double liveExactScorePercent = 0.0;
     private double liveCorrectResultPercent = 0.0;
+    private int activeFrontPageRound = 0;
+    private List<MatchPrediction> completedRoundCards = new ArrayList<>();
 
     public LeagueDataset() {}
 
@@ -101,4 +103,10 @@ public class LeagueDataset {
 
     public double getLiveCorrectResultPercent() { return liveCorrectResultPercent; }
     public void setLiveCorrectResultPercent(double liveCorrectResultPercent) { this.liveCorrectResultPercent = liveCorrectResultPercent; }
+
+    public int getActiveFrontPageRound() { return activeFrontPageRound; }
+    public void setActiveFrontPageRound(int activeFrontPageRound) { this.activeFrontPageRound = activeFrontPageRound; }
+
+    public List<MatchPrediction> getCompletedRoundCards() { return completedRoundCards; }
+    public void setCompletedRoundCards(List<MatchPrediction> completedRoundCards) { this.completedRoundCards = completedRoundCards; }
 }

@@ -48,6 +48,12 @@ public class MatchPrediction {
     /** Live ledger lock indicator: "LOCKED", "LOGGED", "GRADED", or "" */
     private String ledgerLockStatus = "";
     private String ledgerLockTimestamp = "";
+    /** Finished-match grading fields for completed matches staying at the bottom of the current round. */
+    private boolean finished;
+    private int actualHomeGoals;
+    private int actualAwayGoals;
+    /** "EXACT", "CORRECT", "WRONG", or "" */
+    private String gradeResult = "";
 
     private List<ScorelineProbability> topScorelines = new ArrayList<>();
     private List<FactorBreakdown> factors = new ArrayList<>();
@@ -162,6 +168,18 @@ public class MatchPrediction {
 
     public String getLedgerLockTimestamp() { return ledgerLockTimestamp; }
     public void setLedgerLockTimestamp(String ledgerLockTimestamp) { this.ledgerLockTimestamp = ledgerLockTimestamp; }
+
+    public boolean isFinished() { return finished; }
+    public void setFinished(boolean finished) { this.finished = finished; }
+
+    public int getActualHomeGoals() { return actualHomeGoals; }
+    public void setActualHomeGoals(int actualHomeGoals) { this.actualHomeGoals = actualHomeGoals; }
+
+    public int getActualAwayGoals() { return actualAwayGoals; }
+    public void setActualAwayGoals(int actualAwayGoals) { this.actualAwayGoals = actualAwayGoals; }
+
+    public String getGradeResult() { return gradeResult; }
+    public void setGradeResult(String gradeResult) { this.gradeResult = gradeResult; }
 
     public List<ScorelineProbability> getTopScorelines() { return topScorelines; }
     public void setTopScorelines(List<ScorelineProbability> topScorelines) { this.topScorelines = topScorelines; }

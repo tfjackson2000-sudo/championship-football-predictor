@@ -1415,7 +1415,57 @@ const ChampionshipEngine = (() => {
     const currentTable = computeCurrentTable(activeDataset);
     const standingMap = Object.fromEntries(currentTable.map(r => [r.teamId, r]));
     const learningReport = runSelfLearningAnalysis(activeDataset, persisted.config);
-    const roundPredictions = fixtures.map(f => predictFixture(f, teamMap[f.homeTeamId], teamMap[f.awayTeamId], activeDataset, standingMap, learningReport, persisted.config));
+    let roundPredictions = fixtures.map(f => predictFixture(f, teamMap[f.homeTeamId], teamMap[f.awayTeamId], activeDataset, standingMap, learningReport, persisted.config));
+
+    // Keep finished matches from the active round on the front page (at the bottom) until 24h after the round completes!
+    const ledger = activeDataset.predictionLedger;
+    const activeKey = persisted.config.activeModelProfile || 'ADAPTIVE_LEARNER';
+    const displayRound = (ledger && ledger.activeFrontPageRound) ? ledger.activeFrontPageRound : activeDataset.currentRound;
+    const completedRoundCards = [];
+    if (ledger && ledger.entries) {
+      Object.values(ledger.entries).forEach(ent => {
+        if (ent.status !== 'GRADED' || Number(ent.round) !== Number(displayRound)) return;
+        const ht = teamMap[ent.homeTeamId], at = teamMap[ent.awayTeamId];
+        if (!ht || !at) return;
+        const mp = (ent.modelPredictions && (ent.modelPredictions[activeKey] || ent.modelPredictions.ADAPTIVE_LEARNER)) || {};
+        const mg = (ent.modelGrades && (ent.modelGrades[activeKey] || ent.modelGrades.ADAPTIVE_LEARNER)) || {};
+        const gradeResult = mg.exactScoreCorrect ? 'EXACT' : (mg.outcomeCorrect ? 'CORRECT' : 'WRONG');
+        completedRoundCards.push({
+          fixtureId: ent.fixtureId,
+          round: ent.round,
+          kickoffIso: ent.kickoffIso,
+          homeTeamId: ht.id, homeTeamName: ht.name, homeShortName: ht.shortName, homeColorHex: ht.primaryColorHex,
+          awayTeamId: at.id, awayTeamName: at.name, awayShortName: at.shortName, awayColorHex: at.primaryColorHex,
+          stadiumName: ht.stadium ? ht.stadium.name : '',
+          finished: true,
+          actualHomeGoals: ent.actualHomeGoals ?? 0,
+          actualAwayGoals: ent.actualAwayGoals ?? 0,
+          predictedHomeGoals: mp.predHomeGoals ?? 0,
+          predictedAwayGoals: mp.predAwayGoals ?? 0,
+          homeWinProbability: mp.homeProb ?? 0.34,
+          drawProbability: mp.drawProb ?? 0.32,
+          awayWinProbability: mp.awayProb ?? 0.34,
+          pureModelHomeProb: mp.homeProb ?? 0.34,
+          pureModelDrawProb: mp.drawProb ?? 0.32,
+          pureModelAwayProb: mp.awayProb ?? 0.34,
+          expectedHomeGoals: mp.predHomeGoals ?? 1.0,
+          expectedAwayGoals: mp.predAwayGoals ?? 1.0,
+          bttsProbability: 0.5, over25Probability: 0.5,
+          gradeResult,
+          confidenceScore: Math.round(Math.max(mp.homeProb || 0, mp.drawProb || 0, mp.awayProb || 0) * 100),
+          upsetAlert: false,
+          derbyMatch: ht.rivalTeamIds.includes(at.id) || at.rivalTeamIds.includes(ht.id),
+          valueBetNote: `Locked pre-kickoff prediction (${activeKey.replace('_', ' ')}): ${mp.predHomeGoals ?? 0}-${mp.predAwayGoals ?? 0} • Result: ${gradeResult}`,
+          tacticalSummary: `Full-Time: ${ht.name} ${ent.actualHomeGoals ?? 0} - ${ent.actualAwayGoals ?? 0} ${at.name}. Pre-kickoff locked call was ${mp.predHomeGoals ?? 0} - ${mp.predAwayGoals ?? 0}.`,
+          travelDistanceKm: haversineKm(ht.stadium.latitude, ht.stadium.longitude, at.stadium.latitude, at.stadium.longitude),
+          topScorelines: [], factors: [], h2hRecentSummaries: [], homeInjuries: [], awayInjuries: [], relatedNews: []
+        });
+      });
+    }
+    if (completedRoundCards.length > 0) {
+      roundPredictions = roundPredictions.filter(p => Number(p.round) === Number(displayRound));
+    }
+
     const predictedHorizons = simulateAllHorizons(activeDataset, currentTable, learningReport, persisted.config);
     const predictedTable = predictedHorizons.length ? predictedHorizons[predictedHorizons.length - 1].rows : [];
 
@@ -1424,12 +1474,13 @@ const ChampionshipEngine = (() => {
     return {
       leagueName: activeDataset.leagueName,
       season: activeDataset.season,
-      currentRound: activeDataset.currentRound,
+      currentRound: displayRound,
       lastSyncedIso: activeDataset.lastSyncedIso,
       syncStatusSummary: activeDataset.syncStatusSummary,
       config: { ...persisted.config },
       teams: activeDataset.teams,
       roundPredictions,
+      completedRoundCards,
       currentTable,
       predictedTable,
       predictedHorizons,

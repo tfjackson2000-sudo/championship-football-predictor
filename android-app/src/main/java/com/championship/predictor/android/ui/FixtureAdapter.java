@@ -57,29 +57,55 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
         boolean isFav = favouriteTeamId.equals(p.getHomeTeamId()) || favouriteTeamId.equals(p.getAwayTeamId());
 
         GradientDrawable cardBg = new GradientDrawable();
-        cardBg.setColor(Color.parseColor("#111C31"));
+        cardBg.setColor(Color.parseColor(p.isFinished() ? "#0E172A" : "#111C31"));
         cardBg.setCornerRadius(28f);
-        cardBg.setStroke(isFav ? 4 : 2, Color.parseColor(isFav ? "#F59E0B" : "#253657"));
+        String borderHex = isFav ? "#F59E0B" : "#253657";
+        if (p.isFinished()) {
+            borderHex = "EXACT".equals(p.getGradeResult()) ? "#F59E0B"
+                    : ("CORRECT".equals(p.getGradeResult()) ? "#10B981" : "#EF4444");
+        }
+        cardBg.setStroke(isFav || p.isFinished() ? 3 : 2, Color.parseColor(borderHex));
         h.cardRoot.setBackground(cardBg);
 
         String kickoff = formatUkKickoff(p.getKickoffIso());
-        h.tvMeta.setText(kickoff);
+        h.tvMeta.setText(p.isFinished() ? ("FT • " + kickoff) : kickoff);
 
-        StringBuilder badges = new StringBuilder();
-        if ("LOCKED".equals(p.getLedgerLockStatus())) badges.append("🔒 LOCKED • ");
-        else if ("LOGGED".equals(p.getLedgerLockStatus())) badges.append("🔄 PROVISIONAL • ");
-        else if ("GRADED".equals(p.getLedgerLockStatus())) badges.append("✅ GRADED • ");
-        if (p.isDerbyMatch()) badges.append("DERBY • ");
-        badges.append(p.getConfidenceScore()).append("%");
-        h.tvBadges.setText(badges.toString());
+        if (p.isFinished()) {
+            if ("EXACT".equals(p.getGradeResult())) {
+                h.tvBadges.setText("🎯 EXACT SCORE");
+                h.tvBadges.setTextColor(Color.parseColor("#FDE68A"));
+            } else if ("CORRECT".equals(p.getGradeResult())) {
+                h.tvBadges.setText("✅ CORRECT");
+                h.tvBadges.setTextColor(Color.parseColor("#6EE7B7"));
+            } else {
+                h.tvBadges.setText("❌ WRONG");
+                h.tvBadges.setTextColor(Color.parseColor("#FCA5A5"));
+            }
+        } else {
+            StringBuilder badges = new StringBuilder();
+            if ("LOCKED".equals(p.getLedgerLockStatus())) badges.append("🔒 LOCKED • ");
+            else if ("LOGGED".equals(p.getLedgerLockStatus())) badges.append("🔄 PROVISIONAL • ");
+            if (p.isDerbyMatch()) badges.append("DERBY • ");
+            badges.append(p.getConfidenceScore()).append("%");
+            h.tvBadges.setText(badges.toString());
+            h.tvBadges.setTextColor(Color.parseColor("#F59E0B"));
+        }
 
         styleCrest(h.tvHomeCrest, p.getHomeShortName(), p.getHomeColorHex());
         styleCrest(h.tvAwayCrest, p.getAwayShortName(), p.getAwayColorHex());
 
         h.tvHomeName.setText(p.getHomeTeamName());
         h.tvAwayName.setText(p.getAwayTeamName());
-        h.tvPredScore.setText(p.getPredictedHomeGoals() + " - " + p.getPredictedAwayGoals());
-        h.tvPredXg.setText(String.format(Locale.UK, "xG %.2f-%.2f", p.getExpectedHomeGoals(), p.getExpectedAwayGoals()));
+        if (p.isFinished()) {
+            h.tvPredScore.setText(p.getActualHomeGoals() + " - " + p.getActualAwayGoals());
+            h.tvPredScore.setTextColor(Color.parseColor("#F8FAFC"));
+            h.tvPredXg.setVisibility(View.VISIBLE);
+            h.tvPredXg.setText("Pred " + p.getPredictedHomeGoals() + " - " + p.getPredictedAwayGoals());
+        } else {
+            h.tvPredScore.setText(p.getPredictedHomeGoals() + " - " + p.getPredictedAwayGoals());
+            h.tvPredScore.setTextColor(Color.parseColor("#10B981"));
+            h.tvPredXg.setVisibility(View.GONE);
+        }
 
         int hp = (int) Math.round(p.getHomeWinProbability() * 100);
         int dp = (int) Math.round(p.getDrawProbability() * 100);

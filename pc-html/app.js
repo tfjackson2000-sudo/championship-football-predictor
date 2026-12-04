@@ -210,13 +210,55 @@ function renderPredictions() {
     }
   }
 
-  grid.innerHTML = items.map(p => {
+  const renderCard = p => {
     const isFav = p.homeTeamId === favId || p.awayTeamId === favId;
     const hPct = Math.round(p.homeWinProbability * 100);
     const dPct = Math.round(p.drawProbability * 100);
     const aPct = Math.max(0, 100 - hPct - dPct);
-    const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
 
+    if (p.finished) {
+      const gradeBadge = p.gradeResult === 'EXACT'
+        ? '<span class="badge value">🎯 EXACT SCORE</span>'
+        : (p.gradeResult === 'CORRECT'
+          ? '<span class="badge conf">✅ CORRECT</span>'
+          : '<span class="badge upset">❌ WRONG</span>');
+      const cardCls = p.gradeResult === 'EXACT' ? 'finished-exact'
+        : (p.gradeResult === 'CORRECT' ? 'finished-correct' : 'finished-wrong');
+      return `
+        <div class="match-card finished-card ${cardCls}" onclick="openMatchModal('${p.fixtureId}')">
+          <div class="match-meta">
+            <span>FT • ${formatUkDateTime(p.kickoffIso)}</span>
+            <div class="badges-row">${gradeBadge}</div>
+          </div>
+          <div class="match-teams-row">
+            <div class="team-col">
+              <div class="crest" style="background:${p.homeColorHex}">${esc(p.homeShortName)}</div>
+              <div class="team-name">${esc(p.homeTeamName)}</div>
+            </div>
+            <div class="score-pill">
+              <div class="score-main" style="color:#f8fafc;">${p.actualHomeGoals} - ${p.actualAwayGoals}</div>
+              <div class="score-xg">Pred ${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
+            </div>
+            <div class="team-col away">
+              <div class="team-name">${esc(p.awayTeamName)}</div>
+              <div class="crest" style="background:${p.awayColorHex}">${esc(p.awayShortName)}</div>
+            </div>
+          </div>
+          <div class="prob-bar">
+            <div class="prob-h" style="width:${hPct}%"></div>
+            <div class="prob-d" style="width:${dPct}%"></div>
+            <div class="prob-a" style="width:${aPct}%"></div>
+          </div>
+          <div class="prob-labels">
+            <span>${esc(p.homeShortName)} ${hPct}%</span>
+            <span>Draw ${dPct}%</span>
+            <span>${esc(p.awayShortName)} ${aPct}%</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
     return `
       <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
         <div class="match-meta">
@@ -254,7 +296,18 @@ function renderPredictions() {
         </div>
       </div>
     `;
-  }).join('');
+  };
+
+  let completed = (snapshot.completedRoundCards || []).slice();
+  if (predFilter === 'FAV') completed = completed.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
+  completed.sort((a, b) => (b.kickoffIso || '').localeCompare(a.kickoffIso || ''));
+
+  const upcomingHtml = items.map(renderCard).join('');
+  const completedHtml = completed.length
+    ? `<div style="grid-column:1/-1;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Completed This Round (Round ${snapshot.currentRound})</div>`
+      + completed.map(renderCard).join('')
+    : '';
+  grid.innerHTML = upcomingHtml + completedHtml;
 }
 
 function renderLeagueTable() {
@@ -958,7 +1011,8 @@ function renderSettingsAndToggles() {
 }
 
 function openMatchModal(fixtureId) {
-  const match = snapshot.roundPredictions.find(p => p.fixtureId === fixtureId);
+  const match = snapshot.roundPredictions.find(p => p.fixtureId === fixtureId)
+    || (snapshot.completedRoundCards || []).find(p => p.fixtureId === fixtureId);
   if (!match) return;
   activeModalFixtureId = fixtureId;
   renderMatchModal(match);

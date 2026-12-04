@@ -161,6 +161,10 @@ public class PredictionsFragment extends Fragment {
             filtered.add(p);
         }
         filtered.sort((a, b) -> {
+            // Finished matches from the current round ALWAYS drop cleanly to the bottom!
+            if (a.isFinished() != b.isFinished()) {
+                return Boolean.compare(a.isFinished(), b.isFinished());
+            }
             if (sortIndex == 1) {
                 int af = (favId.equals(a.getHomeTeamId()) || favId.equals(a.getAwayTeamId())) ? 0 : 1;
                 int bf = (favId.equals(b.getHomeTeamId()) || favId.equals(b.getAwayTeamId())) ? 0 : 1;

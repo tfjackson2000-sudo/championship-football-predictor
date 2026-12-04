@@ -4,6 +4,7 @@ import com.championship.predictor.core.model.BookmakerOdds;
 import com.championship.predictor.core.model.Fixture;
 import com.championship.predictor.core.model.InjuryReport;
 import com.championship.predictor.core.model.LeagueDataset;
+import com.championship.predictor.core.model.MatchPrediction;
 import com.championship.predictor.core.model.MatchResult;
 import com.championship.predictor.core.model.NewsItem;
 import com.championship.predictor.core.model.RemainingFixture;
@@ -211,6 +212,12 @@ public class LiveIntelFetcher {
                 sb.append("• Upcoming round predictions are frozen pre-kickoff with live injuries, weather & odds — auto-graded after full-time.\n");
             }
             dataset.setLiveLedgerSummary(sb.toString().trim());
+            int activeFrontRound = root.has("activeFrontPageRound")
+                    ? root.get("activeFrontPageRound").getAsInt() : dataset.getCurrentRound();
+            dataset.setActiveFrontPageRound(activeFrontRound);
+            Map<String, Team> teamMap = dataset.teamMap();
+            List<MatchPrediction> completedCards = new ArrayList<>();
+
             if (root.has("entries") && root.get("entries").isJsonObject()) {
                 Map<String, String> stMap = new LinkedHashMap<>();
                 Map<String, String> tsMap = new LinkedHashMap<>();
@@ -237,9 +244,62 @@ public class LiveIntelFetcher {
                                 + " " + rawTs.substring(11, 16) + " UTC";
                     }
                     tsMap.put(entry.getKey(), rawTs);
+
+                    // Build completed front-page cards for finished matches in the active round!
+                    int entRound = eo.has("round") ? eo.get("round").getAsInt() : activeFrontRound;
+                    if ("GRADED".equals(rawStatus) && entRound == activeFrontRound) {
+                        String hid = str(eo, "homeTeamId", "");
+                        String aid = str(eo, "awayTeamId", "");
+                        Team ht = teamMap.get(hid);
+                        Team at = teamMap.get(aid);
+                        if (ht != null && at != null) {
+                            MatchPrediction cp = new MatchPrediction();
+                            cp.setFixtureId(entry.getKey());
+                            cp.setRound(entRound);
+                            cp.setKickoffIso(koIso);
+                            cp.setHomeTeamId(hid);
+                            cp.setHomeTeamName(ht.getName());
+                            cp.setHomeShortName(ht.getShortName());
+                            cp.setHomeColorHex(ht.getPrimaryColorHex());
+                            cp.setAwayTeamId(aid);
+                            cp.setAwayTeamName(at.getName());
+                            cp.setAwayShortName(at.getShortName());
+                            cp.setAwayColorHex(at.getPrimaryColorHex());
+                            cp.setStadiumName(ht.getStadium() != null ? ht.getStadium().getName() : "");
+                            cp.setFinished(true);
+                            cp.setLedgerLockStatus("GRADED");
+                            cp.setLedgerLockTimestamp(rawTs);
+                            cp.setActualHomeGoals(eo.has("actualHomeGoals") ? eo.get("actualHomeGoals").getAsInt() : 0);
+                            cp.setActualAwayGoals(eo.has("actualAwayGoals") ? eo.get("actualAwayGoals").getAsInt() : 0);
+                            JsonObject mpObj = eo.has("modelPredictions") && eo.get("modelPredictions").isJsonObject()
+                                    ? eo.getAsJsonObject("modelPredictions").getAsJsonObject("ADAPTIVE_LEARNER") : null;
+                            if (mpObj != null) {
+                                cp.setPredictedHomeGoals(mpObj.has("predHomeGoals") ? mpObj.get("predHomeGoals").getAsInt() : 0);
+                                cp.setPredictedAwayGoals(mpObj.has("predAwayGoals") ? mpObj.get("predAwayGoals").getAsInt() : 0);
+                                cp.setHomeWinProbability(mpObj.has("homeProb") ? mpObj.get("homeProb").getAsDouble() : 0.34);
+                                cp.setDrawProbability(mpObj.has("drawProb") ? mpObj.get("drawProb").getAsDouble() : 0.32);
+                                cp.setAwayWinProbability(mpObj.has("awayProb") ? mpObj.get("awayProb").getAsDouble() : 0.34);
+                            }
+                            JsonObject mgObj = eo.has("modelGrades") && eo.get("modelGrades").isJsonObject()
+                                    ? eo.getAsJsonObject("modelGrades").getAsJsonObject("ADAPTIVE_LEARNER") : null;
+                            if (mgObj != null) {
+                                boolean ex = mgObj.has("exactScoreCorrect") && mgObj.get("exactScoreCorrect").getAsBoolean();
+                                boolean ok = mgObj.has("outcomeCorrect") && mgObj.get("outcomeCorrect").getAsBoolean();
+                                cp.setGradeResult(ex ? "EXACT" : (ok ? "CORRECT" : "WRONG"));
+                            } else {
+                                cp.setGradeResult("WRONG");
+                            }
+                            cp.setTacticalSummary(String.format(java.util.Locale.UK,
+                                    "Full-Time: %s %d - %d %s (Locked pre-kickoff prediction: %d - %d • %s).",
+                                    ht.getName(), cp.getActualHomeGoals(), cp.getActualAwayGoals(), at.getName(),
+                                    cp.getPredictedHomeGoals(), cp.getPredictedAwayGoals(), cp.getGradeResult()));
+                            completedCards.add(cp);
+                        }
+                    }
                 }
                 dataset.setFixtureLedgerStatus(stMap);
                 dataset.setFixtureLedgerTimestamp(tsMap);
+                dataset.setCompletedRoundCards(completedCards);
             }
         } catch (Exception ignored) {}
     }

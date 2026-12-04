@@ -311,6 +311,7 @@ def main():
     entries = st.get("children", [{}])[0].get("standings", {}).get("entries", [])
     deductions = {}
     elo_overrides = {}
+    games_played_by_club = {}
     max_played = 18
     for e in entries:
         tid = BY_ESPN.get(str(e.get("team", {}).get("id", "")))
@@ -321,6 +322,7 @@ def main():
         pts = int(round(stats.get("points", 0)))
         gd = int(round(stats.get("pointDifferential", 0)))
         ded = int(round(abs(stats.get("deductions", 0))))
+        games_played_by_club[tid] = gp
         if gp > max_played:
             max_played = gp
         if ded > 0:
@@ -471,7 +473,10 @@ def main():
         except Exception:
             pass
 
-    # Build upcoming 12-match round from remaining_fixtures
+    # Active round stays on Round R until all 12 matches of Round R finish (e.g. 216..227 played = Round 19)
+    active_round = (len(season_results) // 12) + 1 if season_results else (max_played + 1)
+
+    # Build upcoming 12-match slate from remaining_fixtures, accurately tagging current vs next round
     upcoming_round = []
     for rf in remaining_fixtures[:12]:
         ko = rf["kickoffIso"]
@@ -484,9 +489,12 @@ def main():
                 return max(2, min(14, diff))
             except Exception:
                 return 6
+        h_gp = games_played_by_club.get(rf["homeTeamId"], active_round - 1)
+        a_gp = games_played_by_club.get(rf["awayTeamId"], active_round - 1)
+        fix_round = active_round if (h_gp < active_round and a_gp < active_round) else (active_round + 1)
         upcoming_round.append({
             "id": rf["id"],
-            "round": max_played + 1,
+            "round": fix_round,
             "kickoffIso": ko,
             "homeTeamId": rf["homeTeamId"],
             "awayTeamId": rf["awayTeamId"],
@@ -632,7 +640,7 @@ def main():
     output = {
         "generatedIso": now_iso,
         "season": "2026/27",
-        "currentRound": max_played + 1,
+        "currentRound": active_round,
         "pointDeductions": deductions,
         "eloRatings": elo_overrides,
         "managers": managers_map,

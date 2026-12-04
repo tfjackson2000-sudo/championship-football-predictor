@@ -138,6 +138,10 @@ body {
 }
 .match-card:hover { transform: translateY(-2px); border-color: var(--sky); }
 .match-card.fav-match { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+.match-card.finished-card { background: rgba(14, 23, 42, 0.9); }
+.match-card.finished-exact { border-color: var(--gold); }
+.match-card.finished-correct { border-color: var(--emerald); }
+.match-card.finished-wrong { border-color: rgba(239, 68, 68, 0.65); }
 
 .match-meta {
   display: flex; justify-content: space-between; align-items: center;

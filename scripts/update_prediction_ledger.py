@@ -686,7 +686,28 @@ def main():
     if any(s["gradedMatches"] > 0 for s in summary):
         summary.sort(key=lambda x: (x["brierScore"], -x["accuracyPercent"]))
 
+    # 5. Determine which round stays on the front page:
+    #    - Keep the current round on the front page while any of its matches are ungraded
+    #    - Once ALL matches of a round finish, keep the completed round visible for 24h after its last kickoff!
+    by_round = {}
+    for ent in entries.values():
+        r_num = int(ent.get("round", cur_rnd))
+        by_round.setdefault(r_num, []).append(ent)
+
+    active_front_round = cur_rnd
+    if by_round:
+        ungraded_rounds = sorted(r for r, lst in by_round.items() if any(e.get("status") != "GRADED" for e in lst))
+        if ungraded_rounds:
+            active_front_round = ungraded_rounds[0]
+        else:
+            latest_r = max(by_round.keys())
+            ko_times = [parse_iso_utc(e.get("kickoffIso")) for e in by_round[latest_r]]
+            ko_times = [t for t in ko_times if t is not None]
+            if ko_times and now < (max(ko_times) + dt.timedelta(hours=24)):
+                active_front_round = latest_r
+
     ledger["lastUpdatedIso"] = now_iso
+    ledger["activeFrontPageRound"] = active_front_round
     ledger["totalLocked"] = len(entries)
     ledger["totalGraded"] = sum(1 for e in entries.values() if e.get("status") == "GRADED")
     ledger["totalPending"] = sum(1 for e in entries.values() if e.get("status") != "GRADED")
