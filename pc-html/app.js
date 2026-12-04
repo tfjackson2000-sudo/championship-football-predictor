@@ -206,10 +206,10 @@ function renderPredictions() {
     return `
       <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
         <div class="match-meta">
-          <span>${formatKickoff(p.kickoffIso)}</span>
+          <span>${formatUkDateTime(p.kickoffIso)}</span>
           <div class="badges-row">
-            ${lockInfo.badgeHtml}
             ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
+            ${lockInfo.badgeHtml}
             <span class="badge conf">${p.confidenceScore}%</span>
           </div>
         </div>
