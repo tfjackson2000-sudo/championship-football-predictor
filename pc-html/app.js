@@ -186,14 +186,28 @@ function renderPredictions() {
   }
 
   const strip = document.getElementById('headlineStatsStrip');
-  const lr = snapshot.learningReport;
-  if (strip && lr && lr.matchesEvaluated > 0) {
-    const wrongPct = Math.max(0, 100 - lr.outcomeAccuracyPercent);
-    strip.innerHTML = `
-      <div class="kpi-box"><div class="kpi-label">🎯 Correct Score (${lr.matchesEvaluated}g)</div><div class="kpi-value" style="color:var(--gold);">${lr.exactScorePercent.toFixed(1)}%</div></div>
-      <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">${lr.outcomeAccuracyPercent.toFixed(1)}%</div></div>
-      <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}%</div></div>
-    `;
+  const ledger = snapshot.predictionLedger;
+  if (strip) {
+    const activeKey = snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER';
+    const liveRow = (ledger?.liveModelSummary || []).find(m => m.modelId === activeKey)
+      || (ledger?.liveModelSummary || [])[0];
+    const graded = liveRow ? (liveRow.gradedMatches || 0) : (ledger?.totalGraded || 0);
+    const pending = ledger?.totalPending || (snapshot.roundPredictions ? snapshot.roundPredictions.length : 12);
+    if (graded > 0 && liveRow) {
+      const wrongPct = Math.max(0, 100 - liveRow.accuracyPercent);
+      strip.innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score (Live • ${graded} ${graded === 1 ? 'game' : 'games'})</div><div class="kpi-value" style="color:var(--gold);">${liveRow.exactScorePercent.toFixed(1)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">✅ Correct Result (Live)</div><div class="kpi-value" style="color:var(--emerald);">${liveRow.accuracyPercent.toFixed(1)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">❌ Wrong (Live)</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}%</div></div>
+      `;
+    } else {
+      strip.innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">—</div></div>
+        <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">—</div></div>
+        <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">—</div></div>
+        <div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);padding:0 2px;">🔒 Live Track Record: 0 graded (${pending} upcoming matches pending full-time)</div>
+      `;
+    }
   }
 
   grid.innerHTML = items.map(p => {

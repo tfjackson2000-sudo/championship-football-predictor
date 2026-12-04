@@ -176,6 +176,18 @@ public class LiveIntelFetcher {
             int totalLocked = root.has("totalLocked") ? root.get("totalLocked").getAsInt() : 0;
             int totalGraded = root.has("totalGraded") ? root.get("totalGraded").getAsInt() : 0;
             int totalPending = root.has("totalPending") ? root.get("totalPending").getAsInt() : 0;
+            dataset.setLiveGradedMatches(totalGraded);
+            dataset.setLivePendingMatches(totalPending);
+            if (totalGraded > 0 && root.has("liveModelSummary") && root.get("liveModelSummary").isJsonArray()) {
+                for (JsonElement el : root.getAsJsonArray("liveModelSummary")) {
+                    JsonObject m = el.getAsJsonObject();
+                    if ("ADAPTIVE_LEARNER".equals(str(m, "modelId", "")) || dataset.getLiveCorrectResultPercent() == 0.0) {
+                        dataset.setLiveExactScorePercent(m.has("exactScorePercent") ? m.get("exactScorePercent").getAsDouble() : 0.0);
+                        dataset.setLiveCorrectResultPercent(m.has("accuracyPercent") ? m.get("accuracyPercent").getAsDouble() : 0.0);
+                        if ("ADAPTIVE_LEARNER".equals(str(m, "modelId", ""))) break;
+                    }
+                }
+            }
             String started = str(root, "ledgerStartedIso", "");
             if (started.length() >= 10) {
                 started = started.substring(8, 10) + "/" + started.substring(5, 7) + "/" + started.substring(0, 4);

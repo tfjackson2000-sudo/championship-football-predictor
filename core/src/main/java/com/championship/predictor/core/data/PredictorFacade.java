@@ -43,6 +43,10 @@ public class PredictorFacade {
         public List<TableHorizon> predictedHorizons;
         public SelfLearningReport learningReport;
         public String liveLedgerSummary;
+        public int liveGradedMatches;
+        public int livePendingMatches;
+        public double liveExactScorePercent;
+        public double liveCorrectResultPercent;
         public List<InjuryReport> allInjuries;
         public List<NewsItem> allNews;
 
@@ -97,6 +101,10 @@ public class PredictorFacade {
         snap.predictedHorizons = predictedHorizons;
         snap.learningReport = learningReport;
         snap.liveLedgerSummary = dataset.getLiveLedgerSummary();
+        snap.liveGradedMatches = dataset.getLiveGradedMatches();
+        snap.livePendingMatches = dataset.getLivePendingMatches();
+        snap.liveExactScorePercent = dataset.getLiveExactScorePercent();
+        snap.liveCorrectResultPercent = dataset.getLiveCorrectResultPercent();
         snap.allInjuries = new ArrayList<>(dataset.getInjuries());
         snap.allNews = new ArrayList<>(dataset.getNewsItems());
 

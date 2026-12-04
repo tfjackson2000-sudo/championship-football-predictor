@@ -26,6 +26,11 @@ public class LeagueDataset {
     /** Per-fixture ledger status ("LOCKED", "LOGGED", "GRADED") and UK timestamp string. */
     private Map<String, String> fixtureLedgerStatus = new LinkedHashMap<>();
     private Map<String, String> fixtureLedgerTimestamp = new LinkedHashMap<>();
+    /** Live-only locked-before-kickoff headline stats (excludes pre-launch backtests). */
+    private int liveGradedMatches = 0;
+    private int livePendingMatches = 0;
+    private double liveExactScorePercent = 0.0;
+    private double liveCorrectResultPercent = 0.0;
 
     public LeagueDataset() {}
 
@@ -84,4 +89,16 @@ public class LeagueDataset {
 
     public Map<String, String> getFixtureLedgerTimestamp() { return fixtureLedgerTimestamp; }
     public void setFixtureLedgerTimestamp(Map<String, String> fixtureLedgerTimestamp) { this.fixtureLedgerTimestamp = fixtureLedgerTimestamp; }
+
+    public int getLiveGradedMatches() { return liveGradedMatches; }
+    public void setLiveGradedMatches(int liveGradedMatches) { this.liveGradedMatches = liveGradedMatches; }
+
+    public int getLivePendingMatches() { return livePendingMatches; }
+    public void setLivePendingMatches(int livePendingMatches) { this.livePendingMatches = livePendingMatches; }
+
+    public double getLiveExactScorePercent() { return liveExactScorePercent; }
+    public void setLiveExactScorePercent(double liveExactScorePercent) { this.liveExactScorePercent = liveExactScorePercent; }
+
+    public double getLiveCorrectResultPercent() { return liveCorrectResultPercent; }
+    public void setLiveCorrectResultPercent(double liveCorrectResultPercent) { this.liveCorrectResultPercent = liveCorrectResultPercent; }
 }

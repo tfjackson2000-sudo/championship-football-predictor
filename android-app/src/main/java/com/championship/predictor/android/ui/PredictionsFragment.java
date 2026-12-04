@@ -134,14 +134,23 @@ public class PredictionsFragment extends Fragment {
         updateFilterPillStyles();
         tvRoundHeader.setText("Round " + latestSnapshot.currentRound + " Match Predictions");
 
-        SelfLearningReport lr = latestSnapshot.learningReport;
-        if (lr != null && lr.matchesEvaluated > 0) {
-            double wrongPct = Math.max(0.0, 100.0 - lr.outcomeAccuracyPercent);
+        int graded = latestSnapshot.liveGradedMatches;
+        int pending = latestSnapshot.livePendingMatches > 0
+                ? latestSnapshot.livePendingMatches
+                : (latestSnapshot.roundPredictions != null ? latestSnapshot.roundPredictions.size() : 12);
+        if (graded > 0) {
+            double wrongPct = Math.max(0.0, 100.0 - latestSnapshot.liveCorrectResultPercent);
             tvHeadlineStatsLabel.setText(String.format(Locale.UK,
-                    "2026/27 Season Track Record (%d matches)", lr.matchesEvaluated));
-            tvStatExact.setText(String.format(Locale.UK, "%.1f%%", lr.exactScorePercent));
-            tvStatResult.setText(String.format(Locale.UK, "%.1f%%", lr.outcomeAccuracyPercent));
+                    "🔒 Live Track Record (%d %s graded)", graded, graded == 1 ? "game" : "games"));
+            tvStatExact.setText(String.format(Locale.UK, "%.1f%%", latestSnapshot.liveExactScorePercent));
+            tvStatResult.setText(String.format(Locale.UK, "%.1f%%", latestSnapshot.liveCorrectResultPercent));
             tvStatWrong.setText(String.format(Locale.UK, "%.1f%%", wrongPct));
+        } else {
+            tvHeadlineStatsLabel.setText(String.format(Locale.UK,
+                    "🔒 Live Track Record (0 graded • %d pending)", pending));
+            tvStatExact.setText("—");
+            tvStatResult.setText("—");
+            tvStatWrong.setText("—");
         }
         String favId = latestSnapshot.config != null ? latestSnapshot.config.getFavouriteTeamId() : "";
         List<MatchPrediction> filtered = new ArrayList<>();
