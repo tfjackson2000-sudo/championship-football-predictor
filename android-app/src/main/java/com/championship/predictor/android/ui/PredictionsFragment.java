@@ -1,5 +1,7 @@
 package com.championship.predictor.android.ui;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,9 +24,11 @@ import com.championship.predictor.android.AppStateViewModel;
 import com.championship.predictor.android.R;
 import com.championship.predictor.core.data.PredictorFacade;
 import com.championship.predictor.core.model.MatchPrediction;
+import com.championship.predictor.core.model.SelfLearningReport;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class PredictionsFragment extends Fragment {
     private AppStateViewModel viewModel;
@@ -33,6 +37,11 @@ public class PredictionsFragment extends Fragment {
     private int sortIndex = 0; // 0=Kickoff, 1=FavFirst, 2=Confidence, 3=Upset, 4=xG, 5=A-Z
     private PredictorFacade.DashboardSnapshot latestSnapshot;
     private TextView tvRoundHeader;
+    private TextView tvHeadlineStatsLabel;
+    private TextView tvStatExact;
+    private TextView tvStatResult;
+    private TextView tvStatWrong;
+    private Button btnAll, btnUpset, btnValue, btnFav;
 
     @Nullable
     @Override
@@ -45,6 +54,18 @@ public class PredictionsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(requireActivity()).get(AppStateViewModel.class);
         tvRoundHeader = view.findViewById(R.id.tvRoundHeader);
+        tvHeadlineStatsLabel = view.findViewById(R.id.tvHeadlineStatsLabel);
+        tvStatExact = view.findViewById(R.id.tvStatExact);
+        tvStatResult = view.findViewById(R.id.tvStatResult);
+        tvStatWrong = view.findViewById(R.id.tvStatWrong);
+        View statsStrip = view.findViewById(R.id.headlineStatsStrip);
+        if (statsStrip != null) {
+            statsStrip.setOnClickListener(v -> {
+                com.google.android.material.bottomnavigation.BottomNavigationView nav =
+                        requireActivity().findViewById(R.id.bottomNav);
+                if (nav != null) nav.setSelectedItemId(R.id.nav_intel);
+            });
+        }
         SwipeRefreshLayout swipe = view.findViewById(R.id.swipeRefresh);
         RecyclerView rv = view.findViewById(R.id.rvPredictions);
 
@@ -57,15 +78,16 @@ public class PredictionsFragment extends Fragment {
         swipe.setOnRefreshListener(() -> viewModel.syncLiveData());
         viewModel.isSyncing().observe(getViewLifecycleOwner(), busy -> swipe.setRefreshing(Boolean.TRUE.equals(busy)));
 
-        Button btnAll = view.findViewById(R.id.chipAll);
-        Button btnUpset = view.findViewById(R.id.chipUpset);
-        Button btnValue = view.findViewById(R.id.chipValue);
-        Button btnFav = view.findViewById(R.id.chipFav);
+        btnAll = view.findViewById(R.id.chipAll);
+        btnUpset = view.findViewById(R.id.chipUpset);
+        btnValue = view.findViewById(R.id.chipValue);
+        btnFav = view.findViewById(R.id.chipFav);
 
         btnAll.setOnClickListener(v -> { filterMode = "ALL"; renderList(); });
         btnUpset.setOnClickListener(v -> { filterMode = "UPSET"; renderList(); });
         btnValue.setOnClickListener(v -> { filterMode = "VALUE"; renderList(); });
         btnFav.setOnClickListener(v -> { filterMode = "FAV"; renderList(); });
+        updateFilterPillStyles();
 
         Spinner spSort = view.findViewById(R.id.spinnerPredSort);
         String[] sortLabels = {
@@ -93,9 +115,34 @@ public class PredictionsFragment extends Fragment {
         });
     }
 
+    private void updateFilterPillStyles() {
+        styleFilterBtn(btnAll, "ALL".equals(filterMode));
+        styleFilterBtn(btnUpset, "UPSET".equals(filterMode));
+        styleFilterBtn(btnValue, "VALUE".equals(filterMode));
+        styleFilterBtn(btnFav, "FAV".equals(filterMode));
+    }
+
+    private void styleFilterBtn(Button b, boolean active) {
+        if (b == null) return;
+        b.setBackgroundTintList(ColorStateList.valueOf(
+                active ? Color.parseColor("#10B981") : Color.parseColor("#182640")));
+        b.setTextColor(active ? Color.parseColor("#03150E") : Color.parseColor("#CBD5E1"));
+    }
+
     private void renderList() {
         if (latestSnapshot == null) return;
+        updateFilterPillStyles();
         tvRoundHeader.setText("Round " + latestSnapshot.currentRound + " Match Predictions");
+
+        SelfLearningReport lr = latestSnapshot.learningReport;
+        if (lr != null && lr.matchesEvaluated > 0) {
+            double wrongPct = Math.max(0.0, 100.0 - lr.outcomeAccuracyPercent);
+            tvHeadlineStatsLabel.setText(String.format(Locale.UK,
+                    "2026/27 Season Track Record (%d matches)", lr.matchesEvaluated));
+            tvStatExact.setText(String.format(Locale.UK, "%.1f%%", lr.exactScorePercent));
+            tvStatResult.setText(String.format(Locale.UK, "%.1f%%", lr.outcomeAccuracyPercent));
+            tvStatWrong.setText(String.format(Locale.UK, "%.1f%%", wrongPct));
+        }
         String favId = latestSnapshot.config != null ? latestSnapshot.config.getFavouriteTeamId() : "";
         List<MatchPrediction> filtered = new ArrayList<>();
         for (MatchPrediction p : latestSnapshot.roundPredictions) {

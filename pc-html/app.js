@@ -185,25 +185,32 @@ function renderPredictions() {
     return;
   }
 
+  const strip = document.getElementById('headlineStatsStrip');
+  const lr = snapshot.learningReport;
+  if (strip && lr && lr.matchesEvaluated > 0) {
+    const wrongPct = Math.max(0, 100 - lr.outcomeAccuracyPercent);
+    strip.innerHTML = `
+      <div class="kpi-box"><div class="kpi-label">🎯 Correct Score (${lr.matchesEvaluated}g)</div><div class="kpi-value" style="color:var(--gold);">${lr.exactScorePercent.toFixed(1)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">${lr.outcomeAccuracyPercent.toFixed(1)}%</div></div>
+      <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}%</div></div>
+    `;
+  }
+
   grid.innerHTML = items.map(p => {
     const isFav = p.homeTeamId === favId || p.awayTeamId === favId;
     const hPct = Math.round(p.homeWinProbability * 100);
     const dPct = Math.round(p.drawProbability * 100);
     const aPct = Math.max(0, 100 - hPct - dPct);
-    const weatherStr = p.weather ? `🌦 ${p.weather.temperatureC.toFixed(1)}°C • ${fmtWind(p.weather.windSpeedKmh)}` : 'Weather N/A';
-    const oddsStr = p.bookmakerOdds ? `${esc(p.bookmakerOdds.bookmaker)}: ${fmtOdds(p.bookmakerOdds.homeWinOdds)} / ${fmtOdds(p.bookmakerOdds.drawOdds)} / ${fmtOdds(p.bookmakerOdds.awayWinOdds)}` : '';
     const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
 
     return `
       <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
         <div class="match-meta">
-          <span>${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)}</span>
+          <span>${formatKickoff(p.kickoffIso)}</span>
           <div class="badges-row">
             ${lockInfo.badgeHtml}
             ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
-            ${p.upsetAlert ? '<span class="badge upset">UPSET WATCH</span>' : ''}
-            ${p.valueBetNote && p.valueBetNote.startsWith('Value Edge') ? '<span class="badge value">VALUE</span>' : ''}
-            <span class="badge conf">${p.confidenceScore}% conf</span>
+            <span class="badge conf">${p.confidenceScore}%</span>
           </div>
         </div>
 
@@ -214,7 +221,6 @@ function renderPredictions() {
           </div>
           <div class="score-pill">
             <div class="score-main">${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
-            <div class="score-xg">xG ${p.expectedHomeGoals.toFixed(2)} - ${p.expectedAwayGoals.toFixed(2)}</div>
           </div>
           <div class="team-col away">
             <div class="team-name">${esc(p.awayTeamName)}</div>
@@ -231,11 +237,6 @@ function renderPredictions() {
           <span>${esc(p.homeShortName)} ${hPct}%</span>
           <span>Draw ${dPct}%</span>
           <span>${esc(p.awayShortName)} ${aPct}%</span>
-        </div>
-
-        <div class="match-footer">
-          <span>${weatherStr}</span>
-          <span>${oddsStr}</span>
         </div>
       </div>
     `;

@@ -63,15 +63,13 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
         h.cardRoot.setBackground(cardBg);
 
         String kickoff = formatUkKickoff(p.getKickoffIso());
-        h.tvMeta.setText(kickoff + " • " + p.getStadiumName());
+        h.tvMeta.setText(kickoff);
 
         StringBuilder badges = new StringBuilder();
         if ("LOCKED".equals(p.getLedgerLockStatus())) badges.append("🔒 LOCKED • ");
         else if ("LOGGED".equals(p.getLedgerLockStatus())) badges.append("🔄 PROVISIONAL • ");
         else if ("GRADED".equals(p.getLedgerLockStatus())) badges.append("✅ GRADED • ");
         if (p.isDerbyMatch()) badges.append("DERBY • ");
-        if (p.isUpsetAlert()) badges.append("UPSET • ");
-        if (p.getValueBetNote() != null && p.getValueBetNote().startsWith("Value Edge")) badges.append("VALUE • ");
         badges.append(p.getConfidenceScore()).append("%");
         h.tvBadges.setText(badges.toString());
 

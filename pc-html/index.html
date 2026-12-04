@@ -26,7 +26,7 @@
     </div>
   </header>
 
-  <div class="sync-banner" id="syncBanner">Syncing live 2026/27 Championship data...</div>
+  <div class="sync-banner" id="syncBanner" style="display:none;"></div>
 
   <nav class="tab-nav">
     <button class="tab-btn active" data-tab="predictions" onclick="switchTab('predictions')">⚽ Round Predictions</button>
@@ -40,10 +40,10 @@
   <main class="container">
     <!-- TAB 1: UPCOMING ROUND PREDICTIONS -->
     <section id="tab-predictions" class="tab-panel active">
+      <div id="headlineStatsStrip" class="kpi-grid" style="margin:0 0 14px;cursor:pointer;" onclick="switchTab('learning')" title="Tap for full Learning &amp; Accuracy breakdown"></div>
       <div class="section-head">
         <div>
           <h2 id="roundHeading">Upcoming Round Predictions</h2>
-          <p class="muted">Tap any fixture for the full 17-factor deep dive, live stadium weather fit, auto-detected injuries, manager bounce &amp; bookie value edge.</p>
         </div>
         <div class="filter-pills">
           <button class="chip active" id="filterAll" onclick="setPredictionFilter('ALL')">All 12 Matches</button>
@@ -212,7 +212,7 @@
     </div>
   </div>
 
-  <script src="engine.js?v=20261204b"></script>
-  <script src="app.js?v=20261204b"></script>
+  <script src="engine.js?v=20261204c"></script>
+  <script src="app.js?v=20261204c"></script>
 </body>
 </html>

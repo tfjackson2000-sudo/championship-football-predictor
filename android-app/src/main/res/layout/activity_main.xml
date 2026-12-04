@@ -61,12 +61,12 @@
         android:layout_height="wrap_content"
         android:background="@color/sync_banner_bg"
         android:ellipsize="end"
-        android:maxLines="2"
+        android:maxLines="1"
         android:paddingHorizontal="16dp"
-        android:paddingVertical="6dp"
-        android:text="Loading Championship intelligence..."
+        android:paddingVertical="4dp"
         android:textColor="@color/sync_banner_text"
-        android:textSize="11sp" />
+        android:textSize="11sp"
+        android:visibility="gone" />
 
     <FrameLayout
         android:id="@+id/fragmentContainer"
