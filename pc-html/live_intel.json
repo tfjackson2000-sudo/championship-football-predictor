@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-04T20:17:38Z",
+  "generatedIso": "2026-12-05T05:55:59Z",
   "season": "2026/27",
   "currentRound": 19,
   "pointDeductions": {
@@ -14,9 +14,9 @@
     "southampton": 1614,
     "swansea": 1552,
     "qpr": 1546,
+    "west_ham": 1539,
+    "sheffield_utd": 1524,
     "blackburn": 1527,
-    "west_ham": 1544,
-    "sheffield_utd": 1528,
     "norwich": 1527,
     "portsmouth": 1513,
     "wrexham": 1501,
@@ -3393,26 +3393,24 @@
       "weatherTempC": 8.9,
       "weatherRainMm": 4.2,
       "weatherWindKmh": 20.4
+    },
+    {
+      "dateIso": "2026-12-04",
+      "season": "2026/27",
+      "round": 19,
+      "homeTeamId": "sheffield_utd",
+      "awayTeamId": "west_ham",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "homeShotsOnTarget": 4,
+      "awayShotsOnTarget": 3,
+      "weatherTag": "DRY",
+      "weatherTempC": 7.2,
+      "weatherRainMm": 1.3,
+      "weatherWindKmh": 10.0
     }
   ],
   "upcomingRoundFixtures": [
-    {
-      "id": "espn_401880116",
-      "round": 19,
-      "kickoffIso": "2026-12-04T20:00Z",
-      "homeTeamId": "sheffield_utd",
-      "awayTeamId": "west_ham",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.85,
-        "drawOdds": 3.4,
-        "awayWinOdds": 2.5,
-        "updatedIso": "2026-12-04T20:17:38Z"
-      },
-      "homeRestDays": 6,
-      "awayRestDays": 6,
-      "televisedEvening": true
-    },
     {
       "id": "espn_401880124",
       "round": 19,
@@ -3424,7 +3422,7 @@
         "homeWinOdds": 2.35,
         "drawOdds": 3.6,
         "awayWinOdds": 2.95,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3441,7 +3439,7 @@
         "homeWinOdds": 2.65,
         "drawOdds": 3.5,
         "awayWinOdds": 2.6,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 6,
@@ -3455,10 +3453,10 @@
       "awayTeamId": "derby",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.24,
-        "drawOdds": 6.5,
-        "awayWinOdds": 11.0,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "homeWinOdds": 1.22,
+        "drawOdds": 7.0,
+        "awayWinOdds": 12.0,
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
@@ -3472,10 +3470,10 @@
       "awayTeamId": "millwall",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.0,
+        "homeWinOdds": 3.1,
         "drawOdds": 3.45,
-        "awayWinOdds": 2.35,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "awayWinOdds": 2.3,
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3489,10 +3487,10 @@
       "awayTeamId": "birmingham",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 4.0,
-        "drawOdds": 3.6,
+        "homeWinOdds": 3.95,
+        "drawOdds": 3.75,
         "awayWinOdds": 1.91,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3509,7 +3507,7 @@
         "homeWinOdds": 1.74,
         "drawOdds": 4.4,
         "awayWinOdds": 4.1,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 6,
       "awayRestDays": 7,
@@ -3526,7 +3524,7 @@
         "homeWinOdds": 1.77,
         "drawOdds": 3.9,
         "awayWinOdds": 4.5,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3540,10 +3538,10 @@
       "awayTeamId": "west_brom",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.3,
-        "drawOdds": 3.3,
-        "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "homeWinOdds": 3.5,
+        "drawOdds": 3.35,
+        "awayWinOdds": 2.15,
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3557,10 +3555,10 @@
       "awayTeamId": "qpr",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.65,
-        "drawOdds": 2.95,
-        "awayWinOdds": 3.0,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "homeWinOdds": 2.75,
+        "drawOdds": 3.0,
+        "awayWinOdds": 2.8,
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3574,10 +3572,10 @@
       "awayTeamId": "southampton",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.77,
-        "drawOdds": 4.0,
-        "awayWinOdds": 4.2,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "homeWinOdds": 1.74,
+        "drawOdds": 4.1,
+        "awayWinOdds": 4.3,
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -3594,21 +3592,25 @@
         "homeWinOdds": 1.69,
         "drawOdds": 4.1,
         "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-04T20:17:38Z"
+        "updatedIso": "2026-12-05T05:55:59Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 8,
       "televisedEvening": false
+    },
+    {
+      "id": "espn_401880111",
+      "round": 19,
+      "kickoffIso": "2026-12-08T19:45Z",
+      "homeTeamId": "blackburn",
+      "awayTeamId": "norwich",
+      "odds": null,
+      "homeRestDays": 10,
+      "awayRestDays": 10,
+      "televisedEvening": true
     }
   ],
   "remainingFixtures": [
-    {
-      "id": "espn_401880116",
-      "dateIso": "2026-12-04",
-      "kickoffIso": "2026-12-04T20:00Z",
-      "homeTeamId": "sheffield_utd",
-      "awayTeamId": "west_ham"
-    },
     {
       "id": "espn_401880124",
       "dateIso": "2026-12-05",
@@ -6040,6 +6042,16 @@
   "newsItems": [
     {
       "id": "live_news_0",
+      "teamId": "derby",
+      "headline": "Saudi official Alalshikh to revive interest in Derby takeover",
+      "summary": "Saudi Arabia government official Turki Alalshikh prepares to revive his interest in completing a takeover of Championship side Derby County.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Fri, 04 Dec 2026 21:58:19 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_1",
       "teamId": "middlesbrough",
       "headline": "No easy games in 'crazy' Championship - Hellberg",
       "summary": "Middlesbrough boss Kim Hellberg says no team can afford to be complacent in an \"absolutely crazy\" Championship, as they prepare to face bottom side Derby.",
@@ -6049,7 +6061,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_1",
+      "id": "live_news_2",
       "teamId": "west_ham",
       "headline": "'A big blow' - how do West Ham replace Bowen?",
       "summary": "BBC Sport takes a look at the numbers behind Jarrod Bowen's influence on West Ham and assesses the options for head coach Scott Parker during his absence.",
@@ -6059,7 +6071,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_2",
+      "id": "live_news_3",
       "teamId": "blackburn",
       "headline": "Blackburn defender Carter signs new deal",
       "summary": "Blackburn Rovers defender Hayden Carter signs a new \"long-term\" contract.",
@@ -6069,7 +6081,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_3",
+      "id": "live_news_4",
       "teamId": "swansea",
       "headline": "How Brighton-style data helped Swans hire new boss",
       "summary": "Who is Freyr Alexandersson? Swansea City's new head coach introduces himself - and the Swans explain how a Brighton-inspired data company helped them find him.",
@@ -6079,7 +6091,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_4",
+      "id": "live_news_5",
       "teamId": "west_brom",
       "headline": "West Brom players all have a price - Morrison",
       "summary": "West Brom  boss James Morrison says that, while Isaac Price has clearly been on form, anyone playing well has their own price tag.",
@@ -6089,22 +6101,12 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_5",
+      "id": "live_news_6",
       "teamId": "watford",
       "headline": "Iordanescu rues Watford players' lack of pre-season",
       "summary": "Watford manager Edward Iordanescu says the club is \"feeling the effects\" of signing players \"without pre-season\" during the summer.",
       "source": "BBC Sport Championship",
       "publishedIso": "Fri, 04 Dec 2026 14:30:15 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_6",
-      "teamId": "sheffield_utd",
-      "headline": "Blades in for toughest test of season - Wilder",
-      "summary": "Sheffield United boss Chris Wilder believes his side are in for their toughest test of the season so far as the Blades host West Ham United.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 04 Dec 2026 13:01:54 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
@@ -6579,16 +6581,6 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_133",
-      "teamId": "derby",
-      "headline": "Fraulo shines but Eustace negativity frustrates",
-      "summary": "Derby supporter Amelia Warren says the pressure remains on boss John Eustace, believing his negativity contributed to the disappointing draw with Watford.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 30 Nov 2026 10:09:32 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
       "id": "live_news_141",
       "teamId": "southampton",
       "headline": "Eustace reacts after Southampton loss",
@@ -6599,7 +6591,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_148",
+      "id": "live_news_147",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Lincoln City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Lincoln City.",
@@ -6609,7 +6601,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_149",
+      "id": "live_news_148",
       "teamId": "lincoln",
       "headline": "Thorn faces long spell out with ACL injury",
       "summary": "Colchester winger Oscar Thorn, who is on loan from Lincoln City, is ruled out for the rest of the season with a serious knee injury.",
@@ -6619,7 +6611,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_150",
+      "id": "live_news_149",
       "teamId": "lincoln",
       "headline": "'Lincoln don't need another manager gamble'",
       "summary": "Here are your opinions on the dismissal of Chris Cohen and Tom Shaw at Lincoln City.",
@@ -6629,7 +6621,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_152",
+      "id": "live_news_151",
       "teamId": "lincoln",
       "headline": "Championship survival behind sackings - Imps CEO",
       "summary": "Chris Cohen and Tom Shaw were sacked as joint head coaches at Lincoln to try to preserve the Imps' Championship status, says CEO Liam Scully.",
@@ -6639,7 +6631,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_153",
+      "id": "live_news_152",
       "teamId": "lincoln",
       "headline": "Lincoln sack head coach duo Cohen and Shaw after only six months",
       "summary": "Lincoln sack head coaches Chris Cohen and Tom Shaw just six months after they took joint charge of the Championship side.",
@@ -6649,7 +6641,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_157",
+      "id": "live_news_156",
       "teamId": "millwall",
       "headline": "Hirst key for Stoke, injuries derail Millwall - Sam Parkin's EFL takeaways",
       "summary": "After the last international break of the year, Final score pundit and former Swindon Town, Luton Town and Northampton Town striker selects his takeaways from the Championship, League One and League T",
@@ -6659,7 +6651,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_166",
+      "id": "live_news_165",
       "teamId": "southampton",
       "headline": "Southampton & Boro charged after celebration melee",
       "summary": "Southampton and Middlesbrough are charged by the Football Association following their fiery Championship encounter at St Mary's.",
@@ -6669,7 +6661,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_167",
+      "id": "live_news_166",
       "teamId": "middlesbrough",
       "headline": "\ud83c\udfa7Spygate rivalry and how would VAR work in the EFL?",
       "summary": "Aaron Paul and Jobi McAnuff are joined by Tommy Smith to talk the EFL including the fallout from Southampton v Middlesbrough.",
@@ -6679,7 +6671,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_182",
+      "id": "live_news_181",
       "teamId": "millwall",
       "headline": "Pick of the stats: Watford v Millwall",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Watford and Millwall.",
@@ -6689,7 +6681,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_183",
+      "id": "live_news_182",
       "teamId": "millwall",
       "headline": "Millwall release Baker-Boaitey after social media posts",
       "summary": "Millwall terminate the contract of forward Benicio Baker-Boaitey after social media posts critical of senior figures at the club.",
@@ -6709,7 +6701,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_216",
+      "id": "live_news_215",
       "teamId": "portsmouth",
       "headline": "Pick of the stats: Portsmouth v West Bromwich Albion",
       "summary": "The key stats before Portsmouth's clash with West Bromwich Albion in the Championship on Saturday.",
@@ -6719,7 +6711,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_217",
+      "id": "live_news_216",
       "teamId": "portsmouth",
       "headline": "Devlin's 'unbelievable' weeks for club and country",
       "summary": "Portsmouth and Northern Ireland full-back Terry Devlin reflects on an \"unbelievable\" few weeks for both his club and country.",
@@ -6729,7 +6721,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_218",
+      "id": "live_news_217",
       "teamId": "portsmouth",
       "headline": "\ud83c\udfa7 Pompey left to rue slow start",
       "summary": "Listen to the latest episode of BBC Radio Solent's Who Needs Mourinho? podcast after Portsmouth's defeat at Wrexham.",
@@ -6739,7 +6731,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_219",
+      "id": "live_news_218",
       "teamId": "wrexham",
       "headline": "Wrexham defeat shows Pompey's attacking limitations",
       "summary": "BBC Radio Solent's Andrew Moon on Portsmouth's issues up front.",
@@ -6749,7 +6741,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_234",
+      "id": "live_news_233",
       "teamId": "preston",
       "headline": "Watch: Striker 'happy to help' opponent after blow to head",
       "summary": "Norwich's Mathias Kvistgaarden put Preston's Liam Lindsay into the recovery position after he fell.",
@@ -6759,7 +6751,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_236",
+      "id": "live_news_235",
       "teamId": "preston",
       "headline": "Alexander reflects on Preston's 'brilliant night'",
       "summary": "Preston North End boss Graham Alexander labels his side's stunning 4-0 win at Cardiff City \"a brilliant night\" for the club.",
@@ -6769,7 +6761,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_238",
+      "id": "live_news_237",
       "teamId": "preston",
       "headline": "West Ham United 1-1 Preston North End - fans' verdict",
       "summary": "Here are your thoughts after Saturday's Championship match between West Ham United and Preston North End.",
@@ -6779,7 +6771,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_239",
+      "id": "live_news_238",
       "teamId": "preston",
       "headline": "Alexander commends Preston's fighting spirit",
       "summary": "Preston North End manager Graham Alexander speaks to BBC Radio Lancashire after their stirring 1-1 draw at West Ham United",
@@ -6789,7 +6781,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_252",
+      "id": "live_news_251",
       "teamId": "qpr",
       "headline": "QPR were 'quite boring' in first half - Stephan",
       "summary": "QPR boss Julien Stephan speaks to BBC Radio London after their 1-1 draw with Sheffield United on Saturday.",
@@ -6799,7 +6791,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_255",
+      "id": "live_news_254",
       "teamId": "qpr",
       "headline": "Carabao Cup to kick-off 2027-28 EFL season",
       "summary": "The EFL releases the start dates for the 2027-28 season",
@@ -6809,12 +6801,22 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_256",
+      "id": "live_news_255",
       "teamId": "qpr",
       "headline": "EFL preview: Evans' gripes & unexpected departures",
       "summary": "BBC Sport explores five things to capture your attention this EFL weekend.",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Fri, 20 Nov 2026 08:24:38 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_266",
+      "teamId": "sheffield_utd",
+      "headline": "Blades in for toughest test of season - Wilder",
+      "summary": "Sheffield United boss Chris Wilder believes his side are in for their toughest test of the season so far as the Blades host West Ham United.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Fri, 04 Dec 2026 13:01:54 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
