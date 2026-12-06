@@ -1,7 +1,7 @@
 {
-  "generatedIso": "2026-12-06T05:43:41Z",
+  "generatedIso": "2026-12-06T15:13:01Z",
   "season": "2026/27",
-  "currentRound": 19,
+  "currentRound": 20,
   "pointDeductions": {
     "southampton": 4
   },
@@ -27,8 +27,8 @@
     "bristol_city": 1423,
     "watford": 1395,
     "lincoln": 1393,
-    "burnley": 1396,
-    "preston": 1383,
+    "burnley": 1399,
+    "preston": 1386,
     "derby": 1357
   },
   "managers": {
@@ -3558,26 +3558,21 @@
       "weatherTempC": 8.3,
       "weatherRainMm": 0.1,
       "weatherWindKmh": 17.4
+    },
+    {
+      "dateIso": "2026-12-06",
+      "season": "2026/27",
+      "round": 19,
+      "homeTeamId": "burnley",
+      "awayTeamId": "preston",
+      "homeGoals": 1,
+      "awayGoals": 1,
+      "homeShotsOnTarget": 4,
+      "awayShotsOnTarget": 3,
+      "weatherTag": "DRY"
     }
   ],
   "upcomingRoundFixtures": [
-    {
-      "id": "espn_401880122",
-      "round": 19,
-      "kickoffIso": "2026-12-06T12:00Z",
-      "homeTeamId": "burnley",
-      "awayTeamId": "preston",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.71,
-        "drawOdds": 4.1,
-        "awayWinOdds": 4.5,
-        "updatedIso": "2026-12-06T05:43:41Z"
-      },
-      "homeRestDays": 8,
-      "awayRestDays": 8,
-      "televisedEvening": false
-    },
     {
       "id": "espn_401880111",
       "round": 20,
@@ -3589,7 +3584,7 @@
         "homeWinOdds": 3.3,
         "drawOdds": 3.75,
         "awayWinOdds": 2.1,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -3603,10 +3598,10 @@
       "awayTeamId": "bolton",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.77,
-        "drawOdds": 4.1,
-        "awayWinOdds": 4.2,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "homeWinOdds": 1.71,
+        "drawOdds": 4.2,
+        "awayWinOdds": 4.4,
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -3623,7 +3618,7 @@
         "homeWinOdds": 1.67,
         "drawOdds": 4.3,
         "awayWinOdds": 4.7,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -3637,10 +3632,10 @@
       "awayTeamId": "charlton",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.77,
+        "homeWinOdds": 1.74,
         "drawOdds": 3.75,
-        "awayWinOdds": 4.7,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "awayWinOdds": 4.8,
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -3657,7 +3652,7 @@
         "homeWinOdds": 2.45,
         "drawOdds": 3.4,
         "awayWinOdds": 2.85,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 4,
@@ -3674,7 +3669,7 @@
         "homeWinOdds": 3.1,
         "drawOdds": 3.55,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -3691,7 +3686,7 @@
         "homeWinOdds": 1.54,
         "drawOdds": 4.4,
         "awayWinOdds": 5.75,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -3708,7 +3703,7 @@
         "homeWinOdds": 2.3,
         "drawOdds": 3.75,
         "awayWinOdds": 2.85,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 4,
       "awayRestDays": 3,
@@ -3725,7 +3720,7 @@
         "homeWinOdds": 2.6,
         "drawOdds": 3.4,
         "awayWinOdds": 2.6,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 4,
       "awayRestDays": 4,
@@ -3742,7 +3737,7 @@
         "homeWinOdds": 3.05,
         "drawOdds": 3.3,
         "awayWinOdds": 2.35,
-        "updatedIso": "2026-12-06T05:43:41Z"
+        "updatedIso": "2026-12-06T15:13:01Z"
       },
       "homeRestDays": 4,
       "awayRestDays": 4,
@@ -3755,19 +3750,23 @@
       "homeTeamId": "preston",
       "awayTeamId": "portsmouth",
       "odds": null,
-      "homeRestDays": 11,
+      "homeRestDays": 3,
       "awayRestDays": 4,
+      "televisedEvening": true
+    },
+    {
+      "id": "espn_401880101",
+      "round": 20,
+      "kickoffIso": "2026-12-09T20:00Z",
+      "homeTeamId": "southampton",
+      "awayTeamId": "burnley",
+      "odds": null,
+      "homeRestDays": 4,
+      "awayRestDays": 3,
       "televisedEvening": true
     }
   ],
   "remainingFixtures": [
-    {
-      "id": "espn_401880122",
-      "dateIso": "2026-12-06",
-      "kickoffIso": "2026-12-06T12:00Z",
-      "homeTeamId": "burnley",
-      "awayTeamId": "preston"
-    },
     {
       "id": "espn_401880111",
       "dateIso": "2026-12-08",
@@ -6039,7 +6038,17 @@
   ],
   "injuries": [
     {
-      "id": "auto_inj_burnley_0",
+      "id": "auto_inj_southampton_0",
+      "teamId": "southampton",
+      "playerName": "Downes",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Downes out for 'couple of months' with foot injury",
+      "expectedReturn": "Auto-detected via live feed"
+    },
+    {
+      "id": "auto_inj_burnley_1",
       "teamId": "burnley",
       "playerName": "Roberts",
       "position": "FWD",
@@ -6049,7 +6058,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_lincoln_1",
+      "id": "auto_inj_lincoln_2",
       "teamId": "lincoln",
       "playerName": "ACL",
       "position": "FWD",
@@ -6059,7 +6068,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_2",
+      "id": "auto_inj_qpr_3",
       "teamId": "qpr",
       "playerName": "Stephan",
       "position": "FWD",
@@ -6069,7 +6078,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_3",
+      "id": "auto_inj_qpr_4",
       "teamId": "qpr",
       "playerName": "Lloyd",
       "position": "FWD",
@@ -6079,7 +6088,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_sheffield_utd_4",
+      "id": "auto_inj_sheffield_utd_5",
       "teamId": "sheffield_utd",
       "playerName": "Seriki",
       "position": "FWD",
@@ -6089,7 +6098,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_west_ham_5",
+      "id": "auto_inj_west_ham_6",
       "teamId": "west_ham",
       "playerName": "Bowen",
       "position": "FWD",
@@ -6099,7 +6108,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_cardiff_6",
+      "id": "auto_inj_cardiff_7",
       "teamId": "cardiff",
       "playerName": "Ben Cabango",
       "position": "DEF",
@@ -6112,6 +6121,16 @@
   "newsItems": [
     {
       "id": "live_news_0",
+      "teamId": "southampton",
+      "headline": "Downes out for 'couple of months' with foot injury",
+      "summary": "Southampton midfielder Flynn Downes will be out for \"a couple of months\" after suffering a stress fracture in his foot.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sun, 06 Dec 2026 11:06:20 GMT",
+      "category": "INJURY",
+      "sentimentImpact": -0.35
+    },
+    {
+      "id": "live_news_1",
       "teamId": "lincoln",
       "headline": "Former Swansea boss Sheehan close to Lincoln job",
       "summary": "Former Swansea City manager Alan Sheehan is close to being named as Lincoln City's new head coach.",
@@ -6121,34 +6140,24 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_1",
-      "teamId": "blackburn",
-      "headline": "Blackburn defender Carter signs new deal",
-      "summary": "Blackburn Rovers defender Hayden Carter signs a new \"long-term\" contract.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 04 Dec 2026 19:11:51 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
       "id": "live_news_2",
-      "teamId": "wrexham",
-      "headline": "Clement to miss Wrexham visit due to illness",
-      "summary": "Norwich City boss Philippe Clement will miss Saturday's match against Wrexham due to illness.",
+      "teamId": "wolves",
+      "headline": "Wolves are a force to be reckoned with",
+      "summary": "BBC Radio 5 Live reporter Adam Cottier says Wolves are showing why they are favourites to make an instant return to the Premier League.",
       "source": "BBC Sport Championship",
-      "publishedIso": "Sat, 05 Dec 2026 13:42:50 GMT",
+      "publishedIso": "Sun, 06 Dec 2026 12:01:26 GMT",
       "category": "MORALE",
-      "sentimentImpact": 0.04
+      "sentimentImpact": 0.22
     },
     {
       "id": "live_news_3",
-      "teamId": "wolves",
-      "headline": "Wolves in top two - but why is not everyone happy?",
-      "summary": "BBC Radio WM's Mike Taylor reflects on Wolves' draw at Lincoln and why some fans are not happy with their progress.",
+      "teamId": "stoke",
+      "headline": "Potters staying grounded but the sky is the limit",
+      "summary": "BBC Radio Stoke's Mark Elliott says Stoke City have built a fine platform to chase promotion to the Premier League.",
       "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 04 Dec 2026 13:23:47 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
+      "publishedIso": "Sun, 06 Dec 2026 11:48:46 GMT",
+      "category": "DISCIPLINE",
+      "sentimentImpact": -0.25
     },
     {
       "id": "live_news_4",
@@ -6172,21 +6181,21 @@
     },
     {
       "id": "live_news_6",
-      "teamId": "cardiff",
-      "headline": "Pearson to take charge of Lincoln again at Cardiff",
-      "summary": "Shaun Pearson will take charge of Lincoln for a second time when the Imps face Cardiff on Saturday, as the club continues the process of appointing a new head coach.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Thu, 03 Dec 2026 13:55:19 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": 0.48
-    },
-    {
-      "id": "live_news_7",
       "teamId": "norwich",
       "headline": "Jackman 'on verge of Norwich investment'",
       "summary": "The Greatest Showman star has been a keen supporter of the Championship side since he was a boy.",
       "source": "BBC Sport Championship",
       "publishedIso": "Wed, 02 Dec 2026 21:12:25 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_7",
+      "teamId": "blackburn",
+      "headline": "Blackburn defender Carter signs new deal",
+      "summary": "Blackburn Rovers defender Hayden Carter signs a new \"long-term\" contract.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Fri, 04 Dec 2026 19:11:51 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
@@ -6212,26 +6221,6 @@
     },
     {
       "id": "live_news_10",
-      "teamId": "swansea",
-      "headline": "How Brighton-style data helped Swans hire new boss",
-      "summary": "Who is Freyr Alexandersson? Swansea City's new head coach introduces himself - and the Swans explain how a Brighton-inspired data company helped them find him.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 04 Dec 2026 15:26:14 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": 0.48
-    },
-    {
-      "id": "live_news_11",
-      "teamId": "west_brom",
-      "headline": "West Brom players all have a price - Morrison",
-      "summary": "West Brom  boss James Morrison says that, while Isaac Price has clearly been on form, anyone playing well has their own price tag.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 04 Dec 2026 12:17:41 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_12",
       "teamId": "west_ham",
       "headline": "'A big blow' - how do West Ham replace Bowen?",
       "summary": "BBC Sport takes a look at the numbers behind Jarrod Bowen's influence on West Ham and assesses the options for head coach Scott Parker during his absence.",
@@ -6241,7 +6230,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_13",
+      "id": "live_news_11",
       "teamId": "norwich",
       "headline": "From Hollywood to Norwich: Five takeaways from City's AGM",
       "summary": "Hugh Jackman's possible investment is not the only headline from Carrow Road.",
@@ -6251,7 +6240,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_14",
+      "id": "live_news_12",
       "teamId": "birmingham",
       "headline": "Four Midlands teams in the Championship top five - can it last?",
       "summary": "With more than a third of the season gone, Stoke City, Birmingham City, Wolves and West Brom are all in the Championship promotion race. Who can keep it up?",
@@ -6261,7 +6250,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_15",
+      "id": "live_news_13",
       "teamId": "watford",
       "headline": "Pioneer or coach-eater? The complex world of Pozzo's Watford",
       "summary": "Pioneering or problematic? Why Gino Pozzo's 14-year Watford ownership is at a crossroads as the club search for their 25th managerial appointment on his watch.",
@@ -6271,7 +6260,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_16",
+      "id": "live_news_14",
       "teamId": "west_ham",
       "headline": "Why Potts swapped West Ham for Club Brugge after 16 years",
       "summary": "When Liverpool visit Club Brugge on Wendesday they are likely to come up against English midfelder Freddie Potts.",
@@ -6281,7 +6270,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_17",
+      "id": "live_news_15",
       "teamId": "portsmouth",
       "headline": "Murphy's 'long road' to Pompey return after 336 days",
       "summary": "Portsmouth winger Josh Murphy admits it has been a \"long road\" to recovery after making a goalscoring return almost a year since his last start.",
@@ -6291,7 +6280,37 @@
       "sentimentImpact": 0.22
     },
     {
+      "id": "live_news_16",
+      "teamId": "norwich",
+      "headline": "'Hugh Jackman can help Norwich City commercially'",
+      "summary": "A football finance expert says if the club gets the actor on board, his \"glamour\" could reap rewards.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Fri, 04 Dec 2026 20:21:18 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_17",
+      "teamId": "stoke",
+      "headline": "Parker: 'Hopefully we can build on that'",
+      "summary": "The Hammers boss talks to BBC London's Harry Symeou after the 1-0 win over Stoke",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sat, 28 Nov 2026 18:13:00 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
       "id": "live_news_18",
+      "teamId": "birmingham",
+      "headline": "Six new developments that will change your area",
+      "summary": "A look at some of the biggest developments that could change the face of the West Midlands.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Sun, 06 Dec 2026 07:08:31 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_19",
       "teamId": "birmingham",
       "headline": "Birmingham boss Chris Davies reacts after defeat to Charlton",
       "summary": "Birmingham boss Chris Davies said his side were \"too soft\" in their defeat to Charlton.",
@@ -6301,7 +6320,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_19",
+      "id": "live_news_20",
       "teamId": "birmingham",
       "headline": "Pick of the stats: Charlton Athletic v Birmingham City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Charlton Athletic and Birmingham City.",
@@ -6311,17 +6330,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_20",
-      "teamId": "birmingham",
-      "headline": "American dream: The growing MLS influence in the Championship",
-      "summary": "Major League Soccer is increasingly becoming a happy hunting ground for Championship clubs in the transfer market.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 02 Dec 2026 12:03:09 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_23",
+      "id": "live_news_24",
       "teamId": "bolton",
       "headline": "Bolton defeat feels like 'missed opportunity'",
       "summary": "Fan writer Kym Smith reflects on the impact of James Beadle's red card in Birmingham City's home defeat by Bolton Wanderers.",
@@ -6331,7 +6340,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_26",
+      "id": "live_news_27",
       "teamId": "blackburn",
       "headline": "Former Blackburn & Tranmere defender Lowe retires",
       "summary": "Former Blackburn Rovers and Tranmere defender Jason Lowe announces his retirement from football.",
@@ -6341,7 +6350,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_30",
+      "id": "live_news_31",
       "teamId": "stoke",
       "headline": "Little solace - and no Solis - in setback at Stoke",
       "summary": "Fan writer Kym Smith reflects on the impact of Jhon Solis' absence for Birmingham City after a lacklustre performance at Stoke.",
@@ -6353,7 +6362,7 @@
     {
       "id": "live_news_37",
       "teamId": "blackburn",
-      "headline": "Johnson reacts to Blackburn win against Bolton",
+      "headline": "Johnson reacts to Blackburn loss against Bolton",
       "summary": "Blackburn Rovers interim boss Damien Johnson gives his verdict after his side were beaten by Bolton Wanderers at the Toughsheet Community Stadium.",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Sat, 05 Dec 2026 17:32:33 GMT",
@@ -6541,7 +6550,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_109",
+      "id": "live_news_108",
+      "teamId": "charlton",
+      "headline": "Chris-mas come early for Addicks",
+      "summary": "Fan writer Paul Sullivan reflects on Charlton's 2-1 win over Birmingham City.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Sun, 06 Dec 2026 15:10:32 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_110",
       "teamId": "charlton",
       "headline": "Jones disappointed with Charlton's dipped display",
       "summary": "Charlton Athletic manager Nathan Jones speaks to BBC Radio London after their 1-0 defeat to Blackburn Rovers at Ewood Park",
@@ -6551,7 +6570,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_110",
+      "id": "live_news_111",
       "teamId": "charlton",
       "headline": "Charlton trying to win for Jones, says Koumetio",
       "summary": "Charlton defender Billy Koumetio says the squad never lost faith in manager Nathan Jones despite their recent 11-game winless run.",
@@ -6561,17 +6580,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_111",
-      "teamId": "charlton",
-      "headline": "'Relentless' Addicks performance was a throw-back",
-      "summary": "Fan writer Paul Sullivan reflects on Charlton's 4-0 romp against Lincoln City.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 26 Nov 2026 10:32:06 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_121",
+      "id": "live_news_122",
       "teamId": "wolves",
       "headline": "Wolves legend and ex-England defender Coady retires",
       "summary": "Wolves legend Conor Coady retires as a player at the age of 33 after a 503-game, eight-club career, which began at Liverpool.",
@@ -6662,6 +6671,16 @@
     },
     {
       "id": "live_news_147",
+      "teamId": "cardiff",
+      "headline": "Pearson to take charge of Lincoln again at Cardiff",
+      "summary": "Shaun Pearson will take charge of Lincoln for a second time when the Imps face Cardiff on Saturday, as the club continues the process of appointing a new head coach.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 03 Dec 2026 13:55:19 GMT",
+      "category": "MANAGER_CHANGE",
+      "sentimentImpact": 0.48
+    },
+    {
+      "id": "live_news_148",
       "teamId": "lincoln",
       "headline": "'Lincoln don't need another manager gamble'",
       "summary": "Here are your opinions on the dismissal of Chris Cohen and Tom Shaw at Lincoln City.",
@@ -6671,7 +6690,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_149",
+      "id": "live_news_150",
       "teamId": "lincoln",
       "headline": "Championship survival behind sackings - Imps CEO",
       "summary": "Chris Cohen and Tom Shaw were sacked as joint head coaches at Lincoln to try to preserve the Imps' Championship status, says CEO Liam Scully.",
@@ -6681,7 +6700,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_154",
+      "id": "live_news_155",
       "teamId": "millwall",
       "headline": "Hirst key for Stoke, injuries derail Millwall - Sam Parkin's EFL takeaways",
       "summary": "After the last international break of the year, Final score pundit and former Swindon Town, Luton Town and Northampton Town striker selects his takeaways from the Championship, League One and League T",
@@ -6691,7 +6710,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_161",
+      "id": "live_news_162",
       "teamId": "middlesbrough",
       "headline": "Middlesbrough boss Kim Hellberg reacts after draw against Derby",
       "summary": "Middlesbrough head coach Kim Hellberg reacts to the draw against Derby County",
@@ -6701,7 +6720,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_163",
+      "id": "live_news_164",
       "teamId": "southampton",
       "headline": "Southampton & Boro charged after celebration melee",
       "summary": "Southampton and Middlesbrough are charged by the Football Association following their fiery Championship encounter at St Mary's.",
@@ -6711,7 +6730,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_178",
+      "id": "live_news_179",
       "teamId": "millwall",
       "headline": "Millwall boss Alex Neil reacts to win over Watford",
       "summary": "Millwall boss Alex Neil speaks to BBC Radio London after the 2-1 win over Watford.",
@@ -6721,7 +6740,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_179",
+      "id": "live_news_180",
       "teamId": "millwall",
       "headline": "Pick of the stats: Watford v Millwall",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Watford and Millwall.",
@@ -6731,7 +6750,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_180",
+      "id": "live_news_181",
       "teamId": "millwall",
       "headline": "Struggling Millwall lacking confidence, admits Neil",
       "summary": "Millwall boss Alex Neil admits his players are 'in a rut' as they look to end a run of five successive defeats.",
@@ -6741,17 +6760,17 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_196",
-      "teamId": "norwich",
-      "headline": "How The Greatest Showman fell in love with Norwich City",
-      "summary": "Hollywood actor Hugh Jackman is expected to take a stake in Championship club Norwich City.",
+      "id": "live_news_197",
+      "teamId": "wrexham",
+      "headline": "Clement to miss Wrexham visit due to illness",
+      "summary": "Norwich City boss Philippe Clement will miss Saturday's match against Wrexham due to illness.",
       "source": "BBC Sport Club RSS",
-      "publishedIso": "Sat, 05 Dec 2026 06:02:09 GMT",
+      "publishedIso": "Sat, 05 Dec 2026 13:42:50 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_212",
+      "id": "live_news_213",
       "teamId": "cardiff",
       "headline": "Norwich boss Philippe Clement reacts after win over Cardiff",
       "summary": "Norwich City head coach Philippe Clement says the win over Cardiff City was a really important result for the team.",
@@ -6761,7 +6780,17 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_214",
+      "id": "live_news_215",
+      "teamId": "portsmouth",
+      "headline": "Pompey have to dig deep in coming weeks",
+      "summary": "BBC Radio Solent's Portsmouth commentator Andrew Moon reflects on the defeat to West Brom and says the January window can't come soon enough.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Sun, 06 Dec 2026 12:39:38 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_216",
       "teamId": "portsmouth",
       "headline": "Mousinho reacts to Portsmouth loss against West Brom",
       "summary": "Portsmouth head coach John Mousinho gives his verdict after the Blues lose to West Ham at Fratton Park.",
@@ -6771,17 +6800,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_215",
-      "teamId": "portsmouth",
-      "headline": "Pick of the stats: Portsmouth v West Bromwich Albion",
-      "summary": "The key stats before Portsmouth's clash with West Bromwich Albion in the Championship on Saturday.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Fri, 04 Dec 2026 15:16:59 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_218",
+      "id": "live_news_220",
       "teamId": "wrexham",
       "headline": "Wrexham defeat shows Pompey's attacking limitations",
       "summary": "BBC Radio Solent's Andrew Moon on Portsmouth's issues up front.",
@@ -6791,7 +6810,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_231",
+      "id": "live_news_233",
       "teamId": "preston",
       "headline": "Watch: Striker 'happy to help' opponent after blow to head",
       "summary": "Norwich's Mathias Kvistgaarden put Preston's Liam Lindsay into the recovery position after he fell.",
@@ -6801,7 +6820,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_233",
+      "id": "live_news_235",
       "teamId": "preston",
       "headline": "Alexander reflects on Preston's 'brilliant night'",
       "summary": "Preston North End boss Graham Alexander labels his side's stunning 4-0 win at Cardiff City \"a brilliant night\" for the club.",
@@ -6811,7 +6830,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_234",
+      "id": "live_news_236",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Preston North End",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Preston North End.",
@@ -6821,7 +6840,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_235",
+      "id": "live_news_237",
       "teamId": "preston",
       "headline": "West Ham United 1-1 Preston North End - fans' verdict",
       "summary": "Here are your thoughts after Saturday's Championship match between West Ham United and Preston North End.",
@@ -6831,7 +6850,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_236",
+      "id": "live_news_238",
       "teamId": "preston",
       "headline": "Alexander commends Preston's fighting spirit",
       "summary": "Preston North End manager Graham Alexander speaks to BBC Radio Lancashire after their stirring 1-1 draw at West Ham United",
@@ -6841,7 +6860,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_249",
+      "id": "live_news_251",
       "teamId": "qpr",
       "headline": "QPR's Stephan knows 'fans want more' after strong start",
       "summary": "QPR boss Julien Stephan understands fans' hopes of a promotion challenge with the Hoops currently in the Championship play-off places.",
@@ -6851,7 +6870,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_250",
+      "id": "live_news_252",
       "teamId": "qpr",
       "headline": "QPR were 'quite boring' in first half - Stephan",
       "summary": "QPR boss Julien Stephan speaks to BBC Radio London after their 1-1 draw with Sheffield United on Saturday.",
@@ -6861,7 +6880,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_253",
+      "id": "live_news_255",
       "teamId": "qpr",
       "headline": "Carabao Cup to kick-off 2027-28 EFL season",
       "summary": "The EFL releases the start dates for the 2027-28 season",
@@ -6871,7 +6890,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_254",
+      "id": "live_news_256",
       "teamId": "qpr",
       "headline": "EFL preview: Evans' gripes & unexpected departures",
       "summary": "BBC Sport explores five things to capture your attention this EFL weekend.",
@@ -6881,7 +6900,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_265",
+      "id": "live_news_267",
       "teamId": "sheffield_utd",
       "headline": "Where is the game going? - Wilder",
       "summary": "Sheffield United boss Chris Wilder has questioned the decision to send off Japhet Tanganga in his side's 1-1 draw with West Ham.",
@@ -6891,7 +6910,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_266",
+      "id": "live_news_268",
       "teamId": "sheffield_utd",
       "headline": "Blades in for toughest test of season - Wilder",
       "summary": "Sheffield United boss Chris Wilder believes his side are in for their toughest test of the season so far as the Blades host West Ham United.",
@@ -6901,7 +6920,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_267",
+      "id": "live_news_269",
       "teamId": "sheffield_utd",
       "headline": "Pick of the stats: Sheffield United v West Ham United",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Sheffield United and West Ham United.",
@@ -6911,7 +6930,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_268",
+      "id": "live_news_270",
       "teamId": "sheffield_utd",
       "headline": "Sheff Utd win appeal against Phillips red card",
       "summary": "Sheffield United are successful in their appeal against the red card shown to Kalvin Phillips at QPR on Saturday.",
@@ -6921,7 +6940,7 @@
       "sentimentImpact": 0.28
     },
     {
-      "id": "live_news_285",
+      "id": "live_news_287",
       "teamId": "wolves",
       "headline": "Eckert reacts after defeat away at Wolves",
       "summary": "Southampton head coach Tonda Eckert gives his reaction after Saints are beaten away at Wolves.",
@@ -6931,7 +6950,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_286",
+      "id": "live_news_288",
       "teamId": "southampton",
       "headline": "'No plans' to loan out teenager Dowman - Arteta",
       "summary": "Arsenal manager Mikel Arteta says \"there are no plans to do that\" when asked if the Premier League champions were looking to loan out teenage midfielder Max Dowman in the January transfer window.",
@@ -6941,17 +6960,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_287",
-      "teamId": "southampton",
-      "headline": "Pick of the stats: Wolves v Southampton",
-      "summary": "The key stats before Wolves take on Southampton in the Championship on Saturday.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Fri, 04 Dec 2026 15:27:08 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_288",
+      "id": "live_news_290",
       "teamId": "wolves",
       "headline": "Scienza back in contention for Wolves clash",
       "summary": "Southampton boss Tonda Eckert hints winger Leo Scienza could be available to return for his side's clash against Wolverhampton Wanderers.",
@@ -6961,27 +6970,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_300",
-      "teamId": "stoke",
-      "headline": "\ud83c\udfa7Spygate rivalry and how would VAR work in the EFL?",
-      "summary": "Aaron Paul and Jobi McAnuff are joined by Tommy Smith to talk the EFL including the fallout from Southampton v Middlesbrough.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 02 Dec 2026 16:24:46 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_301",
-      "teamId": "stoke",
-      "headline": "American dream: The growing MLS influence in the Championship",
-      "summary": "Major League Soccer is increasingly becoming a happy hunting ground for Championship clubs in the transfer market.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 02 Dec 2026 12:03:09 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_329",
+      "id": "live_news_330",
       "teamId": "west_brom",
       "headline": "Morrison's honesty remains one of his strengths",
       "summary": "BBC Radio WM's Steve Hermon on his in-depth interview with West Bromwich Albion head coach James Morrison.",
@@ -6991,7 +6980,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_330",
+      "id": "live_news_331",
+      "teamId": "west_brom",
+      "headline": "West Brom players all have a price - Morrison",
+      "summary": "West Brom  boss James Morrison says that, while Isaac Price has clearly been on form, anyone playing well has their own price tag.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Fri, 04 Dec 2026 12:17:41 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_332",
       "teamId": "west_brom",
       "headline": "West Brom boss Morrison on life as a Baggie",
       "summary": "In a special episode, West Bromwich Albion boss James Morrison speaks to Radio WM about his time at The Hawthorns so far.",
@@ -7001,7 +7000,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_331",
+      "id": "live_news_333",
       "teamId": "west_brom",
       "headline": "\ud83c\udfa7Spygate rivalry and how would VAR work in the EFL?",
       "summary": "Aaron Paul and Jobi McAnuff are joined by Tommy Smith to talk the EFL including the fallout from Southampton v Middlesbrough.",
@@ -7011,7 +7010,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_340",
+      "id": "live_news_342",
       "teamId": "swansea",
       "headline": "Baggies boss Morrison feels they dropped two points in Swansea draw",
       "summary": "West Bromwich Albion boss James Morrison talks to BBC Radio WM after a 2-2 draw at Swansea City in the Championship",
@@ -7021,7 +7020,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_343",
+      "id": "live_news_345",
       "teamId": "west_ham",
       "headline": "We need to be more clinical - Parker",
       "summary": "West Ham boss Scott Parker wants his side to be more clinical following their 1-1 draw with Sheffield United.",
@@ -7031,7 +7030,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_345",
+      "id": "live_news_347",
       "teamId": "west_ham",
       "headline": "Parker unsure how long Bowen might be sidelined",
       "summary": "West Ham head coach Scott Parker unsure how long Jarrod Bowen will be out but says it will be at least a few weeks.",
@@ -7041,7 +7040,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_372",
+      "id": "live_news_374",
       "teamId": "wrexham",
       "headline": "Wrexham held by Norwich in 1-1 draw as Canaries extend unbeaten run",
       "summary": "Norwich stretched their unbeaten run to eight games but were held to a third successive draw as Wrexham battled to a 1-1 stalemate at Carrow Road.",
