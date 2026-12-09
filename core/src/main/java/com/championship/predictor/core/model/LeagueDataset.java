@@ -29,8 +29,11 @@ public class LeagueDataset {
     /** Live-only locked-before-kickoff headline stats (excludes pre-launch backtests). */
     private int liveGradedMatches = 0;
     private int livePendingMatches = 0;
+    private int liveExactCount = 0;
+    private int liveCorrectCount = 0;
     private double liveExactScorePercent = 0.0;
     private double liveCorrectResultPercent = 0.0;
+    private String liveRoundBreakdown = "";
     private int activeFrontPageRound = 0;
     private List<MatchPrediction> completedRoundCards = new ArrayList<>();
 
@@ -103,6 +106,15 @@ public class LeagueDataset {
 
     public double getLiveCorrectResultPercent() { return liveCorrectResultPercent; }
     public void setLiveCorrectResultPercent(double liveCorrectResultPercent) { this.liveCorrectResultPercent = liveCorrectResultPercent; }
+
+    public int getLiveExactCount() { return liveExactCount; }
+    public void setLiveExactCount(int liveExactCount) { this.liveExactCount = liveExactCount; }
+
+    public int getLiveCorrectCount() { return liveCorrectCount; }
+    public void setLiveCorrectCount(int liveCorrectCount) { this.liveCorrectCount = liveCorrectCount; }
+
+    public String getLiveRoundBreakdown() { return liveRoundBreakdown; }
+    public void setLiveRoundBreakdown(String liveRoundBreakdown) { this.liveRoundBreakdown = liveRoundBreakdown; }
 
     public int getActiveFrontPageRound() { return activeFrontPageRound; }
     public void setActiveFrontPageRound(int activeFrontPageRound) { this.activeFrontPageRound = activeFrontPageRound; }

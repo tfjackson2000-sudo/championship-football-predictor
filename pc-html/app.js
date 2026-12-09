@@ -1,6 +1,7 @@
 let snapshot = null;
 let predFilter = 'ALL';
 let predSort = 'KICKOFF';
+let resultsRoundFilter = 'ALL';
 let selectedHorizonId = 'CURRENT';
 let selectedTableBacktestId = null;
 let modelChartMetric = 'ACCURACY';
@@ -67,10 +68,15 @@ function switchTab(tab) {
 
 function setPredictionFilter(mode) {
   predFilter = mode;
-  ['All', 'Upset', 'Value', 'Fav'].forEach(k => {
+  ['All', 'Results', 'Upset', 'Value', 'Fav'].forEach(k => {
     const el = document.getElementById('filter' + k);
     if (el) el.classList.toggle('active', mode === k.toUpperCase());
   });
+  renderPredictions();
+}
+
+function setResultsRoundFilter(rnd) {
+  resultsRoundFilter = rnd;
   renderPredictions();
 }
 
@@ -158,13 +164,49 @@ function getMatchLockInfo(fixtureId, kickoffIso) {
 function renderPredictions() {
   const grid = document.getElementById('predictionsGrid');
   const favId = snapshot.config.favouriteTeamId;
-  let items = snapshot.roundPredictions || [];
+  const totalGradedCount = (snapshot.completedRoundCards || []).length;
+  const resBtn = document.getElementById('filterResults');
+  if (resBtn) resBtn.textContent = totalGradedCount > 0 ? `Results (${totalGradedCount})` : 'Results';
 
+  // 1. Always render the Live Front-Page Scorecard Strip first!
+  const strip = document.getElementById('headlineStatsStrip');
+  const ledger = snapshot.predictionLedger;
+  if (strip) {
+    const activeKey = snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER';
+    const liveRow = (ledger?.liveModelSummary || []).find(m => m.modelId === activeKey)
+      || (ledger?.liveModelSummary || [])[0];
+    const graded = liveRow ? (liveRow.gradedMatches || 0) : totalGradedCount;
+    const pending = ledger?.totalPending || (snapshot.roundPredictions ? snapshot.roundPredictions.length : 12);
+    if (graded > 0 && liveRow) {
+      const exactCnt = Math.round((liveRow.exactScorePercent / 100) * graded);
+      const hitCnt = liveRow.outcomesCorrect ?? Math.round((liveRow.accuracyPercent / 100) * graded);
+      const wrongCnt = Math.max(0, graded - hitCnt);
+      const wrongPct = Math.max(0, 100 - liveRow.accuracyPercent);
+      const roundChips = (snapshot.liveRoundSummaries || []).map(rs =>
+        `<span class="badge" style="font-size:0.74rem;padding:3px 9px;">R${rs.round}: <strong style="color:var(--emerald);">${rs.correct}/${rs.graded}</strong> (${rs.accuracyPercent.toFixed(0)}%)${rs.exact > 0 ? ` • <strong style="color:var(--gold);">${rs.exact} Exact</strong>` : ''}</span>`
+      ).join('');
+      strip.innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">${liveRow.exactScorePercent.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${exactCnt}/${graded})</span></div></div>
+        <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">${liveRow.accuracyPercent.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${hitCnt}/${graded})</span></div></div>
+        <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${wrongCnt}/${graded})</span></div></div>
+        ${roundChips ? `<div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:2px 2px 0;"><span class="muted" style="font-size:0.76rem;font-weight:600;">By Round:</span>${roundChips}</div>` : ''}
+      `;
+    } else {
+      strip.innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">—</div></div>
+        <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">—</div></div>
+        <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">—</div></div>
+        <div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);padding:0 2px;">🔒 Live Track Record: 0 graded (${pending} upcoming matches pending full-time)</div>
+      `;
+    }
+  }
+
+  let items = predFilter === 'RESULTS' ? [] : (snapshot.roundPredictions || []).slice();
   if (predFilter === 'UPSET') items = items.filter(p => p.upsetAlert);
   else if (predFilter === 'VALUE') items = items.filter(p => p.valueBetNote && p.valueBetNote.startsWith('Value Edge'));
   else if (predFilter === 'FAV') items = items.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
 
-  items = items.slice().sort((a, b) => {
+  items.sort((a, b) => {
     if (predSort === 'FAV_FIRST') {
       const af = (a.homeTeamId === favId || a.awayTeamId === favId) ? 0 : 1;
       const bf = (b.homeTeamId === favId || b.awayTeamId === favId) ? 0 : 1;
@@ -179,36 +221,6 @@ function renderPredictions() {
     if (predSort === 'ALPHA') return a.homeTeamName.localeCompare(b.homeTeamName);
     return (a.kickoffIso || '').localeCompare(b.kickoffIso || '') || a.homeTeamName.localeCompare(b.homeTeamName);
   });
-
-  if (items.length === 0) {
-    grid.innerHTML = `<div class="card"><p class="muted">No fixtures match this filter.</p></div>`;
-    return;
-  }
-
-  const strip = document.getElementById('headlineStatsStrip');
-  const ledger = snapshot.predictionLedger;
-  if (strip) {
-    const activeKey = snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER';
-    const liveRow = (ledger?.liveModelSummary || []).find(m => m.modelId === activeKey)
-      || (ledger?.liveModelSummary || [])[0];
-    const graded = liveRow ? (liveRow.gradedMatches || 0) : (ledger?.totalGraded || 0);
-    const pending = ledger?.totalPending || (snapshot.roundPredictions ? snapshot.roundPredictions.length : 12);
-    if (graded > 0 && liveRow) {
-      const wrongPct = Math.max(0, 100 - liveRow.accuracyPercent);
-      strip.innerHTML = `
-        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score (Live • ${graded} ${graded === 1 ? 'game' : 'games'})</div><div class="kpi-value" style="color:var(--gold);">${liveRow.exactScorePercent.toFixed(1)}%</div></div>
-        <div class="kpi-box"><div class="kpi-label">✅ Correct Result (Live)</div><div class="kpi-value" style="color:var(--emerald);">${liveRow.accuracyPercent.toFixed(1)}%</div></div>
-        <div class="kpi-box"><div class="kpi-label">❌ Wrong (Live)</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}%</div></div>
-      `;
-    } else {
-      strip.innerHTML = `
-        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">—</div></div>
-        <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">—</div></div>
-        <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">—</div></div>
-        <div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);padding:0 2px;">🔒 Live Track Record: 0 graded (${pending} upcoming matches pending full-time)</div>
-      `;
-    }
-  }
 
   const renderCard = p => {
     const isFav = p.homeTeamId === favId || p.awayTeamId === favId;
@@ -227,7 +239,7 @@ function renderPredictions() {
       return `
         <div class="match-card finished-card ${cardCls}" onclick="openMatchModal('${p.fixtureId}')">
           <div class="match-meta">
-            <span>FT • ${formatUkDateTime(p.kickoffIso)}</span>
+            <span>FT • R${p.round} • ${formatUkDateTime(p.kickoffIso)}</span>
             <div class="badges-row">${gradeBadge}</div>
           </div>
           <div class="match-teams-row">
@@ -262,7 +274,7 @@ function renderPredictions() {
     return `
       <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
         <div class="match-meta">
-          <span>${formatUkDateTime(p.kickoffIso)}</span>
+          <span>R${p.round} • ${formatUkDateTime(p.kickoffIso)}</span>
           <div class="badges-row">
             ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
             ${lockInfo.badgeHtml}
@@ -298,14 +310,39 @@ function renderPredictions() {
     `;
   };
 
-  let completed = (snapshot.completedRoundCards || []).slice();
-  if (predFilter === 'FAV') completed = completed.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
-  completed.sort((a, b) => (b.kickoffIso || '').localeCompare(a.kickoffIso || ''));
+  let allCompleted = (snapshot.completedRoundCards || []).slice();
+  if (predFilter === 'FAV') allCompleted = allCompleted.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
+  else if (predFilter === 'UPSET' || predFilter === 'VALUE') allCompleted = [];
+
+  const availRounds = [...new Set(allCompleted.map(c => c.round))].sort((a, b) => b - a);
+  if (resultsRoundFilter !== 'ALL' && !availRounds.includes(Number(resultsRoundFilter))) {
+    resultsRoundFilter = 'ALL';
+  }
+  const shownCompleted = resultsRoundFilter === 'ALL'
+    ? allCompleted
+    : allCompleted.filter(c => Number(c.round) === Number(resultsRoundFilter));
+
+  if (items.length === 0 && shownCompleted.length === 0) {
+    grid.innerHTML = `<div class="card"><p class="muted">No matches match this filter yet.</p></div>`;
+    return;
+  }
 
   const upcomingHtml = items.map(renderCard).join('');
-  const completedHtml = completed.length
-    ? `<div style="grid-column:1/-1;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Completed This Round (Round ${snapshot.currentRound})</div>`
-      + completed.map(renderCard).join('')
+  const roundFilterPills = availRounds.length > 1
+    ? `<div class="filter-pills" style="margin-left:auto;">
+        <button class="chip ${resultsRoundFilter === 'ALL' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setResultsRoundFilter('ALL')">All (${allCompleted.length})</button>
+        ${availRounds.map(r => {
+          const cnt = allCompleted.filter(c => c.round === r).length;
+          return `<button class="chip ${ Number(resultsRoundFilter) === r ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setResultsRoundFilter(${r})">Round ${r} (${cnt})</button>`;
+        }).join('')}
+      </div>`
+    : '';
+  const completedHtml = shownCompleted.length
+    ? `<div style="grid-column:1/-1;margin-top:${items.length ? '10px' : '0'};padding-top:${items.length ? '12px' : '0'};${items.length ? 'border-top:1px solid var(--border);' : ''}display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:0.9rem;font-weight:800;color:var(--text);letter-spacing:0.02em;">✅ Previous Results &amp; Locked Predictions (${shownCompleted.length})</div>
+        ${roundFilterPills}
+      </div>`
+      + shownCompleted.map(renderCard).join('')
     : '';
   grid.innerHTML = upcomingHtml + completedHtml;
 }

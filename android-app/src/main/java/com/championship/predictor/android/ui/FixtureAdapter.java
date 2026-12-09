@@ -68,7 +68,8 @@ public class FixtureAdapter extends RecyclerView.Adapter<FixtureAdapter.Holder> 
         h.cardRoot.setBackground(cardBg);
 
         String kickoff = formatUkKickoff(p.getKickoffIso());
-        h.tvMeta.setText(p.isFinished() ? ("FT • " + kickoff) : kickoff);
+        String rndTag = p.getRound() > 0 ? ("R" + p.getRound() + " • ") : "";
+        h.tvMeta.setText(p.isFinished() ? ("FT • " + rndTag + kickoff) : (rndTag + kickoff));
 
         if (p.isFinished()) {
             if ("EXACT".equals(p.getGradeResult())) {

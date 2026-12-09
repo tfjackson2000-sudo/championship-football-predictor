@@ -1417,22 +1417,35 @@ const ChampionshipEngine = (() => {
     const learningReport = runSelfLearningAnalysis(activeDataset, persisted.config);
     let roundPredictions = fixtures.map(f => predictFixture(f, teamMap[f.homeTeamId], teamMap[f.awayTeamId], activeDataset, standingMap, learningReport, persisted.config));
 
-    // Keep finished matches from the active round on the front page (at the bottom) until 24h after the round completes!
+    // Build ALL live graded finished cards (across all rounds, newest first) + per-round live scorecards!
     const ledger = activeDataset.predictionLedger;
     const activeKey = persisted.config.activeModelProfile || 'ADAPTIVE_LEARNER';
     const displayRound = (ledger && ledger.activeFrontPageRound) ? ledger.activeFrontPageRound : activeDataset.currentRound;
     const completedRoundCards = [];
+    const gradedFixtureIds = new Set();
+    const roundTallies = new Map();
+
     if (ledger && ledger.entries) {
       Object.values(ledger.entries).forEach(ent => {
-        if (ent.status !== 'GRADED' || Number(ent.round) !== Number(displayRound)) return;
+        if (ent.status !== 'GRADED') return;
+        gradedFixtureIds.add(ent.fixtureId);
         const ht = teamMap[ent.homeTeamId], at = teamMap[ent.awayTeamId];
         if (!ht || !at) return;
         const mp = (ent.modelPredictions && (ent.modelPredictions[activeKey] || ent.modelPredictions.ADAPTIVE_LEARNER)) || {};
         const mg = (ent.modelGrades && (ent.modelGrades[activeKey] || ent.modelGrades.ADAPTIVE_LEARNER)) || {};
         const gradeResult = mg.exactScoreCorrect ? 'EXACT' : (mg.outcomeCorrect ? 'CORRECT' : 'WRONG');
+
+        const rNum = Number(ent.round || displayRound);
+        if (!roundTallies.has(rNum)) roundTallies.set(rNum, { round: rNum, graded: 0, correct: 0, exact: 0, wrong: 0 });
+        const rt = roundTallies.get(rNum);
+        rt.graded++;
+        if (gradeResult === 'EXACT') { rt.exact++; rt.correct++; }
+        else if (gradeResult === 'CORRECT') { rt.correct++; }
+        else { rt.wrong++; }
+
         completedRoundCards.push({
           fixtureId: ent.fixtureId,
-          round: ent.round,
+          round: rNum,
           kickoffIso: ent.kickoffIso,
           homeTeamId: ht.id, homeTeamName: ht.name, homeShortName: ht.shortName, homeColorHex: ht.primaryColorHex,
           awayTeamId: at.id, awayTeamName: at.name, awayShortName: at.shortName, awayColorHex: at.primaryColorHex,
@@ -1462,9 +1475,18 @@ const ChampionshipEngine = (() => {
         });
       });
     }
-    if (completedRoundCards.length > 0) {
-      roundPredictions = roundPredictions.filter(p => Number(p.round) === Number(displayRound));
+
+    completedRoundCards.sort((a, b) => (b.kickoffIso || '').localeCompare(a.kickoffIso || ''));
+    if (gradedFixtureIds.size > 0) {
+      roundPredictions = roundPredictions.filter(p => !gradedFixtureIds.has(p.fixtureId));
     }
+    const liveRoundSummaries = [...roundTallies.values()]
+      .sort((a, b) => b.round - a.round)
+      .map(rt => ({
+        ...rt,
+        accuracyPercent: rt.graded ? Math.round((rt.correct / rt.graded) * 1000) / 10 : 0,
+        exactPercent: rt.graded ? Math.round((rt.exact / rt.graded) * 1000) / 10 : 0
+      }));
 
     const predictedHorizons = simulateAllHorizons(activeDataset, currentTable, learningReport, persisted.config);
     const predictedTable = predictedHorizons.length ? predictedHorizons[predictedHorizons.length - 1].rows : [];
@@ -1481,6 +1503,7 @@ const ChampionshipEngine = (() => {
       teams: activeDataset.teams,
       roundPredictions,
       completedRoundCards,
+      liveRoundSummaries,
       currentTable,
       predictedTable,
       predictedHorizons,
@@ -1523,11 +1546,23 @@ const ChampionshipEngine = (() => {
     const teamMap = Object.fromEntries(dataset.teams.map(t => [t.id, t]));
     const byEspnId = Object.fromEntries(dataset.teams.filter(t => t.espnId).map(t => [String(t.espnId), t]));
 
-    // 1. Load automated 6-hourly live_intel.json (same-origin on GitHub Pages! Zero CORS, includes automatic BBC/ESPN injuries, cleared appeals, managers, 216+ played results & all 336 remaining scheduled fixtures!)
+    const RAW_GH = 'https://raw.githubusercontent.com/tfjackson2000-sudo/championship-football-predictor/main/pc-html';
+    async function fetchFreshestJson(relPath, tsField) {
+      const bust = `?t=${Date.now()}`;
+      const [rawRes, relRes] = await Promise.allSettled([
+        fetch(`${RAW_GH}/${relPath}${bust}`).then(r => r.ok ? r.json() : null),
+        fetch(`${relPath}${bust}`).then(r => r.ok ? r.json() : null)
+      ]);
+      const a = rawRes.status === 'fulfilled' ? rawRes.value : null;
+      const b = relRes.status === 'fulfilled' ? relRes.value : null;
+      if (a && b) return String(a[tsField] || '') >= String(b[tsField] || '') ? a : b;
+      return a || b;
+    }
+
+    // 1. Load freshest automated 6-hourly live_intel.json (directly from GitHub main + local Pages fallback!)
     try {
-      const resp = await fetch('live_intel.json?t=' + Date.now());
-      if (resp.ok) {
-        const intel = await resp.json();
+      const intel = await fetchFreshestJson('live_intel.json', 'generatedIso');
+      if (intel) {
         if (intel.currentRound) dataset.currentRound = intel.currentRound;
         if (intel.pointDeductions) dataset.pointDeductions = intel.pointDeductions;
         if (intel.eloRatings) {
@@ -1559,11 +1594,90 @@ const ChampionshipEngine = (() => {
       }
     } catch (_) {}
 
-    // 1b. Load Locked-Before-Kickoff Live Prediction Ledger (prediction_ledger.json)
+    // 1b. Load freshest Locked-Before-Kickoff Live Prediction Ledger (prediction_ledger.json)
     try {
-      const lResp = await fetch(`prediction_ledger.json?t=${Date.now()}`);
-      if (lResp.ok) {
-        dataset.predictionLedger = await lResp.json();
+      const ledger = await fetchFreshestJson('prediction_ledger.json', 'lastUpdatedIso');
+      if (ledger) {
+        dataset.predictionLedger = ledger;
+      }
+    } catch (_) {}
+
+    // 1c. Real-time ESPN live full-time grading (so matches that JUST finished grade immediately without waiting up to 6h for the bot!)
+    try {
+      const fmtDay = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+      const nowD = new Date();
+      const yestD = new Date(nowD.getTime() - 86400000);
+      const dayResponses = await Promise.allSettled([
+        fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=${fmtDay(yestD)}`),
+        fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=${fmtDay(nowD)}`)
+      ]);
+      let liveGradedNow = 0;
+      for (const dr of dayResponses) {
+        if (dr.status !== 'fulfilled' || !dr.value.ok) continue;
+        const sb = await dr.value.json();
+        for (const ev of (sb.events || [])) {
+          const comp = ev.competitions?.[0];
+          if (comp?.status?.type?.name !== 'STATUS_FULL_TIME') continue;
+          const fid = `espn_${ev.id}`;
+          const hc = (comp.competitors || []).find(c => c.homeAway === 'home');
+          const ac = (comp.competitors || []).find(c => c.homeAway === 'away');
+          const hClub = hc ? byEspnId[String(hc.team?.id || '')] : null;
+          const aClub = ac ? byEspnId[String(ac.team?.id || '')] : null;
+          if (!hClub || !aClub) continue;
+          const hg = Math.round(Number(typeof hc.score === 'object' ? hc.score?.value : hc.score) || 0);
+          const ag = Math.round(Number(typeof ac.score === 'object' ? ac.score?.value : ac.score) || 0);
+          const dIso = (ev.date || '').slice(0, 10);
+
+          // Remove from upcoming if still listed
+          dataset.upcomingRoundFixtures = dataset.upcomingRoundFixtures.filter(f => f.id !== fid);
+          if (!dataset.seasonResults.some(r => r.homeTeamId === hClub.id && r.awayTeamId === aClub.id && r.dateIso === dIso)) {
+            dataset.seasonResults.push({
+              dateIso: dIso, season: '2026/27', round: dataset.currentRound,
+              homeTeamId: hClub.id, awayTeamId: aClub.id, homeGoals: hg, awayGoals: ag,
+              homeShotsOnTarget: hg + 3, awayShotsOnTarget: ag + 2, weatherTag: 'DRY'
+            });
+          }
+
+          // Grade ungraded ledger entry on the spot!
+          const ent = dataset.predictionLedger?.entries?.[fid];
+          if (ent && ent.status !== 'GRADED' && ent.modelPredictions) {
+            const act = hg > ag ? 'H' : (ag > hg ? 'A' : 'D');
+            const yh = act === 'H' ? 1 : 0, yd = act === 'D' ? 1 : 0, ya = act === 'A' ? 1 : 0;
+            ent.status = 'GRADED';
+            ent.gradedAtIso = new Date().toISOString();
+            ent.actualHomeGoals = hg;
+            ent.actualAwayGoals = ag;
+            ent.actualOutcome = act;
+            ent.modelGrades = {};
+            for (const [mid, mp] of Object.entries(ent.modelPredictions)) {
+              const hit = mp.predictedOutcome === act;
+              const ex = mp.predHomeGoals === hg && mp.predAwayGoals === ag;
+              const cl = hit && (Math.abs(mp.predHomeGoals - hg) + Math.abs(mp.predAwayGoals - ag) <= 1);
+              const br = (mp.homeProb - yh) ** 2 + (mp.drawProb - yd) ** 2 + (mp.awayProb - ya) ** 2;
+              ent.modelGrades[mid] = { outcomeCorrect: hit, exactScoreCorrect: ex, closeScoreCorrect: cl, brierError: Math.round(br * 1000) / 1000 };
+            }
+            liveGradedNow++;
+          }
+        }
+      }
+      if (liveGradedNow > 0 && dataset.predictionLedger) {
+        const ents = Object.values(dataset.predictionLedger.entries || {});
+        dataset.predictionLedger.totalGraded = ents.filter(e => e.status === 'GRADED').length;
+        dataset.predictionLedger.totalPending = ents.filter(e => e.status !== 'GRADED').length;
+        for (const s of (dataset.predictionLedger.liveModelSummary || [])) {
+          let n = 0, hits = 0, exs = 0, cls = 0, bSum = 0;
+          for (const e of ents) {
+            if (e.status !== 'GRADED') continue;
+            const g = e.modelGrades?.[s.modelId];
+            if (!g) continue;
+            n++; if (g.outcomeCorrect) hits++; if (g.exactScoreCorrect) exs++; if (g.closeScoreCorrect) cls++; bSum += g.brierError;
+          }
+          s.gradedMatches = n; s.outcomesCorrect = hits;
+          s.accuracyPercent = n ? Math.round((hits / n) * 1000) / 10 : 0;
+          s.exactScorePercent = n ? Math.round((exs / n) * 1000) / 10 : 0;
+          s.closeScorePercent = n ? Math.round((cls / n) * 1000) / 10 : 0;
+          s.brierScore = n ? Math.round((bSum / n) * 1000) / 1000 : 0;
+        }
       }
     } catch (_) {}
 

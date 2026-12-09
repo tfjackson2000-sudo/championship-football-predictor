@@ -46,9 +46,10 @@
           <h2 id="roundHeading">Upcoming Round Predictions</h2>
         </div>
         <div class="filter-pills">
-          <button class="chip active" id="filterAll" onclick="setPredictionFilter('ALL')">All 12 Matches</button>
-          <button class="chip" id="filterUpset" onclick="setPredictionFilter('UPSET')">Upset Watch</button>
-          <button class="chip" id="filterValue" onclick="setPredictionFilter('VALUE')">Bookie Value Edge</button>
+          <button class="chip active" id="filterAll" onclick="setPredictionFilter('ALL')">All Matches</button>
+          <button class="chip" id="filterResults" onclick="setPredictionFilter('RESULTS')">Results</button>
+          <button class="chip" id="filterUpset" onclick="setPredictionFilter('UPSET')">Upsets</button>
+          <button class="chip" id="filterValue" onclick="setPredictionFilter('VALUE')">Value Edge</button>
           <button class="chip" id="filterFav" onclick="setPredictionFilter('FAV')">My Club</button>
           <select id="predSortSelect" class="select-input" style="padding:6px 10px;font-size:0.84rem;" onchange="setPredictionSort(this.value)">
             <option value="KICKOFF">Sort: Kickoff Time</option>
@@ -212,7 +213,7 @@
     </div>
   </div>
 
-  <script src="engine.js?v=20261204f"></script>
-  <script src="app.js?v=20261204f"></script>
+  <script src="engine.js?v=20261209"></script>
+  <script src="app.js?v=20261209"></script>
 </body>
 </html>

@@ -45,8 +45,11 @@ public class PredictorFacade {
         public String liveLedgerSummary;
         public int liveGradedMatches;
         public int livePendingMatches;
+        public int liveExactCount;
+        public int liveCorrectCount;
         public double liveExactScorePercent;
         public double liveCorrectResultPercent;
+        public String liveRoundBreakdown;
         public List<InjuryReport> allInjuries;
         public List<NewsItem> allNews;
 
@@ -82,13 +85,13 @@ public class PredictorFacade {
         List<LeagueStanding> currentTable = tableSimulator.computeCurrentTable(dataset);
         SelfLearningReport learningReport = selfLearningAnalyzer.analyze(dataset, cfg);
         List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, currentTable, learningReport, cfg);
-        int displayRound = dataset.getCurrentRound();
-        if (dataset.getCompletedRoundCards() != null && !dataset.getCompletedRoundCards().isEmpty()
-                && dataset.getActiveFrontPageRound() > 0) {
-            displayRound = dataset.getActiveFrontPageRound();
+        int displayRound = dataset.getActiveFrontPageRound() > 0 ? dataset.getActiveFrontPageRound() : dataset.getCurrentRound();
+        if (dataset.getCompletedRoundCards() != null && !dataset.getCompletedRoundCards().isEmpty()) {
+            java.util.Set<String> gradedIds = new java.util.HashSet<>();
+            for (MatchPrediction cp : dataset.getCompletedRoundCards()) gradedIds.add(cp.getFixtureId());
             List<MatchPrediction> merged = new ArrayList<>();
             for (MatchPrediction mp : roundPredictions) {
-                if (mp.getRound() == displayRound) merged.add(mp);
+                if (!gradedIds.contains(mp.getFixtureId())) merged.add(mp);
             }
             merged.addAll(dataset.getCompletedRoundCards());
             roundPredictions = merged;
@@ -114,8 +117,11 @@ public class PredictorFacade {
         snap.liveLedgerSummary = dataset.getLiveLedgerSummary();
         snap.liveGradedMatches = dataset.getLiveGradedMatches();
         snap.livePendingMatches = dataset.getLivePendingMatches();
+        snap.liveExactCount = dataset.getLiveExactCount();
+        snap.liveCorrectCount = dataset.getLiveCorrectCount();
         snap.liveExactScorePercent = dataset.getLiveExactScorePercent();
         snap.liveCorrectResultPercent = dataset.getLiveCorrectResultPercent();
+        snap.liveRoundBreakdown = dataset.getLiveRoundBreakdown();
         snap.allInjuries = new ArrayList<>(dataset.getInjuries());
         snap.allNews = new ArrayList<>(dataset.getNewsItems());
 

@@ -156,12 +156,27 @@ public class EspnChampionshipFetcher {
         }
 
         if (uniquePlayed.size() >= 12) {
+            // Preserve real historical stadium weather tags loaded from live_intel.json
+            Map<String, String> existingWeather = new HashMap<>();
+            if (dataset.getSeasonResults() != null) {
+                for (MatchResult old : dataset.getSeasonResults()) {
+                    if (old.getWeatherTag() != null && !"DRY".equalsIgnoreCase(old.getWeatherTag())) {
+                        existingWeather.put(old.getHomeTeamId() + "|" + old.getAwayTeamId() + "|" + old.getDateIso(), old.getWeatherTag());
+                    }
+                }
+            }
             List<MatchResult> playedList = new ArrayList<>(uniquePlayed.values());
             playedList.sort(Comparator.comparing(MatchResult::getDateIso));
             for (int i = 0; i < playedList.size(); i++) {
-                playedList.get(i).setRound((i / 12) + 1);
+                MatchResult mr = playedList.get(i);
+                mr.setRound((i / 12) + 1);
+                String wKey = mr.getHomeTeamId() + "|" + mr.getAwayTeamId() + "|" + mr.getDateIso();
+                if (existingWeather.containsKey(wKey)) {
+                    mr.setWeatherTag(existingWeather.get(wKey));
+                }
             }
             dataset.setSeasonResults(playedList);
+            dataset.setCurrentRound((playedList.size() / 12) + 1);
             synced.add("ESPN Live Results (" + playedList.size() + " matches)");
         }
 

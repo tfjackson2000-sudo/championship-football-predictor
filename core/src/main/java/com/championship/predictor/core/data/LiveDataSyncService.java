@@ -55,6 +55,8 @@ public class LiveDataSyncService {
 
             List<String> espnSynced = espnFetcher.syncIntoDataset(baseDataset, pool);
             syncedSources.addAll(espnSynced);
+            // Re-grade live prediction ledger against freshest real-time ESPN full-time results!
+            liveIntelFetcher.refreshLedgerAndGradeLive(baseDataset);
 
             // 2. Historical H2H enrichment from prior season CSV (if reachable)
             List<MatchResult> prevResults = safeGet(prevCsvFuture, new ArrayList<>());

@@ -7,10 +7,14 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit_step.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,13 +33,36 @@ jobs:
         run: python scripts/update_prediction_ledger.py
 
       - name: Commit updated live_intel.json and prediction_ledger.json if changed
+        id: commit_step
         run: |
           git config user.name "Championship Predictor Bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -n "$(git status --porcelain pc-html/live_intel.json pc-html/prediction_ledger.json)" ]; then
             git add pc-html/live_intel.json pc-html/prediction_ledger.json
             git commit -m "Auto-refresh live Championship intel & locked pre-kickoff prediction ledger"
+            git pull --rebase origin main || true
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No live intel or ledger changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload pc-html artifact for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pc-html
+
+  deploy-pages:
+    needs: refresh
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy fresh intel & ledger to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

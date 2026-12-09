@@ -41,7 +41,7 @@ public class PredictionsFragment extends Fragment {
     private TextView tvStatExact;
     private TextView tvStatResult;
     private TextView tvStatWrong;
-    private Button btnAll, btnUpset, btnValue, btnFav;
+    private Button btnAll, btnResults, btnUpset, btnValue, btnFav;
 
     @Nullable
     @Override
@@ -79,11 +79,13 @@ public class PredictionsFragment extends Fragment {
         viewModel.isSyncing().observe(getViewLifecycleOwner(), busy -> swipe.setRefreshing(Boolean.TRUE.equals(busy)));
 
         btnAll = view.findViewById(R.id.chipAll);
+        btnResults = view.findViewById(R.id.chipResults);
         btnUpset = view.findViewById(R.id.chipUpset);
         btnValue = view.findViewById(R.id.chipValue);
         btnFav = view.findViewById(R.id.chipFav);
 
         btnAll.setOnClickListener(v -> { filterMode = "ALL"; renderList(); });
+        btnResults.setOnClickListener(v -> { filterMode = "RESULTS"; renderList(); });
         btnUpset.setOnClickListener(v -> { filterMode = "UPSET"; renderList(); });
         btnValue.setOnClickListener(v -> { filterMode = "VALUE"; renderList(); });
         btnFav.setOnClickListener(v -> { filterMode = "FAV"; renderList(); });
@@ -117,6 +119,7 @@ public class PredictionsFragment extends Fragment {
 
     private void updateFilterPillStyles() {
         styleFilterBtn(btnAll, "ALL".equals(filterMode));
+        styleFilterBtn(btnResults, "RESULTS".equals(filterMode));
         styleFilterBtn(btnUpset, "UPSET".equals(filterMode));
         styleFilterBtn(btnValue, "VALUE".equals(filterMode));
         styleFilterBtn(btnFav, "FAV".equals(filterMode));
@@ -132,19 +135,29 @@ public class PredictionsFragment extends Fragment {
     private void renderList() {
         if (latestSnapshot == null) return;
         updateFilterPillStyles();
-        tvRoundHeader.setText("Round " + latestSnapshot.currentRound + " Match Predictions");
-
         int graded = latestSnapshot.liveGradedMatches;
         int pending = latestSnapshot.livePendingMatches > 0
                 ? latestSnapshot.livePendingMatches
                 : (latestSnapshot.roundPredictions != null ? latestSnapshot.roundPredictions.size() : 12);
+        if (btnResults != null) {
+            btnResults.setText(graded > 0 ? "Results (" + graded + ")" : "Results");
+        }
+        tvRoundHeader.setText("RESULTS".equals(filterMode)
+                ? "Previous Results & Locked Predictions"
+                : "Round " + latestSnapshot.currentRound + " Predictions & Results");
+
         if (graded > 0) {
+            int exactCnt = latestSnapshot.liveExactCount;
+            int hitCnt = latestSnapshot.liveCorrectCount;
+            int wrongCnt = Math.max(0, graded - hitCnt);
             double wrongPct = Math.max(0.0, 100.0 - latestSnapshot.liveCorrectResultPercent);
+            String rndBreak = (latestSnapshot.liveRoundBreakdown != null && !latestSnapshot.liveRoundBreakdown.isEmpty())
+                    ? "  •  " + latestSnapshot.liveRoundBreakdown : "";
             tvHeadlineStatsLabel.setText(String.format(Locale.UK,
-                    "🔒 Live Track Record (%d %s graded)", graded, graded == 1 ? "game" : "games"));
-            tvStatExact.setText(String.format(Locale.UK, "%.1f%%", latestSnapshot.liveExactScorePercent));
-            tvStatResult.setText(String.format(Locale.UK, "%.1f%%", latestSnapshot.liveCorrectResultPercent));
-            tvStatWrong.setText(String.format(Locale.UK, "%.1f%%", wrongPct));
+                    "🔒 Live Record (%d graded)%s", graded, rndBreak));
+            tvStatExact.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", latestSnapshot.liveExactScorePercent, exactCnt, graded));
+            tvStatResult.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", latestSnapshot.liveCorrectResultPercent, hitCnt, graded));
+            tvStatWrong.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", wrongPct, wrongCnt, graded));
         } else {
             tvHeadlineStatsLabel.setText(String.format(Locale.UK,
                     "🔒 Live Track Record (0 graded • %d pending)", pending));
@@ -152,18 +165,25 @@ public class PredictionsFragment extends Fragment {
             tvStatResult.setText("—");
             tvStatWrong.setText("—");
         }
+
         String favId = latestSnapshot.config != null ? latestSnapshot.config.getFavouriteTeamId() : "";
         List<MatchPrediction> filtered = new ArrayList<>();
         for (MatchPrediction p : latestSnapshot.roundPredictions) {
-            if ("UPSET".equals(filterMode) && !p.isUpsetAlert()) continue;
-            if ("VALUE".equals(filterMode) && (p.getValueBetNote() == null || !p.getValueBetNote().startsWith("Value Edge"))) continue;
+            if ("RESULTS".equals(filterMode) && !p.isFinished()) continue;
+            if ("UPSET".equals(filterMode) && (p.isFinished() || !p.isUpsetAlert())) continue;
+            if ("VALUE".equals(filterMode) && (p.isFinished() || p.getValueBetNote() == null || !p.getValueBetNote().startsWith("Value Edge"))) continue;
             if ("FAV".equals(filterMode) && !favId.equals(p.getHomeTeamId()) && !favId.equals(p.getAwayTeamId())) continue;
             filtered.add(p);
         }
         filtered.sort((a, b) -> {
-            // Finished matches from the current round ALWAYS drop cleanly to the bottom!
+            // Finished matches ALWAYS sit below upcoming matches, sorted newest-first!
             if (a.isFinished() != b.isFinished()) {
                 return Boolean.compare(a.isFinished(), b.isFinished());
+            }
+            if (a.isFinished() && b.isFinished()) {
+                String ka = a.getKickoffIso() != null ? a.getKickoffIso() : "";
+                String kb = b.getKickoffIso() != null ? b.getKickoffIso() : "";
+                return kb.compareTo(ka);
             }
             if (sortIndex == 1) {
                 int af = (favId.equals(a.getHomeTeamId()) || favId.equals(a.getAwayTeamId())) ? 0 : 1;
