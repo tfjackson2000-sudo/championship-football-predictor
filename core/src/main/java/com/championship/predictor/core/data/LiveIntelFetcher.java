@@ -511,7 +511,7 @@ public class LiveIntelFetcher {
                 String mid = mm[0];
                 int n = 0, hits = 0, exs = 0, cls = 0;
                 double bSum = 0.0;
-                List<SelfLearningReport.ModelRoundPoint> blocks = new ArrayList<>();
+                List<SelfLearningReport.ModelBlockPoint> blocks = new ArrayList<>();
                 for (int rnd : rounds) {
                     int rn = 0, rh = 0;
                     double rb = 0.0;
@@ -529,7 +529,7 @@ public class LiveIntelFetcher {
                         bSum += br; rb += br;
                     }
                     if (rn > 0) {
-                        SelfLearningReport.ModelRoundPoint pt = new SelfLearningReport.ModelRoundPoint();
+                        SelfLearningReport.ModelBlockPoint pt = new SelfLearningReport.ModelBlockPoint();
                         pt.label = "R" + rnd;
                         pt.startRound = rnd;
                         pt.endRound = rnd;
@@ -552,8 +552,8 @@ public class LiveIntelFetcher {
                 mc.exactScorePercent = Math.round((exs * 1000.0) / n) / 10.0;
                 mc.closeScorePercent = Math.round((cls * 1000.0) / n) / 10.0;
                 if (!blocks.isEmpty()) {
-                    SelfLearningReport.ModelRoundPoint first = blocks.get(0);
-                    SelfLearningReport.ModelRoundPoint last = blocks.get(blocks.size() - 1);
+                    SelfLearningReport.ModelBlockPoint first = blocks.get(0);
+                    SelfLearningReport.ModelBlockPoint last = blocks.get(blocks.size() - 1);
                     mc.recentAccuracyPercent = last.accuracyPercent;
                     mc.recentBrier = last.brierScore;
                     mc.trendDeltaAccuracy = Math.round((last.accuracyPercent - first.accuracyPercent) * 10.0) / 10.0;
