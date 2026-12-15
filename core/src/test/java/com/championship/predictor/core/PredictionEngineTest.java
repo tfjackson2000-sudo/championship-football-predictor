@@ -148,4 +148,32 @@ public class PredictionEngineTest {
                 .anyMatch(f -> "LEARNING".equals(f.getCategory()));
         assertFalse(stillHas, "Disabling self-learning must remove the calibration factor");
     }
+
+    @Test
+    void postLaunchResultsRestrictEvaluationStrictlyToFixturesSinceLaunch() {
+        LeagueDataset ds = ChampionshipSeedData.createDefaultDataset();
+        for (int i = 0; i < 12; i++) {
+            String h = ds.getTeams().get(i * 2).getId();
+            String a = ds.getTeams().get(i * 2 + 1).getId();
+            ds.getSeasonResults().add(new com.championship.predictor.core.model.MatchResult(
+                    "2026-12-05", "2026/27", 19, h, a, 2, 1,
+                    12, 9, 5, 3, 6, 4, 1, 2, 0, 0, "WET", null));
+            ds.getSeasonResults().add(new com.championship.predictor.core.model.MatchResult(
+                    "2026-12-09", "2026/27", 20, a, h, 1, 1,
+                    10, 10, 4, 4, 5, 5, 2, 1, 0, 0, "DRY", null));
+        }
+        com.championship.predictor.core.engine.SelfLearningAnalyzer analyzer =
+                new com.championship.predictor.core.engine.SelfLearningAnalyzer();
+        com.championship.predictor.core.model.SelfLearningReport rep =
+                analyzer.analyze(ds, new PredictorConfig());
+
+        assertTrue(rep.postLaunchOnly, "Post-launch mode must activate once Round 19+ matches exist");
+        assertEquals(24, rep.matchesEvaluated, "Must evaluate ONLY the 24 post-launch matches (excluding R1-R18)");
+        assertEquals(24, rep.modelComparisons.get(0).matchesEvaluated, "6-model arena must evaluate strictly post-launch matches");
+        assertEquals(2, rep.learningTrendBlocks.size(), "Each post-launch round (R19, R20) must have its own trend block");
+        assertEquals("R19", rep.learningTrendBlocks.get(0).label);
+        assertEquals("R20", rep.learningTrendBlocks.get(1).label);
+        assertFalse(rep.tableBacktests.isEmpty(), "Must evaluate table accuracy starting from launch baseline R18");
+        assertEquals(18, rep.tableBacktests.get(0).fromRound);
+    }
 }

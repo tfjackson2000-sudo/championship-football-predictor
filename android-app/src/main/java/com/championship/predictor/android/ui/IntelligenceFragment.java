@@ -124,12 +124,12 @@ public class IntelligenceFragment extends Fragment {
                 updatingModelSpinner = false;
             }
 
-            // Render Self-Learning & Accuracy Report
+            // Render Self-Learning & Accuracy Report (Strictly Since App Launch • 02/12/2026 • Round 19+)
             SelfLearningReport lr = snap.learningReport;
-            if (lr != null && lr.matchesEvaluated > 0) {
+            if (lr != null && lr.postLaunchOnly && lr.matchesEvaluated > 0) {
                 tvLearningKpis.setText(String.format(Locale.UK,
                         "Verdict: [%s]\n%s\n\n"
-                                + "Walk-Forward Backtest: %d Real 2026/27 Matches\n"
+                                + "Since App Launch (02/12/2026): %d Real Locked Matches\n"
                                 + "Outcome Accuracy: %.1f%% (%d/%d)   •   High-Conf: %.1f%%\n"
                                 + "Online Learned vs Baseline Brier: %.3f vs %.3f (Random = 0.667)\n"
                                 + "Exact Score: %.1f%%   •   Close Score: %.1f%%\n"
@@ -213,7 +213,7 @@ public class IntelligenceFragment extends Fragment {
                 tvLearningTrends.setText(tr.toString().trim());
 
                 StringBuilder au = new StringBuilder();
-                int lim = Math.min(20, lr.recentAudits.size());
+                int lim = Math.min(36, lr.recentAudits.size());
                 for (int i = 0; i < lim; i++) {
                     SelfLearningReport.BacktestMatchEntry e = lr.recentAudits.get(i);
                     String mark = e.exactScoreCorrect ? "[EXACT]" : (e.outcomeCorrect ? "[HIT]  " : "[MISS] ");
@@ -228,7 +228,9 @@ public class IntelligenceFragment extends Fragment {
                 }
                 tvLearningAudit.setText(au.toString().trim());
             } else {
-                tvLearningKpis.setText("Syncing 2026/27 played results to run walk-forward backtest...");
+                tvLearningKpis.setText("Syncing live post-launch fixtures (since 02/12/2026 • Round 19+)...");
+                tvLearningTrends.setText("Waiting for live post-launch sync...");
+                tvLearningAudit.setText("Waiting for live post-launch sync...");
             }
 
             // Render Live Auto-Intel

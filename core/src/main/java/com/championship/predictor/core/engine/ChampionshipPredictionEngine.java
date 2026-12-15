@@ -283,7 +283,7 @@ public class ChampionshipPredictionEngine {
         // 17. Self-Learning Adaptive Calibration (amends future predictions from 2026/27 backtest accuracy!)
         double tempoScale = 1.0;
         double drawShift = 0.0;
-        if (config.isEnableSelfLearning() && learning != null && learning.matchesEvaluated >= 24) {
+        if (config.isEnableSelfLearning() && learning != null && learning.matchesEvaluated >= 12) {
             double hAdj = learning.clubAdjustments.getOrDefault(home.getId(), 0.0);
             double aAdj = learning.clubAdjustments.getOrDefault(away.getId(), 0.0);
             double learnDelta = clamp((hAdj - aAdj) * 2.2 + learning.homeAdvantageCorrection * 1.4);
@@ -474,7 +474,7 @@ public class ChampionshipPredictionEngine {
                                                   PredictorConfig config) {
         double net = 0.0;
         double eloMult = 1.0, formMult = 1.0, venueMult = 1.0, spMult = 1.0, tempo = 1.0;
-        if (config.isEnableSelfLearning() && learning != null && learning.matchesEvaluated >= 24) {
+        if (config.isEnableSelfLearning() && learning != null && learning.matchesEvaluated >= 12) {
             eloMult = learning.factorMultipliers.getOrDefault("elo", 1.0);
             formMult = learning.factorMultipliers.getOrDefault("form", 1.0);
             venueMult = learning.factorMultipliers.getOrDefault("venue", 1.0);

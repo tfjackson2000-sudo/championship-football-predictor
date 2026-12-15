@@ -2,6 +2,8 @@ let snapshot = null;
 let predFilter = 'ALL';
 let predSort = 'KICKOFF';
 let resultsRoundFilter = 'ALL';
+let resultsOutcomeFilter = 'ALL';
+let resultsSort = 'NEWEST';
 let selectedHorizonId = 'CURRENT';
 let selectedTableBacktestId = null;
 let modelChartMetric = 'ACCURACY';
@@ -47,8 +49,15 @@ function renderAll() {
     document.getElementById('favDot').style.background = snapshot.favouriteTeam.primaryColorHex || '#f59e0b';
   }
 
+  const totalGraded = (snapshot.completedRoundCards || []).length;
+  const tabBtnResults = document.getElementById('tabBtnResults');
+  if (tabBtnResults) {
+    tabBtnResults.textContent = totalGraded > 0 ? `✅ Previous Results (${totalGraded})` : '✅ Previous Results';
+  }
+
   populateTeamDropdowns();
   renderPredictions();
+  renderResultsTab();
   renderLeagueTable();
   renderFavouriteHub();
   renderLearningTab();
@@ -56,7 +65,8 @@ function renderAll() {
   renderSettingsAndToggles();
 
   if (activeModalFixtureId) {
-    const match = snapshot.roundPredictions.find(p => p.fixtureId === activeModalFixtureId);
+    const match = snapshot.roundPredictions.find(p => p.fixtureId === activeModalFixtureId)
+      || (snapshot.completedRoundCards || []).find(p => p.fixtureId === activeModalFixtureId);
     if (match) renderMatchModal(match);
   }
 }
@@ -66,9 +76,16 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
 }
 
+function openResultsForRound(rnd, ev) {
+  if (ev) ev.stopPropagation();
+  resultsRoundFilter = String(rnd || 'ALL');
+  switchTab('results');
+  renderResultsTab();
+}
+
 function setPredictionFilter(mode) {
   predFilter = mode;
-  ['All', 'Results', 'Upset', 'Value', 'Fav'].forEach(k => {
+  ['All', 'Upset', 'Value', 'Fav'].forEach(k => {
     const el = document.getElementById('filter' + k);
     if (el) el.classList.toggle('active', mode === k.toUpperCase());
   });
@@ -76,8 +93,25 @@ function setPredictionFilter(mode) {
 }
 
 function setResultsRoundFilter(rnd) {
-  resultsRoundFilter = rnd;
-  renderPredictions();
+  resultsRoundFilter = String(rnd || 'ALL');
+  const sel = document.getElementById('resRoundSelect');
+  if (sel && sel.value !== resultsRoundFilter) sel.value = resultsRoundFilter;
+  renderResultsTab();
+}
+
+function setResultsOutcomeFilter(mode) {
+  resultsOutcomeFilter = mode;
+  const map = { ALL: 'resFilterAll', EXACT: 'resFilterExact', CORRECT: 'resFilterCorrect', WRONG: 'resFilterWrong', FAV: 'resFilterFav' };
+  Object.entries(map).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', k === mode);
+  });
+  renderResultsTab();
+}
+
+function setResultsSort(mode) {
+  resultsSort = mode;
+  renderResultsTab();
 }
 
 function setPredictionSort(mode) {
@@ -161,47 +195,163 @@ function getMatchLockInfo(fixtureId, kickoffIso) {
   };
 }
 
+function buildPostLaunchScorecardHtml(mode) {
+  const allCompleted = snapshot.completedRoundCards || [];
+  const totalGradedCount = allCompleted.length;
+  const pending = snapshot.predictionLedger?.totalPending || (snapshot.roundPredictions ? snapshot.roundPredictions.length : 12);
+
+  // Scope stats either to all post-launch fixtures (for front page) or selected round (in Results tab)
+  const scoped = (mode === 'RESULTS' && resultsRoundFilter !== 'ALL')
+    ? allCompleted.filter(c => String(c.round) === String(resultsRoundFilter))
+    : allCompleted;
+
+  if (totalGradedCount === 0) {
+    return `
+      <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">—</div></div>
+      <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">—</div></div>
+      <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">—</div></div>
+      <div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);padding:0 2px;">🔒 Syncing post-launch results since 02/12/2026 (${pending} upcoming matches pending full-time)...</div>
+    `;
+  }
+
+  const graded = scoped.length || totalGradedCount;
+  const exactCnt = scoped.filter(c => c.gradeResult === 'EXACT').length;
+  const hitCnt = scoped.filter(c => c.gradeResult === 'EXACT' || c.gradeResult === 'CORRECT').length;
+  const wrongCnt = Math.max(0, graded - hitCnt);
+  const exactPct = graded ? (exactCnt / graded) * 100 : 0;
+  const hitPct = graded ? (hitCnt / graded) * 100 : 0;
+  const wrongPct = Math.max(0, 100 - hitPct);
+  const scopeNote = (mode === 'RESULTS' && resultsRoundFilter !== 'ALL')
+    ? `Round ${resultsRoundFilter}`
+    : 'Since Launch (02/12/2026)';
+
+  const roundChips = (snapshot.liveRoundSummaries || []).map(rs => {
+    const isSel = mode === 'RESULTS' && String(resultsRoundFilter) === String(rs.round);
+    return `<button type="button" class="chip ${isSel ? 'active' : ''}" style="font-size:0.74rem;padding:3px 9px;" onclick="openResultsForRound('${rs.round}', event)">R${rs.round}: <strong style="color:var(--emerald);">${rs.correct}/${rs.graded}</strong> (${rs.accuracyPercent.toFixed(0)}%)${rs.exact > 0 ? ` • <strong style="color:var(--gold);">${rs.exact} Exact</strong>` : ''}</button>`;
+  }).join('');
+
+  const allChip = mode === 'RESULTS'
+    ? `<button type="button" class="chip ${resultsRoundFilter === 'ALL' ? 'active' : ''}" style="font-size:0.74rem;padding:3px 9px;" onclick="setResultsRoundFilter('ALL')">All Rounds (${totalGradedCount})</button>`
+    : '';
+
+  const viewAllCta = mode === 'FRONT'
+    ? `<span class="badge conf" style="margin-left:auto;font-size:0.76rem;padding:4px 10px;">✅ View All ${totalGradedCount} Previous Results →</span>`
+    : '';
+
+  return `
+    <div class="kpi-box"><div class="kpi-label">🎯 Correct Score (${esc(scopeNote)})</div><div class="kpi-value" style="color:var(--gold);">${exactPct.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${exactCnt}/${graded})</span></div></div>
+    <div class="kpi-box"><div class="kpi-label">✅ Correct Result (${esc(scopeNote)})</div><div class="kpi-value" style="color:var(--emerald);">${hitPct.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${hitCnt}/${graded})</span></div></div>
+    <div class="kpi-box"><div class="kpi-label">❌ Wrong (${esc(scopeNote)})</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${wrongCnt}/${graded})</span></div></div>
+    <div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:2px 2px 0;">
+      <span class="muted" style="font-size:0.76rem;font-weight:600;">Since Launch:</span>
+      ${allChip}
+      ${roundChips}
+      ${viewAllCta}
+    </div>
+  `;
+}
+
+function renderMatchCardHtml(p, favId) {
+  const isFav = p.homeTeamId === favId || p.awayTeamId === favId;
+  const hPct = Math.round(p.homeWinProbability * 100);
+  const dPct = Math.round(p.drawProbability * 100);
+  const aPct = Math.max(0, 100 - hPct - dPct);
+
+  if (p.finished) {
+    const gradeBadge = p.gradeResult === 'EXACT'
+      ? '<span class="badge value">🎯 EXACT SCORE</span>'
+      : (p.gradeResult === 'CORRECT'
+        ? '<span class="badge conf">✅ CORRECT</span>'
+        : '<span class="badge upset">❌ WRONG</span>');
+    const cardCls = p.gradeResult === 'EXACT' ? 'finished-exact'
+      : (p.gradeResult === 'CORRECT' ? 'finished-correct' : 'finished-wrong');
+    return `
+      <div class="match-card finished-card ${cardCls} ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
+        <div class="match-meta">
+          <span>FT • R${p.round} • ${formatUkDateTime(p.kickoffIso)}</span>
+          <div class="badges-row">
+            ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
+            ${gradeBadge}
+          </div>
+        </div>
+        <div class="match-teams-row">
+          <div class="team-col">
+            <div class="crest" style="background:${p.homeColorHex}">${esc(p.homeShortName)}</div>
+            <div class="team-name">${esc(p.homeTeamName)}</div>
+          </div>
+          <div class="score-pill">
+            <div class="score-main" style="color:#f8fafc;">${p.actualHomeGoals} - ${p.actualAwayGoals}</div>
+            <div class="score-xg">Pred ${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
+          </div>
+          <div class="team-col away">
+            <div class="team-name">${esc(p.awayTeamName)}</div>
+            <div class="crest" style="background:${p.awayColorHex}">${esc(p.awayShortName)}</div>
+          </div>
+        </div>
+        <div class="prob-bar">
+          <div class="prob-h" style="width:${hPct}%"></div>
+          <div class="prob-d" style="width:${dPct}%"></div>
+          <div class="prob-a" style="width:${aPct}%"></div>
+        </div>
+        <div class="prob-labels">
+          <span>${esc(p.homeShortName)} ${hPct}%</span>
+          <span>Draw ${dPct}%</span>
+          <span>${esc(p.awayShortName)} ${aPct}%</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
+  return `
+    <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
+      <div class="match-meta">
+        <span>R${p.round} • ${formatUkDateTime(p.kickoffIso)}</span>
+        <div class="badges-row">
+          ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
+          ${lockInfo.badgeHtml}
+          <span class="badge conf">${p.confidenceScore}%</span>
+        </div>
+      </div>
+
+      <div class="match-teams-row">
+        <div class="team-col">
+          <div class="crest" style="background:${p.homeColorHex}">${esc(p.homeShortName)}</div>
+          <div class="team-name">${esc(p.homeTeamName)}</div>
+        </div>
+        <div class="score-pill">
+          <div class="score-main">${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
+        </div>
+        <div class="team-col away">
+          <div class="team-name">${esc(p.awayTeamName)}</div>
+          <div class="crest" style="background:${p.awayColorHex}">${esc(p.awayShortName)}</div>
+        </div>
+      </div>
+
+      <div class="prob-bar">
+        <div class="prob-h" style="width:${hPct}%"></div>
+        <div class="prob-d" style="width:${dPct}%"></div>
+        <div class="prob-a" style="width:${aPct}%"></div>
+      </div>
+      <div class="prob-labels">
+        <span>${esc(p.homeShortName)} ${hPct}%</span>
+        <span>Draw ${dPct}%</span>
+        <span>${esc(p.awayShortName)} ${aPct}%</span>
+      </div>
+    </div>
+  `;
+}
+
 function renderPredictions() {
   const grid = document.getElementById('predictionsGrid');
   const favId = snapshot.config.favouriteTeamId;
-  const totalGradedCount = (snapshot.completedRoundCards || []).length;
-  const resBtn = document.getElementById('filterResults');
-  if (resBtn) resBtn.textContent = totalGradedCount > 0 ? `Results (${totalGradedCount})` : 'Results';
-
-  // 1. Always render the Live Front-Page Scorecard Strip first!
   const strip = document.getElementById('headlineStatsStrip');
-  const ledger = snapshot.predictionLedger;
-  if (strip) {
-    const activeKey = snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER';
-    const liveRow = (ledger?.liveModelSummary || []).find(m => m.modelId === activeKey)
-      || (ledger?.liveModelSummary || [])[0];
-    const graded = liveRow ? (liveRow.gradedMatches || 0) : totalGradedCount;
-    const pending = ledger?.totalPending || (snapshot.roundPredictions ? snapshot.roundPredictions.length : 12);
-    if (graded > 0 && liveRow) {
-      const exactCnt = Math.round((liveRow.exactScorePercent / 100) * graded);
-      const hitCnt = liveRow.outcomesCorrect ?? Math.round((liveRow.accuracyPercent / 100) * graded);
-      const wrongCnt = Math.max(0, graded - hitCnt);
-      const wrongPct = Math.max(0, 100 - liveRow.accuracyPercent);
-      const roundChips = (snapshot.liveRoundSummaries || []).map(rs =>
-        `<span class="badge" style="font-size:0.74rem;padding:3px 9px;">R${rs.round}: <strong style="color:var(--emerald);">${rs.correct}/${rs.graded}</strong> (${rs.accuracyPercent.toFixed(0)}%)${rs.exact > 0 ? ` • <strong style="color:var(--gold);">${rs.exact} Exact</strong>` : ''}</span>`
-      ).join('');
-      strip.innerHTML = `
-        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">${liveRow.exactScorePercent.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${exactCnt}/${graded})</span></div></div>
-        <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">${liveRow.accuracyPercent.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${hitCnt}/${graded})</span></div></div>
-        <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">${wrongPct.toFixed(1)}% <span class="muted" style="font-size:0.82rem;">(${wrongCnt}/${graded})</span></div></div>
-        ${roundChips ? `<div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:2px 2px 0;"><span class="muted" style="font-size:0.76rem;font-weight:600;">By Round:</span>${roundChips}</div>` : ''}
-      `;
-    } else {
-      strip.innerHTML = `
-        <div class="kpi-box"><div class="kpi-label">🎯 Correct Score</div><div class="kpi-value" style="color:var(--gold);">—</div></div>
-        <div class="kpi-box"><div class="kpi-label">✅ Correct Result</div><div class="kpi-value" style="color:var(--emerald);">—</div></div>
-        <div class="kpi-box"><div class="kpi-label">❌ Wrong</div><div class="kpi-value" style="color:#fca5a5;">—</div></div>
-        <div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);padding:0 2px;">🔒 Live Track Record: 0 graded (${pending} upcoming matches pending full-time)</div>
-      `;
-    }
-  }
+  if (strip) strip.innerHTML = buildPostLaunchScorecardHtml('FRONT');
 
-  let items = predFilter === 'RESULTS' ? [] : (snapshot.roundPredictions || []).slice();
+  const allBtn = document.getElementById('filterAll');
+  if (allBtn) allBtn.textContent = `All Upcoming (${(snapshot.roundPredictions || []).length})`;
+
+  let items = (snapshot.roundPredictions || []).slice();
   if (predFilter === 'UPSET') items = items.filter(p => p.upsetAlert);
   else if (predFilter === 'VALUE') items = items.filter(p => p.valueBetNote && p.valueBetNote.startsWith('Value Edge'));
   else if (predFilter === 'FAV') items = items.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
@@ -222,129 +372,84 @@ function renderPredictions() {
     return (a.kickoffIso || '').localeCompare(b.kickoffIso || '') || a.homeTeamName.localeCompare(b.homeTeamName);
   });
 
-  const renderCard = p => {
-    const isFav = p.homeTeamId === favId || p.awayTeamId === favId;
-    const hPct = Math.round(p.homeWinProbability * 100);
-    const dPct = Math.round(p.drawProbability * 100);
-    const aPct = Math.max(0, 100 - hPct - dPct);
+  if (items.length === 0) {
+    grid.innerHTML = `<div class="card"><p class="muted">No upcoming matches match this filter right now. Check <strong>✅ Previous Results</strong> for completed fixtures.</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(p => renderMatchCardHtml(p, favId)).join('');
+}
 
-    if (p.finished) {
-      const gradeBadge = p.gradeResult === 'EXACT'
-        ? '<span class="badge value">🎯 EXACT SCORE</span>'
-        : (p.gradeResult === 'CORRECT'
-          ? '<span class="badge conf">✅ CORRECT</span>'
-          : '<span class="badge upset">❌ WRONG</span>');
-      const cardCls = p.gradeResult === 'EXACT' ? 'finished-exact'
-        : (p.gradeResult === 'CORRECT' ? 'finished-correct' : 'finished-wrong');
-      return `
-        <div class="match-card finished-card ${cardCls}" onclick="openMatchModal('${p.fixtureId}')">
-          <div class="match-meta">
-            <span>FT • R${p.round} • ${formatUkDateTime(p.kickoffIso)}</span>
-            <div class="badges-row">${gradeBadge}</div>
-          </div>
-          <div class="match-teams-row">
-            <div class="team-col">
-              <div class="crest" style="background:${p.homeColorHex}">${esc(p.homeShortName)}</div>
-              <div class="team-name">${esc(p.homeTeamName)}</div>
-            </div>
-            <div class="score-pill">
-              <div class="score-main" style="color:#f8fafc;">${p.actualHomeGoals} - ${p.actualAwayGoals}</div>
-              <div class="score-xg">Pred ${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
-            </div>
-            <div class="team-col away">
-              <div class="team-name">${esc(p.awayTeamName)}</div>
-              <div class="crest" style="background:${p.awayColorHex}">${esc(p.awayShortName)}</div>
-            </div>
-          </div>
-          <div class="prob-bar">
-            <div class="prob-h" style="width:${hPct}%"></div>
-            <div class="prob-d" style="width:${dPct}%"></div>
-            <div class="prob-a" style="width:${aPct}%"></div>
-          </div>
-          <div class="prob-labels">
-            <span>${esc(p.homeShortName)} ${hPct}%</span>
-            <span>Draw ${dPct}%</span>
-            <span>${esc(p.awayShortName)} ${aPct}%</span>
-          </div>
-        </div>
-      `;
-    }
-
-    const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
-    return `
-      <div class="match-card ${isFav ? 'fav-match' : ''}" onclick="openMatchModal('${p.fixtureId}')">
-        <div class="match-meta">
-          <span>R${p.round} • ${formatUkDateTime(p.kickoffIso)}</span>
-          <div class="badges-row">
-            ${p.derbyMatch ? '<span class="badge derby">DERBY</span>' : ''}
-            ${lockInfo.badgeHtml}
-            <span class="badge conf">${p.confidenceScore}%</span>
-          </div>
-        </div>
-
-        <div class="match-teams-row">
-          <div class="team-col">
-            <div class="crest" style="background:${p.homeColorHex}">${esc(p.homeShortName)}</div>
-            <div class="team-name">${esc(p.homeTeamName)}</div>
-          </div>
-          <div class="score-pill">
-            <div class="score-main">${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div>
-          </div>
-          <div class="team-col away">
-            <div class="team-name">${esc(p.awayTeamName)}</div>
-            <div class="crest" style="background:${p.awayColorHex}">${esc(p.awayShortName)}</div>
-          </div>
-        </div>
-
-        <div class="prob-bar">
-          <div class="prob-h" style="width:${hPct}%"></div>
-          <div class="prob-d" style="width:${dPct}%"></div>
-          <div class="prob-a" style="width:${aPct}%"></div>
-        </div>
-        <div class="prob-labels">
-          <span>${esc(p.homeShortName)} ${hPct}%</span>
-          <span>Draw ${dPct}%</span>
-          <span>${esc(p.awayShortName)} ${aPct}%</span>
-        </div>
-      </div>
-    `;
-  };
-
-  let allCompleted = (snapshot.completedRoundCards || []).slice();
-  if (predFilter === 'FAV') allCompleted = allCompleted.filter(p => p.homeTeamId === favId || p.awayTeamId === favId);
-  else if (predFilter === 'UPSET' || predFilter === 'VALUE') allCompleted = [];
-
-  const availRounds = [...new Set(allCompleted.map(c => c.round))].sort((a, b) => b - a);
+function renderResultsTab() {
+  const grid = document.getElementById('resultsGrid');
+  if (!grid) return;
+  const favId = snapshot.config.favouriteTeamId;
+  const allCompleted = (snapshot.completedRoundCards || []).slice();
+  const availRounds = [...new Set(allCompleted.map(c => Number(c.round)))].sort((a, b) => b - a);
   if (resultsRoundFilter !== 'ALL' && !availRounds.includes(Number(resultsRoundFilter))) {
     resultsRoundFilter = 'ALL';
   }
-  const shownCompleted = resultsRoundFilter === 'ALL'
+
+  // Populate Round selector dropdown
+  const roundSel = document.getElementById('resRoundSelect');
+  if (roundSel) {
+    roundSel.innerHTML = `<option value="ALL">All Rounds Since Launch (${allCompleted.length})</option>`
+      + availRounds.map(r => {
+        const rs = (snapshot.liveRoundSummaries || []).find(x => x.round === r);
+        const sub = rs ? `${rs.correct}/${rs.graded} hit` : `${allCompleted.filter(c => c.round === r).length} games`;
+        return `<option value="${r}">Round ${r} (${sub})</option>`;
+      }).join('');
+    roundSel.value = String(resultsRoundFilter);
+  }
+
+  const strip = document.getElementById('resultsStatsStrip');
+  if (strip) strip.innerHTML = buildPostLaunchScorecardHtml('RESULTS');
+
+  const roundFiltered = resultsRoundFilter === 'ALL'
     ? allCompleted
     : allCompleted.filter(c => Number(c.round) === Number(resultsRoundFilter));
 
-  if (items.length === 0 && shownCompleted.length === 0) {
-    grid.innerHTML = `<div class="card"><p class="muted">No matches match this filter yet.</p></div>`;
-    return;
+  const heading = document.getElementById('resultsHeading');
+  if (heading) {
+    heading.textContent = resultsRoundFilter === 'ALL'
+      ? `Previous Results Since App Launch (${allCompleted.length} Matches)`
+      : `Round ${resultsRoundFilter} Results & Locked Predictions (${roundFiltered.length} Matches)`;
   }
 
-  const upcomingHtml = items.map(renderCard).join('');
-  const roundFilterPills = availRounds.length > 1
-    ? `<div class="filter-pills" style="margin-left:auto;">
-        <button class="chip ${resultsRoundFilter === 'ALL' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setResultsRoundFilter('ALL')">All (${allCompleted.length})</button>
-        ${availRounds.map(r => {
-          const cnt = allCompleted.filter(c => c.round === r).length;
-          return `<button class="chip ${ Number(resultsRoundFilter) === r ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setResultsRoundFilter(${r})">Round ${r} (${cnt})</button>`;
-        }).join('')}
-      </div>`
-    : '';
-  const completedHtml = shownCompleted.length
-    ? `<div style="grid-column:1/-1;margin-top:${items.length ? '10px' : '0'};padding-top:${items.length ? '12px' : '0'};${items.length ? 'border-top:1px solid var(--border);' : ''}display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div style="font-size:0.9rem;font-weight:800;color:var(--text);letter-spacing:0.02em;">✅ Previous Results &amp; Locked Predictions (${shownCompleted.length})</div>
-        ${roundFilterPills}
-      </div>`
-      + shownCompleted.map(renderCard).join('')
-    : '';
-  grid.innerHTML = upcomingHtml + completedHtml;
+  // Update verdict filter button counts
+  const exactCnt = roundFiltered.filter(c => c.gradeResult === 'EXACT').length;
+  const corrCnt = roundFiltered.filter(c => c.gradeResult === 'EXACT' || c.gradeResult === 'CORRECT').length;
+  const wrongCnt = roundFiltered.filter(c => c.gradeResult === 'WRONG').length;
+  const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  setTxt('resFilterAll', `All (${roundFiltered.length})`);
+  setTxt('resFilterExact', `🎯 Exact (${exactCnt})`);
+  setTxt('resFilterCorrect', `✅ Correct (${corrCnt})`);
+  setTxt('resFilterWrong', `❌ Wrong (${wrongCnt})`);
+
+  let shown = roundFiltered.slice();
+  if (resultsOutcomeFilter === 'EXACT') shown = shown.filter(c => c.gradeResult === 'EXACT');
+  else if (resultsOutcomeFilter === 'CORRECT') shown = shown.filter(c => c.gradeResult === 'EXACT' || c.gradeResult === 'CORRECT');
+  else if (resultsOutcomeFilter === 'WRONG') shown = shown.filter(c => c.gradeResult === 'WRONG');
+  else if (resultsOutcomeFilter === 'FAV') shown = shown.filter(c => c.homeTeamId === favId || c.awayTeamId === favId);
+
+  const verdictRank = g => g === 'EXACT' ? 0 : (g === 'CORRECT' ? 1 : 2);
+  shown.sort((a, b) => {
+    if (resultsSort === 'OLDEST') return (a.kickoffIso || '').localeCompare(b.kickoffIso || '') || a.homeTeamName.localeCompare(b.homeTeamName);
+    if (resultsSort === 'FAV_FIRST') {
+      const af = (a.homeTeamId === favId || a.awayTeamId === favId) ? 0 : 1;
+      const bf = (b.homeTeamId === favId || b.awayTeamId === favId) ? 0 : 1;
+      return af - bf || (b.kickoffIso || '').localeCompare(a.kickoffIso || '');
+    }
+    if (resultsSort === 'VERDICT') return verdictRank(a.gradeResult) - verdictRank(b.gradeResult) || (b.kickoffIso || '').localeCompare(a.kickoffIso || '');
+    if (resultsSort === 'CONFIDENCE') return b.confidenceScore - a.confidenceScore || (b.kickoffIso || '').localeCompare(a.kickoffIso || '');
+    if (resultsSort === 'ALPHA') return a.homeTeamName.localeCompare(b.homeTeamName);
+    return (b.kickoffIso || '').localeCompare(a.kickoffIso || '') || a.homeTeamName.localeCompare(b.homeTeamName);
+  });
+
+  if (shown.length === 0) {
+    grid.innerHTML = `<div class="card"><p class="muted">${allCompleted.length === 0 ? 'Syncing live post-launch results since 02/12/2026...' : 'No completed matches match this filter.'}</p></div>`;
+    return;
+  }
+  grid.innerHTML = shown.map(p => renderMatchCardHtml(p, favId)).join('');
 }
 
 function renderLeagueTable() {
@@ -607,10 +712,13 @@ function renderLiveLedgerSection(ledger, activeModelId) {
     <div class="card" style="margin-bottom:16px;border-color:rgba(56,189,248,0.5);">
       <div class="section-head" style="margin-bottom:10px;">
         <div>
-          <h3>🔒 Live Locked-Before-Kickoff Track Record (Real-Time Proof)</h3>
-          <p class="muted">Unlike the historical backtest below, every match here is automatically stamped &amp; locked on GitHub <strong>before kickoff</strong> using real live injuries, weather, manager news &amp; bookmaker odds — then graded automatically after full-time.</p>
+          <h3>🔒 Live Locked-Before-Kickoff Track Record (Since App Launch • 02/12/2026)</h3>
+          <p class="muted">Every match since launch (Round 19+) is automatically stamped &amp; locked on GitHub <strong>1 hour before kickoff</strong> using real live injuries, weather, manager news &amp; bookmaker odds — then graded automatically after full-time.</p>
         </div>
-        <span class="badge conf">${graded.length} Graded • ${pending.length} Locked Upcoming</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge conf">${graded.length} Graded • ${pending.length} Upcoming</span>
+          <button type="button" class="btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="switchTab('results')">✅ View All ${graded.length} Match Cards →</button>
+        </div>
       </div>
 
       <div class="kpi-grid" style="margin:10px 0 14px;">
@@ -688,7 +796,7 @@ function renderLearningTab() {
   const container = document.getElementById('learningContent');
   const lr = snapshot.learningReport;
   if (!lr || !lr.matchesEvaluated) {
-    container.innerHTML = `<div class="card"><p class="muted">Waiting for live 2026/27 match results to complete walk-forward backtest...</p></div>`;
+    container.innerHTML = `<div class="card"><p class="muted">Syncing live post-launch fixtures (since 02/12/2026 • Round 19+)...</p></div>`;
     return;
   }
 
@@ -708,7 +816,7 @@ function renderLearningTab() {
     <div class="card" style="border-color:${verdictColor};margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
-          <div class="muted" style="text-transform:uppercase;font-size:0.75rem;">⏪ Walk-Forward Season Backtest Verdict (Rounds 5–18 Zero-Leakage Replay)</div>
+          <div class="muted" style="text-transform:uppercase;font-size:0.75rem;">📈 Post-Launch Self-Learning Verdict (${esc(lr.evaluationScopeLabel || 'Since App Launch • 02/12/2026 • Round 19+')})</div>
           <h3 style="margin:4px 0;color:${verdictColor};">${verdictBadge}</h3>
           <p class="muted">${esc(lr.learningVerdictSummary)}</p>
         </div>
@@ -720,7 +828,7 @@ function renderLearningTab() {
     </div>
 
     <div class="kpi-grid" style="margin-top:0;">
-      <div class="kpi-box"><div class="kpi-label">Matches Backtested</div><div class="kpi-value">${lr.matchesEvaluated}</div></div>
+      <div class="kpi-box"><div class="kpi-label">Matches Since Launch</div><div class="kpi-value">${lr.matchesEvaluated}</div></div>
       <div class="kpi-box"><div class="kpi-label">Outcome Accuracy</div><div class="kpi-value" style="color:var(--emerald)">${lr.outcomeAccuracyPercent.toFixed(1)}% <span class="muted" style="font-size:0.85rem;">(${lr.outcomesCorrect}/${lr.matchesEvaluated})</span></div></div>
       <div class="kpi-box"><div class="kpi-label">High-Confidence Hit</div><div class="kpi-value" style="color:var(--sky)">${lr.highConfidenceAccuracyPercent.toFixed(1)}%</div></div>
       <div class="kpi-box"><div class="kpi-label">Brier Score</div><div class="kpi-value">${lr.brierScore.toFixed(3)} <span class="muted" style="font-size:0.75rem;">(random 0.667)</span></div></div>
@@ -924,7 +1032,7 @@ function renderLearningTab() {
     </div>
 
     <div class="card">
-      <h3>Recent Predictions vs Actual Results Audit (Last 25 Real 2026/27 Games)</h3>
+      <h3>Predictions vs Actual Results Audit Since App Launch (${(lr.recentAudits || []).length} Matches)</h3>
       <div class="table-wrap" style="border:none;">
         <table class="data-table">
           <thead><tr><th>Date</th><th>Weather</th><th>Fixture</th><th>Pre-Match Pred</th><th>Actual</th><th>Model Probs (H/D/A)</th><th>Brier</th><th>Result</th></tr></thead>
@@ -1068,6 +1176,87 @@ function closeModalOnBackdrop(e) {
 function renderMatchModal(p) {
   const odds = p.bookmakerOdds || { bookmaker: 'Market', homeWinOdds: 2.2, drawOdds: 3.3, awayWinOdds: 3.1 };
   const lockInfo = getMatchLockInfo(p.fixtureId, p.kickoffIso);
+
+  if (p.finished) {
+    const gradeBadge = p.gradeResult === 'EXACT'
+      ? '<span class="badge value">🎯 EXACT SCORE</span>'
+      : (p.gradeResult === 'CORRECT'
+        ? '<span class="badge conf">✅ CORRECT RESULT</span>'
+        : '<span class="badge upset">❌ WRONG</span>');
+    const ctx = p.contextSnapshot || {};
+    const activeKey = snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER';
+    const modelLabels = {
+      ADAPTIVE_LEARNER: 'Adaptive Self-Learner',
+      BALANCED: 'Balanced 18-Factor Hybrid',
+      FORM_MOMENTUM: 'Form & Momentum Hunter',
+      ELO_POWER: 'Elo & Pure Class',
+      FORTRESS_TRAVEL: 'Home Fortress & Travel Grind',
+      WEATHER_GRIT: 'Weather, Set-Pieces & Grit'
+    };
+    const allMps = p.allModelPredictions || {};
+    const allMgs = p.allModelGrades || {};
+    const modelRowsHtml = Object.keys(modelLabels).map(mid => {
+      const mp = allMps[mid];
+      const mg = allMgs[mid];
+      if (!mp) return '';
+      const vBadge = mg?.exactScoreCorrect
+        ? '<span class="badge value">🎯 EXACT</span>'
+        : (mg?.outcomeCorrect ? '<span class="badge conf">✅ CORRECT</span>' : '<span class="badge upset">❌ WRONG</span>');
+      return `
+        <tr class="${mid === activeKey ? 'fav-row' : ''}">
+          <td><strong>${esc(modelLabels[mid])}</strong>${mid === activeKey ? ' <span class="badge conf">Active</span>' : ''}</td>
+          <td><strong>${mp.predHomeGoals} - ${mp.predAwayGoals}</strong> <span class="muted">(${mp.predictedOutcome})</span></td>
+          <td class="muted">${Math.round((mp.homeProb || 0) * 100)}% / ${Math.round((mp.drawProb || 0) * 100)}% / ${Math.round((mp.awayProb || 0) * 100)}%</td>
+          <td class="muted">${mg?.brierError != null ? mg.brierError.toFixed(3) : '—'}</td>
+          <td>${vBadge}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const wSummary = ctx.weatherSummary
+      ? `${ctx.weatherSummary} (${Number(ctx.tempC ?? 8).toFixed(1)}°C, ${fmtWind(Number(ctx.windKmh ?? 16))}, ${Number(ctx.rainMm ?? 0).toFixed(1)} mm)`
+      : 'Dry / Mild';
+    const oddsSummary = ctx.odds && ctx.odds.homeWinOdds
+      ? `${ctx.odds.bookmaker || 'Market'}: ${fmtOdds(ctx.odds.homeWinOdds)} / ${fmtOdds(ctx.odds.drawOdds)} / ${fmtOdds(ctx.odds.awayWinOdds)}`
+      : 'Standard pre-match line';
+
+    document.getElementById('matchModalContent').innerHTML = `
+      <div style="margin-bottom:14px;">
+        <div class="muted">Full-Time • Round ${p.round} • ${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)} • Away travel ${fmtDist(p.travelDistanceKm)} ${p.derbyMatch ? '• 🔥 RIVALRY DERBY' : ''}</div>
+        <h2 style="font-size:1.45rem;margin:6px 0;">${esc(p.homeTeamName)} ${p.actualHomeGoals} - ${p.actualAwayGoals} ${esc(p.awayTeamName)} ${gradeBadge}</h2>
+        <p style="margin-bottom:6px;font-size:0.84rem;color:var(--sky);">🔒 Permanently locked before kickoff (${p.lockedAtIso ? formatUkDateTime(p.lockedAtIso) + ' UTC' : 'pre-kickoff'}) — frozen 1 hour before kickoff &amp; never altered after.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">Actual FT Score</div><div class="kpi-value">${p.actualHomeGoals} - ${p.actualAwayGoals}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Locked Prediction</div><div class="kpi-value" style="color:var(--emerald);">${p.predictedHomeGoals} - ${p.predictedAwayGoals}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Locked Probs (H/D/A)</div><div class="kpi-value" style="font-size:1.05rem;">${Math.round(p.homeWinProbability * 100)}% / ${Math.round(p.drawProbability * 100)}% / ${Math.round(p.awayWinProbability * 100)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">Pre-Match Absences</div><div class="kpi-value" style="font-size:1.05rem;">${esc(p.homeShortName)} ${ctx.homeInjuriesCount ?? 0} • ${esc(p.awayShortName)} ${ctx.awayInjuriesCount ?? 0}</div></div>
+      </div>
+
+      <div class="intel-grid" style="margin:12px 0 16px;">
+        <div class="card">
+          <h3>Pre-Kickoff Weather Snapshot</h3>
+          <p class="muted">${esc(wSummary)}</p>
+        </div>
+        <div class="card">
+          <h3>Pre-Kickoff Bookmaker Line</h3>
+          <p class="muted">${esc(oddsSummary)}</p>
+        </div>
+      </div>
+
+      ${modelRowsHtml ? `
+        <h3 style="margin:14px 0 8px;">How All 6 Competing Models Predicted This Match Pre-Kickoff</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Model Philosophy</th><th>Locked Call</th><th>H / D / A</th><th>Brier ↓</th><th>Result</th></tr></thead>
+            <tbody>${modelRowsHtml}</tbody>
+          </table>
+        </div>
+      ` : ''}
+    `;
+    return;
+  }
   document.getElementById('matchModalContent').innerHTML = `
     <div style="margin-bottom:14px;">
       <div class="muted">Round ${p.round} • ${formatKickoff(p.kickoffIso)} • ${esc(p.stadiumName)} • Away travel ${fmtDist(p.travelDistanceKm)} ${p.derbyMatch ? '• 🔥 RIVALRY DERBY' : ''}</div>

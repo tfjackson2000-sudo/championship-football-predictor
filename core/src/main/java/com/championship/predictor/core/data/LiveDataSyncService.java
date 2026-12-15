@@ -6,6 +6,7 @@ import com.championship.predictor.core.model.LeagueDataset;
 import com.championship.predictor.core.model.MatchResult;
 import com.championship.predictor.core.model.NewsItem;
 import com.championship.predictor.core.model.PredictorConfig;
+import com.championship.predictor.core.model.SelfLearningReport;
 import com.championship.predictor.core.model.Team;
 import com.championship.predictor.core.model.WeatherCondition;
 
@@ -56,7 +57,7 @@ public class LiveDataSyncService {
             List<String> espnSynced = espnFetcher.syncIntoDataset(baseDataset, pool);
             syncedSources.addAll(espnSynced);
             // Re-grade live prediction ledger against freshest real-time ESPN full-time results!
-            liveIntelFetcher.refreshLedgerAndGradeLive(baseDataset);
+            liveIntelFetcher.refreshLedgerAndGradeLive(baseDataset, config != null ? config.getActiveModelProfile() : "ADAPTIVE_LEARNER", true);
 
             // 2. Historical H2H enrichment from prior season CSV (if reachable)
             List<MatchResult> prevResults = safeGet(prevCsvFuture, new ArrayList<>());
@@ -139,6 +140,14 @@ public class LiveDataSyncService {
             pool.shutdownNow();
         }
         return baseDataset;
+    }
+
+    public void refreshCachedLedgerForModel(LeagueDataset dataset, String activeModelId) {
+        liveIntelFetcher.refreshCachedLedgerForModel(dataset, activeModelId);
+    }
+
+    public void overlayLockedStatsOntoReport(SelfLearningReport report, String activeModelId) {
+        liveIntelFetcher.overlayLockedStatsOntoReport(report, activeModelId);
     }
 
     private <T> T safeGet(Future<T> future, T fallback) {

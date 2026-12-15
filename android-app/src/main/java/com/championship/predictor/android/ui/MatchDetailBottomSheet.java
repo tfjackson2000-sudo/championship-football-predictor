@@ -70,44 +70,76 @@ public class MatchDetailBottomSheet extends BottomSheetDialogFragment {
                     break;
                 }
             }
+            if (match == null && snap.completedRoundCards != null) {
+                for (MatchPrediction p : snap.completedRoundCards) {
+                    if (fixtureId.equals(p.getFixtureId())) {
+                        match = p;
+                        break;
+                    }
+                }
+            }
             if (match == null) return;
 
             boolean useMiles = snap.config == null || snap.config.isUseMiles();
             double dist = useMiles ? match.getTravelDistanceKm() * 0.621371 : match.getTravelDistanceKm();
             String distUnit = useMiles ? "mi" : "km";
-            tvMeta.setText(String.format(Locale.UK, "Round %d • %s • Away trip %.0f %s%s",
+            tvMeta.setText(String.format(Locale.UK, "%sRound %d • %s • Away trip %.0f %s%s",
+                    match.isFinished() ? "FT • " : "",
                     match.getRound(), match.getStadiumName(), dist, distUnit,
                     match.isDerbyMatch() ? " • DERBY" : ""));
-            tvHeadline.setText(String.format(Locale.UK, "%s %d - %d %s",
-                    match.getHomeTeamName(), match.getPredictedHomeGoals(),
-                    match.getPredictedAwayGoals(), match.getAwayTeamName()));
+            if (match.isFinished()) {
+                tvHeadline.setText(String.format(Locale.UK, "%s %d - %d %s  (Pred %d-%d)",
+                        match.getHomeTeamName(), match.getActualHomeGoals(),
+                        match.getActualAwayGoals(), match.getAwayTeamName(),
+                        match.getPredictedHomeGoals(), match.getPredictedAwayGoals()));
+            } else {
+                tvHeadline.setText(String.format(Locale.UK, "%s %d - %d %s",
+                        match.getHomeTeamName(), match.getPredictedHomeGoals(),
+                        match.getPredictedAwayGoals(), match.getAwayTeamName()));
+            }
             String lockBanner = "";
             if ("LOCKED".equals(match.getLedgerLockStatus())) {
                 lockBanner = "\n🔒 LOCKED pre-kickoff (" + match.getLedgerLockTimestamp() + ") — frozen 1h before KO.";
             } else if ("LOGGED".equals(match.getLedgerLockStatus())) {
                 lockBanner = "\n🔄 Provisional prediction (updated " + match.getLedgerLockTimestamp() + ") — locks permanently 1h before KO.";
             } else if ("GRADED".equals(match.getLedgerLockStatus())) {
-                lockBanner = "\n✅ Graded against frozen pre-kickoff prediction.";
+                lockBanner = "\n🔒 Frozen before kickoff (" + match.getLedgerLockTimestamp() + ") & graded automatically at FT.";
             }
             tvNarrative.setText(match.getTacticalSummary() + lockBanner);
             tvValue.setText(match.getValueBetNote());
 
-            StringBuilder topScores = new StringBuilder();
-            for (ScorelineProbability sp : match.getTopScorelines()) {
-                if (topScores.length() > 0) topScores.append("  |  ");
-                topScores.append(String.format(Locale.UK, "%d-%d (%.0f%%)",
-                        sp.getHomeGoals(), sp.getAwayGoals(), sp.getProbability() * 100));
+            if (match.isFinished()) {
+                tvStats.setText(String.format(Locale.UK,
+                        "Actual FT Score: %d - %d   •   Locked Pre-Kickoff Call: %d - %d [%s]\n"
+                                + "Locked Model Probs (H/D/A): %.0f%% / %.0f%% / %.0f%%",
+                        match.getActualHomeGoals(), match.getActualAwayGoals(),
+                        match.getPredictedHomeGoals(), match.getPredictedAwayGoals(),
+                        match.getGradeResult(),
+                        match.getHomeWinProbability() * 100, match.getDrawProbability() * 100, match.getAwayWinProbability() * 100));
+            } else {
+                StringBuilder topScores = new StringBuilder();
+                for (ScorelineProbability sp : match.getTopScorelines()) {
+                    if (topScores.length() > 0) topScores.append("  |  ");
+                    topScores.append(String.format(Locale.UK, "%d-%d (%.0f%%)",
+                            sp.getHomeGoals(), sp.getAwayGoals(), sp.getProbability() * 100));
+                }
+                tvStats.setText(String.format(Locale.UK,
+                        "Final H/D/A: %.0f%% / %.0f%% / %.0f%%\n"
+                                + "Pure Model (pre-odds): %.0f%% / %.0f%% / %.0f%%\n"
+                                + "Expected Goals: %.2f - %.2f  •  BTTS %.0f%%  •  Over 2.5 %.0f%%\n"
+                                + "Top Scorelines: %s",
+                        match.getHomeWinProbability() * 100, match.getDrawProbability() * 100, match.getAwayWinProbability() * 100,
+                        match.getPureModelHomeProb() * 100, match.getPureModelDrawProb() * 100, match.getPureModelAwayProb() * 100,
+                        match.getExpectedHomeGoals(), match.getExpectedAwayGoals(),
+                        match.getBttsProbability() * 100, match.getOver25Probability() * 100,
+                        topScores.toString()));
             }
-            tvStats.setText(String.format(Locale.UK,
-                    "Final H/D/A: %.0f%% / %.0f%% / %.0f%%\n"
-                            + "Pure Model (pre-odds): %.0f%% / %.0f%% / %.0f%%\n"
-                            + "Expected Goals: %.2f - %.2f  •  BTTS %.0f%%  •  Over 2.5 %.0f%%\n"
-                            + "Top Scorelines: %s",
-                    match.getHomeWinProbability() * 100, match.getDrawProbability() * 100, match.getAwayWinProbability() * 100,
-                    match.getPureModelHomeProb() * 100, match.getPureModelDrawProb() * 100, match.getPureModelAwayProb() * 100,
-                    match.getExpectedHomeGoals(), match.getExpectedAwayGoals(),
-                    match.getBttsProbability() * 100, match.getOver25Probability() * 100,
-                    topScores.toString()));
+
+            int oddsVis = match.isFinished() ? View.GONE : View.VISIBLE;
+            etH.setVisibility(oddsVis);
+            etD.setVisibility(oddsVis);
+            etA.setVisibility(oddsVis);
+            btnSaveOdds.setVisibility(oddsVis);
 
             containerFactors.removeAllViews();
             for (FactorBreakdown f : match.getFactors()) {

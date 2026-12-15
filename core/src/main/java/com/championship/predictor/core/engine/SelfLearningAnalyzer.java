@@ -24,10 +24,18 @@ import java.util.Map;
  * calibration amendments automatically applied to future match predictions & monthly tables.
  */
 public class SelfLearningAnalyzer {
+    public static final String APP_LAUNCH_DATE_ISO = "2026-12-02";
+    public static final int APP_LAUNCH_ROUND = 19;
     private static final double BASE_HOME_GOALS = 1.44;
     private static final double BASE_AWAY_GOALS = 1.12;
 
     private final PoissonScoreModel poisson = new PoissonScoreModel();
+
+    public static boolean isPostLaunchMatch(MatchResult m) {
+        if (m == null) return false;
+        if (m.getRound() >= APP_LAUNCH_ROUND) return true;
+        return m.getDateIso() != null && m.getDateIso().compareTo(APP_LAUNCH_DATE_ISO) >= 0;
+    }
 
     public SelfLearningReport analyze(LeagueDataset dataset, PredictorConfig config) {
         SelfLearningReport report = new SelfLearningReport();
@@ -79,7 +87,17 @@ public class SelfLearningAnalyzer {
         Map<String, double[]> clubStats = new HashMap<>(); // [actualPts, expectedPts, count]
         for (Team t : dataset.getTeams()) clubStats.put(t.getId(), new double[]{0.0, 0.0, 0.0});
 
-        int warmupMatches = 48; // First 4 rounds build rolling baseline
+        int postLaunchCount = 0;
+        for (MatchResult m : all) {
+            if (isPostLaunchMatch(m)) postLaunchCount++;
+        }
+        boolean postLaunchOnly = postLaunchCount > 0;
+        report.postLaunchOnly = postLaunchOnly;
+        report.evaluationScopeLabel = postLaunchOnly
+                ? "Since App Launch (02/12/2026 • Round 19+)"
+                : "Pre-Sync Baseline Warmup";
+
+        int warmupMatches = 48; // Used only when no post-launch matches are loaded yet (offline static seed)
         int evaluated = 0, correctOutcome = 0, exactScores = 0, closeScores = 0;
         int highConfTotal = 0, highConfHits = 0, medConfTotal = 0, medConfHits = 0;
         double brierSum = 0.0;
@@ -118,17 +136,17 @@ public class SelfLearningAnalyzer {
                     harshPts.get(home.getId()), dryPts.get(home.getId()),
                     harshPts.get(away.getId()), dryPts.get(away.getId()));
 
-            if (isHarsh) {
-                harshCount++;
-                harshGoals += (m.getHomeGoals() + m.getAwayGoals());
-                if (m.getHomeGoals() > m.getAwayGoals()) harshHomeWins++;
-            } else {
-                dryCount++;
-                dryGoals += (m.getHomeGoals() + m.getAwayGoals());
-                if (m.getHomeGoals() > m.getAwayGoals()) dryHomeWins++;
-            }
-
-            if (idx >= warmupMatches) {
+            boolean shouldEvaluate = postLaunchOnly ? isPostLaunchMatch(m) : (idx >= warmupMatches);
+            if (shouldEvaluate) {
+                if (isHarsh) {
+                    harshCount++;
+                    harshGoals += (m.getHomeGoals() + m.getAwayGoals());
+                    if (m.getHomeGoals() > m.getAwayGoals()) harshHomeWins++;
+                } else {
+                    dryCount++;
+                    dryGoals += (m.getHomeGoals() + m.getAwayGoals());
+                    if (m.getHomeGoals() > m.getAwayGoals()) dryHomeWins++;
+                }
                 double eloSig = Math.max(-1.0, Math.min(1.0, (hElo - aElo) / 200.0));
                 double formSig = Math.max(-1.0, Math.min(1.0, (hForm - aForm) * 0.95));
                 double venueSig = Math.max(-1.0, Math.min(1.0, (hVenue - aVenue) * 0.90 + 0.14));
@@ -286,14 +304,15 @@ public class SelfLearningAnalyzer {
 
         // 3. Learn per-club overperformance / underperformance residual corrections
         List<SelfLearningReport.ClubBias> biases = new ArrayList<>();
+        int minClubGames = postLaunchOnly ? 2 : 4;
         for (Team t : dataset.getTeams()) {
             double[] cs = clubStats.get(t.getId());
             int cnt = (int) cs[2];
-            if (cnt < 4) continue;
+            if (cnt < minClubGames) continue;
             double actPpg = cs[0] / cnt;
             double expPpg = cs[1] / cnt;
             double resPpg = actPpg - expPpg;
-            double shrink = Math.min(1.0, cnt / 14.0);
+            double shrink = Math.min(1.0, cnt / (postLaunchOnly ? 6.0 : 14.0));
             double adj = round3(Math.max(-0.24, Math.min(0.24, resPpg * 0.28 * shrink)));
             report.clubAdjustments.put(t.getId(), adj);
             biases.add(new SelfLearningReport.ClubBias(
@@ -309,9 +328,10 @@ public class SelfLearningAnalyzer {
             if (biases.get(i).residualPpg < -0.05) report.topUnderperformers.add(biases.get(i));
         }
 
-        // 4. Generate plain-English Good & Bad Trend Insights
+        // 4. Generate plain-English Good & Bad Trend Insights (post-launch scope!)
         report.learnedInsights.add(String.format(Locale.UK,
-                "Walk-forward backtest across %d real 2026/27 matches: %.1f%% outcome accuracy, %.3f Brier score (random = 0.667), %.1f%% high-confidence hit rate.",
+                "%s across %d real matches: %.1f%% outcome accuracy, %.3f Brier score (random = 0.667), %.1f%% high-confidence hit rate.",
+                postLaunchOnly ? "Since app launch (02/12/2026)" : "Walk-forward evaluation",
                 evaluated, report.outcomeAccuracyPercent, report.brierScore, report.highConfidenceAccuracyPercent));
 
         if (Math.abs(homeBiasDiff) >= 0.025) {
@@ -326,11 +346,12 @@ public class SelfLearningAnalyzer {
                     sumActGoals / evaluated, sumPredGoals / evaluated, report.goalsTempoMultiplier));
         }
 
+        int minFactorGames = postLaunchOnly ? 6 : 12;
         SelfLearningReport.FactorSkill bestF = report.factorSkills.stream()
-                .filter(f -> f.decisiveMatches >= 12)
+                .filter(f -> f.decisiveMatches >= minFactorGames)
                 .max(Comparator.comparingDouble(f -> f.hitRatePercent)).orElse(null);
         SelfLearningReport.FactorSkill worstF = report.factorSkills.stream()
-                .filter(f -> f.decisiveMatches >= 12)
+                .filter(f -> f.decisiveMatches >= minFactorGames)
                 .min(Comparator.comparingDouble(f -> f.hitRatePercent)).orElse(null);
         if (bestF != null) {
             report.learnedInsights.add(String.format(Locale.UK,
@@ -354,17 +375,17 @@ public class SelfLearningAnalyzer {
                     "Biggest underperformer vs model: %s (%.2f actual PPG vs %.2f expected) — future predictions tempered (%+.2f).",
                     b.teamName, b.actualPpg, b.expectedPpg, b.appliedAdjustment));
         }
-        if (harshCount >= 10 && dryCount >= 10) {
+        if (harshCount >= 3 && dryCount >= 3) {
             Double wMult = report.factorMultipliers.getOrDefault("weather", 1.0);
             report.learnedInsights.add(String.format(Locale.UK,
-                    "Weather impact across 2026/27: %d wet/windy/cold matches averaged %.2f goals (%.1f%% home wins) vs %.2f goals (%.1f%% home wins) in %d dry games — Weather Fit weighted at %.2fx.",
+                    "Weather impact since launch: %d wet/windy/cold matches averaged %.2f goals (%.1f%% home wins) vs %.2f goals (%.1f%% home wins) in %d dry games — Weather Fit weighted at %.2fx.",
                     harshCount, report.harshAvgGoals, report.harshHomeWinPercent,
                     report.dryAvgGoals, report.dryHomeWinPercent, dryCount, wMult));
         }
 
-        // Keep newest 25 matches first for the Audit Log
+        // Keep newest 36 matches first for the Audit Log
         Collections.reverse(allAudits);
-        report.recentAudits = new ArrayList<>(allAudits.subList(0, Math.min(25, allAudits.size())));
+        report.recentAudits = new ArrayList<>(allAudits.subList(0, Math.min(36, allAudits.size())));
 
         // 5. Evaluate Learning-Over-Time Curve (True Online Self-Learning vs Baseline across chronological round blocks!)
         computeLearningTrendOverTime(all, dataset, report);
@@ -413,9 +434,9 @@ public class SelfLearningAnalyzer {
             int rN = 0, rBaseH = 0, rLearnH = 0;
             double rBaseB = 0, rLearnB = 0;
 
-            // Current online learned parameters strictly from PRIOR rounds only!
-            double homeCorr = cumEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((cumActHome - cumPredHome) / cumEval) * 0.75)) : 0.0;
-            double tempoCorr = cumEval >= 24 && cumPredGoals > 0
+            // Current online learned parameters strictly from PRIOR evaluated rounds only!
+            double homeCorr = cumEval >= 12 ? Math.max(-0.16, Math.min(0.16, ((cumActHome - cumPredHome) / cumEval) * 0.75)) : 0.0;
+            double tempoCorr = cumEval >= 12 && cumPredGoals > 0
                     ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cumActGoals / cumPredGoals))) : 1.0;
 
             for (MatchResult m : matches) {
@@ -429,7 +450,8 @@ public class SelfLearningAnalyzer {
                 double hVen = rollingVenueScore(hPts.get(home.getId()), 1.55);
                 double aVen = rollingVenueScore(aPts.get(away.getId()), 1.15);
 
-                if (rnd >= 5) {
+                boolean evalRound = report.postLaunchOnly ? (rnd >= APP_LAUNCH_ROUND) : (rnd >= 5);
+                if (evalRound) {
                     double baseNet = Math.max(-1, Math.min(1, (hElo - aElo) / 200.0)) * 0.42
                             + Math.max(-1, Math.min(1, (hForm - aForm) * 0.95)) * 0.44
                             + Math.max(-1, Math.min(1, (hVen - aVen) * 0.90 + 0.14)) * 0.40;
@@ -494,9 +516,10 @@ public class SelfLearningAnalyzer {
         report.baselineOverallAccuracyPercent = round1((double) baseHitsTot / cumEval * 100.0);
         report.learnedOverallAccuracyPercent = round1((double) learnHitsTot / cumEval * 100.0);
 
-        // Aggregate into 3-round trend blocks so the learning trajectory is clear & low-noise
-        for (int i = 0; i < roundMetrics.size(); i += 3) {
-            int end = Math.min(roundMetrics.size(), i + 3);
+        // Show individual rounds when <= 8 post-launch rounds exist, then group into 2- or 3-round blocks
+        int blockSize = roundMetrics.size() <= 8 ? 1 : (roundMetrics.size() <= 14 ? 2 : 3);
+        for (int i = 0; i < roundMetrics.size(); i += blockSize) {
+            int end = Math.min(roundMetrics.size(), i + blockSize);
             int startR = (int) roundMetrics.get(i)[0];
             int endR = (int) roundMetrics.get(end - 1)[0];
             int n = 0, bH = 0, lH = 0;
@@ -564,14 +587,24 @@ public class SelfLearningAnalyzer {
         Map<String, Integer> actualPos = new HashMap<>();
         for (int i = 0; i < actualOrder.size(); i++) actualPos.put(actualOrder.get(i), i + 1);
 
-        // Choose up to 3 clean historical checkpoints (early, mid, recent)
+        // Choose checkpoints strictly at or after App Launch (R18 launch baseline -> Actual current table) when postLaunchOnly!
         List<Integer> checkpoints = new ArrayList<>();
-        int c1 = Math.max(5, maxRound / 3);
-        int c2 = Math.max(c1 + 3, (maxRound * 2) / 3);
-        int c3 = Math.max(c2 + 2, maxRound - 4);
-        if (c1 < maxRound - 1) checkpoints.add(c1);
-        if (c2 < maxRound - 1 && !checkpoints.contains(c2)) checkpoints.add(c2);
-        if (c3 < maxRound - 1 && !checkpoints.contains(c3)) checkpoints.add(c3);
+        if (report.postLaunchOnly) {
+            int launchBase = APP_LAUNCH_ROUND - 1; // R18 = standings on launch day (02/12/2026)
+            if (launchBase < maxRound) checkpoints.add(launchBase);
+            for (int r = APP_LAUNCH_ROUND; r < maxRound; r++) {
+                if (checkpoints.size() < 4 && (r == APP_LAUNCH_ROUND || r == maxRound - 1 || (r - APP_LAUNCH_ROUND) % 2 == 0)) {
+                    if (!checkpoints.contains(r)) checkpoints.add(r);
+                }
+            }
+        } else {
+            int c1 = Math.max(5, maxRound / 3);
+            int c2 = Math.max(c1 + 3, (maxRound * 2) / 3);
+            int c3 = Math.max(c2 + 2, maxRound - 4);
+            if (c1 < maxRound - 1) checkpoints.add(c1);
+            if (c2 < maxRound - 1 && !checkpoints.contains(c2)) checkpoints.add(c2);
+            if (c3 < maxRound - 1 && !checkpoints.contains(c3)) checkpoints.add(c3);
+        }
 
         for (int cpRound : checkpoints) {
             Map<String, int[]> cpTable = computeStandingsUpToRound(all, cpRound, teams, deds);
@@ -618,7 +651,7 @@ public class SelfLearningAnalyzer {
 
             SelfLearningReport.HistoricalTableBacktest bt = new SelfLearningReport.HistoricalTableBacktest();
             bt.checkpointId = "FROM_R" + cpRound;
-            bt.label = "Predicted after R" + cpRound + " → Actual R" + maxRound;
+            bt.label = (cpRound == APP_LAUNCH_ROUND - 1 ? "At Launch (R18)" : ("After R" + cpRound)) + " → Actual R" + maxRound;
             bt.fromRound = cpRound;
             bt.toRound = maxRound;
 
@@ -812,8 +845,8 @@ public class SelfLearningAnalyzer {
             int[] rN = new int[M], rH = new int[M];
             double[] rB = new double[M];
 
-            double homeCorr = cumEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((cumActH - cumPredH) / cumEval) * 0.75)) : 0.0;
-            double tempoCorr = cumEval >= 24 && cumPredG > 0
+            double homeCorr = cumEval >= 12 ? Math.max(-0.16, Math.min(0.16, ((cumActH - cumPredH) / cumEval) * 0.75)) : 0.0;
+            double tempoCorr = cumEval >= 12 && cumPredG > 0
                     ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cumActG / cumPredG))) : 1.0;
 
             for (MatchResult m : matches) {
@@ -839,7 +872,8 @@ public class SelfLearningAnalyzer {
                         harshPts.get(home.getId()), dryPts.get(home.getId()),
                         harshPts.get(away.getId()), dryPts.get(away.getId()));
 
-                if (rnd >= 5) {
+                boolean evalModelRound = report.postLaunchOnly ? (rnd >= APP_LAUNCH_ROUND) : (rnd >= 5);
+                if (evalModelRound) {
                     double eloSig = Math.max(-1.0, Math.min(1.0, (hElo - aElo) / 200.0));
                     double formSig = Math.max(-1.0, Math.min(1.0, (hForm - aForm) * 0.95));
                     double venSig = Math.max(-1.0, Math.min(1.0, (hVen - aVen) * 0.90 + 0.14));
@@ -938,8 +972,9 @@ public class SelfLearningAnalyzer {
             mc.closeScorePercent = round1((double) totClose[k] / totEval[k] * 100.0);
 
             List<double[]> rm = perModelRounds.get(k);
-            for (int i = 0; i < rm.size(); i += 3) {
-                int end = Math.min(rm.size(), i + 3);
+            int mBlockSize = rm.size() <= 8 ? 1 : (rm.size() <= 14 ? 2 : 3);
+            for (int i = 0; i < rm.size(); i += mBlockSize) {
+                int end = Math.min(rm.size(), i + mBlockSize);
                 int sR = (int) rm.get(i)[0], eR = (int) rm.get(end - 1)[0];
                 int n = 0, h = 0;
                 double b = 0;
@@ -973,7 +1008,7 @@ public class SelfLearningAnalyzer {
             leader.recommendedLeader = true;
             report.leadingModelId = leader.modelId;
             report.leadingModelSummary = String.format(Locale.UK,
-                    "%s leads the 2026/27 arena with %.3f Brier score and %.1f%% outcome accuracy (%.1f%% in latest block).",
+                    "%s leads since launch with %.3f Brier score and %.1f%% outcome accuracy (%.1f%% in latest round).",
                     leader.modelName, leader.brierScore, leader.outcomeAccuracyPercent, leader.recentAccuracyPercent);
         }
         report.modelComparisons = list;

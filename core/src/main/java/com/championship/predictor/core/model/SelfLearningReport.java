@@ -155,6 +155,9 @@ public class SelfLearningReport {
     }
 
     public boolean active;
+    /** True when all metrics are restricted strictly to post-launch fixtures (since 02/12/2026 • Round 19+). */
+    public boolean postLaunchOnly;
+    public String evaluationScopeLabel = "Since App Launch (02/12/2026 • Round 19+)";
     public int matchesEvaluated;
     public int outcomesCorrect;
     public double outcomeAccuracyPercent;

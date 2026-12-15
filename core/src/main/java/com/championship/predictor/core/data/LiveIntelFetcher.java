@@ -1,6 +1,7 @@
 package com.championship.predictor.core.data;
 
 import com.championship.predictor.core.model.BookmakerOdds;
+import com.championship.predictor.core.model.FactorBreakdown;
 import com.championship.predictor.core.model.Fixture;
 import com.championship.predictor.core.model.InjuryReport;
 import com.championship.predictor.core.model.LeagueDataset;
@@ -8,7 +9,9 @@ import com.championship.predictor.core.model.MatchPrediction;
 import com.championship.predictor.core.model.MatchResult;
 import com.championship.predictor.core.model.NewsItem;
 import com.championship.predictor.core.model.RemainingFixture;
+import com.championship.predictor.core.model.SelfLearningReport;
 import com.championship.predictor.core.model.Team;
+import com.championship.predictor.core.util.GeoUtils;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -184,26 +187,47 @@ public class LiveIntelFetcher {
         }
     }
 
+    private static final String[][] MODEL_META = {
+            {"ADAPTIVE_LEARNER", "Adaptive Self-Learner", "Online-calibrated weights, club residuals, home bias & tempo learned since launch", "#10B981"},
+            {"BALANCED", "Balanced 18-Factor Hybrid", "Equal blend of Elo, Form, Home/Away, H2H, Weather, Travel & Set-Pieces", "#38BDF8"},
+            {"FORM_MOMENTUM", "Form & Momentum Hunter", "Heavily favours recent 8-game form & hot/cold trajectories over long-term Elo", "#F59E0B"},
+            {"ELO_POWER", "Elo & Pure Class", "Trusts rolling club strength (Elo + H2H class) and ignores noisy short-term streaks", "#A78BFA"},
+            {"FORTRESS_TRAVEL", "Home Fortress & Travel Grind", "Favours venue splits, home-cauldron bias, stadium exposure & away travel miles", "#FB7185"},
+            {"WEATHER_GRIT", "Weather, Set-Pieces & Grit", "Favours matchday rain/wind/cold fit, empirical wet-pitch PPG & aerial set-pieces", "#2DD4BF"}
+    };
+
     private void fetchLiveLedgerSummary(LeagueDataset dataset) {
         try {
             String lJson = fetchFreshest(RAW_LEDGER_URL, LIVE_LEDGER_URL);
             this.cachedLedgerRoot = JsonParser.parseString(lJson).getAsJsonObject();
-            refreshLedgerAndGradeLive(dataset);
+            refreshLedgerAndGradeLive(dataset, "ADAPTIVE_LEARNER", false);
         } catch (Exception ignored) {}
     }
 
-    /**
-     * Builds all live graded result cards (across ALL rounds, newest first) and automatically
-     * grades any just-finished match found in dataset.getSeasonResults() even before the 6h bot runs!
-     */
     public void refreshLedgerAndGradeLive(LeagueDataset dataset) {
+        refreshLedgerAndGradeLive(dataset, "ADAPTIVE_LEARNER", true);
+    }
+
+    public void refreshCachedLedgerForModel(LeagueDataset dataset, String activeModelId) {
+        if (this.cachedLedgerRoot != null) {
+            refreshLedgerAndGradeLive(dataset, activeModelId, false);
+        }
+    }
+
+    /**
+     * Builds all live graded post-launch result cards (since 02/12/2026 / Round 19+, newest first)
+     * and grades any just-finished match found in dataset.getSeasonResults() on the spot.
+     */
+    public void refreshLedgerAndGradeLive(LeagueDataset dataset, String activeModelId, boolean allowNetwork) {
         try {
-            if (this.cachedLedgerRoot == null) {
+            if (this.cachedLedgerRoot == null && allowNetwork) {
                 String lJson = fetchFreshest(RAW_LEDGER_URL, LIVE_LEDGER_URL);
                 this.cachedLedgerRoot = JsonParser.parseString(lJson).getAsJsonObject();
             }
             JsonObject root = this.cachedLedgerRoot;
             if (root == null) return;
+            String activeKey = (activeModelId != null && !activeModelId.trim().isEmpty())
+                    ? activeModelId.trim() : "ADAPTIVE_LEARNER";
 
             int activeFrontRound = root.has("activeFrontPageRound")
                     ? root.get("activeFrontPageRound").getAsInt() : dataset.getCurrentRound();
@@ -268,13 +292,19 @@ public class LiveIntelFetcher {
                     if (ht == null || at == null) continue;
 
                     int entRound = eo.has("round") ? eo.get("round").getAsInt() : activeFrontRound;
+                    if (entRound < 19 && koDate.compareTo("2026-12-02") < 0) continue;
                     int actHG = "GRADED".equals(rawStatus) && eo.has("actualHomeGoals")
                             ? eo.get("actualHomeGoals").getAsInt() : (liveMatch != null ? liveMatch.getHomeGoals() : 0);
                     int actAG = "GRADED".equals(rawStatus) && eo.has("actualAwayGoals")
                             ? eo.get("actualAwayGoals").getAsInt() : (liveMatch != null ? liveMatch.getAwayGoals() : 0);
 
-                    JsonObject mpObj = eo.has("modelPredictions") && eo.get("modelPredictions").isJsonObject()
-                            ? eo.getAsJsonObject("modelPredictions").getAsJsonObject("ADAPTIVE_LEARNER") : null;
+                    JsonObject allMps = eo.has("modelPredictions") && eo.get("modelPredictions").isJsonObject()
+                            ? eo.getAsJsonObject("modelPredictions") : null;
+                    JsonObject allMgs = eo.has("modelGrades") && eo.get("modelGrades").isJsonObject()
+                            ? eo.getAsJsonObject("modelGrades") : null;
+                    JsonObject mpObj = allMps != null
+                            ? (allMps.has(activeKey) ? allMps.getAsJsonObject(activeKey) : allMps.getAsJsonObject("ADAPTIVE_LEARNER"))
+                            : null;
                     int predHG = mpObj != null && mpObj.has("predHomeGoals") ? mpObj.get("predHomeGoals").getAsInt() : 0;
                     int predAG = mpObj != null && mpObj.has("predAwayGoals") ? mpObj.get("predAwayGoals").getAsInt() : 0;
                     String predOut = mpObj != null ? str(mpObj, "predictedOutcome", "D") : "D";
@@ -282,8 +312,8 @@ public class LiveIntelFetcher {
 
                     boolean ex = (predHG == actHG && predAG == actAG);
                     boolean ok = predOut.equals(actOut);
-                    JsonObject mgObj = eo.has("modelGrades") && eo.get("modelGrades").isJsonObject()
-                            ? eo.getAsJsonObject("modelGrades").getAsJsonObject("ADAPTIVE_LEARNER") : null;
+                    JsonObject mgObj = allMgs != null && allMgs.has(activeKey)
+                            ? allMgs.getAsJsonObject(activeKey) : null;
                     if (mgObj != null) {
                         ex = mgObj.has("exactScoreCorrect") && mgObj.get("exactScoreCorrect").getAsBoolean();
                         ok = mgObj.has("outcomeCorrect") && mgObj.get("outcomeCorrect").getAsBoolean();
@@ -311,6 +341,12 @@ public class LiveIntelFetcher {
                     cp.setAwayShortName(at.getShortName());
                     cp.setAwayColorHex(at.getPrimaryColorHex());
                     cp.setStadiumName(ht.getStadium() != null ? ht.getStadium().getName() : "");
+                    if (ht.getStadium() != null && at.getStadium() != null) {
+                        cp.setTravelDistanceKm(GeoUtils.haversineKm(
+                                ht.getStadium().getLatitude(), ht.getStadium().getLongitude(),
+                                at.getStadium().getLatitude(), at.getStadium().getLongitude()));
+                    }
+                    cp.setDerbyMatch(ht.getRivalTeamIds().contains(aid) || at.getRivalTeamIds().contains(hid));
                     cp.setFinished(true);
                     cp.setLedgerLockStatus("GRADED");
                     cp.setLedgerLockTimestamp(rawTs);
@@ -319,14 +355,72 @@ public class LiveIntelFetcher {
                     cp.setPredictedHomeGoals(predHG);
                     cp.setPredictedAwayGoals(predAG);
                     if (mpObj != null) {
-                        cp.setHomeWinProbability(mpObj.has("homeProb") ? mpObj.get("homeProb").getAsDouble() : 0.34);
-                        cp.setDrawProbability(mpObj.has("drawProb") ? mpObj.get("drawProb").getAsDouble() : 0.32);
-                        cp.setAwayWinProbability(mpObj.has("awayProb") ? mpObj.get("awayProb").getAsDouble() : 0.34);
+                        double hp = mpObj.has("homeProb") ? mpObj.get("homeProb").getAsDouble() : 0.34;
+                        double dp = mpObj.has("drawProb") ? mpObj.get("drawProb").getAsDouble() : 0.32;
+                        double ap = mpObj.has("awayProb") ? mpObj.get("awayProb").getAsDouble() : 0.34;
+                        cp.setHomeWinProbability(hp);
+                        cp.setDrawProbability(dp);
+                        cp.setAwayWinProbability(ap);
+                        cp.setPureModelHomeProb(hp);
+                        cp.setPureModelDrawProb(dp);
+                        cp.setPureModelAwayProb(ap);
+                        cp.setConfidenceScore((int) Math.round(Math.max(hp, Math.max(dp, ap)) * 100.0));
                     }
                     cp.setGradeResult(gradeStr);
+                    cp.setValueBetNote(String.format(java.util.Locale.UK,
+                            "Locked pre-kickoff call (%s): %d - %d • Verdict: %s",
+                            activeKey.replace('_', ' '), predHG, predAG, gradeStr));
                     cp.setTacticalSummary(String.format(java.util.Locale.UK,
-                            "Full-Time: %s %d - %d %s (Locked pre-kickoff prediction: %d - %d • %s).",
-                            ht.getName(), actHG, actAG, at.getName(), predHG, predAG, gradeStr));
+                            "Full-Time: %s %d - %d %s. Pre-kickoff locked call was %d - %d.",
+                            ht.getName(), actHG, actAG, at.getName(), predHG, predAG));
+
+                    // Attach all 6 competing models' pre-kickoff calls for the Deep-Dive Bottom Sheet!
+                    List<FactorBreakdown> modelRows = new ArrayList<>();
+                    if (allMps != null) {
+                        for (String[] mm : MODEL_META) {
+                            String mid = mm[0];
+                            if (!allMps.has(mid)) continue;
+                            JsonObject mpo = allMps.getAsJsonObject(mid);
+                            int mhg = mpo.has("predHomeGoals") ? mpo.get("predHomeGoals").getAsInt() : 0;
+                            int mag = mpo.has("predAwayGoals") ? mpo.get("predAwayGoals").getAsInt() : 0;
+                            String mpoOut = str(mpo, "predictedOutcome", "D");
+                            double mhp = mpo.has("homeProb") ? mpo.get("homeProb").getAsDouble() : 0.34;
+                            double mdp = mpo.has("drawProb") ? mpo.get("drawProb").getAsDouble() : 0.32;
+                            double map = mpo.has("awayProb") ? mpo.get("awayProb").getAsDouble() : 0.34;
+                            boolean mex = (mhg == actHG && mag == actAG);
+                            boolean mok = mpoOut.equals(actOut);
+                            double mbr = -1;
+                            if (allMgs != null && allMgs.has(mid)) {
+                                JsonObject mgo = allMgs.getAsJsonObject(mid);
+                                mex = mgo.has("exactScoreCorrect") && mgo.get("exactScoreCorrect").getAsBoolean();
+                                mok = mgo.has("outcomeCorrect") && mgo.get("outcomeCorrect").getAsBoolean();
+                                if (mgo.has("brierError")) mbr = mgo.get("brierError").getAsDouble();
+                            }
+                            String verd = mex ? "🎯 EXACT SCORE" : (mok ? "✅ CORRECT" : "❌ WRONG");
+                            String activeTag = mid.equals(activeKey) ? " [ACTIVE]" : "";
+                            String expl = String.format(java.util.Locale.UK,
+                                    "Locked Call: %d-%d (%s)  •  Probs %.0f%%/%.0f%%/%.0f%%%s  •  %s",
+                                    mhg, mag, mpoOut, mhp * 100, mdp * 100, map * 100,
+                                    mbr >= 0 ? String.format(java.util.Locale.UK, "  •  Brier %.3f", mbr) : "",
+                                    verd);
+                            modelRows.add(new FactorBreakdown(mm[1] + activeTag, "MODEL_AUDIT",
+                                    mhp - map, 1.0, mhp - map, expl));
+                        }
+                    }
+                    cp.setFactors(modelRows);
+
+                    if (eo.has("contextSnapshot") && eo.get("contextSnapshot").isJsonObject()) {
+                        JsonObject ctx = eo.getAsJsonObject("contextSnapshot");
+                        List<String> snapNotes = new ArrayList<>();
+                        snapNotes.add(String.format(java.util.Locale.UK, "Pre-kickoff weather: %s (%.1f°C, rain %.1f mm)",
+                                str(ctx, "weatherSummary", "Dry / Mild"),
+                                ctx.has("tempC") ? ctx.get("tempC").getAsDouble() : 8.0,
+                                ctx.has("rainMm") ? ctx.get("rainMm").getAsDouble() : 0.0));
+                        snapNotes.add(String.format(java.util.Locale.UK, "Pre-kickoff absences: %s %d vs %s %d",
+                                ht.getShortName(), ctx.has("homeInjuriesCount") ? ctx.get("homeInjuriesCount").getAsInt() : 0,
+                                at.getShortName(), ctx.has("awayInjuriesCount") ? ctx.get("awayInjuriesCount").getAsInt() : 0));
+                        cp.setH2hRecentSummaries(snapNotes);
+                    }
                     completedCards.add(cp);
                 }
 
@@ -382,6 +476,167 @@ public class LiveIntelFetcher {
                 sb.append("• Upcoming round predictions are frozen pre-kickoff with live injuries, weather & odds — auto-graded after full-time.\n");
             }
             dataset.setLiveLedgerSummary(sb.toString().trim());
+        } catch (Exception ignored) {}
+    }
+
+    /**
+     * Overlays exact locked-before-kickoff post-launch grades (since 02/12/2026 / Round 19+)
+     * onto SelfLearningReport so Intel Lab, Front Page, and Previous Results match 100%.
+     */
+    public void overlayLockedStatsOntoReport(SelfLearningReport report, String activeModelId) {
+        if (report == null || this.cachedLedgerRoot == null || !this.cachedLedgerRoot.has("entries")) return;
+        try {
+            String activeKey = (activeModelId != null && !activeModelId.trim().isEmpty())
+                    ? activeModelId.trim() : "ADAPTIVE_LEARNER";
+            List<JsonObject> graded = new ArrayList<>();
+            java.util.TreeSet<Integer> rounds = new java.util.TreeSet<>();
+            for (Map.Entry<String, JsonElement> e : this.cachedLedgerRoot.getAsJsonObject("entries").entrySet()) {
+                if (!e.getValue().isJsonObject()) continue;
+                JsonObject eo = e.getValue().getAsJsonObject();
+                if (!"GRADED".equals(str(eo, "status", ""))) continue;
+                int rnd = eo.has("round") ? eo.get("round").getAsInt() : 19;
+                String ko = str(eo, "kickoffIso", "");
+                if (rnd < 19 && ko.compareTo("2026-12-02") < 0) continue;
+                graded.add(eo);
+                rounds.add(rnd);
+            }
+            if (graded.isEmpty()) return;
+            graded.sort((a, b) -> str(a, "kickoffIso", "").compareTo(str(b, "kickoffIso", "")));
+
+            report.postLaunchOnly = true;
+            report.evaluationScopeLabel = "Since App Launch (02/12/2026 • Round 19+)";
+
+            List<SelfLearningReport.ModelComparisonEntry> mList = new ArrayList<>();
+            for (String[] mm : MODEL_META) {
+                String mid = mm[0];
+                int n = 0, hits = 0, exs = 0, cls = 0;
+                double bSum = 0.0;
+                List<SelfLearningReport.ModelRoundPoint> blocks = new ArrayList<>();
+                for (int rnd : rounds) {
+                    int rn = 0, rh = 0;
+                    double rb = 0.0;
+                    for (JsonObject eo : graded) {
+                        int er = eo.has("round") ? eo.get("round").getAsInt() : 19;
+                        if (er != rnd || !eo.has("modelGrades")) continue;
+                        JsonObject mgs = eo.getAsJsonObject("modelGrades");
+                        if (!mgs.has(mid)) continue;
+                        JsonObject g = mgs.getAsJsonObject(mid);
+                        n++; rn++;
+                        if (g.has("outcomeCorrect") && g.get("outcomeCorrect").getAsBoolean()) { hits++; rh++; }
+                        if (g.has("exactScoreCorrect") && g.get("exactScoreCorrect").getAsBoolean()) exs++;
+                        if (g.has("closeScoreCorrect") && g.get("closeScoreCorrect").getAsBoolean()) cls++;
+                        double br = g.has("brierError") ? g.get("brierError").getAsDouble() : 0.667;
+                        bSum += br; rb += br;
+                    }
+                    if (rn > 0) {
+                        SelfLearningReport.ModelRoundPoint pt = new SelfLearningReport.ModelRoundPoint();
+                        pt.label = "R" + rnd;
+                        pt.startRound = rnd;
+                        pt.endRound = rnd;
+                        pt.matches = rn;
+                        pt.accuracyPercent = Math.round((rh * 1000.0) / rn) / 10.0;
+                        pt.brierScore = Math.round((rb / rn) * 1000.0) / 1000.0;
+                        blocks.add(pt);
+                    }
+                }
+                if (n == 0) continue;
+                SelfLearningReport.ModelComparisonEntry mc = new SelfLearningReport.ModelComparisonEntry();
+                mc.modelId = mid;
+                mc.modelName = mm[1];
+                mc.styleSummary = mm[2];
+                mc.accentColorHex = mm[3];
+                mc.matchesEvaluated = n;
+                mc.outcomesCorrect = hits;
+                mc.outcomeAccuracyPercent = Math.round((hits * 1000.0) / n) / 10.0;
+                mc.brierScore = Math.round((bSum / n) * 1000.0) / 1000.0;
+                mc.exactScorePercent = Math.round((exs * 1000.0) / n) / 10.0;
+                mc.closeScorePercent = Math.round((cls * 1000.0) / n) / 10.0;
+                if (!blocks.isEmpty()) {
+                    SelfLearningReport.ModelRoundPoint first = blocks.get(0);
+                    SelfLearningReport.ModelRoundPoint last = blocks.get(blocks.size() - 1);
+                    mc.recentAccuracyPercent = last.accuracyPercent;
+                    mc.recentBrier = last.brierScore;
+                    mc.trendDeltaAccuracy = Math.round((last.accuracyPercent - first.accuracyPercent) * 10.0) / 10.0;
+                }
+                mc.overTimeBlocks = blocks;
+                mList.add(mc);
+            }
+            if (!mList.isEmpty()) {
+                mList.sort((a, b) -> {
+                    int c = Double.compare(a.brierScore, b.brierScore);
+                    return c != 0 ? c : Double.compare(b.outcomeAccuracyPercent, a.outcomeAccuracyPercent);
+                });
+                mList.get(0).recommendedLeader = true;
+                report.leadingModelId = mList.get(0).modelId;
+                report.leadingModelSummary = String.format(java.util.Locale.UK,
+                        "%s leads since app launch (02/12/2026, %d locked matches) with %.3f Brier and %.1f%% accuracy.",
+                        mList.get(0).modelName, mList.get(0).matchesEvaluated,
+                        mList.get(0).brierScore, mList.get(0).outcomeAccuracyPercent);
+                report.modelComparisons = mList;
+            }
+
+            // Overlay active model KPIs & recent audits
+            int aN = 0, aHits = 0, aEx = 0, aCl = 0, aHiT = 0, aHiH = 0;
+            double aBr = 0.0;
+            List<SelfLearningReport.BacktestMatchEntry> audits = new ArrayList<>();
+            for (int i = graded.size() - 1; i >= 0; i--) {
+                JsonObject eo = graded.get(i);
+                if (!eo.has("modelPredictions") || !eo.has("modelGrades")) continue;
+                JsonObject mps = eo.getAsJsonObject("modelPredictions");
+                JsonObject mgs = eo.getAsJsonObject("modelGrades");
+                String key = mps.has(activeKey) ? activeKey : "ADAPTIVE_LEARNER";
+                if (!mps.has(key) || !mgs.has(key)) continue;
+                JsonObject mp = mps.getAsJsonObject(key);
+                JsonObject mg = mgs.getAsJsonObject(key);
+                aN++;
+                boolean ok = mg.has("outcomeCorrect") && mg.get("outcomeCorrect").getAsBoolean();
+                boolean ex = mg.has("exactScoreCorrect") && mg.get("exactScoreCorrect").getAsBoolean();
+                boolean cl = mg.has("closeScoreCorrect") && mg.get("closeScoreCorrect").getAsBoolean();
+                double br = mg.has("brierError") ? mg.get("brierError").getAsDouble() : 0.667;
+                if (ok) aHits++;
+                if (ex) aEx++;
+                if (cl) aCl++;
+                aBr += br;
+                double hp = mp.has("homeProb") ? mp.get("homeProb").getAsDouble() : 0.34;
+                double dp = mp.has("drawProb") ? mp.get("drawProb").getAsDouble() : 0.32;
+                double ap = mp.has("awayProb") ? mp.get("awayProb").getAsDouble() : 0.34;
+                if (Math.max(hp, Math.max(dp, ap)) >= 0.52) {
+                    aHiT++;
+                    if (ok) aHiH++;
+                }
+                SelfLearningReport.BacktestMatchEntry ae = new SelfLearningReport.BacktestMatchEntry();
+                String ko = str(eo, "kickoffIso", "");
+                ae.dateIso = ko.length() >= 10 ? ko.substring(0, 10) : ko;
+                ae.round = eo.has("round") ? eo.get("round").getAsInt() : 19;
+                ae.homeTeamName = str(eo, "homeTeamName", "");
+                ae.awayTeamName = str(eo, "awayTeamName", "");
+                ae.predictedHomeGoals = mp.has("predHomeGoals") ? mp.get("predHomeGoals").getAsInt() : 0;
+                ae.predictedAwayGoals = mp.has("predAwayGoals") ? mp.get("predAwayGoals").getAsInt() : 0;
+                ae.actualHomeGoals = eo.has("actualHomeGoals") ? eo.get("actualHomeGoals").getAsInt() : 0;
+                ae.actualAwayGoals = eo.has("actualAwayGoals") ? eo.get("actualAwayGoals").getAsInt() : 0;
+                ae.predictedOutcome = str(mp, "predictedOutcome", "D");
+                ae.actualOutcome = str(eo, "actualOutcome", "D");
+                ae.homeProb = hp;
+                ae.drawProb = dp;
+                ae.awayProb = ap;
+                ae.outcomeCorrect = ok;
+                ae.exactScoreCorrect = ex;
+                ae.brierError = br;
+                ae.weatherTag = str(eo, "actualWeatherTag", "DRY");
+                audits.add(ae);
+            }
+            if (aN > 0) {
+                report.matchesEvaluated = aN;
+                report.outcomesCorrect = aHits;
+                report.outcomeAccuracyPercent = Math.round((aHits * 1000.0) / aN) / 10.0;
+                report.exactScoresCorrect = aEx;
+                report.exactScorePercent = Math.round((aEx * 1000.0) / aN) / 10.0;
+                report.closeScoresCorrect = aCl;
+                report.closeScorePercent = Math.round((aCl * 1000.0) / aN) / 10.0;
+                report.brierScore = Math.round((aBr / aN) * 1000.0) / 1000.0;
+                if (aHiT > 0) report.highConfidenceAccuracyPercent = Math.round((aHiH * 1000.0) / aHiT) / 10.0;
+                report.recentAudits = audits;
+            }
         } catch (Exception ignored) {}
     }
 

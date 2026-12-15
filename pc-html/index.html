@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EFL Championship Intelligent Predictor</title>
-  <link rel="stylesheet" href="styles.css?v=20261204f" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
 </head>
 <body>
   <header class="topbar">
@@ -29,25 +29,25 @@
   <div class="sync-banner" id="syncBanner" style="display:none;"></div>
 
   <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="predictions" onclick="switchTab('predictions')">⚽ Round Predictions</button>
-    <button class="tab-btn" data-tab="table" onclick="switchTab('table')">🏆 League Tables (Monthly)</button>
+    <button class="tab-btn active" data-tab="predictions" onclick="switchTab('predictions')">⚽ Upcoming Fixtures</button>
+    <button class="tab-btn" data-tab="results" id="tabBtnResults" onclick="switchTab('results')">✅ Previous Results</button>
+    <button class="tab-btn" data-tab="table" onclick="switchTab('table')">🏆 League Tables</button>
     <button class="tab-btn" data-tab="favourite" onclick="switchTab('favourite')">★ Favourite Club</button>
     <button class="tab-btn" data-tab="learning" onclick="switchTab('learning')">📈 Learning &amp; Accuracy</button>
     <button class="tab-btn" data-tab="intel" onclick="switchTab('intel')">📰 Live Auto-Intel</button>
-    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Factor Toggles &amp; Settings</button>
+    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙ Settings</button>
   </nav>
 
   <main class="container">
     <!-- TAB 1: UPCOMING ROUND PREDICTIONS -->
     <section id="tab-predictions" class="tab-panel active">
-      <div id="headlineStatsStrip" class="kpi-grid" style="margin:0 0 14px;cursor:pointer;" onclick="switchTab('learning')" title="Tap for full Learning &amp; Accuracy breakdown"></div>
+      <div id="headlineStatsStrip" class="kpi-grid" style="margin:0 0 14px;cursor:pointer;" onclick="switchTab('results')" title="Tap to view all Previous Results since app launch"></div>
       <div class="section-head">
         <div>
           <h2 id="roundHeading">Upcoming Round Predictions</h2>
         </div>
         <div class="filter-pills">
           <button class="chip active" id="filterAll" onclick="setPredictionFilter('ALL')">All Matches</button>
-          <button class="chip" id="filterResults" onclick="setPredictionFilter('RESULTS')">Results</button>
           <button class="chip" id="filterUpset" onclick="setPredictionFilter('UPSET')">Upsets</button>
           <button class="chip" id="filterValue" onclick="setPredictionFilter('VALUE')">Value Edge</button>
           <button class="chip" id="filterFav" onclick="setPredictionFilter('FAV')">My Club</button>
@@ -62,6 +62,36 @@
         </div>
       </div>
       <div id="predictionsGrid" class="predictions-grid"></div>
+    </section>
+
+    <!-- TAB 2: PREVIOUS RESULTS SINCE APP LAUNCH -->
+    <section id="tab-results" class="tab-panel">
+      <div id="resultsStatsStrip" class="kpi-grid" style="margin:0 0 14px;"></div>
+      <div class="section-head">
+        <div>
+          <h2 id="resultsHeading">Previous Results Since App Launch</h2>
+          <p class="muted" id="resultsSub">Every fixture locked before kickoff since 02/12/2026 (Round 19+). Tap any card to compare all 6 models.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="chip active" id="resFilterAll" onclick="setResultsOutcomeFilter('ALL')">All</button>
+          <button class="chip" id="resFilterExact" onclick="setResultsOutcomeFilter('EXACT')">🎯 Exact Score</button>
+          <button class="chip" id="resFilterCorrect" onclick="setResultsOutcomeFilter('CORRECT')">✅ Correct Result</button>
+          <button class="chip" id="resFilterWrong" onclick="setResultsOutcomeFilter('WRONG')">❌ Wrong</button>
+          <button class="chip" id="resFilterFav" onclick="setResultsOutcomeFilter('FAV')">★ My Club</button>
+          <select id="resRoundSelect" class="select-input" style="padding:6px 10px;font-size:0.84rem;" onchange="setResultsRoundFilter(this.value)">
+            <option value="ALL">All Rounds Since Launch</option>
+          </select>
+          <select id="resSortSelect" class="select-input" style="padding:6px 10px;font-size:0.84rem;" onchange="setResultsSort(this.value)">
+            <option value="NEWEST">Sort: Newest First</option>
+            <option value="OLDEST">Sort: Oldest First</option>
+            <option value="FAV_FIRST">Sort: My Club First</option>
+            <option value="VERDICT">Sort: Exact Scores First</option>
+            <option value="CONFIDENCE">Sort: Highest Confidence</option>
+            <option value="ALPHA">Sort: Home Team (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="resultsGrid" class="predictions-grid"></div>
     </section>
 
     <!-- TAB 2: CURRENT + NEXT ROUND + MONTHLY PREDICTED TABLES -->
@@ -103,8 +133,8 @@
     <section id="tab-learning" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2>Predictions vs Actual Results &amp; Self-Learning Engine</h2>
-          <p class="muted">Walk-forward backtest of real 2026/27 Championship matches (strictly pre-match data only). Automatically boosts accurate signals, damps noisy ones, and corrects club blind spots on future predictions.</p>
+          <h2>Predictions vs Actual Results &amp; Self-Learning (Since App Launch)</h2>
+          <p class="muted">Evaluated strictly on fixtures played since app launch (02/12/2026 • Round 19+). Automatically boosts accurate signals, damps noisy ones, and corrects club blind spots on future predictions.</p>
         </div>
         <label class="fav-pill" style="border-color:var(--emerald);">
           <input type="checkbox" id="chkSelfLearnQuick" class="switch-input" onchange="toggleFactor('enableSelfLearning', this.checked)" />
@@ -213,7 +243,7 @@
     </div>
   </div>
 
-  <script src="engine.js?v=20261209"></script>
-  <script src="app.js?v=20261209"></script>
+  <script src="engine.js?v=20261215"></script>
+  <script src="app.js?v=20261215"></script>
 </body>
 </html>

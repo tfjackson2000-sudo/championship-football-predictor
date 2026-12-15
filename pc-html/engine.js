@@ -338,24 +338,40 @@ const ChampionshipEngine = (() => {
     return hP >= aP ? 'H' : 'A';
   }
 
+  const APP_LAUNCH_DATE_ISO = '2026-12-02';
+  const APP_LAUNCH_ROUND = 19;
+  const isPostLaunchMatch = m => Number(m?.round || 0) >= APP_LAUNCH_ROUND || String(m?.dateIso || m?.kickoffIso || '') >= APP_LAUNCH_DATE_ISO;
+
   function runSelfLearningAnalysis(dataset, cfg) {
     const report = {
       active: !!cfg.enableSelfLearning,
+      postLaunchOnly: false,
+      evaluationScopeLabel: 'Since App Launch (02/12/2026 • Round 19+)',
       matchesEvaluated: 0, outcomesCorrect: 0, outcomeAccuracyPercent: 0,
       exactScoresCorrect: 0, exactScorePercent: 0, closeScoresCorrect: 0, closeScorePercent: 0,
       brierScore: 0, highConfidenceAccuracyPercent: 0, mediumConfidenceAccuracyPercent: 0,
       homeAdvantageCorrection: 0, goalsTempoMultiplier: 1.0, drawCalibrationShift: 0,
       factorMultipliers: {}, clubAdjustments: {},
       factorSkills: [], topOverperformers: [], topUnderperformers: [],
-      learnedInsights: [], recentAudits: []
+      learnedInsights: [], recentAudits: [],
+      learningVerdict: 'STABLE', learningVerdictSummary: '',
+      baselineOverallBrier: 0, learnedOverallBrier: 0,
+      baselineOverallAccuracyPercent: 0, learnedOverallAccuracyPercent: 0,
+      learningTrendBlocks: [], tableBacktests: [],
+      leadingModelId: 'ADAPTIVE_LEARNER', leadingModelSummary: '', modelComparisons: []
     };
 
     const all = (dataset.seasonResults || []).slice().sort((a, b) => a.dateIso.localeCompare(b.dateIso));
     const teamMap = Object.fromEntries(dataset.teams.map(t => [t.id, t]));
-    if (all.length < 48) {
-      report.learnedInsights.push('Loading 2026/27 match archive for walk-forward backtest...');
+    const hasPostLaunch = all.some(isPostLaunchMatch);
+    const hasGradedLedger = !!(dataset.predictionLedger && Object.values(dataset.predictionLedger.entries || {}).some(e => e.status === 'GRADED' && isPostLaunchMatch(e)));
+
+    // Strictly evaluate performance since App Launch (02/12/2026 / Round 19+). Never flash pre-launch seed numbers!
+    if (!hasPostLaunch && !hasGradedLedger) {
+      report.learnedInsights.push('Syncing live post-launch fixtures (since 02/12/2026 • Round 19+)...');
       return report;
     }
+    report.postLaunchOnly = true;
 
     const eloLive = {}, rPts = {}, rGd = {}, hPts = {}, aPts = {}, harshPts = {}, dryPts = {}, h2hHist = {}, clubStats = {};
     dataset.teams.forEach(t => {
@@ -421,10 +437,9 @@ const ChampionshipEngine = (() => {
       const isHarsh = isHarshWeatherTag(wTag);
       const weatherSig = computePreMatchWeatherSignal(home, away, wTag, harshPts[home.id], dryPts[home.id], harshPts[away.id], dryPts[away.id]);
 
-      if (isHarsh) { harshCnt++; harshGoals += (m.homeGoals + m.awayGoals); if (m.homeGoals > m.awayGoals) harshHW++; }
-      else { dryCnt++; dryGoals += (m.homeGoals + m.awayGoals); if (m.homeGoals > m.awayGoals) dryHW++; }
-
-      if (idx >= 48) {
+      if (isPostLaunchMatch(m)) {
+        if (isHarsh) { harshCnt++; harshGoals += (m.homeGoals + m.awayGoals); if (m.homeGoals > m.awayGoals) harshHW++; }
+        else { dryCnt++; dryGoals += (m.homeGoals + m.awayGoals); if (m.homeGoals > m.awayGoals) dryHW++; }
         const eloSig = clamp((hElo - aElo) / 200);
         const formSig = clamp((hForm - aForm) * 0.95);
         const venSig = clamp((hVen - aVen) * 0.90 + 0.14);
@@ -521,7 +536,7 @@ const ChampionshipEngine = (() => {
     for (const [k, name] of fDefs) {
       const [hits, dec] = fHits[k];
       const rate = dec > 0 ? hits / dec : 0.5;
-      const conf = Math.min(1, dec / 35);
+      const conf = Math.min(1, dec / 18);
       const mult = Math.round(Math.max(0.68, Math.min(1.42, 1 + (rate - 0.5) * 1.40 * conf)) * 100) / 100;
       const status = mult >= 1.08 ? 'BOOSTED' : mult <= 0.92 ? 'DAMPED' : 'NEUTRAL';
       report.factorMultipliers[k] = mult;
@@ -531,9 +546,9 @@ const ChampionshipEngine = (() => {
     const biases = [];
     for (const t of dataset.teams) {
       const [actP, expP, cnt] = clubStats[t.id];
-      if (cnt < 4) continue;
+      if (cnt < 2) continue;
       const aPpg = actP / cnt, ePpg = expP / cnt, res = aPpg - ePpg;
-      const adj = Math.round(Math.max(-0.24, Math.min(0.24, res * 0.28 * Math.min(1, cnt / 14))) * 1000) / 1000;
+      const adj = Math.round(Math.max(-0.24, Math.min(0.24, res * 0.28 * Math.min(1, cnt / 6))) * 1000) / 1000;
       report.clubAdjustments[t.id] = adj;
       biases.push({ teamId: t.id, teamName: t.name, shortName: t.shortName, evaluatedMatches: cnt, actualPpg: Math.round(aPpg * 100) / 100, expectedPpg: Math.round(ePpg * 100) / 100, residualPpg: Math.round(res * 100) / 100, appliedAdjustment: adj });
     }
@@ -541,36 +556,36 @@ const ChampionshipEngine = (() => {
     report.topOverperformers = biases.filter(b => b.residualPpg > 0.05).slice(0, 5);
     report.topUnderperformers = biases.filter(b => b.residualPpg < -0.05).slice(-5).reverse();
 
-    report.learnedInsights.push(`Walk-forward backtest across ${evaluated} real 2026/27 Championship matches: ${report.outcomeAccuracyPercent.toFixed(1)}% outcome accuracy, ${report.brierScore.toFixed(3)} Brier score (random = 0.667), ${report.highConfidenceAccuracyPercent.toFixed(1)}% high-confidence hit rate.`);
+    report.learnedInsights.push(`Since app launch (02/12/2026 • ${evaluated} real Championship matches): ${report.outcomeAccuracyPercent.toFixed(1)}% outcome accuracy, ${report.exactScorePercent.toFixed(1)}% exact scores, ${report.brierScore.toFixed(3)} Brier score.`);
     if (Math.abs(homeBias) >= 0.025) {
-      report.learnedInsights.push(`${homeBias > 0 ? 'Home fortress' : 'Away resilience'} trend: 2026/27 home wins are ${(Math.abs(homeBias) * 100).toFixed(1)}% ${homeBias > 0 ? 'higher' : 'lower'} than baseline — applied ${report.homeAdvantageCorrection >= 0 ? '+' : ''}${report.homeAdvantageCorrection.toFixed(3)} home-edge calibration.`);
+      report.learnedInsights.push(`${homeBias > 0 ? 'Home fortress' : 'Away resilience'} trend since launch: home wins are ${(Math.abs(homeBias) * 100).toFixed(1)}% ${homeBias > 0 ? 'higher' : 'lower'} than baseline — applied ${report.homeAdvantageCorrection >= 0 ? '+' : ''}${report.homeAdvantageCorrection.toFixed(3)} home-edge calibration.`);
     }
     if (Math.abs(report.goalsTempoMultiplier - 1) >= 0.025) {
-      report.learnedInsights.push(`Scoring tempo trend: actual matches average ${(sAG / evaluated).toFixed(2)} goals/game vs ${(sPG / evaluated).toFixed(2)} expected — xG tempo scaled by ${report.goalsTempoMultiplier.toFixed(2)}x.`);
+      report.learnedInsights.push(`Scoring tempo since launch: actual matches average ${(sAG / evaluated).toFixed(2)} goals/game vs ${(sPG / evaluated).toFixed(2)} expected — xG tempo scaled by ${report.goalsTempoMultiplier.toFixed(2)}x.`);
     }
-    const qualified = report.factorSkills.filter(f => f.decisiveMatches >= 12);
+    const qualified = report.factorSkills.filter(f => f.decisiveMatches >= 5);
     if (qualified.length) {
       const best = qualified.slice().sort((a, b) => b.hitRatePercent - a.hitRatePercent)[0];
       const worst = qualified.slice().sort((a, b) => a.hitRatePercent - b.hitRatePercent)[0];
-      report.learnedInsights.push(`Strongest 2026/27 signal: ${best.factorName} (${best.hitRatePercent.toFixed(1)}% directional hit rate) — automatically boosted to ${best.learnedMultiplier.toFixed(2)}x.`);
-      if (worst.hitRatePercent < 50) report.learnedInsights.push(`Noisiest 2026/27 signal: ${worst.factorName} (${worst.hitRatePercent.toFixed(1)}% hit rate) — automatically damped to ${worst.learnedMultiplier.toFixed(2)}x.`);
+      report.learnedInsights.push(`Strongest post-launch signal: ${best.factorName} (${best.hitRatePercent.toFixed(1)}% directional hit rate) — automatically boosted to ${best.learnedMultiplier.toFixed(2)}x.`);
+      if (worst.hitRatePercent < 50) report.learnedInsights.push(`Noisiest post-launch signal: ${worst.factorName} (${worst.hitRatePercent.toFixed(1)}% hit rate) — automatically damped to ${worst.learnedMultiplier.toFixed(2)}x.`);
     }
     if (report.topOverperformers.length) {
       const b = report.topOverperformers[0];
-      report.learnedInsights.push(`Top overperformer vs model: ${b.teamName} (${b.actualPpg.toFixed(2)} actual PPG vs ${b.expectedPpg.toFixed(2)} expected) — future predictions boosted (${b.appliedAdjustment >= 0 ? '+' : ''}${b.appliedAdjustment.toFixed(2)}).`);
+      report.learnedInsights.push(`Top overperformer since launch: ${b.teamName} (${b.actualPpg.toFixed(2)} actual PPG vs ${b.expectedPpg.toFixed(2)} expected) — future predictions boosted (${b.appliedAdjustment >= 0 ? '+' : ''}${b.appliedAdjustment.toFixed(2)}).`);
     }
     if (report.topUnderperformers.length) {
       const b = report.topUnderperformers[0];
-      report.learnedInsights.push(`Biggest underperformer vs model: ${b.teamName} (${b.actualPpg.toFixed(2)} actual PPG vs ${b.expectedPpg.toFixed(2)} expected) — future predictions tempered (${b.appliedAdjustment.toFixed(2)}).`);
+      report.learnedInsights.push(`Biggest underperformer since launch: ${b.teamName} (${b.actualPpg.toFixed(2)} actual PPG vs ${b.expectedPpg.toFixed(2)} expected) — future predictions tempered (${b.appliedAdjustment.toFixed(2)}).`);
     }
-    if (harshCnt >= 10 && dryCnt >= 10) {
+    if (harshCnt >= 4 && dryCnt >= 4) {
       const wM = report.factorMultipliers.weather || 1.0;
-      report.learnedInsights.push(`Weather impact across 2026/27: ${harshCnt} wet/windy/cold games averaged ${report.harshAvgGoals.toFixed(2)} goals (${report.harshHomeWinPercent.toFixed(1)}% home wins) vs ${report.dryAvgGoals.toFixed(2)} goals (${report.dryHomeWinPercent.toFixed(1)}% home wins) in ${dryCnt} dry games — Weather Fit weighted at ${wM.toFixed(2)}x.`);
+      report.learnedInsights.push(`Weather impact since launch: ${harshCnt} wet/windy/cold games averaged ${report.harshAvgGoals.toFixed(2)} goals (${report.harshHomeWinPercent.toFixed(1)}% home wins) vs ${report.dryAvgGoals.toFixed(2)} goals (${report.dryHomeWinPercent.toFixed(1)}% home wins) in ${dryCnt} dry games — Weather Fit weighted at ${wM.toFixed(2)}x.`);
     }
 
-    report.recentAudits = allAudits.reverse().slice(0, 25);
+    report.recentAudits = allAudits.reverse().slice(0, 60);
 
-    // 5. Learning-Over-Time Curve (True Online Self-Learning vs Baseline across chronological round blocks)
+    // 5. Learning-Over-Time Curve (True Online Self-Learning vs Baseline strictly across post-launch rounds!)
     report.learningVerdict = 'STABLE';
     report.learningVerdictSummary = '';
     report.baselineOverallBrier = report.brierScore;
@@ -590,15 +605,15 @@ const ChampionshipEngine = (() => {
 
     const elo2 = {}, rP2 = {}, rG2 = {}, hP2 = {}, aP2 = {}, oRes = {};
     dataset.teams.forEach(t => { elo2[t.id] = 1500; rP2[t.id] = []; rG2[t.id] = []; hP2[t.id] = []; aP2[t.id] = []; oRes[t.id] = [0, 0, 0]; });
-    const clubResFn = cs => (!cs || cs[2] < 3) ? 0 : Math.max(-0.22, Math.min(0.22, ((cs[0] - cs[1]) / cs[2]) * 0.25 * Math.min(1, cs[2] / 12)));
+    const clubResFn = cs => (!cs || cs[2] < 2) ? 0 : Math.max(-0.22, Math.min(0.22, ((cs[0] - cs[1]) / cs[2]) * 0.25 * Math.min(1, cs[2] / 6)));
 
     let cEval = 0, cPH = 0, cAH = 0, cPG = 0, cAG = 0, bBTot = 0, lBTot = 0, bHTot = 0, lHTot = 0;
     const roundStats = [];
     for (const rnd of rounds) {
       const ms = byRound.get(rnd);
       let rN = 0, rBH = 0, rLH = 0, rBB = 0, rLB = 0;
-      const hCorr = cEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((cAH - cPH) / cEval) * 0.75)) : 0;
-      const tCorr = (cEval >= 24 && cPG > 0) ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cAG / cPG))) : 1;
+      const hCorr = cEval >= 12 ? Math.max(-0.16, Math.min(0.16, ((cAH - cPH) / cEval) * 0.75)) : 0;
+      const tCorr = (cEval >= 12 && cPG > 0) ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (cAG / cPG))) : 1;
 
       for (const m of ms) {
         const home = teamMap[m.homeTeamId], away = teamMap[m.awayTeamId];
@@ -607,7 +622,7 @@ const ChampionshipEngine = (() => {
         const hF = rollForm(rP2[home.id], rG2[home.id]), aF = rollForm(rP2[away.id], rG2[away.id]);
         const hV = rollVen(hP2[home.id], 1.55), aV = rollVen(aP2[away.id], 1.15);
 
-        if (rnd >= 5) {
+        if (rnd >= APP_LAUNCH_ROUND || isPostLaunchMatch(m)) {
           const baseNet = clamp((hE - aE) / 200) * 0.42 + clamp((hF - aF) * 0.95) * 0.44 + clamp((hV - aV) * 0.90 + 0.14) * 0.40;
           const bLh = Math.max(0.40, Math.min(3.1, LEAGUE_AVG_HOME * Math.exp(baseNet * 0.48)));
           const bLa = Math.max(0.32, Math.min(2.8, LEAGUE_AVG_AWAY * Math.exp(-baseNet * 0.48)));
@@ -655,8 +670,9 @@ const ChampionshipEngine = (() => {
       report.baselineOverallAccuracyPercent = Math.round((bHTot / cEval) * 1000) / 10;
       report.learnedOverallAccuracyPercent = Math.round((lHTot / cEval) * 1000) / 10;
 
-      for (let i = 0; i < roundStats.length; i += 3) {
-        const sl = roundStats.slice(i, i + 3);
+      const bSize = roundStats.length <= 8 ? 1 : 3;
+      for (let i = 0; i < roundStats.length; i += bSize) {
+        const sl = roundStats.slice(i, i + bSize);
         const sR = sl[0].rnd, eR = sl[sl.length - 1].rnd;
         const n = sl.reduce((s, x) => s + x.rN, 0);
         const bH = sl.reduce((s, x) => s + x.rBH, 0);
@@ -679,19 +695,19 @@ const ChampionshipEngine = (() => {
         ? report.learningTrendBlocks[0].learnedBrier - report.learningTrendBlocks[report.learningTrendBlocks.length - 1].learnedBrier : 0;
       if (bGain >= 0.004 || rGain >= 0.020) {
         report.learningVerdict = 'IMPROVING';
-        report.learningVerdictSummary = `Learning well: Online Self-Learning Brier ${report.learnedOverallBrier.toFixed(3)} vs Baseline ${report.baselineOverallBrier.toFixed(3)} (${bGain >= 0 ? '+' : ''}${bGain.toFixed(3)} gain) with accuracy improving across recent rounds.`;
+        report.learningVerdictSummary = `Learning well since launch: Self-Learning Brier ${report.learnedOverallBrier.toFixed(3)} vs Baseline ${report.baselineOverallBrier.toFixed(3)} (${bGain >= 0 ? '+' : ''}${bGain.toFixed(3)} gain) across ${cEval} post-launch matches.`;
       } else if (bGain <= -0.012) {
         report.learningVerdict = 'STRUGGLING';
-        report.learningVerdictSummary = `Needs caution: Championship volatility made self-learning slightly noisier than baseline (Brier ${report.learnedOverallBrier.toFixed(3)} vs ${report.baselineOverallBrier.toFixed(3)}); toggle Self-Learning OFF to compare.`;
+        report.learningVerdictSummary = `Early post-launch volatility: Self-learning slightly noisier than baseline (Brier ${report.learnedOverallBrier.toFixed(3)} vs ${report.baselineOverallBrier.toFixed(3)}); toggle Self-Learning OFF to compare.`;
       } else {
         report.learningVerdict = 'STABLE';
-        report.learningVerdictSummary = `Tracking steady: Self-Learning Brier ${report.learnedOverallBrier.toFixed(3)} vs Baseline ${report.baselineOverallBrier.toFixed(3)} (${report.learnedOverallAccuracyPercent.toFixed(1)}% vs ${report.baselineOverallAccuracyPercent.toFixed(1)}% accuracy) across ${cEval} matches.`;
+        report.learningVerdictSummary = `Tracking steady since launch: Self-Learning Brier ${report.learnedOverallBrier.toFixed(3)} vs Baseline ${report.baselineOverallBrier.toFixed(3)} (${report.learnedOverallAccuracyPercent.toFixed(1)}% vs ${report.baselineOverallAccuracyPercent.toFixed(1)}% accuracy) across ${cEval} matches.`;
       }
     }
 
-    // 6. Historical League Table Backtests (Past Predicted Table vs Actual Current Table)
+    // 6. Post-Launch League Table Backtests (At Launch R18 -> Actual Current Table, plus post-launch round checkpoints!)
     const maxRound = rounds.length ? rounds[rounds.length - 1] : 0;
-    if (maxRound >= 8) {
+    if (maxRound >= APP_LAUNCH_ROUND) {
       const deds = dataset.pointDeductions || {};
       const tableAt = maxR => {
         const m = Object.fromEntries(dataset.teams.map(t => [t.id, { p: 0, pts: 0, gd: 0, gf: 0 }]));
@@ -710,13 +726,12 @@ const ChampionshipEngine = (() => {
       const actOrder = dataset.teams.map(t => t.id).sort((a, b) => actTbl[b].pts - actTbl[a].pts || actTbl[b].gd - actTbl[a].gd || actTbl[b].gf - actTbl[a].gf || teamMap[a].name.localeCompare(teamMap[b].name));
       const actPos = Object.fromEntries(actOrder.map((id, i) => [id, i + 1]));
 
+      const launchBaselineR = APP_LAUNCH_ROUND - 1;
       const cps = [];
-      const c1 = Math.max(5, Math.floor(maxRound / 3));
-      const c2 = Math.max(c1 + 3, Math.floor((maxRound * 2) / 3));
-      const c3 = Math.max(c2 + 2, maxRound - 4);
-      [c1, c2, c3].forEach(c => { if (c < maxRound - 1 && !cps.includes(c)) cps.push(c); });
+      for (let r = launchBaselineR; r < maxRound; r++) cps.push(r);
+      const selectedCps = cps.length <= 4 ? cps : [cps[0], cps[Math.floor(cps.length / 2)], cps[cps.length - 1]];
 
-      for (const cpR of cps) {
+      for (const cpR of selectedCps) {
         const cpTbl = tableAt(cpR);
         const cpElo = {};
         const pPts = {}, pGd = {};
@@ -751,9 +766,12 @@ const ChampionshipEngine = (() => {
           return { teamId: tid, teamName: teamMap[tid].name, shortName: teamMap[tid].shortName, actualPosition: aP, predictedPosition: prP, rankError: diff, actualPoints: aPt, predictedPoints: prPt, pointsError: Math.round((aPt - prPt) * 10) / 10, zoneMatched: zM };
         });
         const n = dataset.teams.length;
+        const cpLabel = cpR === launchBaselineR
+          ? `At Launch (R${cpR}) → Actual R${maxRound}`
+          : `After R${cpR} → Actual R${maxRound}`;
         report.tableBacktests.push({
           checkpointId: `FROM_R${cpR}`,
-          label: `Predicted after R${cpR} → Actual R${maxRound}`,
+          label: cpLabel,
           fromRound: cpR, toRound: maxRound,
           meanRankError: Math.round((absRE / n) * 100) / 100,
           meanPointsError: Math.round((absPE / n) * 100) / 100,
@@ -764,13 +782,13 @@ const ChampionshipEngine = (() => {
       }
     }
 
-    // 7. Competing Prediction Models Arena (6 distinct model philosophies compared head-to-head over time!)
+    // 7. Competing Prediction Models Arena (6 distinct model philosophies strictly since App Launch!)
     report.leadingModelId = 'ADAPTIVE_LEARNER';
     report.leadingModelSummary = '';
     report.modelComparisons = [];
     {
       const mDefs = [
-        ['ADAPTIVE_LEARNER', 'Adaptive Self-Learner', 'Online-calibrated weights, club residuals, home bias & tempo learned from prior rounds', '#10B981'],
+        ['ADAPTIVE_LEARNER', 'Adaptive Self-Learner', 'Online-calibrated weights, club residuals, home bias & tempo learned since launch', '#10B981'],
         ['BALANCED', 'Balanced 18-Factor Hybrid', 'Equal blend of Elo, Form, Home/Away, H2H, Weather, Travel & Set-Pieces', '#38BDF8'],
         ['FORM_MOMENTUM', 'Form & Momentum Hunter', 'Heavily favours recent 8-game form & hot/cold trajectories over long-term Elo', '#F59E0B'],
         ['ELO_POWER', 'Elo & Pure Class', 'Trusts rolling club strength (Elo + H2H class) and ignores noisy short-term streaks', '#A78BFA'],
@@ -790,8 +808,8 @@ const ChampionshipEngine = (() => {
       for (const rnd of rounds) {
         const ms = byRound.get(rnd);
         const rN = Array(M).fill(0), rH = Array(M).fill(0), rB = Array(M).fill(0);
-        const hc = mEval >= 24 ? Math.max(-0.16, Math.min(0.16, ((mAH - mPH) / mEval) * 0.75)) : 0;
-        const tc = (mEval >= 24 && mPG > 0) ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (mAG / mPG))) : 1;
+        const hc = mEval >= 12 ? Math.max(-0.16, Math.min(0.16, ((mAH - mPH) / mEval) * 0.75)) : 0;
+        const tc = (mEval >= 12 && mPG > 0) ? Math.max(0.88, Math.min(1.14, 0.55 + 0.45 * (mAG / mPG))) : 1;
 
         for (const m of ms) {
           const home = teamMap[m.homeTeamId], away = teamMap[m.awayTeamId];
@@ -814,7 +832,7 @@ const ChampionshipEngine = (() => {
           const harsh = isHarshWeatherTag(wT);
           const wS = computePreMatchWeatherSignal(home, away, wT, hshM[home.id], dryM[home.id], hshM[away.id], dryM[away.id]);
 
-          if (rnd >= 5) {
+          if (rnd >= APP_LAUNCH_ROUND || isPostLaunchMatch(m)) {
             const eS = clamp((hE - aE) / 200);
             const fS = clamp((hF - aF) * 0.95);
             const vS = clamp((hV - aV) * 0.90 + 0.14);
@@ -873,44 +891,148 @@ const ChampionshipEngine = (() => {
         for (let k = 0; k < M; k++) if (rN[k] > 0) perMRnd[k].push({ rnd, n: rN[k], h: rH[k], b: rB[k] });
       }
 
+      // Overlay EXACT locked-before-kickoff grades from prediction_ledger.json when available so Front Page, Previous Results & Learning match 100%!
+      const ledgerGraded = Object.values(dataset.predictionLedger?.entries || {})
+        .filter(e => e.status === 'GRADED' && isPostLaunchMatch(e))
+        .sort((a, b) => String(a.kickoffIso || '').localeCompare(String(b.kickoffIso || '')));
+
       const list = [];
-      for (let k = 0; k < M; k++) {
-        if (!totE[k]) continue;
-        const blocks = [];
-        const rm = perMRnd[k];
-        for (let i = 0; i < rm.length; i += 3) {
-          const sl = rm.slice(i, i + 3);
-          const sR = sl[0].rnd, eR = sl[sl.length - 1].rnd;
-          const n = sl.reduce((s, x) => s + x.n, 0);
-          const h = sl.reduce((s, x) => s + x.h, 0);
-          const b = sl.reduce((s, x) => s + x.b, 0);
-          blocks.push({
-            label: sR === eR ? `R${sR}` : `R${sR}–R${eR}`,
-            startRound: sR, endRound: eR, matches: n,
-            accuracyPercent: Math.round((h / n) * 1000) / 10,
-            brierScore: Math.round((b / n) * 1000) / 1000
+      if (ledgerGraded.length > 0) {
+        const ledgerRounds = [...new Set(ledgerGraded.map(e => Number(e.round || APP_LAUNCH_ROUND)))].sort((a, b) => a - b);
+        for (let k = 0; k < M; k++) {
+          const mid = mDefs[k][0];
+          let n = 0, hits = 0, exs = 0, cls = 0, bSum = 0;
+          const blocks = [];
+          for (const rnd of ledgerRounds) {
+            let rn = 0, rh = 0, rb = 0;
+            for (const e of ledgerGraded) {
+              if (Number(e.round || APP_LAUNCH_ROUND) !== rnd) continue;
+              const g = e.modelGrades?.[mid];
+              if (!g) continue;
+              n++; rn++;
+              if (g.outcomeCorrect) { hits++; rh++; }
+              if (g.exactScoreCorrect) exs++;
+              if (g.closeScoreCorrect) cls++;
+              bSum += g.brierError; rb += g.brierError;
+            }
+            if (rn > 0) {
+              blocks.push({
+                label: `R${rnd}`, startRound: rnd, endRound: rnd, matches: rn,
+                accuracyPercent: Math.round((rh / rn) * 1000) / 10,
+                brierScore: Math.round((rb / rn) * 1000) / 1000
+              });
+            }
+          }
+          if (!n) continue;
+          const firstB = blocks[0], lastB = blocks[blocks.length - 1];
+          list.push({
+            modelId: mid, modelName: mDefs[k][1], styleSummary: mDefs[k][2], accentColorHex: mDefs[k][3],
+            matchesEvaluated: n, outcomesCorrect: hits,
+            outcomeAccuracyPercent: Math.round((hits / n) * 1000) / 10,
+            brierScore: Math.round((bSum / n) * 1000) / 1000,
+            exactScorePercent: Math.round((exs / n) * 1000) / 10,
+            closeScorePercent: Math.round((cls / n) * 1000) / 10,
+            recentAccuracyPercent: lastB ? lastB.accuracyPercent : 0,
+            recentBrier: lastB ? lastB.brierScore : 0,
+            trendDeltaAccuracy: (firstB && lastB) ? Math.round((lastB.accuracyPercent - firstB.accuracyPercent) * 10) / 10 : 0,
+            recommendedLeader: false,
+            overTimeBlocks: blocks
           });
         }
-        const firstB = blocks[0], lastB = blocks[blocks.length - 1];
-        list.push({
-          modelId: mDefs[k][0], modelName: mDefs[k][1], styleSummary: mDefs[k][2], accentColorHex: mDefs[k][3],
-          matchesEvaluated: totE[k], outcomesCorrect: totH[k],
-          outcomeAccuracyPercent: Math.round((totH[k] / totE[k]) * 1000) / 10,
-          brierScore: Math.round((totBr[k] / totE[k]) * 1000) / 1000,
-          exactScorePercent: Math.round((totEx[k] / totE[k]) * 1000) / 10,
-          closeScorePercent: Math.round((totCl[k] / totE[k]) * 1000) / 10,
-          recentAccuracyPercent: lastB ? lastB.accuracyPercent : 0,
-          recentBrier: lastB ? lastB.brierScore : 0,
-          trendDeltaAccuracy: (firstB && lastB) ? Math.round((lastB.accuracyPercent - firstB.accuracyPercent) * 10) / 10 : 0,
-          recommendedLeader: false,
-          overTimeBlocks: blocks
-        });
+
+        // Sync headline KPIs & match audits to the active model's exact locked pre-kickoff grades!
+        const activeKey = cfg.activeModelProfile || 'ADAPTIVE_LEARNER';
+        let aN = 0, aHits = 0, aEx = 0, aCl = 0, aBr = 0, aHiT = 0, aHiH = 0, aMdT = 0, aMdH = 0;
+        const lockedAudits = [];
+        for (const e of ledgerGraded) {
+          const mp = e.modelPredictions?.[activeKey] || e.modelPredictions?.ADAPTIVE_LEARNER;
+          const mg = e.modelGrades?.[activeKey] || e.modelGrades?.ADAPTIVE_LEARNER;
+          if (!mp || !mg) continue;
+          aN++;
+          if (mg.outcomeCorrect) aHits++;
+          if (mg.exactScoreCorrect) aEx++;
+          if (mg.closeScoreCorrect) aCl++;
+          aBr += mg.brierError;
+          const maxP = Math.max(mp.homeProb || 0, mp.drawProb || 0, mp.awayProb || 0);
+          if (maxP >= 0.52) { aHiT++; if (mg.outcomeCorrect) aHiH++; }
+          else if (maxP >= 0.42) { aMdT++; if (mg.outcomeCorrect) aMdH++; }
+          lockedAudits.push({
+            dateIso: (e.kickoffIso || '').slice(0, 10),
+            round: Number(e.round || APP_LAUNCH_ROUND),
+            homeTeamName: e.homeTeamName || teamMap[e.homeTeamId]?.name || e.homeTeamId,
+            awayTeamName: e.awayTeamName || teamMap[e.awayTeamId]?.name || e.awayTeamId,
+            predictedHomeGoals: mp.predHomeGoals ?? 0,
+            predictedAwayGoals: mp.predAwayGoals ?? 0,
+            actualHomeGoals: e.actualHomeGoals ?? 0,
+            actualAwayGoals: e.actualAwayGoals ?? 0,
+            predictedOutcome: mp.predictedOutcome || 'D',
+            actualOutcome: e.actualOutcome || 'D',
+            homeProb: mp.homeProb ?? 0.34,
+            drawProb: mp.drawProb ?? 0.32,
+            awayProb: mp.awayProb ?? 0.34,
+            outcomeCorrect: !!mg.outcomeCorrect,
+            exactScoreCorrect: !!mg.exactScoreCorrect,
+            brierError: mg.brierError ?? 0,
+            weatherTag: e.actualWeatherTag || 'DRY'
+          });
+        }
+        if (aN > 0) {
+          report.matchesEvaluated = aN;
+          report.outcomesCorrect = aHits;
+          report.outcomeAccuracyPercent = Math.round((aHits / aN) * 1000) / 10;
+          report.exactScoresCorrect = aEx;
+          report.exactScorePercent = Math.round((aEx / aN) * 1000) / 10;
+          report.closeScoresCorrect = aCl;
+          report.closeScorePercent = Math.round((aCl / aN) * 1000) / 10;
+          report.brierScore = Math.round((aBr / aN) * 1000) / 1000;
+          if (aHiT > 0) report.highConfidenceAccuracyPercent = Math.round((aHiH / aHiT) * 1000) / 10;
+          if (aMdT > 0) report.mediumConfidenceAccuracyPercent = Math.round((aMdH / aMdT) * 1000) / 10;
+          report.recentAudits = lockedAudits.reverse();
+          if (report.learnedInsights.length > 0) {
+            report.learnedInsights[0] = `Since app launch (02/12/2026 • ${aN} locked-before-kickoff matches): ${report.outcomeAccuracyPercent.toFixed(1)}% outcome accuracy (${aHits}/${aN}), ${report.exactScorePercent.toFixed(1)}% exact scores (${aEx}/${aN}), ${report.brierScore.toFixed(3)} Brier score.`;
+          }
+        }
+      } else {
+        for (let k = 0; k < M; k++) {
+          if (!totE[k]) continue;
+          const blocks = [];
+          const rm = perMRnd[k];
+          const bSize = rm.length <= 8 ? 1 : 3;
+          for (let i = 0; i < rm.length; i += bSize) {
+            const sl = rm.slice(i, i + bSize);
+            const sR = sl[0].rnd, eR = sl[sl.length - 1].rnd;
+            const n = sl.reduce((s, x) => s + x.n, 0);
+            const h = sl.reduce((s, x) => s + x.h, 0);
+            const b = sl.reduce((s, x) => s + x.b, 0);
+            blocks.push({
+              label: sR === eR ? `R${sR}` : `R${sR}–R${eR}`,
+              startRound: sR, endRound: eR, matches: n,
+              accuracyPercent: Math.round((h / n) * 1000) / 10,
+              brierScore: Math.round((b / n) * 1000) / 1000
+            });
+          }
+          const firstB = blocks[0], lastB = blocks[blocks.length - 1];
+          list.push({
+            modelId: mDefs[k][0], modelName: mDefs[k][1], styleSummary: mDefs[k][2], accentColorHex: mDefs[k][3],
+            matchesEvaluated: totE[k], outcomesCorrect: totH[k],
+            outcomeAccuracyPercent: Math.round((totH[k] / totE[k]) * 1000) / 10,
+            brierScore: Math.round((totBr[k] / totE[k]) * 1000) / 1000,
+            exactScorePercent: Math.round((totEx[k] / totE[k]) * 1000) / 10,
+            closeScorePercent: Math.round((totCl[k] / totE[k]) * 1000) / 10,
+            recentAccuracyPercent: lastB ? lastB.accuracyPercent : 0,
+            recentBrier: lastB ? lastB.brierScore : 0,
+            trendDeltaAccuracy: (firstB && lastB) ? Math.round((lastB.accuracyPercent - firstB.accuracyPercent) * 10) / 10 : 0,
+            recommendedLeader: false,
+            overTimeBlocks: blocks
+          });
+        }
       }
+
       list.sort((a, b) => a.brierScore - b.brierScore || b.outcomeAccuracyPercent - a.outcomeAccuracyPercent);
       if (list.length) {
         list[0].recommendedLeader = true;
         report.leadingModelId = list[0].modelId;
-        report.leadingModelSummary = `${list[0].modelName} leads the 2026/27 arena with ${list[0].brierScore.toFixed(3)} Brier score and ${list[0].outcomeAccuracyPercent.toFixed(1)}% outcome accuracy (${list[0].recentAccuracyPercent.toFixed(1)}% in latest block).`;
+        report.leadingModelSummary = `${list[0].modelName} leads since app launch (02/12/2026, ${list[0].matchesEvaluated} matches) with ${list[0].brierScore.toFixed(3)} Brier score and ${list[0].outcomeAccuracyPercent.toFixed(1)}% outcome accuracy (${list[0].recentAccuracyPercent.toFixed(1)}% in latest round).`;
       }
       report.modelComparisons = list;
     }
@@ -1078,7 +1200,7 @@ const ChampionshipEngine = (() => {
 
     // 18. Self-Learning Trend & Residual Calibration
     let tempoScale = 1.0, drawShift = 0.0;
-    if (cfg.enableSelfLearning && learning && learning.matchesEvaluated >= 24) {
+    if (cfg.enableSelfLearning && learning && learning.matchesEvaluated >= 12) {
       const hAdj = learning.clubAdjustments[home.id] || 0;
       const aAdj = learning.clubAdjustments[away.id] || 0;
       const learnDelta = clamp((hAdj - aAdj) * 2.2 + learning.homeAdvantageCorrection * 1.4);
@@ -1104,7 +1226,7 @@ const ChampionshipEngine = (() => {
         homeAdvantageDelta: learnDelta,
         weight: 1.0,
         weightedContribution: learnContrib,
-        explanation: `Learned from ${learning.matchesEvaluated} real 2026/27 games (${learning.outcomeAccuracyPercent.toFixed(1)}% acc): ${home.shortName} residual ${hAdj >= 0 ? '+' : ''}${hAdj.toFixed(2)}, ${away.shortName} residual ${aAdj >= 0 ? '+' : ''}${aAdj.toFixed(2)}, home bias ${learning.homeAdvantageCorrection >= 0 ? '+' : ''}${learning.homeAdvantageCorrection.toFixed(2)}, tempo ${tempoScale.toFixed(2)}x.`
+        explanation: `Learned since launch (${learning.matchesEvaluated} games, ${learning.outcomeAccuracyPercent.toFixed(1)}% acc): ${home.shortName} residual ${hAdj >= 0 ? '+' : ''}${hAdj.toFixed(2)}, ${away.shortName} residual ${aAdj >= 0 ? '+' : ''}${aAdj.toFixed(2)}, home bias ${learning.homeAdvantageCorrection >= 0 ? '+' : ''}${learning.homeAdvantageCorrection.toFixed(2)}, tempo ${tempoScale.toFixed(2)}x.`
       });
     }
 
@@ -1235,7 +1357,7 @@ const ChampionshipEngine = (() => {
     const quickMatch = (th, ta) => {
       let net = 0;
       let eloM = 1, formM = 1, venM = 1, spM = 1, tempo = 1;
-      if (cfg.enableSelfLearning && learning && learning.matchesEvaluated >= 24) {
+      if (cfg.enableSelfLearning && learning && learning.matchesEvaluated >= 12) {
         eloM = learning.factorMultipliers.elo || 1;
         formM = learning.factorMultipliers.form || 1;
         venM = learning.factorMultipliers.venue || 1;
@@ -1427,7 +1549,7 @@ const ChampionshipEngine = (() => {
 
     if (ledger && ledger.entries) {
       Object.values(ledger.entries).forEach(ent => {
-        if (ent.status !== 'GRADED') return;
+        if (ent.status !== 'GRADED' || !isPostLaunchMatch(ent)) return;
         gradedFixtureIds.add(ent.fixtureId);
         const ht = teamMap[ent.homeTeamId], at = teamMap[ent.awayTeamId];
         if (!ht || !at) return;
@@ -1443,18 +1565,22 @@ const ChampionshipEngine = (() => {
         else if (gradeResult === 'CORRECT') { rt.correct++; }
         else { rt.wrong++; }
 
+        const ctx = ent.contextSnapshot || null;
         completedRoundCards.push({
           fixtureId: ent.fixtureId,
           round: rNum,
           kickoffIso: ent.kickoffIso,
+          lockedAtIso: ent.frozenAtIso || ent.lastPreKickoffRefreshIso || ent.lockedAtIso || null,
           homeTeamId: ht.id, homeTeamName: ht.name, homeShortName: ht.shortName, homeColorHex: ht.primaryColorHex,
           awayTeamId: at.id, awayTeamName: at.name, awayShortName: at.shortName, awayColorHex: at.primaryColorHex,
           stadiumName: ht.stadium ? ht.stadium.name : '',
           finished: true,
           actualHomeGoals: ent.actualHomeGoals ?? 0,
           actualAwayGoals: ent.actualAwayGoals ?? 0,
+          actualOutcome: ent.actualOutcome || (ent.actualHomeGoals > ent.actualAwayGoals ? 'H' : (ent.actualHomeGoals < ent.actualAwayGoals ? 'A' : 'D')),
           predictedHomeGoals: mp.predHomeGoals ?? 0,
           predictedAwayGoals: mp.predAwayGoals ?? 0,
+          predictedOutcome: mp.predictedOutcome === 'H' ? 'HOME_WIN' : (mp.predictedOutcome === 'A' ? 'AWAY_WIN' : 'DRAW'),
           homeWinProbability: mp.homeProb ?? 0.34,
           drawProbability: mp.drawProb ?? 0.32,
           awayWinProbability: mp.awayProb ?? 0.34,
@@ -1471,6 +1597,19 @@ const ChampionshipEngine = (() => {
           valueBetNote: `Locked pre-kickoff prediction (${activeKey.replace('_', ' ')}): ${mp.predHomeGoals ?? 0}-${mp.predAwayGoals ?? 0} • Result: ${gradeResult}`,
           tacticalSummary: `Full-Time: ${ht.name} ${ent.actualHomeGoals ?? 0} - ${ent.actualAwayGoals ?? 0} ${at.name}. Pre-kickoff locked call was ${mp.predHomeGoals ?? 0} - ${mp.predAwayGoals ?? 0}.`,
           travelDistanceKm: haversineKm(ht.stadium.latitude, ht.stadium.longitude, at.stadium.latitude, at.stadium.longitude),
+          contextSnapshot: ctx,
+          weather: ctx ? {
+            temperatureC: Number(ctx.tempC ?? 8),
+            windSpeedKmh: Number(ctx.windKmh ?? 16),
+            windGustKmh: Number(ctx.windKmh ?? 16) * 1.35,
+            precipitationMm: Number(ctx.rainMm ?? 0),
+            precipitationProbability: Number(ctx.rainMm ?? 0) > 0.5 ? 70 : 20,
+            summary: ctx.weatherSummary || 'Pre-kickoff weather snapshot',
+            source: 'Pre-Kickoff Snapshot'
+          } : null,
+          bookmakerOdds: ctx?.odds || null,
+          allModelPredictions: ent.modelPredictions || null,
+          allModelGrades: ent.modelGrades || null,
           topScorelines: [], factors: [], h2hRecentSummaries: [], homeInjuries: [], awayInjuries: [], relatedNews: []
         });
       });

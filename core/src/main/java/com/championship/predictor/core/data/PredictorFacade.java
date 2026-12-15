@@ -38,6 +38,7 @@ public class PredictorFacade {
         public PredictorConfig config;
         public List<Team> teams;
         public List<MatchPrediction> roundPredictions;
+        public List<MatchPrediction> completedRoundCards;
         public List<LeagueStanding> currentTable;
         public List<PredictedTableRow> predictedTable;
         public List<TableHorizon> predictedHorizons;
@@ -82,19 +83,23 @@ public class PredictorFacade {
         applyCustomOverrides();
         PredictorConfig cfg = persisted.config.copy();
 
+        syncService.refreshCachedLedgerForModel(dataset, cfg.getActiveModelProfile());
         List<LeagueStanding> currentTable = tableSimulator.computeCurrentTable(dataset);
         SelfLearningReport learningReport = selfLearningAnalyzer.analyze(dataset, cfg);
+        syncService.overlayLockedStatsOntoReport(learningReport, cfg.getActiveModelProfile());
         List<MatchPrediction> roundPredictions = engine.predictUpcomingRound(dataset, currentTable, learningReport, cfg);
         int displayRound = dataset.getActiveFrontPageRound() > 0 ? dataset.getActiveFrontPageRound() : dataset.getCurrentRound();
-        if (dataset.getCompletedRoundCards() != null && !dataset.getCompletedRoundCards().isEmpty()) {
+        List<MatchPrediction> completedRoundCards = dataset.getCompletedRoundCards() != null
+                ? new ArrayList<>(dataset.getCompletedRoundCards())
+                : new ArrayList<>();
+        if (!completedRoundCards.isEmpty()) {
             java.util.Set<String> gradedIds = new java.util.HashSet<>();
-            for (MatchPrediction cp : dataset.getCompletedRoundCards()) gradedIds.add(cp.getFixtureId());
-            List<MatchPrediction> merged = new ArrayList<>();
+            for (MatchPrediction cp : completedRoundCards) gradedIds.add(cp.getFixtureId());
+            List<MatchPrediction> upcomingOnly = new ArrayList<>();
             for (MatchPrediction mp : roundPredictions) {
-                if (!gradedIds.contains(mp.getFixtureId())) merged.add(mp);
+                if (!gradedIds.contains(mp.getFixtureId())) upcomingOnly.add(mp);
             }
-            merged.addAll(dataset.getCompletedRoundCards());
-            roundPredictions = merged;
+            roundPredictions = upcomingOnly;
         }
         List<TableHorizon> predictedHorizons = tableSimulator.simulateAllHorizons(dataset, currentTable, engine, learningReport, cfg);
         List<PredictedTableRow> predictedTable = predictedHorizons.isEmpty()
@@ -110,6 +115,7 @@ public class PredictorFacade {
         snap.config = cfg;
         snap.teams = new ArrayList<>(dataset.getTeams());
         snap.roundPredictions = roundPredictions;
+        snap.completedRoundCards = completedRoundCards;
         snap.currentTable = currentTable;
         snap.predictedTable = predictedTable;
         snap.predictedHorizons = predictedHorizons;

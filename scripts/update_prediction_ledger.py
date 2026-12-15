@@ -210,11 +210,20 @@ def fetch_upcoming_weather(fixtures):
     return out
 
 
+APP_LAUNCH_DATE_ISO = "2026-12-02"
+APP_LAUNCH_ROUND = 19
+
+
+def is_post_launch_match(m):
+    return int(m.get("round") or 0) >= APP_LAUNCH_ROUND or (m.get("dateIso") or m.get("kickoffIso") or "") >= APP_LAUNCH_DATE_ISO
+
+
 def compute_learning_residuals(results):
-    """Walk-forward self-learning residual calibration strictly from played results."""
+    """Walk-forward self-learning residual calibration strictly from post-launch played results (02/12/2026, Round 19+)."""
     ordered = sorted(results, key=lambda x: x.get("dateIso", ""))
-    if len(ordered) < 48:
+    if len(ordered) < 12:
         return {}, 0.0, 1.0
+    has_post_launch = any(is_post_launch_match(m) for m in ordered)
     elo = {tid: 1500.0 for tid in CLUB_META}
     rpts = {tid: [] for tid in CLUB_META}
     hpts = {tid: [] for tid in CLUB_META}
@@ -227,7 +236,8 @@ def compute_learning_residuals(results):
         hid, aid = m["homeTeamId"], m["awayTeamId"]
         if hid not in elo or aid not in elo:
             continue
-        if idx >= 48:
+        should_eval = is_post_launch_match(m) if has_post_launch else (idx >= 48)
+        if should_eval:
             e_s = clamp((elo[hid] - elo[aid]) / 200.0)
             hf = ((sum(rpts[hid]) / len(rpts[hid])) - 1.35) / 1.65 if rpts[hid] else 0.0
             af = ((sum(rpts[aid]) / len(rpts[aid])) - 1.35) / 1.65 if rpts[aid] else 0.0
@@ -267,10 +277,12 @@ def compute_learning_residuals(results):
     home_corr = max(-0.18, min(0.18, ((s_ah - s_ph) / ev) * 0.85))
     tempo = max(0.88, min(1.14, 0.55 + 0.45 * (s_ag / s_pg))) if s_pg > 0 else 1.0
     club_adj = {}
+    min_games = 2 if has_post_launch else 4
+    shrink_denom = 6.0 if has_post_launch else 14.0
     for tid, cs in cstats.items():
-        if cs[2] >= 4:
+        if cs[2] >= min_games:
             res_ppg = (cs[0] - cs[1]) / cs[2]
-            club_adj[tid] = max(-0.24, min(0.24, res_ppg * 0.28 * min(1.0, cs[2] / 14.0)))
+            club_adj[tid] = max(-0.24, min(0.24, res_ppg * 0.28 * min(1.0, cs[2] / shrink_denom)))
     return club_adj, home_corr, tempo
 
 
@@ -660,7 +672,7 @@ def main():
         n = hits = exacts = closes = 0
         brier_sum = 0.0
         for ent in entries.values():
-            if ent.get("status") != "GRADED":
+            if ent.get("status") != "GRADED" or not is_post_launch_match(ent):
                 continue
             g = ent.get("modelGrades", {}).get(mid)
             if not g:
