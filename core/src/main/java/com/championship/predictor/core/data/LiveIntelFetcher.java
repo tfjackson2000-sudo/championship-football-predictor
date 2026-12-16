@@ -419,6 +419,21 @@ public class LiveIntelFetcher {
                         snapNotes.add(String.format(java.util.Locale.UK, "Pre-kickoff absences: %s %d vs %s %d",
                                 ht.getShortName(), ctx.has("homeInjuriesCount") ? ctx.get("homeInjuriesCount").getAsInt() : 0,
                                 at.getShortName(), ctx.has("awayInjuriesCount") ? ctx.get("awayInjuriesCount").getAsInt() : 0));
+                        if (ctx.has("odds") && ctx.get("odds").isJsonObject()) {
+                            JsonObject oo = ctx.getAsJsonObject("odds");
+                            double ho = oo.has("homeWinOdds") ? oo.get("homeWinOdds").getAsDouble() : 0.0;
+                            double dw = oo.has("drawOdds") ? oo.get("drawOdds").getAsDouble() : 0.0;
+                            double ao = oo.has("awayWinOdds") ? oo.get("awayWinOdds").getAsDouble() : 0.0;
+                            if (ho > 1.01 && ao > 1.01) {
+                                cp.setBookmakerOdds(new BookmakerOdds(
+                                        str(oo, "bookmaker", "Market"),
+                                        ho, dw > 1.01 ? dw : 3.30, ao,
+                                        str(oo, "updatedIso", "")));
+                                snapNotes.add(String.format(java.util.Locale.UK,
+                                        "Pre-kickoff line (%s): %.2f / %.2f / %.2f",
+                                        str(oo, "bookmaker", "Market"), ho, dw > 1.01 ? dw : 3.30, ao));
+                            }
+                        }
                         cp.setH2hRecentSummaries(snapNotes);
                     }
                     completedCards.add(cp);

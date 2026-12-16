@@ -65,6 +65,11 @@ public class PredictionsFragment extends Fragment {
     private TextView tvStatExact;
     private TextView tvStatResult;
     private TextView tvStatWrong;
+    private View cardBenchmarkComparison;
+    private TextView tvBenchVerdict;
+    private TextView tvBenchPredResult, tvBenchPredExact;
+    private TextView tvBenchFavResult, tvBenchFavExact;
+    private TextView tvBenchRandResult, tvBenchRandExact;
     private Button btnModeUpcoming, btnModeResults;
     private Button btnAll, btnResults, btnUpset, btnValue, btnFav;
     private Spinner spResultsRound, spSort;
@@ -84,6 +89,14 @@ public class PredictionsFragment extends Fragment {
         tvStatExact = view.findViewById(R.id.tvStatExact);
         tvStatResult = view.findViewById(R.id.tvStatResult);
         tvStatWrong = view.findViewById(R.id.tvStatWrong);
+        cardBenchmarkComparison = view.findViewById(R.id.cardBenchmarkComparison);
+        tvBenchVerdict = view.findViewById(R.id.tvBenchVerdict);
+        tvBenchPredResult = view.findViewById(R.id.tvBenchPredResult);
+        tvBenchPredExact = view.findViewById(R.id.tvBenchPredExact);
+        tvBenchFavResult = view.findViewById(R.id.tvBenchFavResult);
+        tvBenchFavExact = view.findViewById(R.id.tvBenchFavExact);
+        tvBenchRandResult = view.findViewById(R.id.tvBenchRandResult);
+        tvBenchRandExact = view.findViewById(R.id.tvBenchRandExact);
 
         btnModeUpcoming = view.findViewById(R.id.btnModeUpcoming);
         btnModeResults = view.findViewById(R.id.btnModeResults);
@@ -313,7 +326,76 @@ public class PredictionsFragment extends Fragment {
             tvStatExact.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", exactPct, exactCnt, graded));
             tvStatResult.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", hitPct, hitCnt, graded));
             tvStatWrong.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", wrongPct, wrongCnt, graded));
+
+            if (showingResultsMode && cardBenchmarkComparison != null) {
+                cardBenchmarkComparison.setVisibility(View.VISIBLE);
+                int favHits = 0, favExact = 0;
+                for (MatchPrediction cp : statPool) {
+                    int hg = cp.getActualHomeGoals();
+                    int ag = cp.getActualAwayGoals();
+                    String act = hg > ag ? "H" : (ag > hg ? "A" : "D");
+                    String fOut = "H";
+                    int fH = 1, fA = 0;
+                    com.championship.predictor.core.model.BookmakerOdds bo = cp.getBookmakerOdds();
+                    if (bo != null && bo.getHomeWinOdds() > 1.01 && bo.getAwayWinOdds() > 1.01) {
+                        double ho = bo.getHomeWinOdds();
+                        double dw = bo.getDrawOdds() > 1.01 ? bo.getDrawOdds() : 3.30;
+                        double ao = bo.getAwayWinOdds();
+                        if (ho <= ao && ho <= dw) { fOut = "H"; fH = 1; fA = 0; }
+                        else if (ao < ho && ao <= dw) { fOut = "A"; fH = 0; fA = 1; }
+                        else { fOut = "D"; fH = 1; fA = 1; }
+                    }
+                    if (fOut.equals(act)) favHits++;
+                    if (hg == fH && ag == fA) favExact++;
+                }
+                double favHitPct = (favHits * 100.0) / graded;
+                double favExPct = (favExact * 100.0) / graded;
+                int randHits = Math.round(graded / 3.0f);
+                int randExact = Math.round(graded / 16.0f);
+                double randHitPct = 100.0 / 3.0;
+                double randExPct = 100.0 / 16.0;
+                double diffRandPct = hitPct - randHitPct;
+                int diffRandHits = hitCnt - randHits;
+                int diffRandEx = exactCnt - randExact;
+
+                String lead;
+                if (diffRandPct >= 0.5) {
+                    lead = String.format(Locale.UK, "✓ +%1$.1f%% (%2$+d results%3$s) vs Random Guess",
+                            diffRandPct, diffRandHits,
+                            diffRandEx > 0 ? String.format(Locale.UK, " & +%d exact", diffRandEx) : "");
+                } else if (diffRandPct <= -0.5) {
+                    lead = String.format(Locale.UK, "⚠ %.1f%% vs Random Guess (%d vs ~%d results)",
+                            diffRandPct, hitCnt, randHits);
+                } else {
+                    lead = String.format(Locale.UK, "→ Level with Random Guess (%d vs ~%d)%s",
+                            hitCnt, randHits, diffRandEx > 0 ? " • +" + diffRandEx + " exact" : "");
+                }
+                String favNote;
+                if (hitCnt > favHits) {
+                    favNote = String.format(Locale.UK, " • +%d results vs Bookie Fav (exact %d vs %d)",
+                            hitCnt - favHits, exactCnt, favExact);
+                } else if (hitCnt == favHits) {
+                    favNote = exactCnt > favExact
+                            ? String.format(Locale.UK, " • matches Bookie Fav results, leads exact (%d vs %d)", exactCnt, favExact)
+                            : String.format(Locale.UK, " • matches Bookie Fav (%d/%d results, exact %d vs %d)", hitCnt, graded, exactCnt, favExact);
+                } else {
+                    favNote = String.format(Locale.UK, " • Bookie Fav %d/%d (exact %d vs %d)",
+                            favHits, graded, exactCnt, favExact);
+                }
+                tvBenchVerdict.setText(lead + favNote);
+                tvBenchVerdict.setTextColor(Color.parseColor(diffRandPct >= 0 ? "#10B981" : "#FCA5A5"));
+
+                tvBenchPredResult.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", hitPct, hitCnt, graded));
+                tvBenchPredExact.setText(String.format(Locale.UK, "Exact: %.1f%% (%d)", exactPct, exactCnt));
+                tvBenchFavResult.setText(String.format(Locale.UK, "%.1f%% (%d/%d)", favHitPct, favHits, graded));
+                tvBenchFavExact.setText(String.format(Locale.UK, "Exact: %.1f%% (%d)", favExPct, favExact));
+                tvBenchRandResult.setText(String.format(Locale.UK, "%.1f%% (~%d/%d)", randHitPct, randHits, graded));
+                tvBenchRandExact.setText(String.format(Locale.UK, "Exact: %.1f%% (~%d)", randExPct, randExact));
+            } else if (cardBenchmarkComparison != null) {
+                cardBenchmarkComparison.setVisibility(View.GONE);
+            }
         } else {
+            if (cardBenchmarkComparison != null) cardBenchmarkComparison.setVisibility(View.GONE);
             tvHeadlineStatsLabel.setText(String.format(Locale.UK,
                     "🔒 Since Launch 02/12/2026 (0 graded • %d pending)", pending));
             tvStatExact.setText("—");

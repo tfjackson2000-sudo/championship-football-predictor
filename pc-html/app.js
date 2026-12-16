@@ -195,6 +195,155 @@ function getMatchLockInfo(fixtureId, kickoffIso) {
   };
 }
 
+function computeBenchmarkComparison(cards) {
+  const n = (cards || []).length;
+  if (!n) return null;
+  const predHits = cards.filter(c => c.gradeResult === 'EXACT' || c.gradeResult === 'CORRECT').length;
+  const predExact = cards.filter(c => c.gradeResult === 'EXACT').length;
+
+  let favHits = 0, favExact = 0;
+  for (const c of cards) {
+    const hg = Number(c.actualHomeGoals ?? 0);
+    const ag = Number(c.actualAwayGoals ?? 0);
+    const act = hg > ag ? 'H' : (ag > hg ? 'A' : 'D');
+    const odds = c.bookmakerOdds || c.contextSnapshot?.odds || null;
+    let fOut = 'H', fH = 1, fA = 0;
+    if (odds && Number(odds.homeWinOdds) > 1.01 && Number(odds.awayWinOdds) > 1.01) {
+      const ho = Number(odds.homeWinOdds), dw = Number(odds.drawOdds || 3.3), ao = Number(odds.awayWinOdds);
+      if (ho <= ao && ho <= dw) { fOut = 'H'; fH = 1; fA = 0; }
+      else if (ao < ho && ao <= dw) { fOut = 'A'; fH = 0; fA = 1; }
+      else { fOut = 'D'; fH = 1; fA = 1; }
+    }
+    if (fOut === act) favHits++;
+    if (hg === fH && ag === fA) favExact++;
+  }
+
+  const randHitsRound = Math.round(n / 3);
+  const randExactRound = Math.round(n / 16);
+  const randHitPct = 100 / 3;
+  const randExactPct = 100 / 16;
+
+  return {
+    n,
+    predHits, predExact,
+    predHitPct: (predHits / n) * 100,
+    predExactPct: (predExact / n) * 100,
+    favHits, favExact,
+    favHitPct: (favHits / n) * 100,
+    favExactPct: (favExact / n) * 100,
+    randHitsRound, randExactRound,
+    randHitPct, randExactPct
+  };
+}
+
+function buildResultsBenchmarkHtml(cards, scopeLabel) {
+  const bm = computeBenchmarkComparison(cards);
+  if (!bm) return '';
+
+  const activeModelObj = (snapshot.learningReport?.modelComparisons || []).find(
+    m => m.modelId === (snapshot.config.activeModelProfile || 'ADAPTIVE_LEARNER')
+  );
+  const modelName = activeModelObj ? activeModelObj.modelName : 'Adaptive Self-Learner';
+
+  const diffRandHits = bm.predHits - bm.randHitsRound;
+  const diffRandPct = bm.predHitPct - bm.randHitPct;
+  const diffRandEx = bm.predExact - bm.randExactRound;
+
+  let leadPart;
+  if (diffRandPct >= 0.5) {
+    leadPart = `✓ Beating a Random Guess by +${diffRandPct.toFixed(1)}% (${diffRandHits >= 0 ? '+' + diffRandHits : diffRandHits} results${diffRandEx > 0 ? ' & +' + diffRandEx + ' exact scores' : ''})`;
+  } else if (diffRandPct <= -0.5) {
+    leadPart = `⚠ Upset-heavy spell: ${diffRandPct.toFixed(1)}% vs Random Guess (${bm.predHits} vs ~${bm.randHitsRound} results)`;
+  } else {
+    leadPart = `→ Level with Random Guess on results (${bm.predHits} vs ~${bm.randHitsRound})${diffRandEx > 0 ? ', ahead +' + diffRandEx + ' on exact scores' : ''}`;
+  }
+
+  let favPart;
+  if (bm.predHits > bm.favHits) {
+    favPart = ` — and ahead of the Bookie Favourite (+${bm.predHits - bm.favHits} results; ${bm.predExact} vs ${bm.favExact} exact scores).`;
+  } else if (bm.predHits === bm.favHits) {
+    if (bm.predExact > bm.favExact) {
+      favPart = ` — matching the Bookie Favourite on results (${bm.predHits}/${bm.n}) while beating it on exact scores (${bm.predExact} vs ${bm.favExact}).`;
+    } else if (bm.predExact === bm.favExact) {
+      favPart = ` — matching the Bookie Favourite on both results (${bm.predHits}/${bm.n}) and exact scores (${bm.predExact}/${bm.n}).`;
+    } else {
+      favPart = ` — matching the Bookie Favourite on results (${bm.predHits}/${bm.n}; exact scores ${bm.predExact} vs ${bm.favExact}).`;
+    }
+  } else {
+    favPart = ` — vs ${bm.favHits}/${bm.n} (${bm.favHitPct.toFixed(1)}%) for the Bookie Favourite (exact scores: ${bm.predExact} vs ${bm.favExact}).`;
+  }
+
+  const verdictColor = diffRandPct >= 0 ? 'var(--emerald)' : '#fca5a5';
+
+  return `
+    <div class="benchmark-card">
+      <div class="benchmark-head">
+        <div>
+          <div style="font-size:0.98rem;font-weight:800;">🧠 Informed Predictor vs 📊 Bookie Favourite vs 🎲 Random Guess</div>
+          <div style="font-size:0.84rem;color:${verdictColor};font-weight:600;margin-top:3px;">${esc(leadPart + favPart)}</div>
+        </div>
+        <span class="badge">${esc(scopeLabel)} • ${bm.n} Matches</span>
+      </div>
+
+      <div class="benchmark-grid">
+        <div class="bench-col bench-highlight">
+          <div class="bench-title">
+            <span>🧠 Our Predictor</span>
+            <span class="badge conf">${esc(modelName)}</span>
+          </div>
+          <div class="bench-sub">18-factor locked pre-kickoff call (form, Elo, injuries, weather &amp; odds)</div>
+          <div class="bench-metric-row">
+            <span>✅ Correct Result</span>
+            <strong style="color:var(--emerald);">${bm.predHitPct.toFixed(1)}% <span class="muted">(${bm.predHits}/${bm.n})</span></strong>
+          </div>
+          <div class="bench-bar-track"><div class="bench-bar-fill" style="width:${Math.min(100, bm.predHitPct).toFixed(1)}%;background:var(--emerald);"></div></div>
+          <div class="bench-metric-row" style="margin-bottom:4px;">
+            <span>🎯 Exact Score</span>
+            <strong style="color:var(--gold);">${bm.predExactPct.toFixed(1)}% <span class="muted">(${bm.predExact}/${bm.n})</span></strong>
+          </div>
+          <div class="bench-bar-track" style="margin-bottom:0;"><div class="bench-bar-fill" style="width:${Math.min(100, bm.predExactPct * 2.5).toFixed(1)}%;background:var(--gold);"></div></div>
+        </div>
+
+        <div class="bench-col">
+          <div class="bench-title">
+            <span>📊 Bookie Favourite</span>
+            <span class="badge">Market Pick</span>
+          </div>
+          <div class="bench-sub">Standard informed pick: always backing pre-match lowest odds (1-0 / 0-1)</div>
+          <div class="bench-metric-row">
+            <span>✅ Correct Result</span>
+            <strong style="color:var(--sky);">${bm.favHitPct.toFixed(1)}% <span class="muted">(${bm.favHits}/${bm.n})</span></strong>
+          </div>
+          <div class="bench-bar-track"><div class="bench-bar-fill" style="width:${Math.min(100, bm.favHitPct).toFixed(1)}%;background:var(--sky);"></div></div>
+          <div class="bench-metric-row" style="margin-bottom:4px;">
+            <span>🎯 Exact Score</span>
+            <strong>${bm.favExactPct.toFixed(1)}% <span class="muted">(${bm.favExact}/${bm.n})</span></strong>
+          </div>
+          <div class="bench-bar-track" style="margin-bottom:0;"><div class="bench-bar-fill" style="width:${Math.min(100, bm.favExactPct * 2.5).toFixed(1)}%;background:var(--sky);opacity:0.7;"></div></div>
+        </div>
+
+        <div class="bench-col">
+          <div class="bench-title">
+            <span>🎲 Random Guess</span>
+            <span class="badge" style="opacity:0.8;">Pure Chance</span>
+          </div>
+          <div class="bench-sub">Blind 1-in-3 H/D/A guess &amp; random 0–3 goals scoreline (1-in-16)</div>
+          <div class="bench-metric-row">
+            <span>✅ Correct Result</span>
+            <strong class="muted">${bm.randHitPct.toFixed(1)}% <span>(~${bm.randHitsRound}/${bm.n})</span></strong>
+          </div>
+          <div class="bench-bar-track"><div class="bench-bar-fill" style="width:${bm.randHitPct.toFixed(1)}%;background:#64748b;"></div></div>
+          <div class="bench-metric-row" style="margin-bottom:4px;">
+            <span>🎯 Exact Score</span>
+            <strong class="muted">${bm.randExactPct.toFixed(1)}% <span>(~${bm.randExactRound}/${bm.n})</span></strong>
+          </div>
+          <div class="bench-bar-track" style="margin-bottom:0;"><div class="bench-bar-fill" style="width:${(bm.randExactPct * 2.5).toFixed(1)}%;background:#64748b;"></div></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function buildPostLaunchScorecardHtml(mode) {
   const allCompleted = snapshot.completedRoundCards || [];
   const totalGradedCount = allCompleted.length;
@@ -407,6 +556,12 @@ function renderResultsTab() {
   const roundFiltered = resultsRoundFilter === 'ALL'
     ? allCompleted
     : allCompleted.filter(c => Number(c.round) === Number(resultsRoundFilter));
+
+  const benchEl = document.getElementById('resultsBenchmarkCard');
+  if (benchEl) {
+    const scopeLbl = resultsRoundFilter === 'ALL' ? 'Since Launch (02/12/2026)' : `Round ${resultsRoundFilter}`;
+    benchEl.innerHTML = buildResultsBenchmarkHtml(roundFiltered, scopeLbl);
+  }
 
   const heading = document.getElementById('resultsHeading');
   if (heading) {
