@@ -1,6 +1,6 @@
 {
   "ledgerStartedIso": "2026-12-02T14:39:45Z",
-  "lastUpdatedIso": "2026-12-18T17:30:25Z",
+  "lastUpdatedIso": "2026-12-18T21:34:11Z",
   "season": "2026/27",
   "entries": {
     "espn_401880116": {
@@ -4369,8 +4369,8 @@
       "awayTeamName": "Sheffield United",
       "lockedAtIso": "2026-12-12T05:04:08Z",
       "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2026-12-18T17:30:25Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 8.2,
@@ -4446,14 +4446,14 @@
       "awayTeamId": "west_ham",
       "awayTeamName": "West Ham United",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
-        "tempC": 8.2,
-        "windKmh": 24.5,
-        "rainMm": 7.3,
+        "tempC": 8.1,
+        "windKmh": 26.3,
+        "rainMm": 8.3,
         "homeInjuriesCount": 1,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4461,7 +4461,7 @@
           "homeWinOdds": 2.8,
           "drawOdds": 3.5,
           "awayWinOdds": 2.5,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4469,16 +4469,16 @@
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.388,
-          "drawProb": 0.248,
+          "homeProb": 0.387,
+          "drawProb": 0.249,
           "awayProb": 0.364
         },
         "BALANCED": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.414,
-          "drawProb": 0.249,
+          "homeProb": 0.413,
+          "drawProb": 0.25,
           "awayProb": 0.338
         },
         "FORM_MOMENTUM": {
@@ -4486,14 +4486,14 @@
           "predAwayGoals": 1,
           "predictedOutcome": "H",
           "homeProb": 0.43,
-          "drawProb": 0.244,
+          "drawProb": 0.245,
           "awayProb": 0.326
         },
         "ELO_POWER": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.414,
+          "homeProb": 0.413,
           "drawProb": 0.249,
           "awayProb": 0.337
         },
@@ -4501,16 +4501,16 @@
           "predHomeGoals": 2,
           "predAwayGoals": 1,
           "predictedOutcome": "H",
-          "homeProb": 0.453,
-          "drawProb": 0.243,
+          "homeProb": 0.452,
+          "drawProb": 0.244,
           "awayProb": 0.304
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.389,
-          "drawProb": 0.254,
+          "homeProb": 0.388,
+          "drawProb": 0.255,
           "awayProb": 0.357
         }
       }
@@ -4524,14 +4524,14 @@
       "awayTeamId": "bolton",
       "awayTeamName": "Bolton Wanderers",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
-        "weatherSummary": "Rain Showers",
-        "tempC": 9.4,
-        "windKmh": 28.1,
-        "rainMm": 5.4,
+        "weatherSummary": "Heavy Rain & Gusty Winds",
+        "tempC": 9.3,
+        "windKmh": 29.2,
+        "rainMm": 9.6,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4539,7 +4539,7 @@
           "homeWinOdds": 2.4,
           "drawOdds": 3.55,
           "awayWinOdds": 2.85,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4547,49 +4547,49 @@
           "predHomeGoals": 0,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
-          "homeProb": 0.2,
-          "drawProb": 0.22,
-          "awayProb": 0.579
+          "homeProb": 0.201,
+          "drawProb": 0.223,
+          "awayProb": 0.576
         },
         "BALANCED": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
-          "homeProb": 0.24,
-          "drawProb": 0.246,
-          "awayProb": 0.513
+          "homeProb": 0.241,
+          "drawProb": 0.249,
+          "awayProb": 0.51
         },
         "FORM_MOMENTUM": {
           "predHomeGoals": 0,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
           "homeProb": 0.209,
-          "drawProb": 0.231,
-          "awayProb": 0.56
+          "drawProb": 0.235,
+          "awayProb": 0.556
         },
         "ELO_POWER": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
           "homeProb": 0.245,
-          "drawProb": 0.248,
-          "awayProb": 0.507
+          "drawProb": 0.251,
+          "awayProb": 0.503
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
           "homeProb": 0.239,
-          "drawProb": 0.249,
-          "awayProb": 0.513
+          "drawProb": 0.252,
+          "awayProb": 0.509
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
           "homeProb": 0.254,
-          "drawProb": 0.265,
-          "awayProb": 0.481
+          "drawProb": 0.268,
+          "awayProb": 0.478
         }
       }
     },
@@ -4602,14 +4602,14 @@
       "awayTeamId": "cardiff",
       "awayTeamName": "Cardiff City",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Heavy Rain & Gusty Winds",
-        "tempC": 9.9,
-        "windKmh": 29.9,
-        "rainMm": 13.6,
+        "tempC": 10.4,
+        "windKmh": 31.7,
+        "rainMm": 10.0,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4617,7 +4617,7 @@
           "homeWinOdds": 2.7,
           "drawOdds": 3.75,
           "awayWinOdds": 2.45,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4626,15 +4626,15 @@
           "predAwayGoals": 2,
           "predictedOutcome": "A",
           "homeProb": 0.253,
-          "drawProb": 0.27,
-          "awayProb": 0.477
+          "drawProb": 0.269,
+          "awayProb": 0.478
         },
         "BALANCED": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
           "homeProb": 0.303,
-          "drawProb": 0.286,
+          "drawProb": 0.285,
           "awayProb": 0.411
         },
         "FORM_MOMENTUM": {
@@ -4642,32 +4642,32 @@
           "predAwayGoals": 1,
           "predictedOutcome": "A",
           "homeProb": 0.268,
-          "drawProb": 0.279,
-          "awayProb": 0.453
+          "drawProb": 0.278,
+          "awayProb": 0.454
         },
         "ELO_POWER": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
           "homeProb": 0.321,
-          "drawProb": 0.288,
-          "awayProb": 0.391
+          "drawProb": 0.287,
+          "awayProb": 0.392
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
           "homeProb": 0.342,
-          "drawProb": 0.292,
+          "drawProb": 0.291,
           "awayProb": 0.367
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.321,
-          "drawProb": 0.301,
-          "awayProb": 0.377
+          "homeProb": 0.322,
+          "drawProb": 0.3,
+          "awayProb": 0.378
         }
       }
     },
@@ -4680,14 +4680,14 @@
       "awayTeamId": "charlton",
       "awayTeamName": "Charlton Athletic",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
-        "tempC": 10.1,
-        "windKmh": 24.5,
-        "rainMm": 6.8,
+        "tempC": 10.2,
+        "windKmh": 24.1,
+        "rainMm": 8.9,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4695,7 +4695,7 @@
           "homeWinOdds": 1.83,
           "drawOdds": 3.8,
           "awayWinOdds": 4.2,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4703,48 +4703,48 @@
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.631,
-          "drawProb": 0.215,
+          "homeProb": 0.63,
+          "drawProb": 0.217,
           "awayProb": 0.153
         },
         "BALANCED": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.623,
-          "drawProb": 0.221,
+          "homeProb": 0.621,
+          "drawProb": 0.222,
           "awayProb": 0.157
         },
         "FORM_MOMENTUM": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.62,
-          "drawProb": 0.221,
-          "awayProb": 0.159
+          "homeProb": 0.618,
+          "drawProb": 0.222,
+          "awayProb": 0.16
         },
         "ELO_POWER": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.619,
-          "drawProb": 0.222,
+          "homeProb": 0.617,
+          "drawProb": 0.223,
           "awayProb": 0.159
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.689,
-          "drawProb": 0.191,
+          "homeProb": 0.688,
+          "drawProb": 0.192,
           "awayProb": 0.12
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.635,
-          "drawProb": 0.221,
+          "homeProb": 0.634,
+          "drawProb": 0.222,
           "awayProb": 0.144
         }
       }
@@ -4758,14 +4758,14 @@
       "awayTeamId": "preston",
       "awayTeamName": "Preston North End",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Heavy Rain & Gusty Winds",
-        "tempC": 10.2,
+        "tempC": 9.5,
         "windKmh": 35.6,
-        "rainMm": 11.3,
+        "rainMm": 6.2,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4773,7 +4773,7 @@
           "homeWinOdds": 1.56,
           "drawOdds": 4.5,
           "awayWinOdds": 5.5,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4781,49 +4781,49 @@
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.724,
-          "drawProb": 0.173,
-          "awayProb": 0.103
+          "homeProb": 0.728,
+          "drawProb": 0.17,
+          "awayProb": 0.102
         },
         "BALANCED": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.714,
-          "drawProb": 0.18,
+          "homeProb": 0.718,
+          "drawProb": 0.176,
           "awayProb": 0.106
         },
         "FORM_MOMENTUM": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.719,
-          "drawProb": 0.177,
-          "awayProb": 0.104
+          "homeProb": 0.724,
+          "drawProb": 0.173,
+          "awayProb": 0.103
         },
         "ELO_POWER": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.721,
-          "drawProb": 0.176,
+          "homeProb": 0.725,
+          "drawProb": 0.172,
           "awayProb": 0.103
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.729,
-          "drawProb": 0.173,
-          "awayProb": 0.098
+          "homeProb": 0.734,
+          "drawProb": 0.169,
+          "awayProb": 0.097
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.681,
-          "drawProb": 0.202,
-          "awayProb": 0.117
+          "homeProb": 0.684,
+          "drawProb": 0.198,
+          "awayProb": 0.118
         }
       }
     },
@@ -4836,14 +4836,14 @@
       "awayTeamId": "blackburn",
       "awayTeamName": "Blackburn Rovers",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Heavy Rain & Gusty Winds",
-        "tempC": 10.7,
-        "windKmh": 28.8,
-        "rainMm": 15.5,
+        "tempC": 10.5,
+        "windKmh": 29.5,
+        "rainMm": 12.6,
         "homeInjuriesCount": 1,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4851,7 +4851,7 @@
           "homeWinOdds": 1.62,
           "drawOdds": 4.3,
           "awayWinOdds": 5.0,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4914,14 +4914,14 @@
       "awayTeamId": "stoke",
       "awayTeamName": "Stoke City",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Heavy Rain & Gusty Winds",
-        "tempC": 7.9,
-        "windKmh": 31.0,
-        "rainMm": 17.3,
+        "tempC": 7.8,
+        "windKmh": 31.7,
+        "rainMm": 16.5,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
@@ -4929,7 +4929,7 @@
           "homeWinOdds": 2.55,
           "drawOdds": 3.5,
           "awayWinOdds": 2.7,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -4954,7 +4954,7 @@
           "predAwayGoals": 1,
           "predictedOutcome": "A",
           "homeProb": 0.186,
-          "drawProb": 0.248,
+          "drawProb": 0.249,
           "awayProb": 0.566
         },
         "ELO_POWER": {
@@ -4971,7 +4971,7 @@
           "predictedOutcome": "A",
           "homeProb": 0.195,
           "drawProb": 0.258,
-          "awayProb": 0.547
+          "awayProb": 0.546
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 0,
@@ -4992,14 +4992,14 @@
       "awayTeamId": "lincoln",
       "awayTeamName": "Lincoln City",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 8.6,
-        "windKmh": 21.2,
-        "rainMm": 3.0,
+        "windKmh": 23.4,
+        "rainMm": 2.5,
         "homeInjuriesCount": 1,
         "awayInjuriesCount": 1,
         "odds": {
@@ -5007,7 +5007,7 @@
           "homeWinOdds": 2.45,
           "drawOdds": 3.35,
           "awayWinOdds": 3.0,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -5015,49 +5015,49 @@
           "predHomeGoals": 1,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.522,
-          "drawProb": 0.261,
-          "awayProb": 0.217
+          "homeProb": 0.516,
+          "drawProb": 0.263,
+          "awayProb": 0.221
         },
         "BALANCED": {
-          "predHomeGoals": 1,
-          "predAwayGoals": 0,
+          "predHomeGoals": 2,
+          "predAwayGoals": 1,
           "predictedOutcome": "H",
-          "homeProb": 0.502,
-          "drawProb": 0.27,
-          "awayProb": 0.229
+          "homeProb": 0.495,
+          "drawProb": 0.272,
+          "awayProb": 0.233
         },
         "FORM_MOMENTUM": {
           "predHomeGoals": 1,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.545,
-          "drawProb": 0.255,
-          "awayProb": 0.2
+          "homeProb": 0.537,
+          "drawProb": 0.258,
+          "awayProb": 0.205
         },
         "ELO_POWER": {
           "predHomeGoals": 1,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.461,
-          "drawProb": 0.281,
-          "awayProb": 0.258
+          "homeProb": 0.458,
+          "drawProb": 0.282,
+          "awayProb": 0.261
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 1,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.542,
-          "drawProb": 0.258,
-          "awayProb": 0.2
+          "homeProb": 0.537,
+          "drawProb": 0.26,
+          "awayProb": 0.204
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 1,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.489,
-          "drawProb": 0.281,
-          "awayProb": 0.23
+          "homeProb": 0.484,
+          "drawProb": 0.283,
+          "awayProb": 0.234
         }
       }
     },
@@ -5070,14 +5070,14 @@
       "awayTeamId": "portsmouth",
       "awayTeamName": "Portsmouth",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 9.1,
-        "windKmh": 19.4,
-        "rainMm": 2.6,
+        "windKmh": 21.2,
+        "rainMm": 1.9,
         "homeInjuriesCount": 1,
         "awayInjuriesCount": 1,
         "odds": {
@@ -5085,7 +5085,7 @@
           "homeWinOdds": 1.43,
           "drawOdds": 4.8,
           "awayWinOdds": 7.0,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -5109,7 +5109,7 @@
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.682,
+          "homeProb": 0.683,
           "drawProb": 0.208,
           "awayProb": 0.109
         },
@@ -5148,14 +5148,14 @@
       "awayTeamId": "wolves",
       "awayTeamName": "Wolverhampton Wanderers",
       "lockedAtIso": "2026-12-12T21:31:10Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
-        "tempC": 10.0,
-        "windKmh": 27.0,
-        "rainMm": 4.6,
+        "tempC": 10.2,
+        "windKmh": 27.4,
+        "rainMm": 3.3,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
@@ -5163,7 +5163,7 @@
           "homeWinOdds": 3.1,
           "drawOdds": 3.6,
           "awayWinOdds": 2.25,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -5172,24 +5172,24 @@
           "predAwayGoals": 1,
           "predictedOutcome": "A",
           "homeProb": 0.216,
-          "drawProb": 0.259,
-          "awayProb": 0.525
+          "drawProb": 0.258,
+          "awayProb": 0.526
         },
         "BALANCED": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
           "homeProb": 0.243,
-          "drawProb": 0.273,
-          "awayProb": 0.484
+          "drawProb": 0.272,
+          "awayProb": 0.485
         },
         "FORM_MOMENTUM": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
-          "homeProb": 0.231,
-          "drawProb": 0.268,
-          "awayProb": 0.5
+          "homeProb": 0.232,
+          "drawProb": 0.267,
+          "awayProb": 0.501
         },
         "ELO_POWER": {
           "predHomeGoals": 1,
@@ -5197,14 +5197,14 @@
           "predictedOutcome": "A",
           "homeProb": 0.241,
           "drawProb": 0.272,
-          "awayProb": 0.487
+          "awayProb": 0.488
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 0,
           "predAwayGoals": 1,
           "predictedOutcome": "A",
-          "homeProb": 0.251,
-          "drawProb": 0.278,
+          "homeProb": 0.252,
+          "drawProb": 0.277,
           "awayProb": 0.471
         },
         "WEATHER_GRIT": {
@@ -5212,7 +5212,7 @@
           "predAwayGoals": 1,
           "predictedOutcome": "A",
           "homeProb": 0.251,
-          "drawProb": 0.288,
+          "drawProb": 0.287,
           "awayProb": 0.462
         }
       }
@@ -5226,14 +5226,14 @@
       "awayTeamId": "qpr",
       "awayTeamName": "Queens Park Rangers",
       "lockedAtIso": "2026-12-14T03:12:25Z",
-      "lastPreKickoffRefreshIso": "2026-12-18T17:30:25Z",
+      "lastPreKickoffRefreshIso": "2026-12-18T21:34:11Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
-        "tempC": 7.6,
-        "windKmh": 27.0,
-        "rainMm": 6.8,
+        "tempC": 7.7,
+        "windKmh": 27.4,
+        "rainMm": 6.2,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 1,
         "odds": {
@@ -5241,7 +5241,7 @@
           "homeWinOdds": 2.3,
           "drawOdds": 3.35,
           "awayWinOdds": 3.15,
-          "updatedIso": "2026-12-18T17:30:23Z"
+          "updatedIso": "2026-12-18T21:34:09Z"
         }
       },
       "modelPredictions": {
@@ -5265,7 +5265,7 @@
           "predHomeGoals": 2,
           "predAwayGoals": 0,
           "predictedOutcome": "H",
-          "homeProb": 0.662,
+          "homeProb": 0.663,
           "drawProb": 0.213,
           "awayProb": 0.125
         },
@@ -5274,7 +5274,7 @@
           "predAwayGoals": 0,
           "predictedOutcome": "H",
           "homeProb": 0.586,
-          "drawProb": 0.251,
+          "drawProb": 0.25,
           "awayProb": 0.164
         },
         "FORTRESS_TRAVEL": {
@@ -5290,7 +5290,7 @@
           "predAwayGoals": 0,
           "predictedOutcome": "H",
           "homeProb": 0.646,
-          "drawProb": 0.231,
+          "drawProb": 0.23,
           "awayProb": 0.123
         }
       }

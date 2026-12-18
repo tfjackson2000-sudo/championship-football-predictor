@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-18T17:30:23Z",
+  "generatedIso": "2026-12-18T21:34:09Z",
   "season": "2026/27",
   "currentRound": 22,
   "pointDeductions": {
@@ -3944,10 +3944,10 @@
       "awayTeamId": "sheffield_utd",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.1,
-        "drawOdds": 3.35,
-        "awayWinOdds": 3.65,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "homeWinOdds": 2.05,
+        "drawOdds": 3.3,
+        "awayWinOdds": 3.85,
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 6,
       "awayRestDays": 6,
@@ -3964,7 +3964,7 @@
         "homeWinOdds": 2.8,
         "drawOdds": 3.5,
         "awayWinOdds": 2.5,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3981,7 +3981,7 @@
         "homeWinOdds": 2.4,
         "drawOdds": 3.55,
         "awayWinOdds": 2.85,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -3998,7 +3998,7 @@
         "homeWinOdds": 2.7,
         "drawOdds": 3.75,
         "awayWinOdds": 2.45,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4015,7 +4015,7 @@
         "homeWinOdds": 1.83,
         "drawOdds": 3.8,
         "awayWinOdds": 4.2,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4032,7 +4032,7 @@
         "homeWinOdds": 1.56,
         "drawOdds": 4.5,
         "awayWinOdds": 5.5,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4049,7 +4049,7 @@
         "homeWinOdds": 1.62,
         "drawOdds": 4.3,
         "awayWinOdds": 5.0,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4066,7 +4066,7 @@
         "homeWinOdds": 2.55,
         "drawOdds": 3.5,
         "awayWinOdds": 2.7,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4083,7 +4083,7 @@
         "homeWinOdds": 2.45,
         "drawOdds": 3.35,
         "awayWinOdds": 3.0,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 6,
@@ -4100,7 +4100,7 @@
         "homeWinOdds": 1.43,
         "drawOdds": 4.8,
         "awayWinOdds": 7.0,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4117,7 +4117,7 @@
         "homeWinOdds": 3.1,
         "drawOdds": 3.6,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 6,
       "awayRestDays": 7,
@@ -4134,7 +4134,7 @@
         "homeWinOdds": 2.3,
         "drawOdds": 3.35,
         "awayWinOdds": 3.15,
-        "updatedIso": "2026-12-18T17:30:23Z"
+        "updatedIso": "2026-12-18T21:34:09Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
@@ -6245,17 +6245,7 @@
   ],
   "injuries": [
     {
-      "id": "auto_inj_west_brom_0",
-      "teamId": "west_brom",
-      "playerName": "Townsend",
-      "position": "DEF",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Townsend out for up to a month with ankle injury",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_portsmouth_1",
+      "id": "auto_inj_portsmouth_0",
       "teamId": "portsmouth",
       "playerName": "Murphy",
       "position": "FWD",
@@ -6265,7 +6255,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_birmingham_2",
+      "id": "auto_inj_birmingham_1",
       "teamId": "birmingham",
       "playerName": "Beadle",
       "position": "GK",
@@ -6275,7 +6265,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_derby_3",
+      "id": "auto_inj_derby_2",
       "teamId": "derby",
       "playerName": "Agyemang",
       "position": "FWD",
@@ -6285,7 +6275,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_lincoln_4",
+      "id": "auto_inj_lincoln_3",
       "teamId": "lincoln",
       "playerName": "ACL",
       "position": "FWD",
@@ -6295,7 +6285,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_middlesbrough_5",
+      "id": "auto_inj_middlesbrough_4",
       "teamId": "middlesbrough",
       "playerName": "Lankshear",
       "position": "FWD",
@@ -6305,7 +6295,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_6",
+      "id": "auto_inj_qpr_5",
       "teamId": "qpr",
       "playerName": "Stephan",
       "position": "FWD",
@@ -6315,13 +6305,23 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_southampton_7",
+      "id": "auto_inj_southampton_6",
       "teamId": "southampton",
       "playerName": "Downes",
       "position": "MID",
       "status": "OUT",
       "impactRating": 7,
       "reason": "Downes out for 'couple of months' with foot injury",
+      "expectedReturn": "Auto-detected via live feed"
+    },
+    {
+      "id": "auto_inj_west_brom_7",
+      "teamId": "west_brom",
+      "playerName": "Townsend",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Townsend out for up to a month with ankle injury",
       "expectedReturn": "Auto-detected via live feed"
     },
     {
@@ -6438,16 +6438,6 @@
     },
     {
       "id": "live_news_10",
-      "teamId": "preston",
-      "headline": "Preston know profile of players needed - Alexander",
-      "summary": "Preston North End head coach Graham Alexander tells BBC Radio Lancashire they know what is required to improve the squad in the January transfer window.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Thu, 17 Dec 2026 15:02:44 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_11",
       "teamId": "sheffield_utd",
       "headline": "Wilder keen for Blades to strengthen in January",
       "summary": "Sheffield United boss Chris Wilder says he is cranking up discussions with the owners over potential new signings in January.",
@@ -6457,7 +6447,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_12",
+      "id": "live_news_11",
       "teamId": "birmingham",
       "headline": "Keeper Beadle learns lesson from suspension extension",
       "summary": "Birmingham City keeper James Beadle says he has learned from his dual suspension and wants to improve his image with fans.",
@@ -6467,12 +6457,22 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_13",
+      "id": "live_news_12",
       "teamId": "millwall",
       "headline": "Millwall in a better place - Neil",
       "summary": "Millwall boss Alex Neil tells BBC Radio London he feels his side are beginning to to find some consistency.",
       "source": "BBC Sport Championship",
       "publishedIso": "Fri, 18 Dec 2026 11:52:37 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_13",
+      "teamId": "lincoln",
+      "headline": "Clarke and Fraulo in doubt for Imps visit",
+      "summary": "Derby County defender Matt Clarke and midfielder Oscar Fraulo face late fitness tests before Saturday's Championship game against Lincoln City.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Fri, 18 Dec 2026 17:37:57 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
@@ -6488,13 +6488,13 @@
     },
     {
       "id": "live_news_15",
-      "teamId": "west_brom",
-      "headline": "Townsend out for up to a month with ankle injury",
-      "summary": "West Bromwich Albion defender Conor Townsend is ruled out for up to four weeks  with an ankle injury.",
+      "teamId": "preston",
+      "headline": "Preston know profile of players needed - Alexander",
+      "summary": "Preston North End head coach Graham Alexander tells BBC Radio Lancashire they know what is required to improve the squad in the January transfer window.",
       "source": "BBC Sport Championship",
-      "publishedIso": "Thu, 17 Dec 2026 11:56:02 GMT",
-      "category": "INJURY",
-      "sentimentImpact": -0.35
+      "publishedIso": "Thu, 17 Dec 2026 15:02:44 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
     },
     {
       "id": "live_news_16",
@@ -6817,7 +6817,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_146",
+      "id": "live_news_145",
       "teamId": "lincoln",
       "headline": "Rays of hope in difficult times - what to look out for in the EFL",
       "summary": "Here are five things to look out for across the EFL, including Norwich's show of support for Philippe Clement.",
@@ -6827,7 +6827,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_147",
+      "id": "live_news_146",
       "teamId": "lincoln",
       "headline": "Imps look to expand their training facilities",
       "summary": "Lincoln City say the work is needed to meet the requirements of playing in the Championship.",
@@ -6837,7 +6837,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_148",
+      "id": "live_news_147",
       "teamId": "lincoln",
       "headline": "Lincoln City 2-2 Norwich City - fans' verdict",
       "summary": "Here are your thoughts after Sunday's Championship match between Lincoln City and Norwich City.",
@@ -6847,17 +6847,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_149",
-      "teamId": "lincoln",
-      "headline": "'Special moment' - Lincoln and Norwich unite for Clement",
-      "summary": "Norwich City interim boss Ryan Garry praises Lincoln City's \"outstanding\" treatment of the Canaries as they created a \"special moment\" to pay tribute to Philippe Clement.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Sun, 13 Dec 2026 18:33:39 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": -0.35
-    },
-    {
-      "id": "live_news_161",
+      "id": "live_news_160",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Lincoln City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Lincoln City.",
@@ -6867,7 +6857,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_163",
+      "id": "live_news_162",
       "teamId": "cardiff",
       "headline": "Pearson to take charge of Lincoln again at Cardiff",
       "summary": "Shaun Pearson will take charge of Lincoln for a second time when the Imps face Cardiff on Saturday, as the club continues the process of appointing a new head coach.",
@@ -6877,7 +6867,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_165",
+      "id": "live_news_164",
       "teamId": "middlesbrough",
       "headline": "Pick of the stats: Middlesbrough v Portsmouth",
       "summary": "The key stats before Middlesbrough's clash with Portsmouth in the Championship on Saturday.",
@@ -6887,7 +6877,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_166",
+      "id": "live_news_165",
       "teamId": "middlesbrough",
       "headline": "Preston North End 1-3 Middlesbrough - fan verdicts",
       "summary": "Supporters have their say after Middlesbrough's 3-1 win at Preston in the Championship on Saturday.",
@@ -6897,7 +6887,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_168",
+      "id": "live_news_167",
       "teamId": "west_brom",
       "headline": "How quiet man Morrison put the boing back in the Baggies",
       "summary": "What are the qualities that have so far made management seem comparatively simple for West Bromwich Albion's James Morrison? BBC Sport has taken a look.",
@@ -6907,7 +6897,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_175",
+      "id": "live_news_174",
       "teamId": "west_ham",
       "headline": "McGree and Peart-Harris missing for West Ham trip",
       "summary": "Middlesbrough boss Kim Hellberg reveals midfield duo Myles Peart-Harris and Riley McGree will miss the trip to West Ham United on Tuesday night.",
@@ -7189,22 +7179,22 @@
     {
       "id": "live_news_297",
       "teamId": "stoke",
+      "headline": "Harrogate sign Stoke midfielder Curley",
+      "summary": "Harrogate Town sign Stoke City midfielder Ruben Curley for an undisclosed fee.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Fri, 18 Dec 2026 21:03:17 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_298",
+      "teamId": "stoke",
       "headline": "\ud83c\udfa7 'Everything in the right order'",
       "summary": "Lucas Yeomans, Matt Sandoz and Louis Moult discuss the latest Stoke City win against West Bromwich Albion.",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Tue, 15 Dec 2026 09:49:34 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_298",
-      "teamId": "stoke",
-      "headline": "Stoke City 1-0 West Bromwich Albion - fan's verdict",
-      "summary": "Here are your thoughts after Saturday's Championship match between promotion rivals Stoke City and West Bromwich Albion.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 14 Dec 2026 10:18:00 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
     },
     {
       "id": "live_news_324",
@@ -7217,7 +7207,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_327",
+      "id": "live_news_325",
+      "teamId": "west_brom",
+      "headline": "Townsend out for up to a month with ankle injury",
+      "summary": "West Bromwich Albion defender Conor Townsend is ruled out for up to four weeks  with an ankle injury.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 17 Dec 2026 11:56:02 GMT",
+      "category": "INJURY",
+      "sentimentImpact": -0.35
+    },
+    {
+      "id": "live_news_328",
       "teamId": "west_ham",
       "headline": "Ex-Southend and West Ham midfielder Butler dies aged 60",
       "summary": "Former Southend United, West Ham United, West Bromwich Albion and Halifax Town midfielder Peter Butler dies aged 60.",
@@ -7227,7 +7227,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_337",
+      "id": "live_news_338",
       "teamId": "west_ham",
       "headline": "West Ham co-owner Sullivan faces new sexual misconduct claims",
       "summary": "The women accuse the billionaire businessman of sexual abuse and predatory behaviour - claims he denies.",
@@ -7237,7 +7237,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_338",
+      "id": "live_news_339",
       "teamId": "west_ham",
       "headline": "How ex-Hammers trainee found calling in football finance",
       "summary": "A former West Ham academy player tells BBC Bitesize careers how his passion for the game helped him find a new career in football finance.",
@@ -7247,7 +7247,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_348",
+      "id": "live_news_349",
       "teamId": "wolves",
       "headline": "Rays of hope in difficult times - what to look out for in the EFL",
       "summary": "Here are five things to look out for across the EFL, including Norwich's show of support for Philippe Clement.",
@@ -7257,7 +7257,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_363",
+      "id": "live_news_364",
       "teamId": "wrexham",
       "headline": "Wrexham boss 'almost lost for words' with referee as unbeaten run ends",
       "summary": "Wrexham manager Phil Parkinson criticized referee Gavin Ward's performance after his side's seven-game unbeaten run came to an end with a 1-0 loss at Bolton.",
