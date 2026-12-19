@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-18T21:34:09Z",
+  "generatedIso": "2026-12-19T03:48:24Z",
   "season": "2026/27",
   "currentRound": 22,
   "pointDeductions": {
@@ -8,12 +8,12 @@
   "eloRatings": {
     "middlesbrough": 1613,
     "wolves": 1613,
+    "west_brom": 1596,
     "stoke": 1592,
-    "west_brom": 1587,
     "birmingham": 1568,
     "swansea": 1545,
     "southampton": 1567,
-    "sheffield_utd": 1535,
+    "sheffield_utd": 1522,
     "qpr": 1530,
     "west_ham": 1537,
     "bolton": 1498,
@@ -3933,26 +3933,24 @@
       "weatherTempC": 8.1,
       "weatherRainMm": 0.0,
       "weatherWindKmh": 22.0
+    },
+    {
+      "dateIso": "2026-12-18",
+      "season": "2026/27",
+      "round": 22,
+      "homeTeamId": "west_brom",
+      "awayTeamId": "sheffield_utd",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "homeShotsOnTarget": 5,
+      "awayShotsOnTarget": 2,
+      "weatherTag": "WET",
+      "weatherTempC": 7.3,
+      "weatherRainMm": 8.6,
+      "weatherWindKmh": 23.9
     }
   ],
   "upcomingRoundFixtures": [
-    {
-      "id": "espn_401880078",
-      "round": 22,
-      "kickoffIso": "2026-12-18T20:00Z",
-      "homeTeamId": "west_brom",
-      "awayTeamId": "sheffield_utd",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.05,
-        "drawOdds": 3.3,
-        "awayWinOdds": 3.85,
-        "updatedIso": "2026-12-18T21:34:09Z"
-      },
-      "homeRestDays": 6,
-      "awayRestDays": 6,
-      "televisedEvening": true
-    },
     {
       "id": "espn_401880088",
       "round": 22,
@@ -3964,7 +3962,7 @@
         "homeWinOdds": 2.8,
         "drawOdds": 3.5,
         "awayWinOdds": 2.5,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -3981,7 +3979,7 @@
         "homeWinOdds": 2.4,
         "drawOdds": 3.55,
         "awayWinOdds": 2.85,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -3998,7 +3996,7 @@
         "homeWinOdds": 2.7,
         "drawOdds": 3.75,
         "awayWinOdds": 2.45,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4015,7 +4013,7 @@
         "homeWinOdds": 1.83,
         "drawOdds": 3.8,
         "awayWinOdds": 4.2,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4032,7 +4030,7 @@
         "homeWinOdds": 1.56,
         "drawOdds": 4.5,
         "awayWinOdds": 5.5,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4049,7 +4047,7 @@
         "homeWinOdds": 1.62,
         "drawOdds": 4.3,
         "awayWinOdds": 5.0,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4066,7 +4064,7 @@
         "homeWinOdds": 2.55,
         "drawOdds": 3.5,
         "awayWinOdds": 2.7,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4083,7 +4081,7 @@
         "homeWinOdds": 2.45,
         "drawOdds": 3.35,
         "awayWinOdds": 3.0,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 6,
@@ -4100,7 +4098,7 @@
         "homeWinOdds": 1.43,
         "drawOdds": 4.8,
         "awayWinOdds": 7.0,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4117,7 +4115,7 @@
         "homeWinOdds": 3.1,
         "drawOdds": 3.6,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 6,
       "awayRestDays": 7,
@@ -4134,21 +4132,25 @@
         "homeWinOdds": 2.3,
         "drawOdds": 3.35,
         "awayWinOdds": 3.15,
-        "updatedIso": "2026-12-18T21:34:09Z"
+        "updatedIso": "2026-12-19T03:48:24Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
       "televisedEvening": false
+    },
+    {
+      "id": "espn_401880075",
+      "round": 22,
+      "kickoffIso": "2026-12-26T12:30Z",
+      "homeTeamId": "bolton",
+      "awayTeamId": "burnley",
+      "odds": null,
+      "homeRestDays": 14,
+      "awayRestDays": 14,
+      "televisedEvening": false
     }
   ],
   "remainingFixtures": [
-    {
-      "id": "espn_401880078",
-      "dateIso": "2026-12-18",
-      "kickoffIso": "2026-12-18T20:00Z",
-      "homeTeamId": "west_brom",
-      "awayTeamId": "sheffield_utd"
-    },
     {
       "id": "espn_401880088",
       "dateIso": "2026-12-19",
