@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-20T11:36:41Z",
+  "generatedIso": "2026-12-20T16:47:39Z",
   "season": "2026/27",
   "currentRound": 23,
   "pointDeductions": {
@@ -4127,7 +4127,7 @@
         "homeWinOdds": 2.2,
         "drawOdds": 3.6,
         "awayWinOdds": 3.0,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4144,7 +4144,7 @@
         "homeWinOdds": 3.1,
         "drawOdds": 3.5,
         "awayWinOdds": 2.15,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
@@ -4161,7 +4161,7 @@
         "homeWinOdds": 3.35,
         "drawOdds": 3.55,
         "awayWinOdds": 2.05,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4178,7 +4178,7 @@
         "homeWinOdds": 1.65,
         "drawOdds": 4.0,
         "awayWinOdds": 4.8,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4195,7 +4195,7 @@
         "homeWinOdds": 2.05,
         "drawOdds": 3.9,
         "awayWinOdds": 3.1,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4209,10 +4209,10 @@
       "awayTeamId": "southampton",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.5,
+        "homeWinOdds": 3.55,
         "drawOdds": 3.7,
-        "awayWinOdds": 1.95,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "awayWinOdds": 1.91,
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4229,7 +4229,7 @@
         "homeWinOdds": 2.4,
         "drawOdds": 3.35,
         "awayWinOdds": 2.85,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4246,7 +4246,7 @@
         "homeWinOdds": 3.75,
         "drawOdds": 3.4,
         "awayWinOdds": 1.95,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -4263,7 +4263,7 @@
         "homeWinOdds": 1.71,
         "drawOdds": 4.0,
         "awayWinOdds": 4.2,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4280,7 +4280,7 @@
         "homeWinOdds": 1.95,
         "drawOdds": 3.45,
         "awayWinOdds": 3.75,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4297,7 +4297,7 @@
         "homeWinOdds": 2.2,
         "drawOdds": 3.0,
         "awayWinOdds": 3.55,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4314,7 +4314,7 @@
         "homeWinOdds": 1.5,
         "drawOdds": 4.3,
         "awayWinOdds": 5.75,
-        "updatedIso": "2026-12-20T11:36:41Z"
+        "updatedIso": "2026-12-20T16:47:39Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -6341,7 +6341,587 @@
   ],
   "injuries": [
     {
-      "id": "auto_inj_birmingham_0",
+      "id": "tm_inj_preston_0",
+      "teamId": "preston",
+      "playerName": "Ali McCann",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Fitness \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_bristol_city_1",
+      "teamId": "bristol_city",
+      "playerName": "Lorent Tolaj",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "unknown injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_2",
+      "teamId": "wrexham",
+      "playerName": "Callum O'Hare",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Ankle surgery \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_3",
+      "teamId": "norwich",
+      "playerName": "Oscar Schwartau",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Hamstring injury \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_cardiff_4",
+      "teamId": "cardiff",
+      "playerName": "Isaak Davies",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Muscle injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_5",
+      "teamId": "blackburn",
+      "playerName": "Mathias J\u00f8rgensen",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Muscle injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_6",
+      "teamId": "swansea",
+      "playerName": "Adam Idah",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Injury to the ankle \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_7",
+      "teamId": "wrexham",
+      "playerName": "Ben Sheaf",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Muscle injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_8",
+      "teamId": "derby",
+      "playerName": "Henrik Meister",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Shoulder injury \u2022 Value \u20ac3.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_qpr_9",
+      "teamId": "qpr",
+      "playerName": "Jimmy Dunne",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Injury to the ankle \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_10",
+      "teamId": "blackburn",
+      "playerName": "Bal\u00e1zs T\u00f3th",
+      "position": "GK",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Broken arm \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_11",
+      "teamId": "southampton",
+      "playerName": "Keven Schlotterbeck",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Shoulder injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_12",
+      "teamId": "wrexham",
+      "playerName": "Sam Smith",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Knee surgery \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_13",
+      "teamId": "preston",
+      "playerName": "Johnny Kenny",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Knee injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_14",
+      "teamId": "burnley",
+      "playerName": "Dastan Satpaev",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_15",
+      "teamId": "derby",
+      "playerName": "Joe Ward",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Inflammation of the nerve roots in the back \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_16",
+      "teamId": "southampton",
+      "playerName": "Caspar Jander",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Muscle injury \u2022 Value \u20ac16.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_17",
+      "teamId": "norwich",
+      "playerName": "Pelle Mattsson",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Thigh problems \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_18",
+      "teamId": "burnley",
+      "playerName": "Jacob Bruun Larsen",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "fatigue fracture \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wolves_19",
+      "teamId": "wolves",
+      "playerName": "Ghislain Konan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "unknown injury \u2022 Value \u20ac2.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_20",
+      "teamId": "southampton",
+      "playerName": "Cyle Larin",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac3.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_21",
+      "teamId": "derby",
+      "playerName": "Sondre Lang\u00e5s",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Groin surgery \u2022 Value \u20ac6.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_22",
+      "teamId": "preston",
+      "playerName": "Liam Gibbs",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Muscle injury \u2022 Value \u20ac1.30M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_23",
+      "teamId": "preston",
+      "playerName": "Harry Clarke",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "unknown injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_24",
+      "teamId": "middlesbrough",
+      "playerName": "Rokas Pukstas",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_25",
+      "teamId": "norwich",
+      "playerName": "Mohamed Tour\u00e9",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Shoulder injury \u2022 Value \u20ac15.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_charlton_26",
+      "teamId": "charlton",
+      "playerName": "Zach Mitchell",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee surgery \u2022 Value \u20ac250.0K",
+      "expectedReturn": "30/06/2027"
+    },
+    {
+      "id": "tm_inj_derby_27",
+      "teamId": "derby",
+      "playerName": "Charlie Taylor",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac800.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_28",
+      "teamId": "norwich",
+      "playerName": "Papa Amadou Diallo",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac3.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_29",
+      "teamId": "middlesbrough",
+      "playerName": "Alfie Jones",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Calf injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_30",
+      "teamId": "swansea",
+      "playerName": "Josh Key",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring muscle injury \u2022 Value \u20ac1.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_31",
+      "teamId": "burnley",
+      "playerName": "Hannibal",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Hamstring injury \u2022 Value \u20ac13.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_32",
+      "teamId": "derby",
+      "playerName": "Craig Forsyth",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee injury \u2022 Value \u20ac50.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_sheffield_utd_33",
+      "teamId": "sheffield_utd",
+      "playerName": "Femi Seriki",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Knee injury \u2022 Value \u20ac4.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_34",
+      "teamId": "burnley",
+      "playerName": "Bashir Humphreys",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Knee injury \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_lincoln_35",
+      "teamId": "lincoln",
+      "playerName": "Tendayi Darikwa",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Cruciate ligament tear \u2022 Value \u20ac150.0K",
+      "expectedReturn": "30/06/2027"
+    },
+    {
+      "id": "tm_inj_millwall_36",
+      "teamId": "millwall",
+      "playerName": "Ryan Leonard",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "unknown injury \u2022 Value \u20ac200.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_watford_37",
+      "teamId": "watford",
+      "playerName": "Kwadwo Baah",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Hamstring injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_38",
+      "teamId": "swansea",
+      "playerName": "Cameron Burgess",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_millwall_39",
+      "teamId": "millwall",
+      "playerName": "Tristan Crama",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Ankle injury \u2022 Value \u20ac10.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_40",
+      "teamId": "derby",
+      "playerName": "Matt Clarke",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Calf injury \u2022 Value \u20ac1.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_portsmouth_41",
+      "teamId": "portsmouth",
+      "playerName": "Franco Umeh",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Tendon irritation \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_42",
+      "teamId": "norwich",
+      "playerName": "Ali Ahmed",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Cruciate ligament tear \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_43",
+      "teamId": "birmingham",
+      "playerName": "Taylor Gardner-Hickman",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Hamstring muscle injury \u2022 Value \u20ac1.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_cardiff_44",
+      "teamId": "cardiff",
+      "playerName": "Dylan Lawlor",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Knee injury \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_45",
+      "teamId": "birmingham",
+      "playerName": "Marc Leonard",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac1.70M",
+      "expectedReturn": "31/12/2026"
+    },
+    {
+      "id": "tm_inj_derby_46",
+      "teamId": "derby",
+      "playerName": "Derry Murkin",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac1.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_47",
+      "teamId": "derby",
+      "playerName": "Patrick Agyemang",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac8.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_charlton_48",
+      "teamId": "charlton",
+      "playerName": "Micah Mbick",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee injury \u2022 Value \u20ac400.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_west_brom_49",
+      "teamId": "west_brom",
+      "playerName": "Mikey Johnston",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "fatigue fracture \u2022 Value \u20ac3.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_50",
+      "teamId": "wrexham",
+      "playerName": "Sebastian Revan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Hamstring injury \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_watford_51",
+      "teamId": "watford",
+      "playerName": "Daniel Bachmann",
+      "position": "GK",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "unknown injury \u2022 Value \u20ac300.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_stoke_52",
+      "teamId": "stoke",
+      "playerName": "Junior Tchamadeu",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Knee injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_53",
+      "teamId": "blackburn",
+      "playerName": "Augustus Kargbo",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac800.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_54",
+      "teamId": "birmingham",
+      "playerName": "Max Bird",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Calf injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_bristol_city_55",
+      "teamId": "bristol_city",
+      "playerName": "Cameron Pring",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Ankle injury \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_56",
+      "teamId": "birmingham",
+      "playerName": "Lee Buchanan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Cruciate ligament injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_sheffield_utd_57",
+      "teamId": "sheffield_utd",
+      "playerName": "Jamie Shackleton",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Foot injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "auto_inj_birmingham_58",
       "teamId": "birmingham",
       "playerName": "Beadle",
       "position": "GK",
@@ -6351,17 +6931,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_derby_1",
-      "teamId": "derby",
-      "playerName": "Agyemang",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Agyemang out for up to eight weeks with knee injury",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_lincoln_2",
+      "id": "auto_inj_lincoln_59",
       "teamId": "lincoln",
       "playerName": "ACL",
       "position": "FWD",
@@ -6371,7 +6941,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_middlesbrough_3",
+      "id": "auto_inj_middlesbrough_60",
       "teamId": "middlesbrough",
       "playerName": "Lankshear",
       "position": "FWD",
@@ -6381,7 +6951,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_portsmouth_4",
+      "id": "auto_inj_portsmouth_61",
       "teamId": "portsmouth",
       "playerName": "Murphy",
       "position": "FWD",
@@ -6391,7 +6961,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_5",
+      "id": "auto_inj_qpr_62",
       "teamId": "qpr",
       "playerName": "Stephan",
       "position": "FWD",
@@ -6401,7 +6971,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_southampton_6",
+      "id": "auto_inj_southampton_63",
       "teamId": "southampton",
       "playerName": "Downes",
       "position": "MID",
@@ -6411,7 +6981,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_west_brom_7",
+      "id": "auto_inj_west_brom_64",
       "teamId": "west_brom",
       "playerName": "Townsend",
       "position": "DEF",
@@ -6421,7 +6991,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_west_brom_8",
+      "id": "auto_inj_west_brom_65",
       "teamId": "west_brom",
       "playerName": "Collyer",
       "position": "MID",
@@ -6434,6 +7004,16 @@
   "newsItems": [
     {
       "id": "live_news_0",
+      "teamId": "bristol_city",
+      "headline": "'Disappointing and embarrassing' - what now for Bristol City?",
+      "summary": "Defeat to Cardiff City has sent managerless Bristol City into the Championship bottom three for the first time since March 2017 with uncertainty on the pitch and in the dugout plus significant disquie",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sun, 20 Dec 2026 14:34:02 GMT",
+      "category": "MORALE",
+      "sentimentImpact": -0.22
+    },
+    {
+      "id": "live_news_1",
       "teamId": "norwich",
       "headline": "Clement celebrates Norwich win on call with team",
       "summary": "Norwich City players celebrate win against Wolves with video call with manager Phillippe Clement, who was watching from home.",
@@ -6443,7 +7023,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_1",
+      "id": "live_news_2",
       "teamId": "west_ham",
       "headline": "How do you solve a problem like  Mavropanos?",
       "summary": "Konstantinos Mavropanos again shows what a special attacking threat he is in the Championship for re-galvanised West Ham United.",
@@ -6453,7 +7033,37 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_2",
+      "id": "live_news_3",
+      "teamId": "preston",
+      "headline": "Swans boss respects fans' reaction to Preston draw",
+      "summary": "Freyr Alexandersson says he respects fans' opinions after Swansea City are booed off by some sections of their support following their draw with Preston North End.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sat, 19 Dec 2026 16:20:51 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_4",
+      "teamId": "portsmouth",
+      "headline": "Pompey's attackers out of form and lacking confidence",
+      "summary": "BBC Radio Solent's Andrew Moon discusses Portsmouth's narrow defeat at table-topping Middlesbrough.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sun, 20 Dec 2026 14:54:23 GMT",
+      "category": "MORALE",
+      "sentimentImpact": -0.22
+    },
+    {
+      "id": "live_news_5",
+      "teamId": "cardiff",
+      "headline": "Lawlor return delayed after injuring same hamstring",
+      "summary": "Cardiff City and Wales centre-back Dylan Lawlor will have to wait for his return to action after injuring the same hamstring which has kept him out for two months.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sat, 19 Dec 2026 16:20:09 GMT",
+      "category": "INJURY",
+      "sentimentImpact": -0.35
+    },
+    {
+      "id": "live_news_6",
       "teamId": "sheffield_utd",
       "headline": "Wilder keen for Blades to strengthen in January",
       "summary": "Sheffield United boss Chris Wilder says he is cranking up discussions with the owners over potential new signings in January.",
@@ -6463,7 +7073,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_3",
+      "id": "live_news_7",
       "teamId": "birmingham",
       "headline": "Keeper Beadle learns lesson from suspension extension",
       "summary": "Birmingham City keeper James Beadle says he has learned from his dual suspension and wants to improve his image with fans.",
@@ -6473,27 +7083,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_4",
-      "teamId": "millwall",
-      "headline": "Millwall in a better place - Neil",
-      "summary": "Millwall boss Alex Neil tells BBC Radio London he feels his side are beginning to to find some consistency.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 18 Dec 2026 11:52:37 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_5",
-      "teamId": "lincoln",
-      "headline": "Clarke and Fraulo in doubt for Imps visit",
-      "summary": "Derby County defender Matt Clarke and midfielder Oscar Fraulo face late fitness tests before Saturday's Championship game against Lincoln City.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 18 Dec 2026 17:37:57 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_6",
+      "id": "live_news_8",
       "teamId": "west_brom",
       "headline": "West Brom's 'most complete 90 minutes' - Morrison",
       "summary": "West Brom boss James Morrison labels Friday's win over Sheffield United as 'our most complete 90 minutes of the season'.",
@@ -6503,7 +7093,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_7",
+      "id": "live_news_9",
       "teamId": "derby",
       "headline": "Eustace wants openness and honesty around Derby takeover",
       "summary": "Derby County head coach John Eustace says he wants openness and honesty around the latest takeover attempt at the club.",
@@ -6513,7 +7103,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_8",
+      "id": "live_news_10",
       "teamId": "southampton",
       "headline": "No excuses for bad performances - Eckert",
       "summary": "Southampton head coach Tonda Eckert admits there is \"no point in denying\" his side need to improve.",
@@ -6523,17 +7113,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_9",
-      "teamId": "swansea",
-      "headline": "Swansea will do January business - Alexandersson",
-      "summary": "Freyr Alexandersson says Swansea City will do business in January as they bid to boost their hopes of a Championship promotion push.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Fri, 18 Dec 2026 16:18:03 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_10",
+      "id": "live_news_11",
       "teamId": "watford",
       "headline": "Iordanescu focused on Watford amid takeover talk",
       "summary": "Edward Iordanescu says he is \"focused on Watford\" and not worrying about his future amid reports he may be replaced.",
@@ -6543,7 +7123,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_11",
+      "id": "live_news_12",
       "teamId": "norwich",
       "headline": "Rays of hope in difficult times - what to look out for in the EFL",
       "summary": "Here are five things to look out for across the EFL, including Norwich's show of support for Philippe Clement.",
@@ -6553,7 +7133,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_12",
+      "id": "live_news_13",
       "teamId": "southampton",
       "headline": "Is tight squad gamble costing Southampton?",
       "summary": "Since their dramatic win over Middlesbrough in late November, Southampton have failed to win any of their past three Championship matches.",
@@ -6563,7 +7143,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_13",
+      "id": "live_news_14",
       "teamId": "sheffield_utd",
       "headline": "Why Wilder is boxing clever at Sheffield United",
       "summary": "BBC Radio Sheffield's Rob Staton reflects on Chris Wilder's time at Sheffield United and how he is showing once again he does his best work under adversity.",
@@ -6573,7 +7153,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_14",
+      "id": "live_news_15",
       "teamId": "west_brom",
       "headline": "How quiet man Morrison put the boing back in the Baggies",
       "summary": "What are the qualities that have so far made management seem comparatively simple for West Bromwich Albion's James Morrison? BBC Sport has taken a look.",
@@ -6583,7 +7163,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_15",
+      "id": "live_news_16",
       "teamId": "blackburn",
       "headline": "Eidur to Andri: The Gudjohnsen propelling Blackburn's promotion bid",
       "summary": "Blackburn forward Andri Gudjohnsen, one of the Championship's finest finishers this term, speaks to BBC Sport about his impressive form and father Eidur's path in English football.",
@@ -6593,7 +7173,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_16",
+      "id": "live_news_17",
       "teamId": "west_ham",
       "headline": "Are West Ham's top-two hopes over before Christmas?",
       "summary": "Scott Parker's comments after West Ham's defeat by Middlesbrough prompt the question: are the Hammers' top-two hopes already over?",
@@ -6603,22 +7183,12 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_17",
+      "id": "live_news_18",
       "teamId": "bristol_city",
       "headline": "Parker: 'Relief is the main emotion'",
       "summary": "West Ham manager Scott Parker speaks to Freddie Cardy after a 2-0 win over Bristol City.",
       "source": "BBC Sport Championship",
       "publishedIso": "Sat, 12 Dec 2026 17:56:00 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_18",
-      "teamId": "portsmouth",
-      "headline": "Davies: 'We were good value for the win'",
-      "summary": "Chris Davies speaks after 'big win' at Portsmouth.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Sat, 12 Dec 2026 17:48:00 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.22
     },
@@ -6813,16 +7383,6 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_77",
-      "teamId": "bristol_city",
-      "headline": "Pick of the stats: Bristol City v Cardiff City",
-      "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Bristol City and Cardiff City.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 17 Dec 2026 11:28:38 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
       "id": "live_news_88",
       "teamId": "derby",
       "headline": "Downward curve has to stop after Derby loss",
@@ -6833,7 +7393,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_94",
+      "id": "live_news_93",
       "teamId": "burnley",
       "headline": "Pick of the stats: Burnley v Stoke City",
       "summary": "The key stats before Burnley's clash with Stoke City in the Championship on Saturday.",
@@ -6843,7 +7403,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_95",
+      "id": "live_news_94",
       "teamId": "middlesbrough",
       "headline": "No Lankshear, no problem for Boro - Sam Parkin's EFL takeaways",
       "summary": "Final score pundit and former Swindon, Luton and Northampton striker Sam Parkin selects his takeaways from the Championship, League One and League Two.",
@@ -6853,7 +7413,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_96",
+      "id": "live_news_95",
       "teamId": "sheffield_utd",
       "headline": "Celestini discusses defeat at Sheffield United",
       "summary": "Burnley manager Fabio Celestini speaks to BBC Radio Lancashire, reflecting on the 3-0 defeat to Sheffield United.",
@@ -6863,7 +7423,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_97",
+      "id": "live_news_96",
       "teamId": "burnley",
       "headline": "Pick of the stats: Sheffield United v Burnley",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Sheffield United and Burnley",
@@ -6873,7 +7433,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_98",
+      "id": "live_news_97",
       "teamId": "burnley",
       "headline": "Southampton 1-1 Burnley - fans' verdicts",
       "summary": "Here are your thoughts after Wednesday's Championship match between Southampton and Burnley.",
@@ -6883,7 +7443,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_99",
+      "id": "live_news_98",
       "teamId": "burnley",
       "headline": "Celestini reacts to Burnley's point at Saints",
       "summary": "Burnley head coach Fabio Celestini gives his reaction as the Clarets earn a late point at Southampton.",
@@ -6893,7 +7453,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_107",
+      "id": "live_news_106",
       "teamId": "stoke",
       "headline": "EFL preview: Happy Potters and the deathly Hammers",
       "summary": "BBC Sport explores five things to capture your attention this EFL weekend.",
@@ -6903,7 +7463,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_113",
+      "id": "live_news_112",
       "teamId": "millwall",
       "headline": "Charlton boss Nathan Jones reacts after draw with Millwall",
       "summary": "Charlton Athletic boss Nathan Jones reacts to the draw against Millwall.",
@@ -6913,7 +7473,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_114",
+      "id": "live_news_113",
       "teamId": "charlton",
       "headline": "Pick of the stats: Millwall v Charlton Athletic",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Millwall and Charlton Athletic.",
@@ -6923,7 +7483,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_115",
+      "id": "live_news_114",
       "teamId": "charlton",
       "headline": "Charlton show they are 'a really good Championship side'",
       "summary": "Charlton Athletic boss Nathan Jones speaks to BBC Radio London following Saturday's 1-1 draw with Swansea City.",
@@ -6933,7 +7493,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_116",
+      "id": "live_news_115",
       "teamId": "charlton",
       "headline": "Encouraging for Charlton but work still to be done",
       "summary": "Charlton fan writer Paul Sullivan on the pleasing aspects of their draw against Swansea and the questions that still need answering on the road.",
@@ -6943,12 +7503,22 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_132",
+      "id": "live_news_131",
       "teamId": "lincoln",
       "headline": "Eustace reacts to draw with Lincoln",
       "summary": "Derby County boss John Eustace speaks to BBC Radio Derby after his side's 1-1 draw with Lincoln City.",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Sat, 19 Dec 2026 18:43:46 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_132",
+      "teamId": "lincoln",
+      "headline": "Clarke and Fraulo in doubt for Imps visit",
+      "summary": "Derby County defender Matt Clarke and midfielder Oscar Fraulo face late fitness tests before Saturday's Championship game against Lincoln City.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Fri, 18 Dec 2026 17:37:57 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
@@ -7045,6 +7615,16 @@
     {
       "id": "live_news_186",
       "teamId": "millwall",
+      "headline": "Millwall in a better place - Neil",
+      "summary": "Millwall boss Alex Neil tells BBC Radio London he feels his side are beginning to to find some consistency.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Fri, 18 Dec 2026 11:52:37 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_187",
+      "teamId": "millwall",
       "headline": "Wolves 1-1 Millwall - the fans' verdicts",
       "summary": "Supporters have their say after Wolves draw 1-1 with Millwall in the Championship on Saturday.",
       "source": "BBC Sport Club RSS",
@@ -7053,7 +7633,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_190",
+      "id": "live_news_191",
       "teamId": "sheffield_utd",
       "headline": "Neil 'bitterly disappointed' at Sheff Utd draw",
       "summary": "Millwall boss Alex Neil speaks to BBC Radio London after his side concede two late goals to draw 2-2 with Sheffield United.",
@@ -7063,7 +7643,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_202",
+      "id": "live_news_203",
       "teamId": "norwich",
       "headline": "Clement has 'good day' with win and fans' support",
       "summary": "Mark Attanasio says everyone is getting together to help Philippe Clement get better.",
@@ -7073,7 +7653,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_203",
+      "id": "live_news_204",
       "teamId": "norwich",
       "headline": "Head coach Clement moved by pre-match tributes",
       "summary": "He reacts to tributes paid by fans at the first home fixture since his cancer diagnosis.",
@@ -7083,7 +7663,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_217",
+      "id": "live_news_218",
       "teamId": "portsmouth",
       "headline": "Sky is the limit if we remain consistent - Adams",
       "summary": "Porstmouth midfielder Ebou Adams says they have made opposition teams \"look ordinary\" so far this season.",
@@ -7093,7 +7673,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_218",
+      "id": "live_news_219",
       "teamId": "portsmouth",
       "headline": "Was John Mousinho right to be so angry?",
       "summary": "Is Portsmouth head coach John Mousinho right to be so angry after his side's loss to Birmingham City?",
@@ -7103,7 +7683,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_226",
+      "id": "live_news_227",
       "teamId": "west_brom",
       "headline": "\ud83c\udfa7 Boinged by the Baggies",
       "summary": "Portsmouth News sports reporter Jordan Cross joins the Who Needs Mourinho? podcast to reflect on Pompey's loss to West Bromwich Albion.",
@@ -7139,16 +7719,6 @@
       "summary": "Norwich's Philippe Clement, who announced on Wednesday that he has been diagnosed with cancer, is one of four nominees for the Championship's manager of the month award for November.",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Thu, 10 Dec 2026 08:30:03 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_239",
-      "teamId": "preston",
-      "headline": "'The game should have been put to bed'",
-      "summary": "Here are your thoughts as Burnley manage just a point in Sunday's 1-1 Lancashire derby against Preston North End after the visitors were given a controversial penalty in the second half.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 07 Dec 2026 11:37:34 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
@@ -7259,16 +7829,6 @@
       "summary": "After another damaging away trip for Southampton, BBC Radio Solent's Adam Blackmore and Jo Tessem discuss what's going wrong.",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Sun, 13 Dec 2026 16:58:17 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_287",
-      "teamId": "cardiff",
-      "headline": "Pick of the stats: Cardiff City v Southampton",
-      "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Southampton",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Fri, 11 Dec 2026 10:17:26 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
