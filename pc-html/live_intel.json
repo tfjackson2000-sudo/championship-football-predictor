@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-22T22:43:20Z",
+  "generatedIso": "2026-12-23T04:43:57Z",
   "season": "2026/27",
   "currentRound": 23,
   "pointDeductions": {
@@ -4124,10 +4124,10 @@
       "awayTeamId": "burnley",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.2,
+        "homeWinOdds": 2.25,
         "drawOdds": 3.65,
-        "awayWinOdds": 3.05,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "awayWinOdds": 2.9,
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4144,7 +4144,7 @@
         "homeWinOdds": 3.15,
         "drawOdds": 3.55,
         "awayWinOdds": 2.15,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
@@ -4161,7 +4161,7 @@
         "homeWinOdds": 3.4,
         "drawOdds": 3.6,
         "awayWinOdds": 2.05,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4178,7 +4178,7 @@
         "homeWinOdds": 1.67,
         "drawOdds": 4.0,
         "awayWinOdds": 4.7,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4195,7 +4195,7 @@
         "homeWinOdds": 2.05,
         "drawOdds": 3.95,
         "awayWinOdds": 3.15,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4212,7 +4212,7 @@
         "homeWinOdds": 3.6,
         "drawOdds": 3.75,
         "awayWinOdds": 1.95,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4226,10 +4226,10 @@
       "awayTeamId": "derby",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.4,
-        "drawOdds": 3.4,
-        "awayWinOdds": 2.85,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "homeWinOdds": 2.45,
+        "drawOdds": 3.3,
+        "awayWinOdds": 2.9,
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4246,7 +4246,7 @@
         "homeWinOdds": 3.85,
         "drawOdds": 3.45,
         "awayWinOdds": 1.95,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -4263,7 +4263,7 @@
         "homeWinOdds": 1.71,
         "drawOdds": 4.1,
         "awayWinOdds": 4.3,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4280,7 +4280,7 @@
         "homeWinOdds": 1.95,
         "drawOdds": 3.55,
         "awayWinOdds": 3.9,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4297,7 +4297,7 @@
         "homeWinOdds": 2.25,
         "drawOdds": 3.05,
         "awayWinOdds": 3.5,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4314,7 +4314,7 @@
         "homeWinOdds": 1.54,
         "drawOdds": 4.3,
         "awayWinOdds": 5.75,
-        "updatedIso": "2026-12-22T22:43:20Z"
+        "updatedIso": "2026-12-23T04:43:57Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
