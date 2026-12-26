@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-26T04:32:01Z",
+  "generatedIso": "2026-12-26T12:24:20Z",
   "season": "2026/27",
   "currentRound": 23,
   "pointDeductions": {
@@ -4124,10 +4124,10 @@
       "awayTeamId": "burnley",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.35,
-        "drawOdds": 3.75,
-        "awayWinOdds": 2.8,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "homeWinOdds": 2.25,
+        "drawOdds": 3.7,
+        "awayWinOdds": 3.0,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4141,10 +4141,10 @@
       "awayTeamId": "middlesbrough",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.3,
-        "drawOdds": 3.55,
-        "awayWinOdds": 2.15,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "homeWinOdds": 3.4,
+        "drawOdds": 3.7,
+        "awayWinOdds": 2.05,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
@@ -4158,10 +4158,10 @@
       "awayTeamId": "birmingham",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.3,
+        "homeWinOdds": 3.45,
         "drawOdds": 3.55,
-        "awayWinOdds": 2.15,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "awayWinOdds": 2.1,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4178,7 +4178,7 @@
         "homeWinOdds": 1.65,
         "drawOdds": 4.1,
         "awayWinOdds": 5.0,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4192,10 +4192,10 @@
       "awayTeamId": "millwall",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.05,
+        "homeWinOdds": 2.0,
         "drawOdds": 4.0,
-        "awayWinOdds": 3.15,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "awayWinOdds": 3.25,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4209,10 +4209,10 @@
       "awayTeamId": "southampton",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.8,
+        "homeWinOdds": 3.65,
         "drawOdds": 3.85,
-        "awayWinOdds": 1.91,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "awayWinOdds": 1.95,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4226,10 +4226,10 @@
       "awayTeamId": "derby",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.65,
-        "drawOdds": 3.4,
-        "awayWinOdds": 2.7,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "homeWinOdds": 2.75,
+        "drawOdds": 3.25,
+        "awayWinOdds": 2.65,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4243,10 +4243,10 @@
       "awayTeamId": "west_brom",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 4.0,
-        "drawOdds": 3.35,
-        "awayWinOdds": 2.0,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "homeWinOdds": 3.9,
+        "drawOdds": 3.3,
+        "awayWinOdds": 2.05,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -4260,10 +4260,10 @@
       "awayTeamId": "norwich",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.74,
-        "drawOdds": 4.1,
-        "awayWinOdds": 4.4,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "homeWinOdds": 1.71,
+        "drawOdds": 4.0,
+        "awayWinOdds": 4.6,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4280,7 +4280,7 @@
         "homeWinOdds": 1.95,
         "drawOdds": 3.55,
         "awayWinOdds": 4.0,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4295,9 +4295,9 @@
       "odds": {
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 2.25,
-        "drawOdds": 3.1,
-        "awayWinOdds": 3.55,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "drawOdds": 3.05,
+        "awayWinOdds": 3.7,
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4311,10 +4311,10 @@
       "awayTeamId": "swansea",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.56,
-        "drawOdds": 4.5,
+        "homeWinOdds": 1.57,
+        "drawOdds": 4.4,
         "awayWinOdds": 5.5,
-        "updatedIso": "2026-12-26T04:32:01Z"
+        "updatedIso": "2026-12-26T12:24:20Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -6431,17 +6431,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_west_brom_9",
-      "teamId": "west_brom",
-      "playerName": "Collyer",
-      "position": "MID",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Baggies midfielder Collyer suffers further hamstring injury",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_middlesbrough_10",
+      "id": "auto_inj_middlesbrough_9",
       "teamId": "middlesbrough",
       "playerName": "Sebastian Berhalter",
       "position": "FWD",
@@ -6545,16 +6535,6 @@
     {
       "id": "live_news_9",
       "teamId": "bristol_city",
-      "headline": "Carey to remain interim Bristol City boss",
-      "summary": "Bristol City chief executive Charlie Boss confirms Louis Carey will remain in charge while the club continue the search for a replacement for Michael Skubala.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Wed, 23 Dec 2026 11:02:59 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": -0.35
-    },
-    {
-      "id": "live_news_10",
-      "teamId": "bristol_city",
       "headline": "Is the Bristol City job the one nobody wants?",
       "summary": "Bristol City fan David Pottier ponders the amount of time it is taking the Robins to appoint a new head coach.",
       "source": "BBC Sport Championship",
@@ -6563,7 +6543,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_11",
+      "id": "live_news_10",
       "teamId": "sheffield_utd",
       "headline": "Sheff Utd striker One extends contract",
       "summary": "Sheffield United striker Ryan One extends his contract until the end of the 2030-31 season.",
@@ -6573,7 +6553,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_12",
+      "id": "live_news_11",
       "teamId": "lincoln",
       "headline": "Imps CEO on financial losses and transfer window plans",
       "summary": "Lincoln City chief executive Liam Scully speaks to BBC Radio Lincolnshire about the club losing \u00a31.9m last season when they won the League One title.",
@@ -6583,7 +6563,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_13",
+      "id": "live_news_12",
       "teamId": "bolton",
       "headline": "Stephenson confident on Bolton improvement",
       "summary": "Bolton Wanderers full-back Luca Stephenson is confident his side will improve after their four-game winning run ended.",
@@ -6593,7 +6573,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_14",
+      "id": "live_news_13",
       "teamId": "west_brom",
       "headline": "Why last Christmas is a distant memory for West Brom",
       "summary": "West Brom fan Chris Hall believes there is plenty of festive cheer at the Championship club.",
@@ -6601,6 +6581,16 @@
       "publishedIso": "Tue, 22 Dec 2026 10:07:29 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_14",
+      "teamId": "bristol_city",
+      "headline": "Carey to remain interim Bristol City boss",
+      "summary": "Bristol City chief executive Charlie Boss confirms Louis Carey will remain in charge while the club continue the search for a replacement for Michael Skubala.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Wed, 23 Dec 2026 11:02:59 GMT",
+      "category": "MANAGER_CHANGE",
+      "sentimentImpact": -0.35
     },
     {
       "id": "live_news_15",
@@ -7235,12 +7225,12 @@
     {
       "id": "live_news_265",
       "teamId": "sheffield_utd",
-      "headline": "66 goals in 10 games - the most remarkable day in English football history?",
-      "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
+      "headline": "'Blade on a bike' takes on cancer charity fundraiser",
+      "summary": "Sheffield United supporter James Kemp is cycling to every away game this season.",
       "source": "BBC Sport Club RSS",
-      "publishedIso": "Fri, 25 Dec 2026 12:02:24 GMT",
-      "category": "DISCIPLINE",
-      "sentimentImpact": -0.25
+      "publishedIso": "Sat, 26 Dec 2026 11:59:37 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
     },
     {
       "id": "live_news_280",
@@ -7313,7 +7303,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_327",
+      "id": "live_news_329",
       "teamId": "west_ham",
       "headline": "Ex-Southend and West Ham midfielder Butler dies aged 60",
       "summary": "Former Southend United, West Ham United, West Bromwich Albion and Halifax Town midfielder Peter Butler dies aged 60.",
@@ -7323,7 +7313,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_332",
+      "id": "live_news_333",
       "teamId": "west_ham",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7333,7 +7323,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_344",
+      "id": "live_news_345",
       "teamId": "wolves",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7343,7 +7333,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_345",
+      "id": "live_news_346",
       "teamId": "swansea",
       "headline": "Pick of the stats: Wolves v Swansea City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Wolves and Swansea City on Boxing Day.",
@@ -7353,7 +7343,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_348",
+      "id": "live_news_349",
       "teamId": "wolves",
       "headline": "Rays of hope in difficult times - what to look out for in the EFL",
       "summary": "Here are five things to look out for across the EFL, including Norwich's show of support for Philippe Clement.",
@@ -7363,7 +7353,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_349",
+      "id": "live_news_350",
       "teamId": "wolves",
       "headline": "Peixoto challenges 'joyful' Lopez to get even better",
       "summary": "BBC Radio WM's Mike Taylor analyses Fer Lopez's positive character and Cesar Peixoto's challenge for him to improve further.",
