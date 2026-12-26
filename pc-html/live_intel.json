@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-25T22:27:28Z",
+  "generatedIso": "2026-12-26T04:32:01Z",
   "season": "2026/27",
   "currentRound": 23,
   "pointDeductions": {
@@ -4124,10 +4124,10 @@
       "awayTeamId": "burnley",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.3,
+        "homeWinOdds": 2.35,
         "drawOdds": 3.75,
-        "awayWinOdds": 2.9,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "awayWinOdds": 2.8,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4141,10 +4141,10 @@
       "awayTeamId": "middlesbrough",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.25,
+        "homeWinOdds": 3.3,
         "drawOdds": 3.55,
-        "awayWinOdds": 2.2,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "awayWinOdds": 2.15,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 8,
       "awayRestDays": 7,
@@ -4158,10 +4158,10 @@
       "awayTeamId": "birmingham",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.4,
-        "drawOdds": 3.6,
-        "awayWinOdds": 2.1,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "homeWinOdds": 3.3,
+        "drawOdds": 3.55,
+        "awayWinOdds": 2.15,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4175,10 +4175,10 @@
       "awayTeamId": "bristol_city",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.67,
+        "homeWinOdds": 1.65,
         "drawOdds": 4.1,
-        "awayWinOdds": 4.9,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "awayWinOdds": 5.0,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4192,10 +4192,10 @@
       "awayTeamId": "millwall",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.1,
+        "homeWinOdds": 2.05,
         "drawOdds": 4.0,
-        "awayWinOdds": 3.1,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "awayWinOdds": 3.15,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4212,7 +4212,7 @@
         "homeWinOdds": 3.8,
         "drawOdds": 3.85,
         "awayWinOdds": 1.91,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4226,10 +4226,10 @@
       "awayTeamId": "derby",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.6,
+        "homeWinOdds": 2.65,
         "drawOdds": 3.4,
-        "awayWinOdds": 2.75,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "awayWinOdds": 2.7,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4244,9 +4244,9 @@
       "odds": {
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 4.0,
-        "drawOdds": 3.45,
-        "awayWinOdds": 1.95,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "drawOdds": 3.35,
+        "awayWinOdds": 2.0,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 8,
@@ -4260,10 +4260,10 @@
       "awayTeamId": "norwich",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.71,
-        "drawOdds": 4.2,
-        "awayWinOdds": 4.5,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "homeWinOdds": 1.74,
+        "drawOdds": 4.1,
+        "awayWinOdds": 4.4,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4279,8 +4279,8 @@
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 1.95,
         "drawOdds": 3.55,
-        "awayWinOdds": 3.9,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "awayWinOdds": 4.0,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4297,7 +4297,7 @@
         "homeWinOdds": 2.25,
         "drawOdds": 3.1,
         "awayWinOdds": 3.55,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
@@ -4311,10 +4311,10 @@
       "awayTeamId": "swansea",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.51,
-        "drawOdds": 4.6,
-        "awayWinOdds": 6.0,
-        "updatedIso": "2026-12-25T22:27:28Z"
+        "homeWinOdds": 1.56,
+        "drawOdds": 4.5,
+        "awayWinOdds": 5.5,
+        "updatedIso": "2026-12-26T04:32:01Z"
       },
       "homeRestDays": 7,
       "awayRestDays": 7,
