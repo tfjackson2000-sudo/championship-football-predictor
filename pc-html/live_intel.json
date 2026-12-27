@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-26T21:22:22Z",
+  "generatedIso": "2026-12-27T04:13:32Z",
   "season": "2026/27",
   "currentRound": 24,
   "pointDeductions": {
@@ -4124,7 +4124,10 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 8.5,
+      "weatherRainMm": 18.6,
+      "weatherWindKmh": 29.5
     },
     {
       "dateIso": "2026-12-26",
@@ -4136,7 +4139,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 8.5,
+      "weatherRainMm": 15.0,
+      "weatherWindKmh": 29.3
     },
     {
       "dateIso": "2026-12-26",
@@ -4148,7 +4154,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "DRY",
+      "weatherTempC": 10.4,
+      "weatherRainMm": 3.8,
+      "weatherWindKmh": 28.6
     },
     {
       "dateIso": "2026-12-26",
@@ -4160,7 +4169,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET_WINDY",
+      "weatherTempC": 9.5,
+      "weatherRainMm": 7.4,
+      "weatherWindKmh": 36.2
     },
     {
       "dateIso": "2026-12-26",
@@ -4172,7 +4184,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "DRY",
+      "weatherTempC": 10.5,
+      "weatherRainMm": 3.6,
+      "weatherWindKmh": 26.6
     },
     {
       "dateIso": "2026-12-26",
@@ -4184,7 +4199,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 9.2,
+      "weatherRainMm": 19.2,
+      "weatherWindKmh": 25.6
     },
     {
       "dateIso": "2026-12-26",
@@ -4196,7 +4214,10 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 9.9,
+      "weatherRainMm": 5.5,
+      "weatherWindKmh": 34.2
     },
     {
       "dateIso": "2026-12-26",
@@ -4208,7 +4229,10 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 9.3,
+      "weatherRainMm": 7.5,
+      "weatherWindKmh": 29.4
     },
     {
       "dateIso": "2026-12-26",
@@ -4220,7 +4244,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "DRY",
+      "weatherTempC": 10.4,
+      "weatherRainMm": 3.8,
+      "weatherWindKmh": 27.9
     },
     {
       "dateIso": "2026-12-26",
@@ -4232,7 +4259,10 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 6,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 10.3,
+      "weatherRainMm": 4.3,
+      "weatherWindKmh": 40.2
     },
     {
       "dateIso": "2026-12-26",
@@ -4244,7 +4274,10 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 8.5,
+      "weatherRainMm": 7.2,
+      "weatherWindKmh": 27.8
     },
     {
       "dateIso": "2026-12-26",
@@ -4256,7 +4289,10 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 8.6,
+      "weatherRainMm": 6.2,
+      "weatherWindKmh": 28.2
     }
   ],
   "upcomingRoundFixtures": [
@@ -4269,9 +4305,9 @@
       "odds": {
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 1.8,
-        "drawOdds": 3.65,
+        "drawOdds": 3.7,
         "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4288,7 +4324,7 @@
         "homeWinOdds": 1.38,
         "drawOdds": 5.5,
         "awayWinOdds": 7.0,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4305,7 +4341,7 @@
         "homeWinOdds": 3.05,
         "drawOdds": 3.4,
         "awayWinOdds": 2.35,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4322,7 +4358,7 @@
         "homeWinOdds": 2.3,
         "drawOdds": 3.45,
         "awayWinOdds": 3.1,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4339,7 +4375,7 @@
         "homeWinOdds": 1.53,
         "drawOdds": 4.5,
         "awayWinOdds": 6.0,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4356,7 +4392,7 @@
         "homeWinOdds": 3.3,
         "drawOdds": 3.4,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4373,7 +4409,7 @@
         "homeWinOdds": 2.1,
         "drawOdds": 3.4,
         "awayWinOdds": 3.65,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4387,10 +4423,10 @@
       "awayTeamId": "preston",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.38,
+        "homeWinOdds": 1.36,
         "drawOdds": 5.0,
-        "awayWinOdds": 8.0,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "awayWinOdds": 8.5,
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4407,7 +4443,7 @@
         "homeWinOdds": 2.25,
         "drawOdds": 3.6,
         "awayWinOdds": 3.05,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4424,7 +4460,7 @@
         "homeWinOdds": 6.5,
         "drawOdds": 4.6,
         "awayWinOdds": 1.49,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4441,7 +4477,7 @@
         "homeWinOdds": 1.87,
         "drawOdds": 4.1,
         "awayWinOdds": 3.7,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4458,7 +4494,7 @@
         "homeWinOdds": 2.65,
         "drawOdds": 3.8,
         "awayWinOdds": 2.45,
-        "updatedIso": "2026-12-26T21:22:22Z"
+        "updatedIso": "2026-12-27T04:13:32Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
