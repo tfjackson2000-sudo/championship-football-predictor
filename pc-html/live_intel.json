@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-27T12:38:53Z",
+  "generatedIso": "2026-12-27T21:52:11Z",
   "season": "2026/27",
   "currentRound": 24,
   "pointDeductions": {
@@ -4307,7 +4307,7 @@
         "homeWinOdds": 1.8,
         "drawOdds": 3.7,
         "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4324,7 +4324,7 @@
         "homeWinOdds": 1.38,
         "drawOdds": 5.5,
         "awayWinOdds": 7.0,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4341,7 +4341,7 @@
         "homeWinOdds": 3.15,
         "drawOdds": 3.4,
         "awayWinOdds": 2.3,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4358,7 +4358,7 @@
         "homeWinOdds": 2.3,
         "drawOdds": 3.45,
         "awayWinOdds": 3.1,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4375,7 +4375,7 @@
         "homeWinOdds": 1.51,
         "drawOdds": 4.6,
         "awayWinOdds": 6.0,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4392,7 +4392,7 @@
         "homeWinOdds": 3.3,
         "drawOdds": 3.4,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4409,7 +4409,7 @@
         "homeWinOdds": 2.1,
         "drawOdds": 3.4,
         "awayWinOdds": 3.65,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4426,7 +4426,7 @@
         "homeWinOdds": 1.36,
         "drawOdds": 5.0,
         "awayWinOdds": 8.5,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4443,7 +4443,7 @@
         "homeWinOdds": 2.25,
         "drawOdds": 3.6,
         "awayWinOdds": 3.05,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4460,7 +4460,7 @@
         "homeWinOdds": 6.0,
         "drawOdds": 4.5,
         "awayWinOdds": 1.5,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4477,7 +4477,7 @@
         "homeWinOdds": 1.87,
         "drawOdds": 4.1,
         "awayWinOdds": 3.7,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4494,7 +4494,7 @@
         "homeWinOdds": 2.65,
         "drawOdds": 3.8,
         "awayWinOdds": 2.45,
-        "updatedIso": "2026-12-27T12:38:53Z"
+        "updatedIso": "2026-12-27T21:52:11Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -7160,6 +7160,16 @@
     },
     {
       "id": "live_news_216",
+      "teamId": "portsmouth",
+      "headline": "Widow praises community support for late footballer",
+      "summary": "The local community in Bishop's Waltham fundraise for Aaron Cook who died from cancer, aged 46.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Sun, 27 Dec 2026 14:03:59 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_217",
       "teamId": "watford",
       "headline": "Mousinho reacts to Pompey's draw with Watford",
       "summary": "Portsmouth manager John Mousinho spoke to BBC Radio Solent after his side's 4-4 draw with Watford.",
@@ -7169,7 +7179,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_217",
+      "id": "live_news_218",
       "teamId": "portsmouth",
       "headline": "Portsmouth need to improve attack - Mousinho",
       "summary": "Head coach John Mousinho admits that despite Portsmouth's encouraging defensive performances this season, their attacking play must improve.",
@@ -7179,7 +7189,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_218",
+      "id": "live_news_219",
       "teamId": "portsmouth",
       "headline": "Pick of the stats: Portsmouth v Watford",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Portsmouth and Watford on Boxing Day.",
@@ -7187,16 +7197,6 @@
       "publishedIso": "Thu, 24 Dec 2026 08:22:02 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_219",
-      "teamId": "portsmouth",
-      "headline": "\ud83c\udfa7 A striker for Christmas?",
-      "summary": "Chris Wise and Andy Moon look back on Pompey's loss Middlesbrough and discuss Pompey's shortcomings in attack.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 21 Dec 2026 13:50:16 GMT",
-      "category": "MORALE",
-      "sentimentImpact": -0.22
     },
     {
       "id": "live_news_234",
@@ -7239,7 +7239,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_246",
+      "id": "live_news_247",
       "teamId": "qpr",
       "headline": "Not level we expect - Stephan",
       "summary": "QPR boss Julien Stephan was disappointed with his side's draw against Bristol City.",
@@ -7249,7 +7249,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_247",
+      "id": "live_news_248",
       "teamId": "qpr",
       "headline": "QPR captain Dunne has ankle surgery",
       "summary": "QPR captain Jimmy Dunne reveals he has undergone surgery on an ankle injury and will be out until March",
@@ -7259,7 +7259,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_248",
+      "id": "live_news_249",
       "teamId": "qpr",
       "headline": "QPR didn't carry out plan - Stephan",
       "summary": "Queens Park Rangers boss Julien Stephan speaks to BBC Radio London after the 2-1 defeat by Wrexham on Saturday.",
@@ -7269,7 +7269,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_249",
+      "id": "live_news_250",
       "teamId": "qpr",
       "headline": "QPR need 'clinical creativity up front'",
       "summary": "BBC Final Score reporter Marc Webber on what Queens Park Rangers need to do to climb the table.",
@@ -7279,7 +7279,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_250",
+      "id": "live_news_251",
       "teamId": "wrexham",
       "headline": "Parkinson's delight as Wrexham duo earn rewards",
       "summary": "Phil Parkinson shared his delight for goal scorers Issa Kabore and Kieffer Moore as the Wrexham boss revealed co-owner Ryan Reynolds addressed players prior to his side's 2-1 win over Queens Park Rang",
@@ -7289,7 +7289,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_251",
+      "id": "live_news_252",
       "teamId": "wrexham",
       "headline": "Pick of the stats: Wrexham v QPR",
       "summary": "The key stats before Wrexham's clash with QPR in the Championship on Saturday.",
@@ -7299,7 +7299,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_254",
+      "id": "live_news_255",
       "teamId": "watford",
       "headline": "QPR boss Stephan on the win over Watford",
       "summary": "Queens Park Rangers boss Julien Stephan spoke to BBC Radio London after 3-2 win over Watford on Saturday.",
@@ -7309,7 +7309,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_279",
+      "id": "live_news_280",
       "teamId": "southampton",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7319,7 +7319,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_281",
+      "id": "live_news_282",
       "teamId": "southampton",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7329,7 +7329,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_289",
+      "id": "live_news_290",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Southampton",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Southampton",
@@ -7339,7 +7339,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_293",
+      "id": "live_news_294",
       "teamId": "stoke",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7349,7 +7349,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_294",
+      "id": "live_news_295",
       "teamId": "stoke",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7359,7 +7359,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_296",
+      "id": "live_news_297",
       "teamId": "stoke",
       "headline": "Pick of the stats: Stoke City v Wrexham",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Stoke City and Wrexham.",
@@ -7369,7 +7369,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_332",
+      "id": "live_news_333",
       "teamId": "west_ham",
       "headline": "Ex-Southend and West Ham midfielder Butler dies aged 60",
       "summary": "Former Southend United, West Ham United, West Bromwich Albion and Halifax Town midfielder Peter Butler dies aged 60.",
@@ -7379,7 +7379,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_334",
+      "id": "live_news_335",
       "teamId": "west_ham",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7389,7 +7389,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_336",
+      "id": "live_news_337",
       "teamId": "west_ham",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7399,7 +7399,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_337",
+      "id": "live_news_338",
       "teamId": "west_ham",
       "headline": "I see a team, not individuals - Parker",
       "summary": "West Ham head coach Scott Parker believes his side are finding their \"togetherness\" after back-to-back wins propel them into the play-off places.",
@@ -7409,7 +7409,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_348",
+      "id": "live_news_349",
       "teamId": "wolves",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7419,7 +7419,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_349",
+      "id": "live_news_350",
       "teamId": "wolves",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7429,7 +7429,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_350",
+      "id": "live_news_351",
       "teamId": "swansea",
       "headline": "Pick of the stats: Wolves v Swansea City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Wolves and Swansea City on Boxing Day.",
@@ -7439,7 +7439,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_353",
+      "id": "live_news_354",
       "teamId": "wolves",
       "headline": "Rays of hope in difficult times - what to look out for in the EFL",
       "summary": "Here are five things to look out for across the EFL, including Norwich's show of support for Philippe Clement.",
@@ -7449,7 +7449,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_354",
+      "id": "live_news_355",
       "teamId": "wolves",
       "headline": "Peixoto challenges 'joyful' Lopez to get even better",
       "summary": "BBC Radio WM's Mike Taylor analyses Fer Lopez's positive character and Cesar Peixoto's challenge for him to improve further.",
