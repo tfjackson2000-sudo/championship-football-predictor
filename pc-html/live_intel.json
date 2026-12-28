@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-27T21:52:11Z",
+  "generatedIso": "2026-12-28T04:42:31Z",
   "season": "2026/27",
   "currentRound": 24,
   "pointDeductions": {
@@ -4307,7 +4307,7 @@
         "homeWinOdds": 1.8,
         "drawOdds": 3.7,
         "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4324,7 +4324,7 @@
         "homeWinOdds": 1.38,
         "drawOdds": 5.5,
         "awayWinOdds": 7.0,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4341,7 +4341,7 @@
         "homeWinOdds": 3.15,
         "drawOdds": 3.4,
         "awayWinOdds": 2.3,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4358,7 +4358,7 @@
         "homeWinOdds": 2.3,
         "drawOdds": 3.45,
         "awayWinOdds": 3.1,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4375,7 +4375,7 @@
         "homeWinOdds": 1.51,
         "drawOdds": 4.6,
         "awayWinOdds": 6.0,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4392,7 +4392,7 @@
         "homeWinOdds": 3.3,
         "drawOdds": 3.4,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4409,7 +4409,7 @@
         "homeWinOdds": 2.1,
         "drawOdds": 3.4,
         "awayWinOdds": 3.65,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4423,10 +4423,10 @@
       "awayTeamId": "preston",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.36,
-        "drawOdds": 5.0,
+        "homeWinOdds": 1.38,
+        "drawOdds": 4.9,
         "awayWinOdds": 8.5,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4443,7 +4443,7 @@
         "homeWinOdds": 2.25,
         "drawOdds": 3.6,
         "awayWinOdds": 3.05,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4460,7 +4460,7 @@
         "homeWinOdds": 6.0,
         "drawOdds": 4.5,
         "awayWinOdds": 1.5,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4477,7 +4477,7 @@
         "homeWinOdds": 1.87,
         "drawOdds": 4.1,
         "awayWinOdds": 3.7,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4494,7 +4494,7 @@
         "homeWinOdds": 2.65,
         "drawOdds": 3.8,
         "awayWinOdds": 2.45,
-        "updatedIso": "2026-12-27T21:52:11Z"
+        "updatedIso": "2026-12-28T04:42:31Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -6437,7 +6437,597 @@
   ],
   "injuries": [
     {
-      "id": "auto_inj_birmingham_0",
+      "id": "tm_inj_preston_0",
+      "teamId": "preston",
+      "playerName": "Ali McCann",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Fitness \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_1",
+      "teamId": "middlesbrough",
+      "playerName": "Will Lankshear",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Hamstring injury \u2022 Value \u20ac28.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_bristol_city_2",
+      "teamId": "bristol_city",
+      "playerName": "Lorent Tolaj",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "unknown injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_3",
+      "teamId": "wrexham",
+      "playerName": "Callum O'Hare",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Ankle surgery \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_4",
+      "teamId": "norwich",
+      "playerName": "Oscar Schwartau",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Hamstring injury \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_cardiff_5",
+      "teamId": "cardiff",
+      "playerName": "Isaak Davies",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Muscle injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_6",
+      "teamId": "blackburn",
+      "playerName": "Mathias J\u00f8rgensen",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Muscle injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_7",
+      "teamId": "swansea",
+      "playerName": "Adam Idah",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Injury to the ankle \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_8",
+      "teamId": "wrexham",
+      "playerName": "Ben Sheaf",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Muscle injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_9",
+      "teamId": "derby",
+      "playerName": "Henrik Meister",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Shoulder injury \u2022 Value \u20ac3.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_qpr_10",
+      "teamId": "qpr",
+      "playerName": "Jimmy Dunne",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Injury to the ankle \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_11",
+      "teamId": "blackburn",
+      "playerName": "Bal\u00e1zs T\u00f3th",
+      "position": "GK",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Broken arm \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_12",
+      "teamId": "southampton",
+      "playerName": "Keven Schlotterbeck",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Shoulder injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_13",
+      "teamId": "wrexham",
+      "playerName": "Sam Smith",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Knee surgery \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_14",
+      "teamId": "preston",
+      "playerName": "Johnny Kenny",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Knee injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_15",
+      "teamId": "burnley",
+      "playerName": "Dastan Satpaev",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_16",
+      "teamId": "derby",
+      "playerName": "Joe Ward",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Inflammation of the nerve roots in the back \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_17",
+      "teamId": "southampton",
+      "playerName": "Caspar Jander",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Muscle injury \u2022 Value \u20ac16.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_18",
+      "teamId": "norwich",
+      "playerName": "Pelle Mattsson",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Thigh problems \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_19",
+      "teamId": "burnley",
+      "playerName": "Jacob Bruun Larsen",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "fatigue fracture \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wolves_20",
+      "teamId": "wolves",
+      "playerName": "Ghislain Konan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "unknown injury \u2022 Value \u20ac2.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_21",
+      "teamId": "southampton",
+      "playerName": "Cyle Larin",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac3.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_22",
+      "teamId": "derby",
+      "playerName": "Sondre Lang\u00e5s",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Groin surgery \u2022 Value \u20ac6.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_23",
+      "teamId": "preston",
+      "playerName": "Liam Gibbs",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Muscle injury \u2022 Value \u20ac1.30M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_24",
+      "teamId": "preston",
+      "playerName": "Harry Clarke",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "unknown injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_25",
+      "teamId": "middlesbrough",
+      "playerName": "Rokas Pukstas",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_26",
+      "teamId": "norwich",
+      "playerName": "Mohamed Tour\u00e9",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Shoulder injury \u2022 Value \u20ac15.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_charlton_27",
+      "teamId": "charlton",
+      "playerName": "Zach Mitchell",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee surgery \u2022 Value \u20ac250.0K",
+      "expectedReturn": "30/06/2027"
+    },
+    {
+      "id": "tm_inj_derby_28",
+      "teamId": "derby",
+      "playerName": "Charlie Taylor",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac800.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_29",
+      "teamId": "norwich",
+      "playerName": "Papa Amadou Diallo",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac3.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_30",
+      "teamId": "middlesbrough",
+      "playerName": "Alfie Jones",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Calf injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_31",
+      "teamId": "swansea",
+      "playerName": "Josh Key",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring muscle injury \u2022 Value \u20ac1.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_32",
+      "teamId": "burnley",
+      "playerName": "Hannibal",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Hamstring injury \u2022 Value \u20ac13.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_33",
+      "teamId": "derby",
+      "playerName": "Craig Forsyth",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee injury \u2022 Value \u20ac50.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_sheffield_utd_34",
+      "teamId": "sheffield_utd",
+      "playerName": "Femi Seriki",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Knee injury \u2022 Value \u20ac4.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_35",
+      "teamId": "burnley",
+      "playerName": "Bashir Humphreys",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Knee injury \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_lincoln_36",
+      "teamId": "lincoln",
+      "playerName": "Tendayi Darikwa",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Cruciate ligament tear \u2022 Value \u20ac150.0K",
+      "expectedReturn": "30/06/2027"
+    },
+    {
+      "id": "tm_inj_millwall_37",
+      "teamId": "millwall",
+      "playerName": "Ryan Leonard",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "unknown injury \u2022 Value \u20ac200.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_watford_38",
+      "teamId": "watford",
+      "playerName": "Kwadwo Baah",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Hamstring injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_39",
+      "teamId": "swansea",
+      "playerName": "Cameron Burgess",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_millwall_40",
+      "teamId": "millwall",
+      "playerName": "Tristan Crama",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Ankle injury \u2022 Value \u20ac10.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_41",
+      "teamId": "derby",
+      "playerName": "Matt Clarke",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Calf injury \u2022 Value \u20ac1.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_portsmouth_42",
+      "teamId": "portsmouth",
+      "playerName": "Franco Umeh",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Tendon irritation \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_43",
+      "teamId": "norwich",
+      "playerName": "Ali Ahmed",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Cruciate ligament tear \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_44",
+      "teamId": "birmingham",
+      "playerName": "Taylor Gardner-Hickman",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Hamstring muscle injury \u2022 Value \u20ac1.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_cardiff_45",
+      "teamId": "cardiff",
+      "playerName": "Dylan Lawlor",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Knee injury \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_46",
+      "teamId": "birmingham",
+      "playerName": "Marc Leonard",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac1.70M",
+      "expectedReturn": "31/12/2026"
+    },
+    {
+      "id": "tm_inj_derby_47",
+      "teamId": "derby",
+      "playerName": "Derry Murkin",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac1.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_48",
+      "teamId": "derby",
+      "playerName": "Patrick Agyemang",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac8.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_charlton_49",
+      "teamId": "charlton",
+      "playerName": "Micah Mbick",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee injury \u2022 Value \u20ac400.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_west_brom_50",
+      "teamId": "west_brom",
+      "playerName": "Mikey Johnston",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "fatigue fracture \u2022 Value \u20ac3.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_51",
+      "teamId": "wrexham",
+      "playerName": "Sebastian Revan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Hamstring injury \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_watford_52",
+      "teamId": "watford",
+      "playerName": "Daniel Bachmann",
+      "position": "GK",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "unknown injury \u2022 Value \u20ac300.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_stoke_53",
+      "teamId": "stoke",
+      "playerName": "Junior Tchamadeu",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Knee injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_54",
+      "teamId": "blackburn",
+      "playerName": "Augustus Kargbo",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac800.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_55",
+      "teamId": "birmingham",
+      "playerName": "Max Bird",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Calf injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_bristol_city_56",
+      "teamId": "bristol_city",
+      "playerName": "Cameron Pring",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Ankle injury \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_57",
+      "teamId": "birmingham",
+      "playerName": "Lee Buchanan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Cruciate ligament injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_sheffield_utd_58",
+      "teamId": "sheffield_utd",
+      "playerName": "Jamie Shackleton",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Foot injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "auto_inj_birmingham_59",
       "teamId": "birmingham",
       "playerName": "Beadle",
       "position": "GK",
@@ -6447,7 +7037,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_blackburn_1",
+      "id": "auto_inj_blackburn_60",
       "teamId": "blackburn",
       "playerName": "Miller",
       "position": "DEF",
@@ -6457,27 +7047,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_derby_2",
-      "teamId": "derby",
-      "playerName": "Agyemang",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Agyemang out for up to eight weeks with knee injury",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_middlesbrough_3",
-      "teamId": "middlesbrough",
-      "playerName": "Lankshear",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Middlesbrough's Lankshear set to miss festive period",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_portsmouth_4",
+      "id": "auto_inj_portsmouth_61",
       "teamId": "portsmouth",
       "playerName": "Murphy",
       "position": "FWD",
@@ -6487,17 +7057,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_5",
-      "teamId": "qpr",
-      "playerName": "Dunne",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 9,
-      "reason": "QPR captain Dunne has ankle surgery",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_qpr_6",
+      "id": "auto_inj_qpr_62",
       "teamId": "qpr",
       "playerName": "Stephan",
       "position": "FWD",
@@ -6507,7 +7067,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_southampton_7",
+      "id": "auto_inj_southampton_63",
       "teamId": "southampton",
       "playerName": "Welington",
       "position": "DEF",
@@ -6517,7 +7077,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_west_brom_8",
+      "id": "auto_inj_west_brom_64",
       "teamId": "west_brom",
       "playerName": "Townsend",
       "position": "DEF",
@@ -6527,7 +7087,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_middlesbrough_9",
+      "id": "auto_inj_middlesbrough_65",
       "teamId": "middlesbrough",
       "playerName": "Sebastian Berhalter",
       "position": "FWD",
