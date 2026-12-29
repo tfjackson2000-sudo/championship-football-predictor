@@ -1,35 +1,35 @@
 {
-  "generatedIso": "2026-12-29T14:30:25Z",
+  "generatedIso": "2026-12-29T23:03:41Z",
   "season": "2026/27",
-  "currentRound": 24,
+  "currentRound": 25,
   "pointDeductions": {
     "southampton": 4
   },
   "eloRatings": {
-    "middlesbrough": 1605,
-    "wolves": 1590,
-    "west_brom": 1590,
-    "stoke": 1572,
-    "birmingham": 1564,
-    "swansea": 1537,
-    "west_ham": 1544,
-    "southampton": 1562,
-    "sheffield_utd": 1532,
-    "wrexham": 1524,
-    "norwich": 1524,
-    "qpr": 1515,
-    "bolton": 1500,
-    "portsmouth": 1488,
-    "blackburn": 1476,
-    "cardiff": 1474,
-    "charlton": 1465,
-    "millwall": 1464,
-    "lincoln": 1418,
-    "watford": 1410,
-    "derby": 1403,
-    "bristol_city": 1397,
-    "burnley": 1389,
-    "preston": 1380
+    "middlesbrough": 1612,
+    "stoke": 1582,
+    "wolves": 1584,
+    "west_brom": 1569,
+    "birmingham": 1552,
+    "west_ham": 1556,
+    "swansea": 1533,
+    "norwich": 1534,
+    "sheffield_utd": 1528,
+    "southampton": 1547,
+    "wrexham": 1514,
+    "qpr": 1512,
+    "bolton": 1491,
+    "blackburn": 1488,
+    "cardiff": 1486,
+    "millwall": 1477,
+    "portsmouth": 1477,
+    "charlton": 1457,
+    "watford": 1412,
+    "lincoln": 1412,
+    "derby": 1405,
+    "burnley": 1405,
+    "bristol_city": 1388,
+    "preston": 1403
   },
   "managers": {
     "birmingham": {
@@ -164,10 +164,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 21.5,
-      "weatherRainMm": 1.4,
-      "weatherWindKmh": 19.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -179,10 +176,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 18.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -194,10 +188,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 15.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -209,10 +200,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 21.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 15.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -224,10 +212,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 23.8,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 12.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -239,10 +224,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -254,10 +236,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 19.1,
-      "weatherRainMm": 1.5,
-      "weatherWindKmh": 15.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -269,10 +248,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 24.3,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 21.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-15",
@@ -284,10 +260,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-16",
@@ -299,10 +272,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 14.2,
-      "weatherRainMm": 11.4,
-      "weatherWindKmh": 12.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-16",
@@ -314,10 +284,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 20.4,
-      "weatherRainMm": 2.4,
-      "weatherWindKmh": 11.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-17",
@@ -329,10 +296,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 20.1,
-      "weatherRainMm": 2.2,
-      "weatherWindKmh": 21.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -344,10 +308,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -359,10 +320,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 12.9,
-      "weatherRainMm": 0.5,
-      "weatherWindKmh": 15.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -374,10 +332,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.1,
-      "weatherRainMm": 1.6,
-      "weatherWindKmh": 11.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -389,10 +344,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.5,
-      "weatherRainMm": 0.2,
-      "weatherWindKmh": 13.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -404,10 +356,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.5,
-      "weatherRainMm": 3.1,
-      "weatherWindKmh": 12.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -419,10 +368,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.9,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 11.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -434,10 +380,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.8,
-      "weatherRainMm": 2.8,
-      "weatherWindKmh": 11.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -449,10 +392,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 12.8,
-      "weatherRainMm": 1.0,
-      "weatherWindKmh": 14.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -464,10 +404,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -479,10 +416,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-22",
@@ -494,10 +428,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.2,
-      "weatherRainMm": 2.3,
-      "weatherWindKmh": 18.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-23",
@@ -509,10 +440,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-28",
@@ -524,10 +452,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.0,
-      "weatherRainMm": 1.0,
-      "weatherWindKmh": 15.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -539,10 +464,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 15.7,
-      "weatherRainMm": 5.6,
-      "weatherWindKmh": 13.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -554,10 +476,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 15.1,
-      "weatherRainMm": 9.3,
-      "weatherWindKmh": 12.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -569,10 +488,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 17.9,
-      "weatherRainMm": 17.2,
-      "weatherWindKmh": 27.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -584,10 +500,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 17.5,
-      "weatherRainMm": 10.4,
-      "weatherWindKmh": 22.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -599,10 +512,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 17.7,
-      "weatherRainMm": 23.4,
-      "weatherWindKmh": 23.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -614,10 +524,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 18.3,
-      "weatherRainMm": 8.0,
-      "weatherWindKmh": 19.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -629,10 +536,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 5,
-      "weatherTag": "WET",
-      "weatherTempC": 15.9,
-      "weatherRainMm": 7.9,
-      "weatherWindKmh": 16.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -644,10 +548,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.5,
-      "weatherRainMm": 1.3,
-      "weatherWindKmh": 13.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -659,10 +560,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 8,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 17.9,
-      "weatherRainMm": 12.6,
-      "weatherWindKmh": 29.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -674,10 +572,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 15.9,
-      "weatherRainMm": 7.9,
-      "weatherWindKmh": 16.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-08-29",
@@ -689,10 +584,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 17.1,
-      "weatherRainMm": 11.9,
-      "weatherWindKmh": 21.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -704,10 +596,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 15.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -719,10 +608,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.5,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 19.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -734,10 +620,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 18.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -749,10 +632,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.9,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 23.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -764,10 +644,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.6,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 20.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -779,10 +656,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.6,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 20.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -794,10 +668,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.5,
-      "weatherRainMm": 1.0,
-      "weatherWindKmh": 17.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-01",
@@ -809,10 +680,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-02",
@@ -824,10 +692,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 15.5,
-      "weatherRainMm": 4.2,
-      "weatherWindKmh": 21.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-02",
@@ -839,10 +704,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.8,
-      "weatherRainMm": 0.7,
-      "weatherWindKmh": 21.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-02",
@@ -854,10 +716,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 16.0,
-      "weatherRainMm": 4.1,
-      "weatherWindKmh": 19.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-02",
@@ -869,10 +728,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 18.0,
-      "weatherRainMm": 0.6,
-      "weatherWindKmh": 21.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -884,10 +740,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.6,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 24.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -899,10 +752,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -914,10 +764,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.7,
-      "weatherRainMm": 1.4,
-      "weatherWindKmh": 27.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -929,10 +776,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -944,10 +788,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 19.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -959,10 +800,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -974,10 +812,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 20.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -989,10 +824,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -1004,10 +836,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 18.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -1019,10 +848,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-05",
@@ -1034,10 +860,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 14.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-06",
@@ -1049,10 +872,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.8,
-      "weatherRainMm": 2.5,
-      "weatherWindKmh": 16.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-08",
@@ -1064,10 +884,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 13.0,
-      "weatherRainMm": 11.4,
-      "weatherWindKmh": 25.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-08",
@@ -1079,10 +896,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 5,
-      "weatherTag": "WET",
-      "weatherTempC": 13.0,
-      "weatherRainMm": 8.5,
-      "weatherWindKmh": 27.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-08",
@@ -1094,10 +908,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.7,
-      "weatherRainMm": 2.7,
-      "weatherWindKmh": 23.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-08",
@@ -1109,10 +920,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 14.7,
-      "weatherRainMm": 11.3,
-      "weatherWindKmh": 22.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-08",
@@ -1124,10 +932,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 14.7,
-      "weatherRainMm": 16.4,
-      "weatherWindKmh": 16.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-08",
@@ -1139,10 +944,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 15.1,
-      "weatherRainMm": 19.0,
-      "weatherWindKmh": 21.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-09",
@@ -1154,10 +956,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.2,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 24.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-09",
@@ -1169,10 +968,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 13.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-09",
@@ -1184,10 +980,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.9,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 20.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-11",
@@ -1199,10 +992,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 9,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 18.0,
-      "weatherRainMm": 3.3,
-      "weatherWindKmh": 14.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1214,10 +1004,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.9,
-      "weatherRainMm": 3.8,
-      "weatherWindKmh": 24.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1229,10 +1016,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 14.5,
-      "weatherRainMm": 6.3,
-      "weatherWindKmh": 29.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1244,10 +1028,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 14.4,
-      "weatherRainMm": 5.4,
-      "weatherWindKmh": 25.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1259,10 +1040,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 19.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1274,10 +1052,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 16.9,
-      "weatherRainMm": 11.8,
-      "weatherWindKmh": 27.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1289,10 +1064,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 18.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1304,10 +1076,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 15.0,
-      "weatherRainMm": 5.2,
-      "weatherWindKmh": 26.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1319,10 +1088,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.8,
-      "weatherRainMm": 0.7,
-      "weatherWindKmh": 25.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1334,10 +1100,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 15.9,
-      "weatherRainMm": 7.7,
-      "weatherWindKmh": 24.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-12",
@@ -1349,10 +1112,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 22.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-13",
@@ -1364,10 +1124,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 18.4,
-      "weatherRainMm": 2.4,
-      "weatherWindKmh": 9.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-15",
@@ -1379,10 +1136,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.2,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 22.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-15",
@@ -1394,10 +1148,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 17.5,
-      "weatherRainMm": 4.4,
-      "weatherWindKmh": 25.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-18",
@@ -1409,10 +1160,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.4,
-      "weatherRainMm": 1.0,
-      "weatherWindKmh": 26.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1424,10 +1172,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.5,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 26.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1439,10 +1184,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WINDY",
-      "weatherTempC": 18.4,
-      "weatherRainMm": 0.5,
-      "weatherWindKmh": 32.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1454,10 +1196,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.2,
-      "weatherRainMm": 2.8,
-      "weatherWindKmh": 31.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1469,10 +1208,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 17.3,
-      "weatherRainMm": 6.2,
-      "weatherWindKmh": 29.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1484,10 +1220,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 18.2,
-      "weatherRainMm": 1.4,
-      "weatherWindKmh": 31.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1499,10 +1232,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 19.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 23.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1514,10 +1244,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 19.1,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 23.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1529,10 +1256,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.3,
-      "weatherRainMm": 1.3,
-      "weatherWindKmh": 30.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-19",
@@ -1544,10 +1268,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.7,
-      "weatherRainMm": 1.8,
-      "weatherWindKmh": 23.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-20",
@@ -1559,10 +1280,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 6,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 24.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-09-20",
@@ -1574,10 +1292,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.5,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-09",
@@ -1589,10 +1304,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.5,
-      "weatherRainMm": 1.0,
-      "weatherWindKmh": 26.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1604,10 +1316,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.0,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 23.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1619,10 +1328,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 9.6,
-      "weatherRainMm": 6.2,
-      "weatherWindKmh": 30.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1634,10 +1340,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 9.9,
-      "weatherRainMm": 5.3,
-      "weatherWindKmh": 32.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1649,10 +1352,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 11.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 20.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1664,10 +1364,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 6,
-      "weatherTag": "DRY",
-      "weatherTempC": 11.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 23.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1679,10 +1376,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.4,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 26.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1694,10 +1388,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.7,
-      "weatherRainMm": 1.2,
-      "weatherWindKmh": 24.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1709,10 +1400,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.6,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 25.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1724,10 +1412,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 10.9,
-      "weatherRainMm": 4.4,
-      "weatherWindKmh": 29.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-10",
@@ -1739,10 +1424,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 11.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 26.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-11",
@@ -1754,10 +1436,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 12.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 15.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1769,10 +1448,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 15.3,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 24.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1784,10 +1460,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 16.4,
-      "weatherRainMm": 1.9,
-      "weatherWindKmh": 28.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1799,10 +1472,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.9,
-      "weatherRainMm": 0.5,
-      "weatherWindKmh": 25.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1814,10 +1484,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 13.7,
-      "weatherRainMm": 5.8,
-      "weatherWindKmh": 31.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1829,10 +1496,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 8,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WINDY",
-      "weatherTempC": 15.8,
-      "weatherRainMm": 3.4,
-      "weatherWindKmh": 33.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1844,10 +1508,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.6,
-      "weatherRainMm": 1.2,
-      "weatherWindKmh": 27.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1859,10 +1520,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 17.2,
-      "weatherRainMm": 0.8,
-      "weatherWindKmh": 21.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-13",
@@ -1874,10 +1532,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.9,
-      "weatherRainMm": 2.6,
-      "weatherWindKmh": 27.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-14",
@@ -1889,10 +1544,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.0,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 16.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-14",
@@ -1904,10 +1556,7 @@
       "awayGoals": 6,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 8,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 23.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-14",
@@ -1919,10 +1568,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 13.1,
-      "weatherRainMm": 0.2,
-      "weatherWindKmh": 22.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-14",
@@ -1934,10 +1580,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 14.6,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 18.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-16",
@@ -1949,10 +1592,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 2.9,
-      "weatherWindKmh": 17.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -1964,10 +1604,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.6,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -1979,10 +1616,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 14.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -1994,10 +1628,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 20.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2009,10 +1640,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 17.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2024,10 +1652,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.2,
-      "weatherWindKmh": 19.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2039,10 +1664,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 21.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2054,10 +1676,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 18.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2069,10 +1688,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.9,
-      "weatherRainMm": 0.2,
-      "weatherWindKmh": 17.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2084,10 +1700,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.9,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 24.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2099,10 +1712,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-17",
@@ -2114,10 +1724,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-20",
@@ -2129,10 +1736,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 9.9,
-      "weatherRainMm": 12.9,
-      "weatherWindKmh": 12.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-23",
@@ -2144,10 +1748,7 @@
       "awayGoals": 5,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 7,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 7.8,
-      "weatherRainMm": 17.8,
-      "weatherWindKmh": 38.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2159,10 +1760,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 11.1,
-      "weatherRainMm": 35.4,
-      "weatherWindKmh": 40.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2174,10 +1772,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 8.3,
-      "weatherRainMm": 22.7,
-      "weatherWindKmh": 46.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2189,10 +1784,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 8.4,
-      "weatherRainMm": 13.7,
-      "weatherWindKmh": 34.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2204,10 +1796,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 9.3,
-      "weatherRainMm": 10.3,
-      "weatherWindKmh": 33.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2219,10 +1808,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 10.7,
-      "weatherRainMm": 16.0,
-      "weatherWindKmh": 31.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2234,10 +1820,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 9.0,
-      "weatherRainMm": 14.2,
-      "weatherWindKmh": 34.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2249,10 +1832,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 12.0,
-      "weatherRainMm": 21.8,
-      "weatherWindKmh": 47.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2264,10 +1844,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 9.3,
-      "weatherRainMm": 22.5,
-      "weatherWindKmh": 44.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2279,10 +1856,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 8,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 10.6,
-      "weatherRainMm": 16.1,
-      "weatherWindKmh": 30.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2294,10 +1868,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 5,
-      "weatherTag": "WET",
-      "weatherTempC": 10.5,
-      "weatherRainMm": 17.3,
-      "weatherWindKmh": 29.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-24",
@@ -2309,10 +1880,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 8.8,
-      "weatherRainMm": 11.0,
-      "weatherWindKmh": 36.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-30",
@@ -2324,10 +1892,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2339,10 +1904,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 9.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2354,10 +1916,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2369,10 +1928,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 14.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2384,10 +1940,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 8.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2399,10 +1952,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2414,10 +1964,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.6,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 13.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2429,10 +1976,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2444,10 +1988,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2459,10 +2000,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 13.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2474,10 +2012,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-10-31",
@@ -2489,10 +2024,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2504,10 +2036,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.0,
-      "weatherRainMm": 0.8,
-      "weatherWindKmh": 18.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2519,10 +2048,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 18.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2534,10 +2060,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.8,
-      "weatherRainMm": 0.7,
-      "weatherWindKmh": 19.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2549,10 +2072,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.8,
-      "weatherRainMm": 0.5,
-      "weatherWindKmh": 19.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2564,10 +2084,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 6,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.8,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 21.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2579,10 +2096,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.0,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 22.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2594,10 +2108,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.7,
-      "weatherRainMm": 0.2,
-      "weatherWindKmh": 27.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2609,10 +2120,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-03",
@@ -2624,10 +2132,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.9,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 18.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-04",
@@ -2639,10 +2144,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 27.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-04",
@@ -2654,10 +2156,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 28.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-04",
@@ -2669,10 +2168,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.1,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 21.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-06",
@@ -2684,10 +2180,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.7,
-      "weatherRainMm": 1.6,
-      "weatherWindKmh": 9.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2699,10 +2192,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.6,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 4.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2714,10 +2204,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.6,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 5.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2729,10 +2216,7 @@
       "awayGoals": 5,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 7,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.3,
-      "weatherRainMm": 1.6,
-      "weatherWindKmh": 9.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2744,10 +2228,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 8,
       "awayShotsOnTarget": 6,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.4,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 10.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2759,10 +2240,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 2.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2774,10 +2252,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 3.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2789,10 +2264,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 6.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2804,10 +2276,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.5,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 5.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2819,10 +2288,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.8,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 9.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2834,10 +2300,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.8,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 5.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-07",
@@ -2849,10 +2312,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.1,
-      "weatherRainMm": 0.5,
-      "weatherWindKmh": 6.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2864,10 +2324,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 2.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 21.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2879,10 +2336,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 2.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 20.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2894,10 +2348,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 0.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 9.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2909,10 +2360,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 10.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2924,10 +2372,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2939,10 +2384,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.9,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2954,10 +2396,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 1.5,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2969,10 +2408,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 5.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 9.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2984,10 +2420,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -2999,10 +2432,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 1.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 6.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-21",
@@ -3014,10 +2444,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.5,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 24.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-22",
@@ -3029,10 +2456,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "COLD",
-      "weatherTempC": 2.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 23.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3044,10 +2468,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.6,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 23.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3059,10 +2480,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 6,
-      "weatherTag": "WET",
-      "weatherTempC": 9.1,
-      "weatherRainMm": 4.8,
-      "weatherWindKmh": 23.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3074,10 +2492,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 13.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3089,10 +2504,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.7,
-      "weatherRainMm": 2.3,
-      "weatherWindKmh": 21.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3104,10 +2516,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.0,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 14.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3119,10 +2528,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 23.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3134,10 +2540,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 1.7,
-      "weatherWindKmh": 24.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-24",
@@ -3149,10 +2552,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.0,
-      "weatherRainMm": 1.6,
-      "weatherWindKmh": 15.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-25",
@@ -3164,10 +2564,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 22.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-25",
@@ -3179,10 +2576,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 18.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-25",
@@ -3194,10 +2588,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 19.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-25",
@@ -3209,10 +2600,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 3.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 21.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-27",
@@ -3224,10 +2612,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.2,
-      "weatherRainMm": 3.2,
-      "weatherWindKmh": 18.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3239,10 +2624,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 6,
-      "weatherTag": "WET",
-      "weatherTempC": 7.0,
-      "weatherRainMm": 11.4,
-      "weatherWindKmh": 28.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3254,10 +2636,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 6.0,
-      "weatherRainMm": 14.5,
-      "weatherWindKmh": 31.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3269,10 +2648,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 7.0,
-      "weatherRainMm": 12.5,
-      "weatherWindKmh": 27.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3284,10 +2660,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 7.1,
-      "weatherRainMm": 6.1,
-      "weatherWindKmh": 24.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3299,10 +2672,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 6.2,
-      "weatherRainMm": 9.7,
-      "weatherWindKmh": 27.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3314,10 +2684,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 5.2,
-      "weatherRainMm": 14.4,
-      "weatherWindKmh": 28.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3329,10 +2696,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 6.5,
-      "weatherRainMm": 10.1,
-      "weatherWindKmh": 31.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3344,10 +2708,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 7.3,
-      "weatherRainMm": 14.2,
-      "weatherWindKmh": 28.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3359,10 +2720,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 7.4,
-      "weatherRainMm": 7.5,
-      "weatherWindKmh": 22.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-28",
@@ -3374,10 +2732,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 6.8,
-      "weatherRainMm": 7.1,
-      "weatherWindKmh": 22.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-11-29",
@@ -3389,10 +2744,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 9.0,
-      "weatherRainMm": 4.2,
-      "weatherWindKmh": 20.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-04",
@@ -3404,10 +2756,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.2,
-      "weatherRainMm": 1.3,
-      "weatherWindKmh": 10.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3419,10 +2768,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 8.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3434,10 +2780,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 17.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3449,10 +2792,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 6,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.8,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 14.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3464,10 +2804,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.4,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 9.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3479,10 +2816,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.8,
-      "weatherRainMm": 0.2,
-      "weatherWindKmh": 18.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3494,10 +2828,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 8.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3509,10 +2840,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 11.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3524,10 +2852,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 12.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3539,10 +2864,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.2,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 16.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-05",
@@ -3554,10 +2876,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.2,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 17.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-06",
@@ -3569,10 +2888,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.2,
-      "weatherRainMm": 0.7,
-      "weatherWindKmh": 18.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3584,10 +2900,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 5,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.0,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 16.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3599,10 +2912,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.4,
-      "weatherRainMm": 3.4,
-      "weatherWindKmh": 27.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3614,10 +2924,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.4,
-      "weatherRainMm": 0.8,
-      "weatherWindKmh": 16.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3629,10 +2936,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.5,
-      "weatherRainMm": 1.3,
-      "weatherWindKmh": 15.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3644,10 +2948,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.9,
-      "weatherRainMm": 0.9,
-      "weatherWindKmh": 21.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3659,10 +2960,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.1,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 11.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3674,10 +2972,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.2,
-      "weatherRainMm": 0.4,
-      "weatherWindKmh": 11.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-08",
@@ -3689,10 +2984,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 7.0,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 11.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-09",
@@ -3704,10 +2996,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.7,
-      "weatherRainMm": 3.1,
-      "weatherWindKmh": 23.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-09",
@@ -3719,10 +3008,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 11.3,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 18.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-09",
@@ -3734,10 +3020,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY",
-      "weatherTempC": 11.3,
-      "weatherRainMm": 0.5,
-      "weatherWindKmh": 24.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-09",
@@ -3749,10 +3032,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.5,
-      "weatherRainMm": 3.3,
-      "weatherWindKmh": 23.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-11",
@@ -3764,10 +3044,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 2.4,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 8.1
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3779,10 +3056,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.5,
-      "weatherRainMm": 0.1,
-      "weatherWindKmh": 20.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3794,10 +3068,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 4.1,
-      "weatherRainMm": 6.4,
-      "weatherWindKmh": 26.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3809,10 +3080,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.6,
-      "weatherRainMm": 0.8,
-      "weatherWindKmh": 17.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3824,10 +3092,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.2,
-      "weatherRainMm": 3.6,
-      "weatherWindKmh": 20.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3839,10 +3104,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 9.4,
-      "weatherRainMm": 3.8,
-      "weatherWindKmh": 24.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3854,10 +3116,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 5.0,
-      "weatherRainMm": 0.3,
-      "weatherWindKmh": 17.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3869,10 +3128,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 5,
-      "weatherTag": "WET",
-      "weatherTempC": 4.4,
-      "weatherRainMm": 4.8,
-      "weatherWindKmh": 29.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3884,10 +3140,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "COLD",
-      "weatherTempC": 6.0,
-      "weatherRainMm": 3.7,
-      "weatherWindKmh": 19.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3899,10 +3152,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "COLD",
-      "weatherTempC": 4.7,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 17.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-12",
@@ -3914,10 +3164,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 5.1,
-      "weatherRainMm": 4.2,
-      "weatherWindKmh": 24.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-13",
@@ -3929,10 +3176,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY",
-      "weatherTempC": 8.1,
-      "weatherRainMm": 0.0,
-      "weatherWindKmh": 22.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-18",
@@ -3944,10 +3188,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 7.3,
-      "weatherRainMm": 8.6,
-      "weatherWindKmh": 23.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -3959,10 +3200,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 6.3,
-      "weatherRainMm": 4.2,
-      "weatherWindKmh": 28.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -3974,10 +3212,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 8.0,
-      "weatherRainMm": 15.9,
-      "weatherWindKmh": 33.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -3989,10 +3224,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 7.4,
-      "weatherRainMm": 9.4,
-      "weatherWindKmh": 27.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4004,10 +3236,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 6,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 7.7,
-      "weatherRainMm": 7.3,
-      "weatherWindKmh": 34.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4019,10 +3248,7 @@
       "awayGoals": 3,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 5,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 6.0,
-      "weatherRainMm": 9.2,
-      "weatherWindKmh": 31.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4034,10 +3260,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 8.4,
-      "weatherRainMm": 8.6,
-      "weatherWindKmh": 24.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4049,10 +3272,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 6.7,
-      "weatherRainMm": 3.0,
-      "weatherWindKmh": 25.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4064,10 +3284,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 6.7,
-      "weatherRainMm": 4.8,
-      "weatherWindKmh": 23.0
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4079,10 +3296,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 7.8,
-      "weatherRainMm": 7.1,
-      "weatherWindKmh": 31.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4094,10 +3308,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 7.7,
-      "weatherRainMm": 13.1,
-      "weatherWindKmh": 32.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-19",
@@ -4109,10 +3320,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 5.8,
-      "weatherRainMm": 6.7,
-      "weatherWindKmh": 32.7
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4124,10 +3332,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 8.5,
-      "weatherRainMm": 18.6,
-      "weatherWindKmh": 29.5
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4139,10 +3344,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 8.5,
-      "weatherRainMm": 15.0,
-      "weatherWindKmh": 29.3
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4154,10 +3356,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.4,
-      "weatherRainMm": 3.8,
-      "weatherWindKmh": 28.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4169,10 +3368,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET_WINDY",
-      "weatherTempC": 9.5,
-      "weatherRainMm": 7.4,
-      "weatherWindKmh": 36.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4184,10 +3380,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.5,
-      "weatherRainMm": 3.6,
-      "weatherWindKmh": 26.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4199,10 +3392,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "WET",
-      "weatherTempC": 9.2,
-      "weatherRainMm": 19.2,
-      "weatherWindKmh": 25.6
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4214,10 +3404,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 9.9,
-      "weatherRainMm": 5.5,
-      "weatherWindKmh": 34.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4229,10 +3416,7 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "WET",
-      "weatherTempC": 9.3,
-      "weatherRainMm": 7.5,
-      "weatherWindKmh": 29.4
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4244,10 +3428,7 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY",
-      "weatherTempC": 10.4,
-      "weatherRainMm": 3.8,
-      "weatherWindKmh": 27.9
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4259,10 +3440,7 @@
       "awayGoals": 4,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 6,
-      "weatherTag": "WET",
-      "weatherTempC": 10.3,
-      "weatherRainMm": 4.3,
-      "weatherWindKmh": 40.2
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4274,10 +3452,7 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 8.5,
-      "weatherRainMm": 7.2,
-      "weatherWindKmh": 27.8
+      "weatherTag": "DRY"
     },
     {
       "dateIso": "2026-12-26",
@@ -4289,303 +3464,288 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 4,
-      "weatherTag": "WET",
-      "weatherTempC": 8.6,
-      "weatherRainMm": 6.2,
-      "weatherWindKmh": 28.2
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "birmingham",
+      "awayTeamId": "cardiff",
+      "homeGoals": 3,
+      "awayGoals": 4,
+      "homeShotsOnTarget": 6,
+      "awayShotsOnTarget": 6,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "wrexham",
+      "awayTeamId": "blackburn",
+      "homeGoals": 0,
+      "awayGoals": 1,
+      "homeShotsOnTarget": 3,
+      "awayShotsOnTarget": 3,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "middlesbrough",
+      "awayTeamId": "bolton",
+      "homeGoals": 3,
+      "awayGoals": 2,
+      "homeShotsOnTarget": 6,
+      "awayShotsOnTarget": 4,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "bristol_city",
+      "awayTeamId": "stoke",
+      "homeGoals": 0,
+      "awayGoals": 3,
+      "homeShotsOnTarget": 3,
+      "awayShotsOnTarget": 5,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "burnley",
+      "awayTeamId": "lincoln",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "homeShotsOnTarget": 4,
+      "awayShotsOnTarget": 2,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "norwich",
+      "awayTeamId": "charlton",
+      "homeGoals": 1,
+      "awayGoals": 0,
+      "homeShotsOnTarget": 4,
+      "awayShotsOnTarget": 2,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "derby",
+      "awayTeamId": "sheffield_utd",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "homeShotsOnTarget": 5,
+      "awayShotsOnTarget": 4,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "millwall",
+      "awayTeamId": "portsmouth",
+      "homeGoals": 4,
+      "awayGoals": 2,
+      "homeShotsOnTarget": 7,
+      "awayShotsOnTarget": 4,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "west_brom",
+      "awayTeamId": "preston",
+      "homeGoals": 0,
+      "awayGoals": 6,
+      "homeShotsOnTarget": 3,
+      "awayShotsOnTarget": 8,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "swansea",
+      "awayTeamId": "qpr",
+      "homeGoals": 2,
+      "awayGoals": 2,
+      "homeShotsOnTarget": 5,
+      "awayShotsOnTarget": 4,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "southampton",
+      "awayTeamId": "west_ham",
+      "homeGoals": 0,
+      "awayGoals": 3,
+      "homeShotsOnTarget": 3,
+      "awayShotsOnTarget": 5,
+      "weatherTag": "DRY"
+    },
+    {
+      "dateIso": "2026-12-29",
+      "season": "2026/27",
+      "round": 24,
+      "homeTeamId": "watford",
+      "awayTeamId": "wolves",
+      "homeGoals": 0,
+      "awayGoals": 0,
+      "homeShotsOnTarget": 3,
+      "awayShotsOnTarget": 2,
+      "weatherTag": "DRY"
     }
   ],
   "upcomingRoundFixtures": [
     {
-      "id": "espn_401879666",
-      "round": 24,
-      "kickoffIso": "2026-12-29T18:00Z",
-      "homeTeamId": "wrexham",
-      "awayTeamId": "blackburn",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.83,
-        "drawOdds": 3.5,
-        "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879673",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "middlesbrough",
-      "awayTeamId": "bolton",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.43,
-        "drawOdds": 5.0,
-        "awayWinOdds": 6.5,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879676",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "bristol_city",
-      "awayTeamId": "stoke",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.05,
-        "drawOdds": 3.35,
-        "awayWinOdds": 2.4,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879675",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "burnley",
-      "awayTeamId": "lincoln",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.35,
-        "drawOdds": 3.35,
-        "awayWinOdds": 3.15,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879671",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "norwich",
-      "awayTeamId": "charlton",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.56,
-        "drawOdds": 4.5,
-        "awayWinOdds": 5.5,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879674",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "derby",
-      "awayTeamId": "sheffield_utd",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 3.3,
-        "drawOdds": 3.35,
-        "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879672",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
+      "id": "espn_401879660",
+      "round": 25,
+      "kickoffIso": "2027-01-01T12:30Z",
       "homeTeamId": "millwall",
-      "awayTeamId": "portsmouth",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.87,
-        "drawOdds": 3.55,
-        "awayWinOdds": 4.3,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879667",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "west_brom",
-      "awayTeamId": "preston",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.42,
-        "drawOdds": 4.8,
-        "awayWinOdds": 7.5,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879669",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "swansea",
-      "awayTeamId": "qpr",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.0,
-        "drawOdds": 3.8,
-        "awayWinOdds": 3.5,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
-      "homeRestDays": 3,
-      "awayRestDays": 3,
-      "televisedEvening": true
-    },
-    {
-      "id": "espn_401879668",
-      "round": 24,
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "watford",
       "awayTeamId": "wolves",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 4.8,
-        "drawOdds": 4.2,
-        "awayWinOdds": 1.67,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
+      "odds": null,
       "homeRestDays": 3,
       "awayRestDays": 3,
-      "televisedEvening": true
+      "televisedEvening": false
     },
     {
-      "id": "espn_401879677",
-      "round": 24,
-      "kickoffIso": "2026-12-29T20:00Z",
+      "id": "espn_401879665",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
       "homeTeamId": "birmingham",
-      "awayTeamId": "cardiff",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.91,
-        "drawOdds": 4.3,
-        "awayWinOdds": 3.4,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
+      "awayTeamId": "portsmouth",
+      "odds": null,
       "homeRestDays": 3,
       "awayRestDays": 3,
-      "televisedEvening": true
+      "televisedEvening": false
     },
     {
-      "id": "espn_401879670",
-      "round": 24,
-      "kickoffIso": "2026-12-29T20:15Z",
-      "homeTeamId": "southampton",
-      "awayTeamId": "west_ham",
-      "odds": {
-        "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.55,
-        "drawOdds": 3.7,
-        "awayWinOdds": 2.6,
-        "updatedIso": "2026-12-29T14:30:25Z"
-      },
+      "id": "espn_401879662",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "derby",
+      "awayTeamId": "blackburn",
+      "odds": null,
       "homeRestDays": 3,
       "awayRestDays": 3,
-      "televisedEvening": true
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401880564",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "wrexham",
+      "awayTeamId": "bolton",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401879664",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "bristol_city",
+      "awayTeamId": "west_ham",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401879658",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "southampton",
+      "awayTeamId": "cardiff",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401879657",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "swansea",
+      "awayTeamId": "charlton",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401879659",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "norwich",
+      "awayTeamId": "lincoln",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401879661",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "middlesbrough",
+      "awayTeamId": "preston",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401880562",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "watford",
+      "awayTeamId": "qpr",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401880563",
+      "round": 25,
+      "kickoffIso": "2027-01-01T15:00Z",
+      "homeTeamId": "west_brom",
+      "awayTeamId": "stoke",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
+    },
+    {
+      "id": "espn_401879663",
+      "round": 25,
+      "kickoffIso": "2027-01-01T17:30Z",
+      "homeTeamId": "burnley",
+      "awayTeamId": "sheffield_utd",
+      "odds": null,
+      "homeRestDays": 3,
+      "awayRestDays": 3,
+      "televisedEvening": false
     }
   ],
   "remainingFixtures": [
-    {
-      "id": "espn_401879666",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T18:00Z",
-      "homeTeamId": "wrexham",
-      "awayTeamId": "blackburn"
-    },
-    {
-      "id": "espn_401879673",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "middlesbrough",
-      "awayTeamId": "bolton"
-    },
-    {
-      "id": "espn_401879676",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "bristol_city",
-      "awayTeamId": "stoke"
-    },
-    {
-      "id": "espn_401879675",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "burnley",
-      "awayTeamId": "lincoln"
-    },
-    {
-      "id": "espn_401879671",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "norwich",
-      "awayTeamId": "charlton"
-    },
-    {
-      "id": "espn_401879674",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "derby",
-      "awayTeamId": "sheffield_utd"
-    },
-    {
-      "id": "espn_401879672",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "millwall",
-      "awayTeamId": "portsmouth"
-    },
-    {
-      "id": "espn_401879667",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "west_brom",
-      "awayTeamId": "preston"
-    },
-    {
-      "id": "espn_401879669",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "swansea",
-      "awayTeamId": "qpr"
-    },
-    {
-      "id": "espn_401879668",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T19:45Z",
-      "homeTeamId": "watford",
-      "awayTeamId": "wolves"
-    },
-    {
-      "id": "espn_401879677",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T20:00Z",
-      "homeTeamId": "birmingham",
-      "awayTeamId": "cardiff"
-    },
-    {
-      "id": "espn_401879670",
-      "dateIso": "2026-12-29",
-      "kickoffIso": "2026-12-29T20:15Z",
-      "homeTeamId": "southampton",
-      "awayTeamId": "west_ham"
-    },
     {
       "id": "espn_401879660",
       "dateIso": "2027-01-01",
@@ -6437,7 +5597,607 @@
   ],
   "injuries": [
     {
-      "id": "auto_inj_birmingham_0",
+      "id": "tm_inj_preston_0",
+      "teamId": "preston",
+      "playerName": "Ali McCann",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Fitness \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_1",
+      "teamId": "middlesbrough",
+      "playerName": "Will Lankshear",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Hamstring injury \u2022 Value \u20ac28.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_2",
+      "teamId": "wrexham",
+      "playerName": "Callum O'Hare",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Ankle surgery \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_bristol_city_3",
+      "teamId": "bristol_city",
+      "playerName": "Lorent Tolaj",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "unknown injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_4",
+      "teamId": "norwich",
+      "playerName": "Oscar Schwartau",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Hamstring injury \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_cardiff_5",
+      "teamId": "cardiff",
+      "playerName": "Isaak Davies",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Muscle injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_6",
+      "teamId": "blackburn",
+      "playerName": "Mathias J\u00f8rgensen",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Muscle injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_7",
+      "teamId": "swansea",
+      "playerName": "Adam Idah",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Injury to the ankle \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_8",
+      "teamId": "preston",
+      "playerName": "Liam Lindsay",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "concussion \u2022 Value \u20ac700.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_9",
+      "teamId": "wrexham",
+      "playerName": "Ben Sheaf",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Muscle injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_10",
+      "teamId": "derby",
+      "playerName": "Henrik Meister",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Shoulder injury \u2022 Value \u20ac3.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_qpr_11",
+      "teamId": "qpr",
+      "playerName": "Jimmy Dunne",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Injury to the ankle \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_12",
+      "teamId": "blackburn",
+      "playerName": "Bal\u00e1zs T\u00f3th",
+      "position": "GK",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Broken arm \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_13",
+      "teamId": "southampton",
+      "playerName": "Keven Schlotterbeck",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Shoulder injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_14",
+      "teamId": "wrexham",
+      "playerName": "Sam Smith",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Knee surgery \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_15",
+      "teamId": "preston",
+      "playerName": "Johnny Kenny",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Knee injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_16",
+      "teamId": "burnley",
+      "playerName": "Dastan Satpaev",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_17",
+      "teamId": "derby",
+      "playerName": "Joe Ward",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Inflammation of the nerve roots in the back \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_18",
+      "teamId": "southampton",
+      "playerName": "Caspar Jander",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Muscle injury \u2022 Value \u20ac16.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_19",
+      "teamId": "norwich",
+      "playerName": "Pelle Mattsson",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Thigh problems \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_20",
+      "teamId": "burnley",
+      "playerName": "Jacob Bruun Larsen",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "fatigue fracture \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wolves_21",
+      "teamId": "wolves",
+      "playerName": "Ghislain Konan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "unknown injury \u2022 Value \u20ac2.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_southampton_22",
+      "teamId": "southampton",
+      "playerName": "Cyle Larin",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac3.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_23",
+      "teamId": "derby",
+      "playerName": "Sondre Lang\u00e5s",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Groin surgery \u2022 Value \u20ac6.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_24",
+      "teamId": "preston",
+      "playerName": "Liam Gibbs",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Muscle injury \u2022 Value \u20ac1.30M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_preston_25",
+      "teamId": "preston",
+      "playerName": "Harry Clarke",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "unknown injury \u2022 Value \u20ac3.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_26",
+      "teamId": "middlesbrough",
+      "playerName": "Rokas Pukstas",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_27",
+      "teamId": "norwich",
+      "playerName": "Mohamed Tour\u00e9",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Shoulder injury \u2022 Value \u20ac15.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_charlton_28",
+      "teamId": "charlton",
+      "playerName": "Zach Mitchell",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee surgery \u2022 Value \u20ac250.0K",
+      "expectedReturn": "30/06/2027"
+    },
+    {
+      "id": "tm_inj_derby_29",
+      "teamId": "derby",
+      "playerName": "Charlie Taylor",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac800.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_30",
+      "teamId": "norwich",
+      "playerName": "Papa Amadou Diallo",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Hamstring injury \u2022 Value \u20ac3.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_middlesbrough_31",
+      "teamId": "middlesbrough",
+      "playerName": "Alfie Jones",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Calf injury \u2022 Value \u20ac5.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_32",
+      "teamId": "swansea",
+      "playerName": "Josh Key",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring muscle injury \u2022 Value \u20ac1.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_33",
+      "teamId": "burnley",
+      "playerName": "Hannibal",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 10,
+      "reason": "Hamstring injury \u2022 Value \u20ac13.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_34",
+      "teamId": "derby",
+      "playerName": "Craig Forsyth",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee injury \u2022 Value \u20ac50.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_sheffield_utd_35",
+      "teamId": "sheffield_utd",
+      "playerName": "Femi Seriki",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Knee injury \u2022 Value \u20ac4.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_burnley_36",
+      "teamId": "burnley",
+      "playerName": "Bashir Humphreys",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Knee injury \u2022 Value \u20ac7.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_lincoln_37",
+      "teamId": "lincoln",
+      "playerName": "Tendayi Darikwa",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Cruciate ligament tear \u2022 Value \u20ac150.0K",
+      "expectedReturn": "30/06/2027"
+    },
+    {
+      "id": "tm_inj_millwall_38",
+      "teamId": "millwall",
+      "playerName": "Ryan Leonard",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "unknown injury \u2022 Value \u20ac200.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_watford_39",
+      "teamId": "watford",
+      "playerName": "Kwadwo Baah",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Hamstring injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_swansea_40",
+      "teamId": "swansea",
+      "playerName": "Cameron Burgess",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac1.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_millwall_41",
+      "teamId": "millwall",
+      "playerName": "Tristan Crama",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Ankle injury \u2022 Value \u20ac10.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_42",
+      "teamId": "derby",
+      "playerName": "Matt Clarke",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Calf injury \u2022 Value \u20ac1.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_portsmouth_43",
+      "teamId": "portsmouth",
+      "playerName": "Franco Umeh",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Tendon irritation \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_norwich_44",
+      "teamId": "norwich",
+      "playerName": "Ali Ahmed",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "Cruciate ligament tear \u2022 Value \u20ac4.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_45",
+      "teamId": "birmingham",
+      "playerName": "Taylor Gardner-Hickman",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Hamstring muscle injury \u2022 Value \u20ac1.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_cardiff_46",
+      "teamId": "cardiff",
+      "playerName": "Dylan Lawlor",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Knee injury \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_47",
+      "teamId": "birmingham",
+      "playerName": "Marc Leonard",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac1.70M",
+      "expectedReturn": "31/12/2026"
+    },
+    {
+      "id": "tm_inj_derby_48",
+      "teamId": "derby",
+      "playerName": "Derry Murkin",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac1.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_derby_49",
+      "teamId": "derby",
+      "playerName": "Patrick Agyemang",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 9,
+      "reason": "Achilles tendon rupture \u2022 Value \u20ac8.00M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_charlton_50",
+      "teamId": "charlton",
+      "playerName": "Micah Mbick",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Knee injury \u2022 Value \u20ac400.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_west_brom_51",
+      "teamId": "west_brom",
+      "playerName": "Mikey Johnston",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 8,
+      "reason": "fatigue fracture \u2022 Value \u20ac3.20M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_wrexham_52",
+      "teamId": "wrexham",
+      "playerName": "Sebastian Revan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "Hamstring injury \u2022 Value \u20ac500.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_watford_53",
+      "teamId": "watford",
+      "playerName": "Daniel Bachmann",
+      "position": "GK",
+      "status": "OUT",
+      "impactRating": 5,
+      "reason": "unknown injury \u2022 Value \u20ac300.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_stoke_54",
+      "teamId": "stoke",
+      "playerName": "Junior Tchamadeu",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Knee injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_blackburn_55",
+      "teamId": "blackburn",
+      "playerName": "Augustus Kargbo",
+      "position": "FWD",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Hamstring injury \u2022 Value \u20ac800.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_56",
+      "teamId": "birmingham",
+      "playerName": "Max Bird",
+      "position": "MID",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Calf injury \u2022 Value \u20ac2.50M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_bristol_city_57",
+      "teamId": "bristol_city",
+      "playerName": "Cameron Pring",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Ankle injury \u2022 Value \u20ac1.80M",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_birmingham_58",
+      "teamId": "birmingham",
+      "playerName": "Lee Buchanan",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 7,
+      "reason": "Cruciate ligament injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "tm_inj_sheffield_utd_59",
+      "teamId": "sheffield_utd",
+      "playerName": "Jamie Shackleton",
+      "position": "DEF",
+      "status": "OUT",
+      "impactRating": 6,
+      "reason": "Foot injury \u2022 Value \u20ac900.0K",
+      "expectedReturn": "Long-term / TBC"
+    },
+    {
+      "id": "auto_inj_birmingham_60",
       "teamId": "birmingham",
       "playerName": "Beadle",
       "position": "GK",
@@ -6447,7 +6207,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_blackburn_1",
+      "id": "auto_inj_blackburn_61",
       "teamId": "blackburn",
       "playerName": "Miller",
       "position": "DEF",
@@ -6457,27 +6217,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_derby_2",
-      "teamId": "derby",
-      "playerName": "Agyemang",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Agyemang out for up to eight weeks with knee injury",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_middlesbrough_3",
-      "teamId": "middlesbrough",
-      "playerName": "Lankshear",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 7,
-      "reason": "Middlesbrough's Lankshear set to miss festive period",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_portsmouth_4",
+      "id": "auto_inj_portsmouth_62",
       "teamId": "portsmouth",
       "playerName": "Murphy",
       "position": "FWD",
@@ -6487,17 +6227,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_5",
-      "teamId": "qpr",
-      "playerName": "Dunne",
-      "position": "FWD",
-      "status": "OUT",
-      "impactRating": 9,
-      "reason": "QPR captain Dunne has ankle surgery",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_qpr_6",
+      "id": "auto_inj_qpr_63",
       "teamId": "qpr",
       "playerName": "Stephan",
       "position": "FWD",
@@ -6507,7 +6237,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_southampton_7",
+      "id": "auto_inj_southampton_64",
       "teamId": "southampton",
       "playerName": "Welington",
       "position": "DEF",
@@ -6517,7 +6247,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_west_brom_8",
+      "id": "auto_inj_west_brom_65",
       "teamId": "west_brom",
       "playerName": "Townsend",
       "position": "DEF",
@@ -6527,7 +6257,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_middlesbrough_9",
+      "id": "auto_inj_middlesbrough_66",
       "teamId": "middlesbrough",
       "playerName": "Sebastian Berhalter",
       "position": "FWD",
@@ -6540,96 +6270,6 @@
   "newsItems": [
     {
       "id": "live_news_0",
-      "teamId": "bristol_city",
-      "headline": "Bristol City given permission to hold talks with Ramsey",
-      "summary": "Bristol City are given permission to hold official talks with Oxford United boss Aaron Ramsey about becoming their new manager.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 13:18:45 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": 0.48
-    },
-    {
-      "id": "live_news_1",
-      "teamId": "norwich",
-      "headline": "Tomasson will not 'throw away' Clement's Norwich work",
-      "summary": "Norwich City head coach Jon Dahl Tomasson pledges not to \"throw anything away\" from the \"great fundamental\" he has inherited from Philippe Clement.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 16:11:30 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_2",
-      "teamId": "swansea",
-      "headline": "Swansea confirm exit of winger Ronald for Mexico",
-      "summary": "Swansea confirm the departure of Ronald for Mexico after three years with the Championship club.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 16:00:54 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_3",
-      "teamId": "southampton",
-      "headline": "No reason for Southampton to panic  - Ward-Prowse",
-      "summary": "Southampton midfielder James Ward-Prowse says there is \"no reason to panic\" despite Saints only winning one of their past five matches.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 15:23:43 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_4",
-      "teamId": "burnley",
-      "headline": "Important for Burnley to end home hoodoo - Celestini",
-      "summary": "Burnley boss Fabio Celestini says it is important to end their home hoodoo for 2026 and beat fellow strugglers Lincoln City.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 14:27:19 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_5",
-      "teamId": "swansea",
-      "headline": "Swans must become more ruthless - Stewart",
-      "summary": "Ross Stewart says Swansea City must be better in both boxes if they are to turn disappointing draws into valuable victories.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 13:54:40 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_6",
-      "teamId": "wrexham",
-      "headline": "Wrexham lucky to have key duo at club - Jones",
-      "summary": "Wrexham first-team coach David Jones lauds the experience of sporting director Steve Nickson and interim CEO Shaun Harvey ahead of the January transfer window.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Mon, 28 Dec 2026 14:55:34 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": -0.35
-    },
-    {
-      "id": "live_news_7",
-      "teamId": "swansea",
-      "headline": "Togetherness is in our city - Swansea's Alexandersson",
-      "summary": "Freyr Alexandersson salutes Swansea City's players \u2013 and their travelling fans \u2013 after his side twice come from behind to claim a point at Wolves.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Sat, 26 Dec 2026 18:23:52 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_8",
-      "teamId": "wrexham",
-      "headline": "Consistency key as Wrexham spoil Stoke's party",
-      "summary": "Phil Parkinson says Wrexham's consistency has been key to their improved run of form after they ended Stoke City's five-game home winning run.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Sat, 26 Dec 2026 18:01:35 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_9",
       "teamId": "watford",
       "headline": "Trippier says Wolves must bounce back v Watford",
       "summary": "Wolves right-back Kieran Trippier says they need to bounce back quickly against Watford after dropping two points against Swansea.",
@@ -6639,7 +6279,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_10",
+      "id": "live_news_1",
       "teamId": "stoke",
       "headline": "Can Stoke bounce back from double disappointments?",
       "summary": "Disappointing results against Burnley and Wrexham means there is some pressure on Stoke's trip to Bristol City, says BBC Radio Stoke's Mark Elliott.",
@@ -6649,7 +6289,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_11",
+      "id": "live_news_2",
       "teamId": "west_ham",
       "headline": "Hammers recruitment team have their work cut out",
       "summary": "West Ham fan Holly Turbutt says there is a lot of work to do to strengthen the Championship club's squad in January",
@@ -6659,7 +6299,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_12",
+      "id": "live_news_3",
       "teamId": "birmingham",
       "headline": "Time for director of football Murtough to show his worth",
       "summary": "Birmingham City fan Kym Smith pinpoints the areas where Blues will need to strengthen their squad in the transfer window.",
@@ -6669,7 +6309,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_13",
+      "id": "live_news_4",
       "teamId": "bristol_city",
       "headline": "Is the Bristol City job the one nobody wants?",
       "summary": "Bristol City fan David Pottier ponders the amount of time it is taking the Robins to appoint a new head coach.",
@@ -6679,7 +6319,77 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_14",
+      "id": "live_news_5",
+      "teamId": "bristol_city",
+      "headline": "Bristol City given permission to hold talks with Ramsey",
+      "summary": "Bristol City are given permission to hold official talks with Oxford United boss Aaron Ramsey about becoming their new manager.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 13:18:45 GMT",
+      "category": "MANAGER_CHANGE",
+      "sentimentImpact": 0.48
+    },
+    {
+      "id": "live_news_6",
+      "teamId": "norwich",
+      "headline": "Tomasson will not 'throw away' Clement's Norwich work",
+      "summary": "Norwich City head coach Jon Dahl Tomasson pledges not to \"throw anything away\" from the \"great fundamental\" he has inherited from Philippe Clement.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 16:11:30 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_7",
+      "teamId": "swansea",
+      "headline": "Swansea confirm exit of winger Ronald for Mexico",
+      "summary": "Swansea confirm the departure of Ronald for Mexico after three years with the Championship club.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 16:00:54 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_8",
+      "teamId": "southampton",
+      "headline": "No reason for Southampton to panic  - Ward-Prowse",
+      "summary": "Southampton midfielder James Ward-Prowse says there is \"no reason to panic\" despite Saints only winning one of their past five matches.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 15:23:43 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_9",
+      "teamId": "burnley",
+      "headline": "Important for Burnley to end home hoodoo - Celestini",
+      "summary": "Burnley boss Fabio Celestini says it is important to end their home hoodoo for 2026 and beat fellow strugglers Lincoln City.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 14:27:19 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_10",
+      "teamId": "swansea",
+      "headline": "Swans must become more ruthless - Stewart",
+      "summary": "Ross Stewart says Swansea City must be better in both boxes if they are to turn disappointing draws into valuable victories.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 13:54:40 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_11",
+      "teamId": "wrexham",
+      "headline": "Wrexham lucky to have key duo at club - Jones",
+      "summary": "Wrexham first-team coach David Jones lauds the experience of sporting director Steve Nickson and interim CEO Shaun Harvey ahead of the January transfer window.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 14:55:34 GMT",
+      "category": "MANAGER_CHANGE",
+      "sentimentImpact": -0.35
+    },
+    {
+      "id": "live_news_12",
       "teamId": "middlesbrough",
       "headline": "Buoyant Boro, Moylan & Morrison excel - Parkin's half-term Championship report",
       "summary": "Final Score pundit Sam Parkin puts together his top performers in the Championship so far this campaign.",
@@ -6689,7 +6399,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_15",
+      "id": "live_news_13",
       "teamId": "middlesbrough",
       "headline": "Top for Christmas but will 2027 deliver for Boro?",
       "summary": "Middlesbrough can enjoy Christmas at the top of the Championship, but will they  get the Premier League present they crave?",
@@ -6699,7 +6409,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_16",
+      "id": "live_news_14",
       "teamId": "bristol_city",
       "headline": "'Disappointing and embarrassing' - what now for Bristol City?",
       "summary": "Defeat to Cardiff City has sent managerless Bristol City into the Championship bottom three for the first time since March 2017 with uncertainty on the pitch and in the dugout plus significant disquie",
@@ -6709,7 +6419,47 @@
       "sentimentImpact": -0.22
     },
     {
+      "id": "live_news_15",
+      "teamId": "southampton",
+      "headline": "Is tight squad gamble costing Southampton?",
+      "summary": "Since their dramatic win over Middlesbrough in late November, Southampton have failed to win any of their past three Championship matches.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Tue, 15 Dec 2026 09:42:28 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_16",
+      "teamId": "sheffield_utd",
+      "headline": "Why Wilder is boxing clever at Sheffield United",
+      "summary": "BBC Radio Sheffield's Rob Staton reflects on Chris Wilder's time at Sheffield United and how he is showing once again he does his best work under adversity.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 14 Dec 2026 16:13:13 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
       "id": "live_news_17",
+      "teamId": "west_brom",
+      "headline": "How quiet man Morrison put the boing back in the Baggies",
+      "summary": "What are the qualities that have so far made management seem comparatively simple for West Bromwich Albion's James Morrison? BBC Sport has taken a look.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sat, 12 Dec 2026 06:11:05 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_18",
+      "teamId": "norwich",
+      "headline": "Jon Dahl Tomasson's first interview as Norwich City head coach",
+      "summary": "New boss Jon Dahl Tomasson speaks to the press for the first time since his appointment.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Mon, 28 Dec 2026 15:09:52 GMT",
+      "category": "MANAGER_CHANGE",
+      "sentimentImpact": 0.48
+    },
+    {
+      "id": "live_news_19",
       "teamId": "birmingham",
       "headline": "Pick of the stats: Birmingham City v Cardiff City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Birmingham City and Cardiff City.",
@@ -6719,7 +6469,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_18",
+      "id": "live_news_20",
       "teamId": "birmingham",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -6729,7 +6479,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_19",
+      "id": "live_news_21",
       "teamId": "birmingham",
       "headline": "Davies delighted with Blues' attitude at Blackburn",
       "summary": "Birmingham City manager Chris Davies speaks to BBC Radio WM after their 2-0 win at Blackburn Rovers",
@@ -6739,7 +6489,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_27",
+      "id": "live_news_29",
       "teamId": "portsmouth",
       "headline": "Blues boss Davies reacts to win at Portsmouth",
       "summary": "Birmingham City manager Chris Davies gives his reaction to Blues' 1-0 win at Portsmouth",
@@ -6749,7 +6499,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_29",
+      "id": "live_news_31",
       "teamId": "watford",
       "headline": "Birmingham 3-3 Watford - fans' verdict",
       "summary": "Birmingham City and Watford fans give their views on a 3-3 draw at St Andrew's in the Championship.",
@@ -6759,7 +6509,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_36",
+      "id": "live_news_38",
       "teamId": "blackburn",
       "headline": "Pick of the stats: Wrexham v Blackburn Rovers",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Wrexham and Blackburn Rovers.",
@@ -6769,7 +6519,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_38",
+      "id": "live_news_40",
       "teamId": "blackburn",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -6779,7 +6529,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_39",
+      "id": "live_news_41",
       "teamId": "blackburn",
       "headline": "Carter one of Championship's best defenders - Johnson",
       "summary": "Blackburn Rovers interim boss Damien Johnson believes they have one of the Championship's best defenders in Hayden Carter.",
@@ -6789,7 +6539,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_40",
+      "id": "live_news_42",
       "teamId": "blackburn",
       "headline": "Blackburn post loss of \u00a315.8m despite player sales",
       "summary": "Blackburn Rovers post a loss of \u00a315.8m for the financial year ending March 31 despite a \u00a39.1m profit on player sales.",
@@ -6799,7 +6549,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_45",
+      "id": "live_news_47",
       "teamId": "derby",
       "headline": "Johnson reacts to defeat by Derby",
       "summary": "Blackburn interim manager Damien Johnson speaks BBC Radio Lancashire following Saturday's 1-0 defeat by Derby County.",
@@ -6809,7 +6559,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_55",
+      "id": "live_news_57",
       "teamId": "bolton",
       "headline": "Pick of the stats: Middlesbrough v Bolton Wanderers",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Middlesbrough and Bolton Wanderers.",
@@ -6819,7 +6569,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_56",
+      "id": "live_news_58",
       "teamId": "bolton",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -6829,7 +6579,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_57",
+      "id": "live_news_59",
       "teamId": "bolton",
       "headline": "Pick of the stats: Bolton Wanderers v Burnley",
       "summary": "BBC Sport highlights some of the key stats and facts for the Boxing Day game between Bolton Wanderers and Burnley in the Championship",
@@ -6839,7 +6589,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_58",
+      "id": "live_news_60",
       "teamId": "bolton",
       "headline": "Bolton Wanderers footballer charged with rape",
       "summary": "Defender Richard Taylor, 26, has been suspended by the club while an investigation continues.",
@@ -6849,7 +6599,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_60",
+      "id": "live_news_62",
       "teamId": "watford",
       "headline": "Steven Schumacher reacts to Bolton's defeat to Watford",
       "summary": "Bolton Wanderers boss Steven Schumacher has his say after watching his side lose 3-2 to Watford at Vicarage Road",
@@ -6859,7 +6609,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_66",
+      "id": "live_news_68",
       "teamId": "wrexham",
       "headline": "Parkinson criticises referee in Wrexham defeat by Bolton",
       "summary": "Phil Parkinson delivered a scathing assessment of referee Gavin Ward's performance in Wrexham's 1-0 loss to Bolton Wanderers at Toughsheet Community Stadium.",
@@ -6869,7 +6619,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_74",
+      "id": "live_news_76",
       "teamId": "bristol_city",
       "headline": "Pick of the stats: Bristol City v Stoke City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Bristol City and Stoke City.",
@@ -6879,7 +6629,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_76",
+      "id": "live_news_78",
       "teamId": "middlesbrough",
       "headline": "EFL preview: Boro going up? McClaren going down?",
       "summary": "BBC Sport picks five key talking points from the EFL for Boxing Day.",
@@ -6889,7 +6639,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_81",
+      "id": "live_news_83",
       "teamId": "derby",
       "headline": "Carey aims to reunite fans and players at derby",
       "summary": "Interim Bristol City boss Louis Carey says fans and players can reconnect as Cardiff City visit Ashton Gate.",
@@ -6899,7 +6649,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_91",
+      "id": "live_news_93",
       "teamId": "burnley",
       "headline": "EFL preview: Goodbye or good riddance to 2026?",
       "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
@@ -6909,7 +6659,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_92",
+      "id": "live_news_94",
       "teamId": "burnley",
       "headline": "Pick of the stats: Burnley v Lincoln City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Burnley and Lincoln City.",
@@ -6919,7 +6669,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_93",
+      "id": "live_news_95",
       "teamId": "burnley",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -6929,7 +6679,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_102",
+      "id": "live_news_104",
       "teamId": "middlesbrough",
       "headline": "No Lankshear, no problem for Boro - Sam Parkin's EFL takeaways",
       "summary": "Final score pundit and former Swindon, Luton and Northampton striker Sam Parkin selects his takeaways from the Championship, League One and League Two.",
@@ -6939,7 +6689,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_103",
+      "id": "live_news_105",
       "teamId": "sheffield_utd",
       "headline": "Celestini discusses defeat at Sheffield United",
       "summary": "Burnley manager Fabio Celestini speaks to BBC Radio Lancashire, reflecting on the 3-0 defeat to Sheffield United.",
@@ -6949,7 +6699,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_108",
+      "id": "live_news_110",
       "teamId": "charlton",
       "headline": "EFL preview: Goodbye or good riddance to 2026?",
       "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
@@ -6959,7 +6709,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_109",
+      "id": "live_news_111",
       "teamId": "charlton",
       "headline": "Pick of the stats: Norwich City v Charlton Athletic",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Norwich City and Charlton Athletic.",
@@ -6969,7 +6719,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_110",
+      "id": "live_news_112",
       "teamId": "charlton",
       "headline": "Jones on magnificent' win for Charlton",
       "summary": "Charlton Athletic head coach Nathan Jones gives his reaction after beating his former side Southampton.",
@@ -6979,7 +6729,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_111",
+      "id": "live_news_113",
       "teamId": "charlton",
       "headline": "Pick of the stats: Charlton Athletic v Southampton",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Charlton Athletic and Southampton on Boxing Day.",
@@ -6989,7 +6739,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_112",
+      "id": "live_news_114",
       "teamId": "millwall",
       "headline": "Charlton boss Nathan Jones reacts after draw with Millwall",
       "summary": "Charlton Athletic boss Nathan Jones reacts to the draw against Millwall.",
@@ -6999,7 +6749,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_128",
+      "id": "live_news_130",
       "teamId": "derby",
       "headline": "Pick of the stats: Derby County v Sheffield United",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Derby County and Sheffield United.",
@@ -7009,7 +6759,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_129",
+      "id": "live_news_131",
       "teamId": "derby",
       "headline": "Derby boss John Eustace reacts after the 1-1 draw against Preston",
       "summary": "Derby County boss John Eustace speaks to BBC Radio Derby after the 1-1 draw against Preston North End.",
@@ -7019,7 +6769,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_134",
+      "id": "live_news_136",
       "teamId": "lincoln",
       "headline": "Eustace reacts to draw with Lincoln",
       "summary": "Derby County boss John Eustace speaks to BBC Radio Derby after his side's 1-1 draw with Lincoln City.",
@@ -7029,7 +6779,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_135",
+      "id": "live_news_137",
       "teamId": "lincoln",
       "headline": "Clarke and Fraulo in doubt for Imps visit",
       "summary": "Derby County defender Matt Clarke and midfielder Oscar Fraulo face late fitness tests before Saturday's Championship game against Lincoln City.",
@@ -7039,7 +6789,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_147",
+      "id": "live_news_149",
       "teamId": "lincoln",
       "headline": "EFL preview: Goodbye or good riddance to 2026?",
       "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
@@ -7049,7 +6799,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_148",
+      "id": "live_news_150",
       "teamId": "west_brom",
       "headline": "Sheehan reacts to draw with West Bromwich Albion",
       "summary": "Lincoln City head coach Alan Sheehan reacts to his side's 0-0 draw with West Bromwich Albion.",
@@ -7059,7 +6809,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_149",
+      "id": "live_news_151",
       "teamId": "lincoln",
       "headline": "Pick of the stats: Lincoln City v West Bromwich Albion",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Lincoln City and West Bromwich Albion on Boxing Day.",
@@ -7069,7 +6819,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_169",
+      "id": "live_news_171",
       "teamId": "southampton",
       "headline": "Saints fined \u00a380,000 & behaviour described as 'inflammatory'",
       "summary": "Southampton's behaviour in last month's win over Middlesbrough is described as \"inflammatory\", with Saints fined \u00a380,000 by the FA.",
@@ -7079,17 +6829,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_175",
-      "teamId": "west_brom",
-      "headline": "How quiet man Morrison put the boing back in the Baggies",
-      "summary": "What are the qualities that have so far made management seem comparatively simple for West Bromwich Albion's James Morrison? BBC Sport has taken a look.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Sat, 12 Dec 2026 06:11:05 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_180",
+      "id": "live_news_181",
       "teamId": "millwall",
       "headline": "Pick of the stats: Millwall v Portsmouth",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Millwall and Portsmouth.",
@@ -7099,7 +6839,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_181",
+      "id": "live_news_182",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Millwall",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Millwall on Boxing Day",
@@ -7109,7 +6849,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_182",
+      "id": "live_news_183",
       "teamId": "millwall",
       "headline": "Millwall 1-1 Charlton: the fans' verdict",
       "summary": "Millwall fans have their say on a 1-1 draw with Charlton in the Championship.",
@@ -7119,7 +6859,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_183",
+      "id": "live_news_184",
       "teamId": "millwall",
       "headline": "Millwall boss Alex Neil reacts after draw against Charlton",
       "summary": "Millwall manager Alex Neil reacts to the draw with Charlton Athletic",
@@ -7129,7 +6869,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_189",
+      "id": "live_news_190",
       "teamId": "sheffield_utd",
       "headline": "Neil 'bitterly disappointed' at Sheff Utd draw",
       "summary": "Millwall boss Alex Neil speaks to BBC Radio London after his side concede two late goals to draw 2-2 with Sheffield United.",
@@ -7139,7 +6879,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_199",
+      "id": "live_news_200",
       "teamId": "norwich",
       "headline": "Squad is built very well, says Tomasson",
       "summary": "Norwich City need to \"attack the rest of the games coming up\", says new coach Jon Dahl Tomasson.",
@@ -7149,7 +6889,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_200",
+      "id": "live_news_201",
       "teamId": "norwich",
       "headline": "EFL preview: Goodbye or good riddance to 2026?",
       "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
@@ -7159,17 +6899,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_201",
-      "teamId": "norwich",
-      "headline": "Jon Dahl Tomasson loves the Championship",
-      "summary": "Norwich City head coach Jon Dahl Tomasson talks of his love for the Championship",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 28 Dec 2026 17:33:45 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_217",
+      "id": "live_news_218",
       "teamId": "portsmouth",
       "headline": "Widow praises community support for late footballer",
       "summary": "The local community in Bishop's Waltham fundraise for Aaron Cook who died from cancer, aged 46.",
@@ -7179,7 +6909,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_218",
+      "id": "live_news_219",
       "teamId": "watford",
       "headline": "Mousinho reacts to Pompey's draw with Watford",
       "summary": "Portsmouth manager John Mousinho spoke to BBC Radio Solent after his side's 4-4 draw with Watford.",
@@ -7189,7 +6919,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_219",
+      "id": "live_news_220",
       "teamId": "portsmouth",
       "headline": "Portsmouth need to improve attack - Mousinho",
       "summary": "Head coach John Mousinho admits that despite Portsmouth's encouraging defensive performances this season, their attacking play must improve.",
@@ -7199,7 +6929,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_220",
+      "id": "live_news_221",
       "teamId": "portsmouth",
       "headline": "Pick of the stats: Portsmouth v Watford",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Portsmouth and Watford on Boxing Day.",
@@ -7209,7 +6939,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_232",
+      "id": "live_news_233",
       "teamId": "west_brom",
       "headline": "\ud83c\udfa7 Boinged by the Baggies",
       "summary": "Portsmouth News sports reporter Jordan Cross joins the Who Needs Mourinho? podcast to reflect on Pompey's loss to West Bromwich Albion.",
@@ -7219,7 +6949,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_233",
+      "id": "live_news_234",
       "teamId": "preston",
       "headline": "Pick of the stats: West Bromwich Albion v Preston North End",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between West Bromwich Albion and Preston North End",
@@ -7229,7 +6959,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_235",
+      "id": "live_news_236",
       "teamId": "preston",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7239,7 +6969,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_237",
+      "id": "live_news_238",
       "teamId": "preston",
       "headline": "Preston know profile of players needed - Alexander",
       "summary": "Preston North End head coach Graham Alexander tells BBC Radio Lancashire they know what is required to improve the squad in the January transfer window.",
@@ -7249,7 +6979,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_238",
+      "id": "live_news_239",
       "teamId": "preston",
       "headline": "Pick of the stats: Swansea City v Preston North End",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Swansea City and Preston North End.",
@@ -7259,7 +6989,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_249",
+      "id": "live_news_250",
       "teamId": "swansea",
       "headline": "Pick of the stats: Swansea City v QPR",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Swansea City and QPR",
@@ -7269,7 +6999,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_250",
+      "id": "live_news_251",
       "teamId": "qpr",
       "headline": "Not level we expect - Stephan",
       "summary": "QPR boss Julien Stephan was disappointed with his side's draw against Bristol City.",
@@ -7279,7 +7009,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_251",
+      "id": "live_news_252",
       "teamId": "qpr",
       "headline": "QPR captain Dunne has ankle surgery",
       "summary": "QPR captain Jimmy Dunne reveals he has undergone surgery on an ankle injury and will be out until March",
@@ -7289,7 +7019,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_252",
+      "id": "live_news_253",
       "teamId": "qpr",
       "headline": "QPR didn't carry out plan - Stephan",
       "summary": "Queens Park Rangers boss Julien Stephan speaks to BBC Radio London after the 2-1 defeat by Wrexham on Saturday.",
@@ -7299,7 +7029,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_253",
+      "id": "live_news_254",
       "teamId": "qpr",
       "headline": "QPR need 'clinical creativity up front'",
       "summary": "BBC Final Score reporter Marc Webber on what Queens Park Rangers need to do to climb the table.",
@@ -7309,7 +7039,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_254",
+      "id": "live_news_255",
       "teamId": "wrexham",
       "headline": "Parkinson's delight as Wrexham duo earn rewards",
       "summary": "Phil Parkinson shared his delight for goal scorers Issa Kabore and Kieffer Moore as the Wrexham boss revealed co-owner Ryan Reynolds addressed players prior to his side's 2-1 win over Queens Park Rang",
@@ -7319,7 +7049,17 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_268",
+      "id": "live_news_256",
+      "teamId": "wrexham",
+      "headline": "Pick of the stats: Wrexham v QPR",
+      "summary": "The key stats before Wrexham's clash with QPR in the Championship on Saturday.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 17 Dec 2026 13:25:48 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_269",
       "teamId": "sheffield_utd",
       "headline": "Wilder hails Blades players for their response",
       "summary": "Sheffield United manager Chris Wilder speaks to BBC Radio Sheffield after their 1-0 win over Middlesbrough at Bramall Lane.",
@@ -7327,16 +7067,6 @@
       "publishedIso": "Sat, 26 Dec 2026 16:22:27 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_269",
-      "teamId": "sheffield_utd",
-      "headline": "'Blade on a bike' takes on cancer charity fundraiser",
-      "summary": "Sheffield United supporter James Kemp is cycling to every away game this season.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Sat, 26 Dec 2026 11:59:37 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
     },
     {
       "id": "live_news_283",
@@ -7349,17 +7079,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_284",
-      "teamId": "southampton",
-      "headline": "Pick of the stats: Southampton v West Ham United",
-      "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Southampton and West Ham United.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 28 Dec 2026 13:03:05 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_296",
+      "id": "live_news_295",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Southampton",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Southampton",
@@ -7369,7 +7089,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_298",
+      "id": "live_news_297",
       "teamId": "stoke",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7379,7 +7099,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_299",
+      "id": "live_news_298",
       "teamId": "stoke",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7389,7 +7109,7 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_301",
+      "id": "live_news_300",
       "teamId": "stoke",
       "headline": "Pick of the stats: Stoke City v Wrexham",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Stoke City and Wrexham.",
@@ -7399,7 +7119,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_325",
+      "id": "live_news_324",
       "teamId": "west_brom",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7409,7 +7129,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_338",
+      "id": "live_news_337",
       "teamId": "west_ham",
       "headline": "Ex-Southend and West Ham midfielder Butler dies aged 60",
       "summary": "Former Southend United, West Ham United, West Bromwich Albion and Halifax Town midfielder Peter Butler dies aged 60.",
@@ -7419,7 +7139,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_340",
+      "id": "live_news_339",
       "teamId": "west_ham",
       "headline": "EFL preview: Goodbye or good riddance to 2026?",
       "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
@@ -7429,7 +7149,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_341",
+      "id": "live_news_340",
       "teamId": "west_ham",
       "headline": "Fans 'dismayed' as flags in support of Clement taken",
       "summary": "The club's head coach Philippe Clement is undergoing treatment in Belgium for pancreatic cancer.",
@@ -7439,7 +7159,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_353",
+      "id": "live_news_352",
       "teamId": "wolves",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7449,7 +7169,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_354",
+      "id": "live_news_353",
       "teamId": "wolves",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
       "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
@@ -7459,7 +7179,17 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_358",
+      "id": "live_news_354",
+      "teamId": "swansea",
+      "headline": "Pick of the stats: Wolves v Swansea City",
+      "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Wolves and Swansea City on Boxing Day.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 24 Dec 2026 08:23:31 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_357",
       "teamId": "wolves",
       "headline": "Rays of hope in difficult times - what to look out for in the EFL",
       "summary": "Here are five things to look out for across the EFL, including Norwich's show of support for Philippe Clement.",
@@ -7469,7 +7199,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_360",
+      "id": "live_news_359",
       "teamId": "wolves",
       "headline": "Peixoto challenges 'joyful' Lopez to get even better",
       "summary": "BBC Radio WM's Mike Taylor analyses Fer Lopez's positive character and Cesar Peixoto's challenge for him to improve further.",
