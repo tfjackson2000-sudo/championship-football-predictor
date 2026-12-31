@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2026-12-31T13:52:35Z",
+  "generatedIso": "2026-12-31T23:08:21Z",
   "season": "2026/27",
   "currentRound": 25,
   "pointDeductions": {
@@ -4487,7 +4487,7 @@
         "homeWinOdds": 3.35,
         "drawOdds": 3.65,
         "awayWinOdds": 2.1,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4503,8 +4503,8 @@
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 1.77,
         "drawOdds": 3.75,
-        "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "awayWinOdds": 4.7,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4521,7 +4521,7 @@
         "homeWinOdds": 2.35,
         "drawOdds": 3.5,
         "awayWinOdds": 2.95,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4536,9 +4536,9 @@
       "odds": {
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 1.95,
-        "drawOdds": 3.6,
-        "awayWinOdds": 3.85,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "drawOdds": 3.55,
+        "awayWinOdds": 3.9,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4552,10 +4552,10 @@
       "awayTeamId": "west_ham",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 5.25,
-        "drawOdds": 4.2,
-        "awayWinOdds": 1.62,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "homeWinOdds": 5.0,
+        "drawOdds": 4.1,
+        "awayWinOdds": 1.67,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4569,10 +4569,10 @@
       "awayTeamId": "cardiff",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.95,
+        "homeWinOdds": 2.0,
         "drawOdds": 4.2,
         "awayWinOdds": 3.25,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4589,7 +4589,7 @@
         "homeWinOdds": 1.56,
         "drawOdds": 4.4,
         "awayWinOdds": 5.5,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4603,10 +4603,10 @@
       "awayTeamId": "lincoln",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.69,
-        "drawOdds": 4.2,
-        "awayWinOdds": 4.6,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "homeWinOdds": 1.65,
+        "drawOdds": 4.3,
+        "awayWinOdds": 4.9,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4620,10 +4620,10 @@
       "awayTeamId": "preston",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 1.29,
+        "homeWinOdds": 1.31,
         "drawOdds": 6.0,
-        "awayWinOdds": 9.5,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "awayWinOdds": 8.5,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4637,10 +4637,10 @@
       "awayTeamId": "qpr",
       "odds": {
         "bookmaker": "DraftKings Live",
-        "homeWinOdds": 2.9,
+        "homeWinOdds": 2.85,
         "drawOdds": 3.55,
-        "awayWinOdds": 2.35,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "awayWinOdds": 2.4,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4656,8 +4656,8 @@
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 2.25,
         "drawOdds": 3.4,
-        "awayWinOdds": 3.25,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "awayWinOdds": 3.2,
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -4672,9 +4672,9 @@
       "odds": {
         "bookmaker": "DraftKings Live",
         "homeWinOdds": 3.15,
-        "drawOdds": 3.5,
+        "drawOdds": 3.45,
         "awayWinOdds": 2.25,
-        "updatedIso": "2026-12-31T13:52:35Z"
+        "updatedIso": "2026-12-31T23:08:21Z"
       },
       "homeRestDays": 3,
       "awayRestDays": 3,
@@ -6596,6 +6596,16 @@
   "newsItems": [
     {
       "id": "live_news_0",
+      "teamId": "bristol_city",
+      "headline": "Ramsey excited by quality in Bristol City ranks",
+      "summary": "New Bristol City head coach Aaron Ramsey on City's quality, reconnecting with fans and getting stuck into his challenge.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Thu, 31 Dec 2026 15:53:48 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_1",
       "teamId": "blackburn",
       "headline": "Mackay brought belief back to Blackburn",
       "summary": "BBC Radio Lancashire's Andy Bayes reflects on the life of ex-Blackburn Rovers manager Don Mackay, who has died aged 86.",
@@ -6605,7 +6615,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_1",
+      "id": "live_news_2",
+      "teamId": "derby",
+      "headline": "Alalshikh expected at Pride Park as takeover rumbles on",
+      "summary": "Saudi Arabia government official Turki Alalshikh is still working on a deal to buy Derby and is expected to be at Pride Park on Friday.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Thu, 31 Dec 2026 15:24:13 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_3",
       "teamId": "middlesbrough",
       "headline": "Strelec departs Middlesbrough for Viktoria Plzen",
       "summary": "Striker David Strelec leaves Middlesbrough and joins Czech top flight side Viktoria Plzen for an undisclosed fee.",
@@ -6615,17 +6635,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_2",
-      "teamId": "bristol_city",
-      "headline": "Bristol City appoint Oxford's Ramsey as head coach",
-      "summary": "Bristol City appoint Oxford United boss Aaron Ramsey as their new manager.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Wed, 30 Dec 2026 17:00:58 GMT",
-      "category": "MANAGER_CHANGE",
-      "sentimentImpact": 0.48
-    },
-    {
-      "id": "live_news_3",
+      "id": "live_news_4",
       "teamId": "bristol_city",
       "headline": "\ud83c\udfa7 Preston's huge win & is Ramsey right for Bristol City?",
       "summary": "Aaron Paul and Jobi McAnuff are joined by Tommy Smith to dig into the biggest talking points in the EFL.",
@@ -6635,7 +6645,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_4",
+      "id": "live_news_5",
       "teamId": "preston",
       "headline": "6-0 Preston win almost complete performance - Alexander",
       "summary": "Preston North End boss Graham Alexander rates his side's stunning 6-0 win at West Brom as an \"almost complete performance\".",
@@ -6645,7 +6655,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_5",
+      "id": "live_news_6",
       "teamId": "stoke",
       "headline": "Battered Baggies could do without Stoke game - Morrison",
       "summary": "West Brom boss James Morrison says his injury-hit side don't need another game so soon after Tuesday's home battering.",
@@ -6655,7 +6665,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_6",
+      "id": "live_news_7",
       "teamId": "bristol_city",
       "headline": "A brave appointment - Bristol City fans on Ramsey",
       "summary": "Bristol City fans have their say on the appointment of Aaron Ramsey as their new head coach.",
@@ -6663,16 +6673,6 @@
       "publishedIso": "Thu, 31 Dec 2026 12:01:08 GMT",
       "category": "MANAGER_CHANGE",
       "sentimentImpact": 0.48
-    },
-    {
-      "id": "live_news_7",
-      "teamId": "stoke",
-      "headline": "'Every Stoke fan would've taken second spot at New Year'",
-      "summary": "Stoke City's rise to second place at the end of 2027 would been happily taken by every fan at the start of the season, says BBC Radio Stoke Mark Elliott.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Wed, 30 Dec 2026 14:47:13 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
     },
     {
       "id": "live_news_8",
@@ -6686,6 +6686,26 @@
     },
     {
       "id": "live_news_9",
+      "teamId": "middlesbrough",
+      "headline": "Kidderminster extend loan of Boro striker Campbell",
+      "summary": "Kidderminster Harriers extend the loan of Middlesbrough striker Layton Campbell and bring in fellow forward Harvey Saunders.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Thu, 31 Dec 2026 16:47:20 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_10",
+      "teamId": "stoke",
+      "headline": "'Every Stoke fan would've taken second spot at New Year'",
+      "summary": "Stoke City's rise to second place at the end of 2027 would been happily taken by every fan at the start of the season, says BBC Radio Stoke Mark Elliott.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Wed, 30 Dec 2026 14:47:13 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_11",
       "teamId": "west_brom",
       "headline": "Albion's Nzingoula charged by FA after red card",
       "summary": "West Bromwich Albion midfielder Rabby Nzingoula is charged by the FA for his red card in the 0-0 draw at Lincoln City.",
@@ -6695,7 +6715,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_10",
+      "id": "live_news_12",
       "teamId": "birmingham",
       "headline": "Away form needs to inspire Birmingham at home - Klarer",
       "summary": "Birmingham City captain Christoph Klarer says they need to take inspiration from their away form to get things back on track on at home after three defeats in four at home.",
@@ -6705,27 +6725,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_11",
-      "teamId": "bolton",
-      "headline": "Boro 3-2 Bolton - the fans' verdict",
-      "summary": "Supporters have their say after Middlesbrough's 3-2 win over Bolton in the Championship.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Wed, 30 Dec 2026 13:30:29 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_12",
-      "teamId": "southampton",
-      "headline": "Southampton 0-3 West Ham - the fans' verdict",
-      "summary": "Supporters have their say after West Ham's 3-0 win at Southampton in the Championship.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Wed, 30 Dec 2026 12:02:01 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_13",
+      "id": "live_news_14",
       "teamId": "middlesbrough",
       "headline": "Buoyant Boro, Moylan & Morrison excel - Parkin's half-term Championship report",
       "summary": "Final Score pundit Sam Parkin puts together his top performers in the Championship so far this campaign.",
@@ -6735,7 +6735,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_14",
+      "id": "live_news_15",
       "teamId": "middlesbrough",
       "headline": "Top for Christmas but will 2027 deliver for Boro?",
       "summary": "Middlesbrough can enjoy Christmas at the top of the Championship, but will they  get the Premier League present they crave?",
@@ -6836,6 +6836,16 @@
     },
     {
       "id": "live_news_54",
+      "teamId": "wrexham",
+      "headline": "Wrexham seeking to end 44-year wait against Bolton",
+      "summary": "Phil Parkinson knows Wrexham must end a 44-year wait for a league goal against Bolton Wanderers if they are to start 2027 on the right note.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 14:39:12 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_55",
       "teamId": "bolton",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -6845,7 +6855,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_55",
+      "id": "live_news_56",
       "teamId": "bolton",
       "headline": "Pick of the stats: Wrexham v Bolton Wanderers",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Wrexham and Bolton Wanderers.",
@@ -6855,7 +6865,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_56",
+      "id": "live_news_57",
+      "teamId": "bolton",
+      "headline": "Boro 3-2 Bolton - the fans' verdict",
+      "summary": "Supporters have their say after Middlesbrough's 3-2 win over Bolton in the Championship.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Wed, 30 Dec 2026 13:30:29 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_58",
       "teamId": "bolton",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -6865,7 +6885,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_63",
+      "id": "live_news_65",
       "teamId": "watford",
       "headline": "Steven Schumacher reacts to Bolton's defeat to Watford",
       "summary": "Bolton Wanderers boss Steven Schumacher has his say after watching his side lose 3-2 to Watford at Vicarage Road",
@@ -6875,7 +6895,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_69",
+      "id": "live_news_71",
       "teamId": "wrexham",
       "headline": "Parkinson criticises referee in Wrexham defeat by Bolton",
       "summary": "Phil Parkinson delivered a scathing assessment of referee Gavin Ward's performance in Wrexham's 1-0 loss to Bolton Wanderers at Toughsheet Community Stadium.",
@@ -6885,17 +6905,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_82",
-      "teamId": "middlesbrough",
-      "headline": "EFL preview: Boro going up? McClaren going down?",
-      "summary": "BBC Sport picks five key talking points from the EFL for Boxing Day.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 24 Dec 2026 08:26:09 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_87",
+      "id": "live_news_88",
       "teamId": "burnley",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -6905,7 +6915,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_88",
+      "id": "live_news_89",
       "teamId": "burnley",
       "headline": "Pick of the stats: Burnley v Sheffield United",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Burnley and Sheffield United.",
@@ -6915,7 +6925,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_89",
+      "id": "live_news_90",
       "teamId": "burnley",
       "headline": "Burnley 1-0 Lincoln City - the fans' verdict",
       "summary": "Burnley supporters have their say after the 1-0 win against Lincoln City in the Championship.",
@@ -6925,7 +6935,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_90",
+      "id": "live_news_91",
       "teamId": "burnley",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -6935,7 +6945,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_104",
+      "id": "live_news_105",
       "teamId": "sheffield_utd",
       "headline": "Celestini discusses defeat at Sheffield United",
       "summary": "Burnley manager Fabio Celestini speaks to BBC Radio Lancashire, reflecting on the 3-0 defeat to Sheffield United.",
@@ -6945,7 +6955,17 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_105",
+      "id": "live_news_106",
+      "teamId": "charlton",
+      "headline": "Black football pioneer Stacey dies aged 82",
+      "summary": "Steve Stacey, became the first footballer of African-American heritage to play in the English football league, when he appeared for Wrexham in 1966.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 19:48:17 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_107",
       "teamId": "charlton",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -6955,7 +6975,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_106",
+      "id": "live_news_108",
       "teamId": "charlton",
       "headline": "Pick of the stats: Swansea City v Charlton Athletic",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Swansea City and Charlton Athletic.",
@@ -6965,7 +6985,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_107",
+      "id": "live_news_109",
       "teamId": "charlton",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -6975,17 +6995,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_108",
-      "teamId": "charlton",
-      "headline": "Charlton manager Jones reacts after defeat at Norwich",
-      "summary": "Nathan Jones said two big refereeing decisions went against Charlton in their defeat at Norwich City.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Tue, 29 Dec 2026 23:38:17 GMT",
-      "category": "MORALE",
-      "sentimentImpact": -0.22
-    },
-    {
-      "id": "live_news_113",
+      "id": "live_news_115",
       "teamId": "millwall",
       "headline": "Charlton boss Nathan Jones reacts after draw with Millwall",
       "summary": "Charlton Athletic boss Nathan Jones reacts to the draw against Millwall.",
@@ -6995,7 +7005,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_125",
+      "id": "live_news_126",
       "teamId": "derby",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7005,7 +7015,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_126",
+      "id": "live_news_127",
       "teamId": "derby",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7015,7 +7025,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_127",
+      "id": "live_news_128",
       "teamId": "sheffield_utd",
       "headline": "Derby boss Eustace reacts to draw with Sheffield United",
       "summary": "Derby County boss John Eustace speaks to BBC Radio Derby after Tuesday's 2-2 draw with Sheffield United.",
@@ -7025,17 +7035,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_128",
-      "teamId": "derby",
-      "headline": "Pick of the stats: Derby County v Sheffield United",
-      "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Derby County and Sheffield United.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 28 Dec 2026 12:58:09 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_134",
+      "id": "live_news_135",
       "teamId": "lincoln",
       "headline": "Eustace reacts to draw with Lincoln",
       "summary": "Derby County boss John Eustace speaks to BBC Radio Derby after his side's 1-1 draw with Lincoln City.",
@@ -7045,7 +7045,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_135",
+      "id": "live_news_136",
       "teamId": "lincoln",
       "headline": "Clarke and Fraulo in doubt for Imps visit",
       "summary": "Derby County defender Matt Clarke and midfielder Oscar Fraulo face late fitness tests before Saturday's Championship game against Lincoln City.",
@@ -7085,7 +7085,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_170",
+      "id": "live_news_171",
       "teamId": "southampton",
       "headline": "Saints fined \u00a380,000 & behaviour described as 'inflammatory'",
       "summary": "Southampton's behaviour in last month's win over Middlesbrough is described as \"inflammatory\", with Saints fined \u00a380,000 by the FA.",
@@ -7095,7 +7095,17 @@
       "sentimentImpact": -0.25
     },
     {
-      "id": "live_news_175",
+      "id": "live_news_176",
+      "teamId": "millwall",
+      "headline": "EFL preview: New year, new beginnings?",
+      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_177",
       "teamId": "millwall",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7105,7 +7115,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_176",
+      "id": "live_news_178",
       "teamId": "millwall",
       "headline": "Pick of the stats: Millwall v Wolves",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Millwall and Wolves.",
@@ -7115,17 +7125,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_177",
-      "teamId": "millwall",
-      "headline": "Quiz: How well do you remember the Championship in 2026?",
-      "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 30 Dec 2026 12:18:13 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_179",
+      "id": "live_news_181",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Cardiff City v Millwall",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Cardiff City and Millwall on Boxing Day",
@@ -7135,7 +7135,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_187",
+      "id": "live_news_189",
       "teamId": "sheffield_utd",
       "headline": "Neil 'bitterly disappointed' at Sheff Utd draw",
       "summary": "Millwall boss Alex Neil speaks to BBC Radio London after his side concede two late goals to draw 2-2 with Sheffield United.",
@@ -7145,7 +7145,17 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_194",
+      "id": "live_news_195",
+      "teamId": "norwich",
+      "headline": "Musaba not leaving Norwich in January - Tomasson",
+      "summary": "Norwich City boss Jon Dahl Tomasson says winger Anthony Musaba will not leave the club in the January transfer window.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 16:10:30 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.22
+    },
+    {
+      "id": "live_news_196",
       "teamId": "norwich",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7155,7 +7165,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_196",
+      "id": "live_news_198",
       "teamId": "norwich",
       "headline": "Squad is built very well, says Tomasson",
       "summary": "Norwich City need to \"attack the rest of the games coming up\", says new coach Jon Dahl Tomasson.",
@@ -7165,7 +7175,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_197",
+      "id": "live_news_199",
       "teamId": "norwich",
       "headline": "EFL preview: Goodbye or good riddance to 2026?",
       "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
@@ -7175,17 +7185,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_198",
-      "teamId": "norwich",
-      "headline": "Jon Dahl Tomasson loves the Championship",
-      "summary": "Norwich City head coach Jon Dahl Tomasson talks of his love for the Championship",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 28 Dec 2026 17:33:45 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_211",
+      "id": "live_news_212",
       "teamId": "portsmouth",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7195,7 +7195,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_212",
+      "id": "live_news_213",
       "teamId": "portsmouth",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7205,7 +7205,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_213",
+      "id": "live_news_214",
       "teamId": "portsmouth",
       "headline": "'Pompey starting to show a soft underbelly'",
       "summary": "BBC Radio Solent's Andrew Moon says a growing injury crisis is making Portsmouth vulnerable.",
@@ -7215,7 +7215,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_215",
+      "id": "live_news_216",
       "teamId": "watford",
       "headline": "Mousinho reacts to Pompey's draw with Watford",
       "summary": "Portsmouth manager John Mousinho spoke to BBC Radio Solent after his side's 4-4 draw with Watford.",
@@ -7225,7 +7225,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_227",
+      "id": "live_news_228",
       "teamId": "preston",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7235,7 +7235,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_228",
+      "id": "live_news_229",
       "teamId": "preston",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7245,7 +7245,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_229",
+      "id": "live_news_230",
       "teamId": "preston",
       "headline": "West Brom 0-6 Preston North End - fans' verdict",
       "summary": "Supporters have their say after Preston's remarkable 6-0 win at West Brom in the Championship on Tuesday night.",
@@ -7255,7 +7255,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_242",
+      "id": "live_news_243",
       "teamId": "qpr",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7265,7 +7265,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_243",
+      "id": "live_news_244",
       "teamId": "watford",
       "headline": "Pick of the stats: Watford v QPR",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Watford and QPR.",
@@ -7275,7 +7275,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_244",
+      "id": "live_news_245",
       "teamId": "qpr",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7285,7 +7285,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_245",
+      "id": "live_news_246",
       "teamId": "swansea",
       "headline": "Pick of the stats: Swansea City v QPR",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Swansea City and QPR",
@@ -7295,7 +7295,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_246",
+      "id": "live_news_247",
       "teamId": "qpr",
       "headline": "Not level we expect - Stephan",
       "summary": "QPR boss Julien Stephan was disappointed with his side's draw against Bristol City.",
@@ -7305,7 +7305,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_247",
+      "id": "live_news_248",
       "teamId": "qpr",
       "headline": "QPR captain Dunne has ankle surgery",
       "summary": "QPR captain Jimmy Dunne reveals he has undergone surgery on an ankle injury and will be out until March",
@@ -7315,7 +7315,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_250",
+      "id": "live_news_251",
       "teamId": "wrexham",
       "headline": "Parkinson's delight as Wrexham duo earn rewards",
       "summary": "Phil Parkinson shared his delight for goal scorers Issa Kabore and Kieffer Moore as the Wrexham boss revealed co-owner Ryan Reynolds addressed players prior to his side's 2-1 win over Queens Park Rang",
@@ -7325,7 +7325,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_251",
+      "id": "live_news_252",
       "teamId": "wrexham",
       "headline": "Pick of the stats: Wrexham v QPR",
       "summary": "The key stats before Wrexham's clash with QPR in the Championship on Saturday.",
@@ -7335,17 +7335,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_252",
-      "teamId": "wrexham",
-      "headline": "QPR ready for 'experienced' Wrexham - Stephan",
-      "summary": "QPR boss Julien Stephan says he is expecting Wrexham to provide stiff opposition when the two teams meet on Saturday.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 16 Dec 2026 14:36:55 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_261",
+      "id": "live_news_262",
       "teamId": "sheffield_utd",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7355,7 +7345,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_277",
+      "id": "live_news_278",
       "teamId": "southampton",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7365,7 +7355,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_278",
+      "id": "live_news_279",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Southampton v Cardiff City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Southampton and Cardiff City.",
@@ -7375,7 +7365,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_279",
+      "id": "live_news_280",
       "teamId": "southampton",
       "headline": "Are Eckert's tactics doing more harm than good?",
       "summary": "Following Southampton's 3-0 loss to West Ham, BBC Radio Solent's Adam Blackmore and Jo Tessem discuss Tonda Eckert's new tactics on Goin' Home with Adam and Jo.",
@@ -7385,7 +7375,17 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_282",
+      "id": "live_news_281",
+      "teamId": "southampton",
+      "headline": "Quiz: How well do you remember the Championship in 2026?",
+      "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Wed, 30 Dec 2026 12:18:13 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_284",
       "teamId": "west_ham",
       "headline": "Tonda Eckert reacts after defeat to West Ham",
       "summary": "Southampton head coach Tonda Eckert gives his reaction after Saints lost to West Ham at St Mary's.",
@@ -7395,7 +7395,17 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_294",
+      "id": "live_news_296",
+      "teamId": "stoke",
+      "headline": "EFL preview: New year, new beginnings?",
+      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_297",
       "teamId": "stoke",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7405,67 +7415,67 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_295",
-      "teamId": "stoke",
-      "headline": "Pick of the stats: West Bromwich Albion v Stoke City",
-      "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between West Bromwich Albion and Stoke City.",
+      "id": "live_news_324",
+      "teamId": "west_brom",
+      "headline": "Bostock recalled by West Brom amid injury crisis",
+      "summary": "West Bromwich Albion recall Ollie Bostock from his loan at National League side Boston United.",
       "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 31 Dec 2026 11:29:33 GMT",
+      "publishedIso": "Thu, 31 Dec 2026 16:00:23 GMT",
+      "category": "INJURY",
+      "sentimentImpact": -0.35
+    },
+    {
+      "id": "live_news_325",
+      "teamId": "west_brom",
+      "headline": "EFL preview: New year, new beginnings?",
+      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_322",
-      "teamId": "west_brom",
-      "headline": "'Make or break' - Championship transfer window preview",
-      "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 31 Dec 2026 12:49:00 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_323",
-      "teamId": "west_brom",
-      "headline": "Quiz: How well do you remember the Championship in 2026?",
-      "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 30 Dec 2026 12:18:13 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_334",
+      "id": "live_news_336",
       "teamId": "west_ham",
-      "headline": "'Make or break' - Championship transfer window preview",
-      "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
+      "headline": "EFL preview: New year, new beginnings?",
+      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
       "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 31 Dec 2026 12:49:00 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_335",
-      "teamId": "west_ham",
-      "headline": "Quiz: How well do you remember the Championship in 2026?",
-      "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 30 Dec 2026 12:18:13 GMT",
+      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
     {
       "id": "live_news_337",
       "teamId": "west_ham",
-      "headline": "EFL preview: Goodbye or good riddance to 2026?",
-      "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
+      "headline": "'Make or break' - Championship transfer window preview",
+      "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
       "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 28 Dec 2026 19:25:13 GMT",
+      "publishedIso": "Thu, 31 Dec 2026 12:49:00 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_348",
+      "id": "live_news_338",
+      "teamId": "west_ham",
+      "headline": "Quiz: How well do you remember the Championship in 2026?",
+      "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Wed, 30 Dec 2026 12:18:13 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_350",
+      "teamId": "wolves",
+      "headline": "EFL preview: New year, new beginnings?",
+      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_351",
       "teamId": "wolves",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7475,7 +7485,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_349",
+      "id": "live_news_352",
       "teamId": "wolves",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7485,7 +7495,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_352",
+      "id": "live_news_355",
       "teamId": "wolves",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7495,17 +7505,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_353",
-      "teamId": "wolves",
-      "headline": "66 goals in 10 games - the most remarkable day in English football history?",
-      "summary": "If you're on social media at this time of year, it's almost impossible to avoid a screenshot of the football results for Boxing Day 1963.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Fri, 25 Dec 2026 12:02:24 GMT",
-      "category": "DISCIPLINE",
-      "sentimentImpact": -0.25
-    },
-    {
-      "id": "live_news_354",
+      "id": "live_news_357",
       "teamId": "swansea",
       "headline": "Pick of the stats: Wolves v Swansea City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Wolves and Swansea City on Boxing Day.",
