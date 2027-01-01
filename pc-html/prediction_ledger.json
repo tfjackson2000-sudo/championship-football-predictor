@@ -1,6 +1,6 @@
 {
   "ledgerStartedIso": "2026-12-02T14:39:45Z",
-  "lastUpdatedIso": "2027-01-01T05:17:45Z",
+  "lastUpdatedIso": "2027-01-01T14:28:40Z",
   "season": "2026/27",
   "entries": {
     "espn_401880116": {
@@ -8725,8 +8725,8 @@
       "awayTeamName": "Wolverhampton Wanderers",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "GRADED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 4.7,
@@ -8791,6 +8791,49 @@
           "drawProb": 0.306,
           "awayProb": 0.33
         }
+      },
+      "gradedAtIso": "2027-01-01T14:28:40Z",
+      "actualHomeGoals": 2,
+      "actualAwayGoals": 0,
+      "actualOutcome": "H",
+      "actualWeatherTag": "DRY",
+      "modelGrades": {
+        "ADAPTIVE_LEARNER": {
+          "outcomeCorrect": false,
+          "exactScoreCorrect": false,
+          "closeScoreCorrect": false,
+          "brierError": 0.546
+        },
+        "BALANCED": {
+          "outcomeCorrect": false,
+          "exactScoreCorrect": false,
+          "closeScoreCorrect": false,
+          "brierError": 0.658
+        },
+        "FORM_MOMENTUM": {
+          "outcomeCorrect": false,
+          "exactScoreCorrect": false,
+          "closeScoreCorrect": false,
+          "brierError": 0.591
+        },
+        "ELO_POWER": {
+          "outcomeCorrect": false,
+          "exactScoreCorrect": false,
+          "closeScoreCorrect": false,
+          "brierError": 0.743
+        },
+        "FORTRESS_TRAVEL": {
+          "outcomeCorrect": false,
+          "exactScoreCorrect": false,
+          "closeScoreCorrect": false,
+          "brierError": 0.608
+        },
+        "WEATHER_GRIT": {
+          "outcomeCorrect": false,
+          "exactScoreCorrect": false,
+          "closeScoreCorrect": false,
+          "brierError": 0.607
+        }
       }
     },
     "espn_401879665": {
@@ -8803,8 +8846,8 @@
       "awayTeamName": "Portsmouth",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 3.5,
@@ -8881,8 +8924,8 @@
       "awayTeamName": "Blackburn Rovers",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 4.3,
@@ -8959,8 +9002,8 @@
       "awayTeamName": "Bolton Wanderers",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 4.8,
@@ -9037,8 +9080,8 @@
       "awayTeamName": "West Ham United",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 4.9,
@@ -9115,8 +9158,8 @@
       "awayTeamName": "Cardiff City",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 6.6,
@@ -9193,8 +9236,8 @@
       "awayTeamName": "Charlton Athletic",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 5.5,
@@ -9271,8 +9314,8 @@
       "awayTeamName": "Lincoln City",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 4.9,
@@ -9349,8 +9392,8 @@
       "awayTeamName": "Preston North End",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Cold & Crisp",
         "tempC": 4.3,
@@ -9427,8 +9470,8 @@
       "awayTeamName": "Queens Park Rangers",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 3.7,
@@ -9505,8 +9548,8 @@
       "awayTeamName": "Stoke City",
       "lockedAtIso": "2026-12-29T23:03:44Z",
       "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
-      "frozenAtIso": null,
-      "status": "PRE_MATCH_TRACKING",
+      "frozenAtIso": "2027-01-01T05:17:45Z",
+      "status": "LOCKED",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
         "tempC": 3.1,
@@ -9582,22 +9625,22 @@
       "awayTeamId": "sheffield_utd",
       "awayTeamName": "Sheffield United",
       "lockedAtIso": "2026-12-29T23:03:44Z",
-      "lastPreKickoffRefreshIso": "2027-01-01T05:17:45Z",
+      "lastPreKickoffRefreshIso": "2027-01-01T14:28:40Z",
       "frozenAtIso": null,
       "status": "PRE_MATCH_TRACKING",
       "contextSnapshot": {
         "weatherSummary": "Rain Showers",
-        "tempC": 3.0,
-        "windKmh": 13.7,
-        "rainMm": 1.0,
+        "tempC": 2.9,
+        "windKmh": 14.0,
+        "rainMm": 1.4,
         "homeInjuriesCount": 0,
         "awayInjuriesCount": 0,
         "odds": {
           "bookmaker": "DraftKings Live",
-          "homeWinOdds": 3.15,
-          "drawOdds": 3.45,
-          "awayWinOdds": 2.25,
-          "updatedIso": "2027-01-01T05:17:42Z"
+          "homeWinOdds": 3.0,
+          "drawOdds": 3.35,
+          "awayWinOdds": 2.4,
+          "updatedIso": "2027-01-01T14:28:36Z"
         }
       },
       "modelPredictions": {
@@ -9605,49 +9648,121 @@
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
-          "homeProb": 0.259,
-          "drawProb": 0.246,
-          "awayProb": 0.495
+          "homeProb": 0.265,
+          "drawProb": 0.25,
+          "awayProb": 0.486
         },
         "BALANCED": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
-          "homeProb": 0.274,
-          "drawProb": 0.256,
-          "awayProb": 0.47
+          "homeProb": 0.278,
+          "drawProb": 0.258,
+          "awayProb": 0.463
         },
         "FORM_MOMENTUM": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.306,
-          "drawProb": 0.258,
-          "awayProb": 0.436
+          "homeProb": 0.309,
+          "drawProb": 0.26,
+          "awayProb": 0.431
         },
         "ELO_POWER": {
           "predHomeGoals": 1,
           "predAwayGoals": 2,
           "predictedOutcome": "A",
-          "homeProb": 0.24,
-          "drawProb": 0.246,
-          "awayProb": 0.513
+          "homeProb": 0.245,
+          "drawProb": 0.249,
+          "awayProb": 0.506
         },
         "FORTRESS_TRAVEL": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.318,
-          "drawProb": 0.262,
-          "awayProb": 0.421
+          "homeProb": 0.321,
+          "drawProb": 0.264,
+          "awayProb": 0.416
         },
         "WEATHER_GRIT": {
           "predHomeGoals": 1,
           "predAwayGoals": 1,
           "predictedOutcome": "D",
-          "homeProb": 0.294,
-          "drawProb": 0.265,
-          "awayProb": 0.442
+          "homeProb": 0.296,
+          "drawProb": 0.266,
+          "awayProb": 0.438
+        }
+      }
+    },
+    "espn_401880575": {
+      "fixtureId": "espn_401880575",
+      "round": 25,
+      "kickoffIso": "2027-01-15T20:00Z",
+      "homeTeamId": "west_ham",
+      "homeTeamName": "West Ham United",
+      "awayTeamId": "swansea",
+      "awayTeamName": "Swansea City",
+      "lockedAtIso": "2027-01-01T14:28:40Z",
+      "lastPreKickoffRefreshIso": "2027-01-01T14:28:40Z",
+      "frozenAtIso": null,
+      "status": "PRE_MATCH_TRACKING",
+      "contextSnapshot": {
+        "weatherSummary": "Rain Showers",
+        "tempC": 4.7,
+        "windKmh": 25.2,
+        "rainMm": 12.3,
+        "homeInjuriesCount": 0,
+        "awayInjuriesCount": 0,
+        "odds": null
+      },
+      "modelPredictions": {
+        "ADAPTIVE_LEARNER": {
+          "predHomeGoals": 2,
+          "predAwayGoals": 0,
+          "predictedOutcome": "H",
+          "homeProb": 0.625,
+          "drawProb": 0.216,
+          "awayProb": 0.159
+        },
+        "BALANCED": {
+          "predHomeGoals": 2,
+          "predAwayGoals": 1,
+          "predictedOutcome": "H",
+          "homeProb": 0.573,
+          "drawProb": 0.239,
+          "awayProb": 0.189
+        },
+        "FORM_MOMENTUM": {
+          "predHomeGoals": 2,
+          "predAwayGoals": 1,
+          "predictedOutcome": "H",
+          "homeProb": 0.576,
+          "drawProb": 0.235,
+          "awayProb": 0.189
+        },
+        "ELO_POWER": {
+          "predHomeGoals": 2,
+          "predAwayGoals": 1,
+          "predictedOutcome": "H",
+          "homeProb": 0.547,
+          "drawProb": 0.246,
+          "awayProb": 0.207
+        },
+        "FORTRESS_TRAVEL": {
+          "predHomeGoals": 2,
+          "predAwayGoals": 1,
+          "predictedOutcome": "H",
+          "homeProb": 0.574,
+          "drawProb": 0.238,
+          "awayProb": 0.187
+        },
+        "WEATHER_GRIT": {
+          "predHomeGoals": 2,
+          "predAwayGoals": 1,
+          "predictedOutcome": "H",
+          "homeProb": 0.555,
+          "drawProb": 0.25,
+          "awayProb": 0.195
         }
       }
     }
@@ -10876,66 +10991,66 @@
     {
       "modelId": "WEATHER_GRIT",
       "modelName": "Weather, Set-Pieces & Grit",
-      "gradedMatches": 72,
+      "gradedMatches": 73,
       "outcomesCorrect": 25,
-      "accuracyPercent": 34.7,
-      "exactScorePercent": 11.1,
-      "closeScorePercent": 15.3,
-      "brierScore": 0.74
+      "accuracyPercent": 34.2,
+      "exactScorePercent": 11.0,
+      "closeScorePercent": 15.1,
+      "brierScore": 0.738
     },
     {
       "modelId": "BALANCED",
       "modelName": "Balanced 18-Factor Hybrid",
-      "gradedMatches": 72,
+      "gradedMatches": 73,
       "outcomesCorrect": 27,
-      "accuracyPercent": 37.5,
-      "exactScorePercent": 13.9,
-      "closeScorePercent": 22.2,
-      "brierScore": 0.748
+      "accuracyPercent": 37.0,
+      "exactScorePercent": 13.7,
+      "closeScorePercent": 21.9,
+      "brierScore": 0.747
     },
     {
       "modelId": "ELO_POWER",
       "modelName": "Elo & Pure Class",
-      "gradedMatches": 72,
+      "gradedMatches": 73,
       "outcomesCorrect": 24,
-      "accuracyPercent": 33.3,
-      "exactScorePercent": 11.1,
-      "closeScorePercent": 18.1,
+      "accuracyPercent": 32.9,
+      "exactScorePercent": 11.0,
+      "closeScorePercent": 17.8,
       "brierScore": 0.748
     },
     {
       "modelId": "ADAPTIVE_LEARNER",
       "modelName": "Adaptive Self-Learner",
-      "gradedMatches": 72,
+      "gradedMatches": 73,
       "outcomesCorrect": 28,
-      "accuracyPercent": 38.9,
-      "exactScorePercent": 9.7,
-      "closeScorePercent": 19.4,
-      "brierScore": 0.752
+      "accuracyPercent": 38.4,
+      "exactScorePercent": 9.6,
+      "closeScorePercent": 19.2,
+      "brierScore": 0.749
     },
     {
       "modelId": "FORM_MOMENTUM",
       "modelName": "Form & Momentum Hunter",
-      "gradedMatches": 72,
+      "gradedMatches": 73,
       "outcomesCorrect": 28,
-      "accuracyPercent": 38.9,
-      "exactScorePercent": 8.3,
-      "closeScorePercent": 19.4,
-      "brierScore": 0.759
+      "accuracyPercent": 38.4,
+      "exactScorePercent": 8.2,
+      "closeScorePercent": 19.2,
+      "brierScore": 0.757
     },
     {
       "modelId": "FORTRESS_TRAVEL",
       "modelName": "Home Fortress & Travel Grind",
-      "gradedMatches": 72,
+      "gradedMatches": 73,
       "outcomesCorrect": 25,
-      "accuracyPercent": 34.7,
-      "exactScorePercent": 6.9,
-      "closeScorePercent": 16.7,
-      "brierScore": 0.765
+      "accuracyPercent": 34.2,
+      "exactScorePercent": 6.8,
+      "closeScorePercent": 16.4,
+      "brierScore": 0.763
     }
   ],
-  "totalLocked": 84,
-  "totalGraded": 72,
+  "totalLocked": 85,
+  "totalGraded": 73,
   "totalPending": 12,
   "activeFrontPageRound": 25
 }
