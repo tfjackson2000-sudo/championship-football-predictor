@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2027-01-02T04:47:25Z",
+  "generatedIso": "2027-01-02T12:59:00Z",
   "season": "2026/27",
   "currentRound": 26,
   "pointDeductions": {
@@ -6557,17 +6557,7 @@
   ],
   "injuries": [
     {
-      "id": "auto_inj_west_brom_0",
-      "teamId": "west_brom",
-      "playerName": "Nzingoula",
-      "position": "MID",
-      "status": "SUSPENDED",
-      "impactRating": 7,
-      "reason": "Albion's Nzingoula charged by FA after red card",
-      "expectedReturn": "Auto-detected via live feed"
-    },
-    {
-      "id": "auto_inj_blackburn_1",
+      "id": "auto_inj_blackburn_0",
       "teamId": "blackburn",
       "playerName": "Miller",
       "position": "DEF",
@@ -6577,7 +6567,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_portsmouth_2",
+      "id": "auto_inj_portsmouth_1",
       "teamId": "portsmouth",
       "playerName": "Murphy",
       "position": "FWD",
@@ -6587,7 +6577,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_qpr_3",
+      "id": "auto_inj_qpr_2",
       "teamId": "qpr",
       "playerName": "Dunne",
       "position": "FWD",
@@ -6597,7 +6587,7 @@
       "expectedReturn": "Auto-detected via live feed"
     },
     {
-      "id": "auto_inj_southampton_4",
+      "id": "auto_inj_southampton_3",
       "teamId": "southampton",
       "playerName": "Welington",
       "position": "DEF",
@@ -6605,11 +6595,31 @@
       "impactRating": 7,
       "reason": "Southampton defender Welington to miss four weeks",
       "expectedReturn": "Auto-detected via live feed"
+    },
+    {
+      "id": "auto_inj_west_brom_4",
+      "teamId": "west_brom",
+      "playerName": "Nzingoula",
+      "position": "MID",
+      "status": "SUSPENDED",
+      "impactRating": 7,
+      "reason": "Albion's Nzingoula charged by FA after red card",
+      "expectedReturn": "Auto-detected via live feed"
     }
   ],
   "newsItems": [
     {
       "id": "live_news_0",
+      "teamId": "norwich",
+      "headline": "Canaries recall Gibbs from Preston loan",
+      "summary": "Norwich City recall injured midfielder Liam Gibbs from his loan spell with fellow Championship side Preston North End.",
+      "source": "BBC Sport Championship",
+      "publishedIso": "Sat, 02 Jan 2027 11:34:35 GMT",
+      "category": "INJURY",
+      "sentimentImpact": -0.35
+    },
+    {
+      "id": "live_news_1",
       "teamId": "stoke",
       "headline": "'Stoke lacked usual solidity and missed McGlynn'",
       "summary": "BBC Radio Stoke's Mark Elliott reflects on the Potters' narrow defeat at West Brom in the Championship.",
@@ -6619,7 +6629,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_1",
+      "id": "live_news_2",
       "teamId": "millwall",
       "headline": "De Norre extends Millwall contract",
       "summary": "Millwall midfielder Casper De Norre signs a new deal with the Championship club until 2029.",
@@ -6629,7 +6639,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_2",
+      "id": "live_news_3",
       "teamId": "bristol_city",
       "headline": "Interesting weeks ahead as Ramsey takes charge",
       "summary": "Bristol City fan David Pottier on the first few weeks ahead for new head coach Aaron Ramsey.",
@@ -6639,7 +6649,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_3",
+      "id": "live_news_4",
       "teamId": "bristol_city",
       "headline": "A brave appointment - Bristol City fans on Ramsey",
       "summary": "Bristol City fans have their say on the appointment of Aaron Ramsey as their new head coach.",
@@ -6647,16 +6657,6 @@
       "publishedIso": "Thu, 31 Dec 2026 12:01:08 GMT",
       "category": "MANAGER_CHANGE",
       "sentimentImpact": 0.48
-    },
-    {
-      "id": "live_news_4",
-      "teamId": "west_brom",
-      "headline": "Albion's Nzingoula charged by FA after red card",
-      "summary": "West Bromwich Albion midfielder Rabby Nzingoula is charged by the FA for his red card in the 0-0 draw at Lincoln City.",
-      "source": "BBC Sport Championship",
-      "publishedIso": "Wed, 30 Dec 2026 13:23:20 GMT",
-      "category": "INJURY",
-      "sentimentImpact": -0.35
     },
     {
       "id": "live_news_5",
@@ -7219,17 +7219,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_201",
-      "teamId": "norwich",
-      "headline": "EFL preview: Goodbye or good riddance to 2026?",
-      "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Mon, 28 Dec 2026 19:25:13 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_214",
+      "id": "live_news_213",
       "teamId": "portsmouth",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7239,7 +7229,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_215",
+      "id": "live_news_214",
       "teamId": "portsmouth",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7249,7 +7239,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_216",
+      "id": "live_news_215",
       "teamId": "portsmouth",
       "headline": "'Pompey starting to show a soft underbelly'",
       "summary": "BBC Radio Solent's Andrew Moon says a growing injury crisis is making Portsmouth vulnerable.",
@@ -7259,7 +7249,7 @@
       "sentimentImpact": -0.35
     },
     {
-      "id": "live_news_218",
+      "id": "live_news_217",
       "teamId": "watford",
       "headline": "Mousinho reacts to Pompey's draw with Watford",
       "summary": "Portsmouth manager John Mousinho spoke to BBC Radio Solent after his side's 4-4 draw with Watford.",
@@ -7269,7 +7259,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_230",
+      "id": "live_news_229",
       "teamId": "preston",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7279,7 +7269,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_231",
+      "id": "live_news_230",
       "teamId": "preston",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7289,7 +7279,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_232",
+      "id": "live_news_231",
       "teamId": "preston",
       "headline": "West Brom 0-6 Preston North End - fans' verdict",
       "summary": "Supporters have their say after Preston's remarkable 6-0 win at West Brom in the Championship on Tuesday night.",
@@ -7299,7 +7289,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_246",
+      "id": "live_news_244",
       "teamId": "qpr",
       "headline": "Stephan praises QPR players and fans after win",
       "summary": "QPR head coach Julien Stephan is pleased with his team's efforts in their 1-0 win at Watford.",
@@ -7309,7 +7299,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_247",
+      "id": "live_news_245",
       "teamId": "qpr",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7319,7 +7309,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_248",
+      "id": "live_news_246",
       "teamId": "watford",
       "headline": "Pick of the stats: Watford v QPR",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Watford and QPR.",
@@ -7329,7 +7319,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_249",
+      "id": "live_news_247",
       "teamId": "qpr",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7339,7 +7329,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_250",
+      "id": "live_news_248",
       "teamId": "swansea",
       "headline": "Pick of the stats: Swansea City v QPR",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Swansea City and QPR",
@@ -7349,7 +7339,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_251",
+      "id": "live_news_249",
       "teamId": "qpr",
       "headline": "Not level we expect - Stephan",
       "summary": "QPR boss Julien Stephan was disappointed with his side's draw against Bristol City.",
@@ -7359,7 +7349,7 @@
       "sentimentImpact": 0.48
     },
     {
-      "id": "live_news_255",
+      "id": "live_news_253",
       "teamId": "wrexham",
       "headline": "Parkinson's delight as Wrexham duo earn rewards",
       "summary": "Phil Parkinson shared his delight for goal scorers Issa Kabore and Kieffer Moore as the Wrexham boss revealed co-owner Ryan Reynolds addressed players prior to his side's 2-1 win over Queens Park Rang",
@@ -7369,7 +7359,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_256",
+      "id": "live_news_254",
       "teamId": "wrexham",
       "headline": "Pick of the stats: Wrexham v QPR",
       "summary": "The key stats before Wrexham's clash with QPR in the Championship on Saturday.",
@@ -7379,7 +7369,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_280",
+      "id": "live_news_278",
+      "teamId": "southampton",
+      "headline": "Has Tonda Eckert found his tactical formula?",
+      "summary": "BBC Radio Solent's Adam Blackmore and ex-Southampton midfielder Jo Tessem discuss Tonda Eckert's tactical tweaks in Saints' 2-1 victory at home to Cardiff.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Sat, 02 Jan 2027 12:16:43 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_279",
       "teamId": "southampton",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7389,7 +7389,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_281",
+      "id": "live_news_280",
       "teamId": "cardiff",
       "headline": "Pick of the stats: Southampton v Cardiff City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between Southampton and Cardiff City.",
@@ -7399,17 +7399,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_282",
-      "teamId": "southampton",
-      "headline": "Are Eckert's tactics doing more harm than good?",
-      "summary": "Following Southampton's 3-0 loss to West Ham, BBC Radio Solent's Adam Blackmore and Jo Tessem discuss Tonda Eckert's new tactics on Goin' Home with Adam and Jo.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Wed, 30 Dec 2026 16:28:12 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.22
-    },
-    {
-      "id": "live_news_286",
+      "id": "live_news_285",
       "teamId": "west_ham",
       "headline": "Tonda Eckert reacts after defeat to West Ham",
       "summary": "Southampton head coach Tonda Eckert gives his reaction after Saints lost to West Ham at St Mary's.",
@@ -7419,7 +7409,7 @@
       "sentimentImpact": -0.22
     },
     {
-      "id": "live_news_298",
+      "id": "live_news_296",
       "teamId": "stoke",
       "headline": "EFL preview: New year, new beginnings?",
       "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
@@ -7429,7 +7419,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_299",
+      "id": "live_news_297",
       "teamId": "stoke",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7439,7 +7429,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_300",
+      "id": "live_news_298",
       "teamId": "stoke",
       "headline": "Pick of the stats: West Bromwich Albion v Stoke City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship meeting between West Bromwich Albion and Stoke City.",
@@ -7449,7 +7439,17 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_341",
+      "id": "live_news_326",
+      "teamId": "west_brom",
+      "headline": "'He is encouraged to ask to leave' - the disruption when clubs target your star player",
+      "summary": "Tony Pulis explains how everyone is unsettled at your club when other teams target your key players in January, even if you don't want to sell.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Sat, 02 Jan 2027 09:26:07 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_340",
       "teamId": "west_ham",
       "headline": "EFL preview: New year, new beginnings?",
       "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
@@ -7459,7 +7459,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_342",
+      "id": "live_news_341",
       "teamId": "west_ham",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
@@ -7469,28 +7469,28 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_343",
+      "id": "live_news_342",
       "teamId": "west_ham",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
       "source": "BBC Sport Club RSS",
       "publishedIso": "Wed, 30 Dec 2026 12:18:13 GMT",
+      "category": "MORALE",
+      "sentimentImpact": 0.04
+    },
+    {
+      "id": "live_news_355",
+      "teamId": "wolves",
+      "headline": "EFL preview: New year, new beginnings?",
+      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
+      "source": "BBC Sport Club RSS",
+      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
       "category": "MORALE",
       "sentimentImpact": 0.04
     },
     {
       "id": "live_news_356",
       "teamId": "wolves",
-      "headline": "EFL preview: New year, new beginnings?",
-      "summary": "BBC Sport highlights five things to look out for in the first round of EFL fixtures in 2027.",
-      "source": "BBC Sport Club RSS",
-      "publishedIso": "Thu, 31 Dec 2026 15:05:56 GMT",
-      "category": "MORALE",
-      "sentimentImpact": 0.04
-    },
-    {
-      "id": "live_news_357",
-      "teamId": "wolves",
       "headline": "'Make or break' - Championship transfer window preview",
       "summary": "BBC Sport correspondents covering all 24 clubs in the Championships discuss their hopes and fears leading into the January transfer window.",
       "source": "BBC Sport Club RSS",
@@ -7499,7 +7499,7 @@
       "sentimentImpact": 0.22
     },
     {
-      "id": "live_news_358",
+      "id": "live_news_357",
       "teamId": "wolves",
       "headline": "Quiz: How well do you remember the Championship in 2026?",
       "summary": "From unwanted EFL records and Championship players starring at the World Cup, it has been quite the year in 2026 - but how well do you remember it?",
@@ -7509,7 +7509,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_361",
+      "id": "live_news_360",
       "teamId": "wolves",
       "headline": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
       "summary": "BBC Final Score pundit Aaron McLean looks at Saturday's talking points in the EFL, including Aaron Ramsey's future at Oxford United.",
@@ -7519,7 +7519,7 @@
       "sentimentImpact": 0.04
     },
     {
-      "id": "live_news_363",
+      "id": "live_news_362",
       "teamId": "swansea",
       "headline": "Pick of the stats: Wolves v Swansea City",
       "summary": "BBC Sport highlights some of the key stats and facts for the Championship match between Wolves and Swansea City on Boxing Day.",
