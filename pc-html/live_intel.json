@@ -1,5 +1,5 @@
 {
-  "generatedIso": "2027-01-01T23:14:10Z",
+  "generatedIso": "2027-01-02T04:47:25Z",
   "season": "2026/27",
   "currentRound": 26,
   "pointDeductions": {
@@ -4484,7 +4484,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 1.2,
+      "weatherRainMm": 4.9,
+      "weatherWindKmh": 18.6
     },
     {
       "dateIso": "2027-01-01",
@@ -4496,7 +4499,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "COLD",
+      "weatherTempC": 1.3,
+      "weatherRainMm": 0.1,
+      "weatherWindKmh": 18.0
     },
     {
       "dateIso": "2027-01-01",
@@ -4508,7 +4514,10 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY"
+      "weatherTag": "COLD",
+      "weatherTempC": 1.7,
+      "weatherRainMm": 2.0,
+      "weatherWindKmh": 22.1
     },
     {
       "dateIso": "2027-01-01",
@@ -4520,7 +4529,10 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 2.8,
+      "weatherRainMm": 16.3,
+      "weatherWindKmh": 28.8
     },
     {
       "dateIso": "2027-01-01",
@@ -4532,7 +4544,10 @@
       "awayGoals": 2,
       "homeShotsOnTarget": 7,
       "awayShotsOnTarget": 4,
-      "weatherTag": "DRY"
+      "weatherTag": "COLD",
+      "weatherTempC": 0.1,
+      "weatherRainMm": 0.5,
+      "weatherWindKmh": 16.5
     },
     {
       "dateIso": "2027-01-01",
@@ -4544,7 +4559,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET_WINDY",
+      "weatherTempC": 3.4,
+      "weatherRainMm": 15.6,
+      "weatherWindKmh": 32.4
     },
     {
       "dateIso": "2027-01-01",
@@ -4556,7 +4574,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET_WINDY",
+      "weatherTempC": 3.0,
+      "weatherRainMm": 20.2,
+      "weatherWindKmh": 30.9
     },
     {
       "dateIso": "2027-01-01",
@@ -4568,7 +4589,10 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 6,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 2.2,
+      "weatherRainMm": 5.0,
+      "weatherWindKmh": 24.7
     },
     {
       "dateIso": "2027-01-01",
@@ -4580,7 +4604,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 10,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "COLD",
+      "weatherTempC": 1.0,
+      "weatherRainMm": 0.1,
+      "weatherWindKmh": 13.9
     },
     {
       "dateIso": "2027-01-01",
@@ -4592,7 +4619,10 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 5,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 2.6,
+      "weatherRainMm": 14.9,
+      "weatherWindKmh": 25.6
     },
     {
       "dateIso": "2027-01-01",
@@ -4604,7 +4634,10 @@
       "awayGoals": 1,
       "homeShotsOnTarget": 3,
       "awayShotsOnTarget": 3,
-      "weatherTag": "DRY"
+      "weatherTag": "WET_WINDY",
+      "weatherTempC": 1.5,
+      "weatherRainMm": 13.8,
+      "weatherWindKmh": 31.6
     },
     {
       "dateIso": "2027-01-01",
@@ -4616,7 +4649,10 @@
       "awayGoals": 0,
       "homeShotsOnTarget": 4,
       "awayShotsOnTarget": 2,
-      "weatherTag": "DRY"
+      "weatherTag": "WET",
+      "weatherTempC": 0.9,
+      "weatherRainMm": 4.7,
+      "weatherWindKmh": 19.5
     }
   ],
   "upcomingRoundFixtures": [
